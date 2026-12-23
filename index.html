@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 外部との通信をブラウザ側でも止める設定 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Toggle Academy</title>
@@ -29,7 +27,7 @@ body {
 }
 header, main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
 header { padding-top: 2.5rem; }
-h1, h2, h3, p, ol { margin: 0; }
+h1, h2, h3, p, ol, ul { margin: 0; }
 h1, h2, h3 { line-height: 1.4; text-wrap: balance; }
 h1 { display: flex; align-items: center; gap: .65rem; font-size: 1.9rem; line-height: 1.2; }
 h1 svg { flex: none; width: 2.9rem; height: auto; }
@@ -41,7 +39,7 @@ h1 svg { flex: none; width: 2.9rem; height: auto; }
 main { padding-top: 2.75rem; }
 main > h2 { font-size: 1.35rem; }
 main > p { margin-top: .35rem; color: var(--sub); }
-ol { list-style: none; padding: 0; }
+ol, ul { list-style: none; padding: 0; }
 .map { margin-top: 1.25rem; display: grid; gap: 1rem; }
 .level { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem; }
 .level h3 { font-size: 1.2rem; }
@@ -52,6 +50,12 @@ ol { list-style: none; padding: 0; }
 .lessons strong { display: block; line-height: 1.5; }
 .soon { color: var(--sub); font-size: .9rem; }
 .level > .soon { margin-top: .85rem; border-top: 1px solid var(--line); padding-top: .85rem; }
+.trials { margin-top: 1.25rem; display: grid; gap: 1rem; }
+.trials a { display: grid; grid-template-columns: 5.5rem 1fr; min-height: 6.5rem; padding: 0; border-radius: 14px; overflow: hidden; background: var(--card); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.trials svg { width: 100%; height: 100%; }
+.trials span { padding: .8rem 1rem; align-self: center; color: var(--sub); font-size: .92rem; line-height: 1.55; }
+.trials strong { display: block; color: var(--text); font-size: 1.1rem; line-height: 1.45; }
+.next { margin-top: 2.75rem; }
 footer { padding-top: 2.5rem; padding-bottom: 3rem; color: var(--sub); font-size: .9rem; }
 footer p + p { margin-top: .5rem; }
 a { color: var(--main); display: inline-block; padding: .5rem 0; }
@@ -69,7 +73,21 @@ a { color: var(--main); display: inline-block; padding: .5rem 0; }
 </header>
 
 <main>
-  <h2>題材の地図</h2>
+  <h2>さわれる試作</h2>
+  <p>完成形を確かめるための、作りかけの3本です。</p>
+  <ul class="trials">
+    <li><a href="./lessons/coding/index.html">
+      <svg viewBox="0 0 88 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="88" height="104" fill="#ffd95e"/><rect x="26" y="16" width="36" height="16" rx="4" fill="#fff"/><rect x="26" y="72" width="36" height="16" rx="4" fill="#fff"/><rect x="20" y="36" width="48" height="32" rx="5" fill="#cf0a2c" opacity=".85"/><circle cx="14" cy="24" r="8" fill="#7a3cc2"/><circle cx="44" cy="52" r="8" fill="#fff"/></svg>
+      <span><strong>最後の1個のケーキ</strong>どの行も正しいのに、2人に売れてしまう。コードの上を歩いて、すき間を見つけます。</span></a></li>
+    <li><a href="./lessons/network/index.html">
+      <svg viewBox="0 0 88 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="88" height="104" fill="#bfe0ff"/><rect y="60" width="88" height="44" fill="#fffdf6"/><path d="M0 46h20v14H0zm36 0h20v14H36zm36 0h16v14H72z" fill="#4a3a52"/><path d="M28 6v84" stroke="#0f5fd0" stroke-width="5" stroke-dasharray="9 5"/><path d="M64 6v84" stroke="#d1092b" stroke-width="5" stroke-dasharray="9 5"/></svg>
+      <span><strong>扉を開けると、だれが来る？</strong>自分のために開けた扉から、攻撃者の線も DB に届きます。</span></a></li>
+    <li><a href="./lessons/change/index.html">
+      <svg viewBox="0 0 88 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="88" height="104" fill="#d9cdfb"/><path d="M44 24v62M30 50h28M30 84h28" stroke="#ff8a1f" stroke-width="4"/><rect x="28" y="12" width="32" height="16" rx="4" fill="#ff8a1f"/><g fill="#fff"><rect x="10" y="38" width="24" height="24" rx="4"/><rect x="54" y="38" width="24" height="24" rx="4"/><rect x="10" y="72" width="24" height="24" rx="4"/><rect x="54" y="72" width="24" height="24" rx="4"/></g></svg>
+      <span><strong>3か月後、仕様変更が来た</strong>直す場所は、1か所か、それとも。1日目の置き場所で決まります。</span></a></li>
+  </ul>
+
+  <h2 class="next">題材の地図</h2>
   <p>広いところから始めて、少しずつ細かく見ていきます。</p>
 
   <ol class="map">

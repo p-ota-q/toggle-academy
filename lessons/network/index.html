@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#bfe0ff">
+<title>扉を開けると、だれが来る？ | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">← もどる</a>
+  <h1>扉を開けると、だれが来る？</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <div class="scene" id="scene">
+    <svg id="map" viewBox="0 0 360 412" role="img" aria-label="上がインターネット、まん中が扉の並ぶ壁、下が自分たちのサーバーと DB"></svg>
+    <button type="button" class="door" id="door443" aria-label="443番の扉"></button>
+    <button type="button" class="door" id="door5432" aria-label="5432番の扉"></button>
+  </div>
+</main>
+<section class="panel" aria-label="操作">
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+  <details id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>扉の番号は「ポート」、だれを通すかの設定は「ファイアウォール」や「セキュリティグループ」と呼ばれます。0.0.0.0/0 は「どこからでも」という意味です。</li>
+    <li>443番の先のアプリも、作りが甘ければ破られます。受付がいるから、いつでも安全というわけではありません。</li>
+    <li>「自分の家だけ」も、家の回線の番号が変わると入れなくなります。仕事では、DB の扉は外に開けず、VPN や中継用のサーバーを通る方法がよく使われます。</li>
+    <li>この絵は簡略化しています。実際に外から届くには、扉のほかに、公開用の住所(IP アドレス)や経路の設定も要ります。5432番は PostgreSQL という DB がふつう使う番号です。</li>
+  </ul></details>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
