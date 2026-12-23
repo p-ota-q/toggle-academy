@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 外部との通信をブラウザ側でも止める設定 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Toggle Academy</title>
+<meta name="description" content="コードを書かずに、スマホでさわって学ぶ無料教材。どの会社の、どんな人でも、自由に使えます。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='7' width='32' height='18' rx='9' fill='%2300695c'/%3E%3Ccircle cx='23' cy='16' r='6.5' fill='white'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f4f7f6; --card: #fff; --text: #17211f; --sub: #51605d;
+  --line: #c6d1ce; --main: #00695c; --knob: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101716; --card: #1a2322; --text: #e8efed; --sub: #a5b5b1;
+    --line: #3a4846; --main: #63cbb9; --knob: #101716;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 1rem/1.75 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  line-break: strict; overflow-wrap: anywhere;
+}
+header, main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2.5rem; }
+h1, h2, h3, p, ol { margin: 0; }
+h1, h2, h3 { line-height: 1.4; text-wrap: balance; }
+h1 { display: flex; align-items: center; gap: .65rem; font-size: 1.9rem; line-height: 1.2; }
+h1 svg { flex: none; width: 2.9rem; height: auto; }
+.track { fill: var(--main); }
+.knob { fill: var(--knob); }
+.tagline { margin-top: .5rem; color: var(--main); font-weight: 600; }
+.lead { margin-top: 1.5rem; font-size: 1.15rem; font-weight: 600; }
+.about { margin-top: .75rem; }
+main { padding-top: 2.75rem; }
+main > h2 { font-size: 1.35rem; }
+main > p { margin-top: .35rem; color: var(--sub); }
+ol { list-style: none; padding: 0; }
+.map { margin-top: 1.25rem; display: grid; gap: 1rem; }
+.level { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem; }
+.level h3 { font-size: 1.2rem; }
+.level > p { color: var(--sub); }
+.lessons { margin-top: .85rem; }
+.lessons li { border-top: 1px solid var(--line); padding: .85rem 0; }
+.lessons li:last-child { padding-bottom: 0; }
+.lessons strong { display: block; line-height: 1.5; }
+.soon { color: var(--sub); font-size: .9rem; }
+.level > .soon { margin-top: .85rem; border-top: 1px solid var(--line); padding-top: .85rem; }
+footer { padding-top: 2.5rem; padding-bottom: 3rem; color: var(--sub); font-size: .9rem; }
+footer p + p { margin-top: .5rem; }
+a { color: var(--main); display: inline-block; padding: .5rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>
+    <svg viewBox="0 0 46 26" aria-hidden="true"><rect class="track" width="46" height="26" rx="13"/><circle class="knob" cx="33" cy="13" r="9.5"/></svg>
+    Toggle Academy
+  </h1>
+  <p class="tagline" lang="en">Free lessons for every future engineer</p>
+  <p class="lead">どの会社の、どんな人でも、自由に使って育ってほしい教材です</p>
+  <p class="about">コードは書きません。スマホで動く教材をさわりながら、アプリの仕組みと、危ない作り方に気づくための基礎を学びます。</p>
+</header>
+
+<main>
+  <h2>題材の地図</h2>
+  <p>広いところから始めて、少しずつ細かく見ていきます。</p>
+
+  <ol class="map">
+    <li class="level">
+      <h3>全体像</h3>
+      <p>アプリとは何か、まず全体をつかみます。</p>
+      <ol class="lessons">
+        <li><strong>アプリはどうやって動いているのか</strong><span class="soon">準備中</span></li>
+        <li><strong>アプリの種類</strong><span class="soon">準備中</span></li>
+      </ol>
+    </li>
+    <li class="level">
+      <h3>分野</h3>
+      <p>全体を分野に分けて、それぞれの役割を知ります。</p>
+      <p class="soon">準備中</p>
+    </li>
+    <li class="level">
+      <h3>細部</h3>
+      <p>一つひとつの仕組みと、危ない作り方を見分けます。</p>
+      <p class="soon">準備中</p>
+    </li>
+  </ol>
+</main>
+
+<footer>
+  <p>コードも教材も CC0 1.0 で公開しています。許可も作者名の表示もなしで、自由に使えます。</p>
+  <p>このページには、アクセス解析も外部との通信も入れていません。</p>
+  <p><a href="https://github.com/p-ota-q/toggle-academy">GitHub でソースを見る</a></p>
+</footer>
+</body>
+</html>
