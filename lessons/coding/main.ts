@@ -127,9 +127,12 @@ class Stage {
     note.textContent = result.say
     note.className = `by-${who}`
     this.showMemo(who)
-    if (Object.values(this.world.db)[0] !== before) {
+    const after = Object.values(this.world.db)[0]
+    if (after !== before) {
       this.showDb(true)
       this.markStale(1 - who)
+      // 在庫が 0 になった時点で、ケースからケーキを消す(DB とケースの見た目をそろえる)
+      if (!this.prize && after === 0) $('.case', shop).classList.add('empty')
     }
     if (result.win) this.give(who)
     this.place()
