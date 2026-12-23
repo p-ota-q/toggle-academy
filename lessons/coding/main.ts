@@ -296,7 +296,7 @@ function chapterRewrite() {
   const stage = new Stage(cakeInOneBreath)
   const start = () => {
     stage.reset()
-    mission.textContent = '「見る」と「減らす」を、1行にまとめました。今度も、事故を起こせますか？'
+    mission.textContent = '「残っていれば1個減らす」を、DB に一度でやってもらう形にしました。今度も、事故を起こせますか？'
     voice.textContent = '好きな順番で進めてください。'
     freeWalk(stage, end)
   }
@@ -391,7 +391,8 @@ function chapterEnding() {
     <p>最後の1個、1回だけ、先着順。「1つしかないもの」のコードを見たら、思い出してください。</p>
     <details><summary>もう少し詳しく</summary><ul>
       <li>この事故は「競合状態(レースコンディション)」と呼ばれます。</li>
-      <li>直し方は1つではありません。DB に「残っていれば減らす」を1回で頼む、順番待ちをさせる(ロック)、同じものは2回登録できない決まりを DB に置く、などがあります。</li>
+      <li>実際のアプリでは、たくさんの人のアクセスを何台ものサーバーで同時に処理します。だから、この割り込みは本当に起きます。</li>
+      <li>直し方は1つではありません。DB に「残っていれば減らす」を1回で頼む(例: <code>UPDATE cakes SET stock = stock - 1 WHERE stock &gt; 0</code>)、順番待ちをさせる(ロック)、同じものは2回登録できない決まりを DB に置く、などがあります。</li>
       <li>1行に見えても、その中で「見る」と「書く」が分かれていることがあります。名前だけで安心せず、「一度にやっていますか」と確かめます。</li>
     </ul></details></div>`
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
