@@ -176,9 +176,9 @@ flowchart LR
 - **Web と PWA の境目:** 決まった線引きはありません。iOS 26 からは、ホーム画面に加えたサイトが、PWA 用の設定なしでも標準でアプリのように開きます([WebKit](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/))。上の Web の決まりは、比べやすくするためのものです。Web でも、サービスワーカーを使えばインストールなしでオフライン対応にできます。
 - **ストアを通さない配布:** 国、OS、時期で違います。
   - iPhone: 日本では iOS 26.2 から、App Store 以外のアプリ市場でも配れるようになりました。その場合も、Apple の基本的な確認(公証)があります([Apple](https://developer.apple.com/support/app-distribution-in-japan/))。
-  - Android: 開発者の本人確認の制度が、2026年9月30日に4か国で始まり、2027年に世界へ広がる予定です([Android Developers](https://developer.android.com/blog/posts/android-developer-verification-2027))。日本での細かい扱いは確かめきれていません。
+  - Android: 開発者の本人確認の制度が、2026年9月30日に4か国で始まり、2027年1月から世界へ順に広がる予定です([Android Developers](https://developer.android.com/blog/posts/android-developer-verification-2027))。日本での細かい扱いは確かめきれていません。
   - このため、画面4は「配れない」ではなく「道が限られます」と書きます。
-- **審査の日数:** Apple は「90%を24時間以内」([Apple](https://developer.apple.com/news/?id=uijoypq9))、Google は「数時間から最大7日、例外でそれ以上」([Play Console ヘルプ](https://support.google.com/googleplay/android-developer/answer/9859751?hl=en))と案内しています。変わるので、教材に数字は出しません。
+- **審査の日数:** Apple は「50%以上を24時間以内、90%を48時間以内」([Apple](https://developer.apple.com/distribute/app-review/))、Google は「数時間から最大7日、例外でそれ以上」([Play Console ヘルプ](https://support.google.com/googleplay/android-developer/answer/9859751?hl=en))と案内しています。変わるので、教材に数字は出しません。
 - **ストアの審査なしで変わる部分:** ネイティブでも、サーバーから読むデータや文章は、審査なしで変えられる場合があります。画面4の誤字は「アプリ本体に入っている文字」と決めておきます。
 - **iPhone のホーム画面版の保存:** Safari とホーム画面のアプリでは、保存場所が分かれます([Apple WWDC23](https://developer.apple.com/videos/play/wwdc2023/10120/))。Safari で書いた ToDo が、置いたアプリに出ないことがあります。細部のレッスンの候補です。
 - **例にないもの:** 1つのコードから複数の OS 向けに作る方法や、中身の一部が Web のアプリもあります。混乱を避けるため、まとめの後に「この3つの間の作り方もあります」とだけ出します。

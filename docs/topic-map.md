@@ -104,7 +104,7 @@ flowchart TD
   BACK --> API
   API --> BFF["BFF・API management"]
   API --> AUTH["認証認可"]
-  STORE --> AUTH
+  AUTH --> STORE
 
   DB --> DATA["テーブル・Document DB"]
   BACK --> ASYNC["キャッシュ・キュー・メッセージ"]
@@ -145,8 +145,8 @@ flowchart TD
 2. アプリの種類(Webアプリ、ネイティブアプリ)
 3. セキュリティ
 4. AI
-5. 認証認可
-6. API
+5. API
+6. 認証認可
 
 ここで一区切りです。興味があれば、DB やキャッシュへ進みます。
 
