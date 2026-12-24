@@ -2,6 +2,7 @@
 // 場面の関数は、入るたびに状態を一から作り直すこと。戻ったときに、前の続きが残らないようにするため。
 
 import { currentSlug, setRead } from './read.ts'
+import { calm, calmBySystem, setCalm } from './dom.ts'
 
 /** その場面がまだ表示中か。戻る・進むで別の場面に移ると false になる */
 export type Alive = () => boolean
@@ -23,6 +24,26 @@ export function createScenes(scenes: Scene[], options: { onEnter?: (index: numbe
     void scenes[index](() => my === token)
   }
   if (back) back.onclick = () => go(index - 1)
+  // 動きを減らす。押すと、今の場面を、減らした動きで最初から見せ直す
+  const header = document.querySelector('header')
+  if (header && !header.querySelector('.calm-toggle')) {
+    const toggle = document.createElement('button')
+    toggle.type = 'button'
+    toggle.className = 'calm-toggle'
+    toggle.textContent = '動きを減らす'
+    const show = () => {
+      toggle.setAttribute('aria-pressed', String(calm))
+      toggle.disabled = calmBySystem()
+      toggle.title = calmBySystem() ? '端末の設定で、動きを減らしています' : ''
+    }
+    toggle.onclick = () => {
+      setCalm(!calm)
+      show()
+      go(index)
+    }
+    show()
+    header.append(toggle)
+  }
   // 自動の確認(checks/pages.ts)が、どの場面にも直接入れるようにする。どの場面も一から作り直す決まりなので、途中から始めても成り立つ
   document.addEventListener('toggle-academy:scene', (event) => {
     const { detail } = event as CustomEvent<{ to?: number; index?: number; count?: number }>

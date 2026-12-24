@@ -45,7 +45,7 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragin
 /* 操作のすぐ上に置く問い */
 .ask { margin: 0 0 .4rem; font-size: .9rem; font-weight: 700; }
 
-@media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
+
 
 /* 何も表示するものがないときは、下の操作欄ごと隠す */
 .panel:not(:has(> :not([hidden]):not(:empty))) { display: none; }
@@ -57,3 +57,16 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragin
 .verdict { display: inline-block; margin-right: .4em; padding: 0 .55em; border-radius: 6px; color: #fff; font-weight: 800; white-space: nowrap; }
 .verdict.right { background: #0f7b3e; }
 .verdict.wrong { background: #c4122f; }
+
+/* 動きを減らす(shared/dom.ts)。端末の設定か、レッスンの「動きを減らす」で付く。
+   形や位置は動かさず、色と濃さの変化だけを残す。原因と結果は、その変化で分かるように作る */
+:root[data-motion=calm] *, :root[data-motion=calm] *::before, :root[data-motion=calm] *::after {
+  animation: none !important;
+  transition-property: opacity, color, background-color, border-color, fill, stroke !important;
+  transition-duration: .25s !important;
+  scroll-behavior: auto !important;
+}
+.calm-toggle { flex: none; margin-left: auto; min-height: 44px; padding: 0 .6rem; border: 1.5px solid currentColor; border-radius: 999px; background: none; font-size: .8rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.calm-toggle[aria-pressed=true] { background: rgb(0 0 0 / .1); }
+.calm-toggle:disabled { opacity: 1; cursor: default; }
+.calm-toggle[aria-pressed=true]::before { content: '✓ '; }

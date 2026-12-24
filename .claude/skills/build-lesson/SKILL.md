@@ -27,12 +27,13 @@ docs/direction.md の「見せ方の決め方」の順に、自分の言葉で�
 
 - 置き場所は issue の「置き場所」のフォルダ。そのフォルダだけを変える
 - 場面は `shared/scenes.ts`、○× は `shared/verdict.ts`、言葉の補足は `shared/terms.ts` を使う
+- 動きは、原因と結果を見せるのに要る分だけにする。JavaScript で動かすところは `shared/dom.ts` の `calm` を使うたびに見て、動きを減らしているときは止めるか、すぐに結果の形にする。CSS の動きは、`shared/base.css` が止める
 - 作りながら `npm run check`(または `npm test && npm run build && node checks/source.ts && node checks/pages.ts <フォルダ名>`)を通す
 - 場面ごとの画面を残すときは `npm run shots -- <フォルダ名>`。`shots/` に保存される(コミットしない)
 
 ## 4. 自分で押す
 
-`npm run build && npm run preview` を開き、幅 360〜500px で docs/walkthrough.md の「通し方」のとおりに全部押す。W01 からの全項目を1つずつ確かめる。
+`npm run build && npm run preview` を開き、幅 360〜500px、高さ 640px 前後と 550px 前後で、docs/walkthrough.md の「通し方」のとおりに全部押す。右上の「動きを減らす」を入れて、もう一度通す。W01 からの全項目を1つずつ確かめる。
 
 ## 5. 別の目で見てもらう
 

@@ -57,4 +57,3 @@ main { padding: 0; }
 details { position: relative; z-index: 1; margin: 1rem .75rem; background: #fff; border-radius: 14px; padding: 0 1rem .5rem; font-size: .92rem; line-height: 1.6; }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
 details ul { margin: 0; padding-left: 1.2rem; } details li { margin-bottom: .5rem; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

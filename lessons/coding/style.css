@@ -48,7 +48,7 @@ h1 { font-size: 1rem; }
 .stone.at-0.at-1 { border-color: var(--a) var(--b) var(--b) var(--a); }
 .stone small.by-0 { color: var(--a); } .stone small.by-1 { color: var(--b); }
 
-.walker { position: absolute; top: 0; z-index: 2; width: 44px; padding: 0; border: 0; border-radius: 10px; background: none; font: inherit; text-align: center; transition: transform .38s cubic-bezier(.5, 0, .3, 1.25), opacity .3s; color: var(--a); }
+.walker { position: absolute; top: 0; z-index: 2; width: 44px; padding: 0; border: 0; border-radius: 10px; background: none; font: inherit; text-align: center; transition: transform .38s cubic-bezier(.4, 0, .2, 1), opacity .3s; color: var(--a); }
 .walker.w0 { left: 0; } .walker.w1 { right: 0; color: var(--b); }
 .walker svg { display: block; width: 32px; margin: 0 auto; }
 .walker.done { opacity: .45; }
@@ -99,12 +99,10 @@ details { margin-top: 1rem; font-size: .88rem; }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
 details li { margin-top: .4rem; }
 
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .controls button.peek { flex: 0 0 auto; padding-inline: .9rem; }
 /* 「どこでも大丈夫」と答えたとき: 道は隠して、お店の結果だけを見せる */
 .track > * { transition: filter .3s, opacity .3s; }
 .track.veiled > .stone, .track.veiled > .gap, .track.veiled > .walker { filter: blur(4px); opacity: .45; }
-@media (prefers-reduced-motion: reduce) { .track > * { transition: none; } }
 /* もうケーキが無いのに、在庫を同じ数で書いた瞬間 */
 .case .clash { position: absolute; top: 6px; left: 50%; translate: -50% 0; padding: 1px 8px; border-radius: 4px; background: var(--danger); color: #fff; font-size: .78rem; font-weight: 800; animation: arrive .4s; }
 .case:has(.clash) .tag b { color: #ff9aa8; }
