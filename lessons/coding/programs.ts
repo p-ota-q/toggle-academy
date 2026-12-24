@@ -23,6 +23,7 @@ export const cakeWithGap: Program = {
     {
       code: ['await db.set(stock - 1)'],
       explain: 'DB の在庫を、「メモの数 − 1」に書きかえます。',
+      writes: true,
       run: (db, memo) => {
         db.stock = memo.stock - 1
         return { say: `メモの ${memo.stock} から1引いて、残りを「${db.stock}個」と書いた` }
@@ -42,6 +43,7 @@ export const cakeInOneBreath: Program = {
   steps: [
     {
       code: ['const ok = await db.takeOne()'],
+      writes: true,
       explain: 'DB に「残っていれば1個減らして」と頼みます。DB は、確かめると減らすを、ほかの人を待たせて一度にやり、取れたかどうか(ok)を返します。',
       run: (db, memo) => {
         memo.ok = db.stock > 0 ? 1 : 0

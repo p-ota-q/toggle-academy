@@ -107,3 +107,6 @@ details li { margin-top: .4rem; }
 .track > * { transition: filter .3s, opacity .3s; }
 .track.veiled > .stone, .track.veiled > .gap, .track.veiled > .walker { filter: blur(4px); opacity: .45; }
 @media (prefers-reduced-motion: reduce) { .track > * { transition: none; } }
+/* もうケーキが無いのに、在庫を同じ数で書いた瞬間 */
+.case .clash { position: absolute; top: 6px; left: 50%; translate: -50% 0; padding: 1px 8px; border-radius: 4px; background: var(--danger); color: #fff; font-size: .78rem; font-weight: 800; animation: arrive .4s; }
+.case:has(.clash) .tag b { color: #ff9aa8; }

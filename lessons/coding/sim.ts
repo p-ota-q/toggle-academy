@@ -8,6 +8,8 @@ export interface Step {
   code: string[]
   /** この行の意味を、コードを読まない人にもわかる言葉で */
   explain: string
+  /** DB の数を書きかえる行。ケーキの店では、ここで数を減らせた人がケーキを手にする */
+  writes?: boolean
   /** この行がしたことを、ふつうの言葉で返す */
   run(db: Db, memo: Memo): { say: string; win?: boolean; end?: boolean }
 }

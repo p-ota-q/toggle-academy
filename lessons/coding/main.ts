@@ -96,6 +96,8 @@ class Stage {
   private stones: HTMLElement[]
   private walkers: HTMLElement[]
   private hasTaken = false
+  /** ケーキの店で、在庫を減らしてケーキを手にした人。だれが買えたかは、レシートの順ではなく DB への書き込みで決まる */
+  private holder: number | null = null
 
   constructor(program: Program, options: { prize?: string; onGap?: (gap: number) => void } = {}) {
     this.program = program
@@ -157,6 +159,8 @@ class Stage {
     this.ready([])
     this.world = createWorld(this.program, 2)
     this.hasTaken = false
+    this.holder = null
+    shop.querySelector('.clash')?.remove()
     this.walkers.forEach((w) => {
       w.classList.remove('done')
       const memo = $('.memo', w)
@@ -186,9 +190,8 @@ class Stage {
     if (after !== before) {
       this.showDb(true)
       this.markStale(1 - who)
-      // 在庫が 0 になった時点で、ケースからケーキを消す(DB とケースの見た目をそろえる)
-      if (!this.prize && after === 0) $('.case', shop).classList.add('empty')
     }
+    if (!this.prize && this.program.steps[result.line].writes) this.takeOrClash(who, before, after)
     if (result.win) this.give(who)
     this.place()
     stone.scrollIntoView({ block: 'nearest', behavior: SCROLL })
@@ -269,10 +272,28 @@ class Stage {
       hand.innerHTML = `<span class="slip ${second ? 'bad' : ''}">${this.prize}</span>`
       return
     }
-    $('.case', shop).classList.add('empty')
-    hand.innerHTML = second
-      ? '<span class="slip bad">払ったのに<br>ケーキがない</span>'
-      : `${CAKE}<span class="slip">買えました</span>`
+    // レシートを先にもらったかではなく、在庫を減らしてケーキを手にしたかで決まる
+    hand.innerHTML =
+      this.holder === who
+        ? `${CAKE}<span class="slip">買えました</span>`
+        : '<span class="slip bad">払ったのに<br>ケーキがない</span>'
+  }
+
+  /** ケーキの店で、DB の在庫を書きかえた瞬間。減らせた人がケースからケーキを取る。減らないのに書いたら、そこでぶつかっている */
+  private takeOrClash(who: number, before: number, after: number) {
+    if (after < before) {
+      this.holder = who
+      $('.case', shop).classList.add('empty')
+      shop.querySelectorAll('.hand')[who].innerHTML = CAKE
+      return
+    }
+    if (this.holder === null || this.holder === who) return
+    const clash = document.createElement('span')
+    clash.className = 'clash'
+    clash.textContent = '上書き'
+    shop.querySelector('.clash')?.remove()
+    $('.case', shop).append(clash)
+    this.showDb(true)
   }
 }
 
