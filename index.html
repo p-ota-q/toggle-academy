@@ -27,8 +27,8 @@ body {
 }
 header, main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
 header { padding-top: 2.5rem; }
-h1, h2, h3, p, ol, ul { margin: 0; }
-h1, h2, h3 { line-height: 1.4; text-wrap: balance; }
+h1, h2, p, ul { margin: 0; }
+h1, h2 { line-height: 1.4; text-wrap: balance; }
 h1 { display: flex; align-items: center; gap: .65rem; font-size: 1.9rem; line-height: 1.2; }
 h1 svg { flex: none; width: 2.9rem; height: auto; }
 .track { fill: var(--main); }
@@ -39,17 +39,10 @@ h1 svg { flex: none; width: 2.9rem; height: auto; }
 main { padding-top: 2.75rem; }
 main > h2 { font-size: 1.35rem; }
 main > p { margin-top: .35rem; color: var(--sub); }
-ol, ul { list-style: none; padding: 0; }
-.map { margin-top: 1.25rem; display: grid; gap: 1rem; }
-.level { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem; }
-.level h3 { font-size: 1.2rem; }
-.level > p { color: var(--sub); }
-.lessons { margin-top: .85rem; }
-.lessons li { border-top: 1px solid var(--line); padding: .85rem 0; }
-.lessons li:last-child { padding-bottom: 0; }
-.lessons strong { display: block; line-height: 1.5; }
-.soon { color: var(--sub); font-size: .9rem; }
-.level > .soon { margin-top: .85rem; border-top: 1px solid var(--line); padding-top: .85rem; }
+ul { list-style: none; padding: 0; }
+.world { display: block; margin-top: 1.25rem; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); text-decoration: none; }
+.world svg { display: block; width: 100%; height: auto; }
+.world strong { display: block; padding: .8rem 1rem; font-size: 1.15rem; text-align: center; }
 .trials { margin-top: 1.25rem; display: grid; gap: 1rem; }
 .trials a { display: grid; grid-template-columns: 5.5rem 1fr; min-height: 6.5rem; padding: 0; border-radius: 14px; overflow: hidden; background: var(--card); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
 .trials svg { width: 100%; height: 100%; }
@@ -73,7 +66,20 @@ a { color: var(--main); display: inline-block; padding: .5rem 0; }
 </header>
 
 <main>
-  <h2>さわれる試作</h2>
+  <h2>レッスンの地図</h2>
+  <p>これから作るものも含めた1100本あまりが、1枚の絵になっています。場所や、困りごとから探せます。</p>
+  <a class="world" href="./map/index.html">
+    <svg viewBox="0 0 320 170" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9efff"/><stop offset=".5" stop-color="#9cc4e4"/><stop offset="1" stop-color="#232a4a"/></linearGradient></defs><rect width="320" height="170" fill="url(#sky)"/>
+      <path d="M30 26l14-12 14 12zM62 34l14-12 14 12z" fill="#7a3b4e"/><path d="M32 26h24v32H32z" fill="#ff8a65"/><path d="M64 34h24v24H64z" fill="#f59e52"/>
+      <rect x="138" y="8" width="40" height="70" rx="7" fill="#16203c"/><rect x="141" y="11" width="34" height="64" rx="5" fill="#7cc0f7"/><rect x="206" y="14" width="66" height="44" rx="4" fill="#232c52"/>
+      <path d="M40 84h240v18H40z" fill="#1c78b5"/><path d="M40 93q30-8 60 0t60 0 60 0 60 0" fill="none" stroke="#ffc53d" stroke-width="2"/>
+      <path d="M24 108h272v20H24z" fill="#8c3a28"/><path d="M150 128v-9a8 8 0 0 1 16 0v9z" fill="#ffd66b"/>
+      <rect x="128" y="134" width="52" height="30" rx="3" fill="#505c82"/><path d="M214 140v20a22 6 0 0 0 44 0v-20z" fill="#0f8573"/><ellipse cx="236" cy="140" rx="22" ry="6" fill="#5cc7b2"/>
+      <g fill="#fff" fill-opacity=".8"><path d="M36 30h7v5h-7zM46 30h7v5h-7zM36 38h7v5h-7zM46 38h7v5h-7zM68 38h7v5h-7zM78 38h7v5h-7zM145 20h7v5h-7zM155 20h7v5h-7zM165 20h7v5h-7zM145 28h7v5h-7zM155 28h7v5h-7zM165 28h7v5h-7zM145 42h7v5h-7zM155 42h7v5h-7zM145 50h7v5h-7zM155 50h7v5h-7zM165 50h7v5h-7zM212 22h7v5h-7zM222 22h7v5h-7zM222 30h7v5h-7zM242 30h7v5h-7zM212 42h7v5h-7zM222 42h7v5h-7zM134 140h7v5h-7zM144 140h7v5h-7zM154 140h7v5h-7zM134 150h7v5h-7zM144 150h7v5h-7zM220 150h7v5h-7zM230 150h7v5h-7zM240 150h7v5h-7zM32 113h7v5h-7zM44 113h7v5h-7zM56 113h7v5h-7zM68 113h7v5h-7zM200 113h7v5h-7zM212 113h7v5h-7zM224 113h7v5h-7z"/></g><path d="M232 30h7v5h-7z" fill="#ffd400"/></svg>
+    <strong>地図を開く</strong>
+  </a>
+
+  <h2 class="next">さわれる試作</h2>
   <p>完成形を確かめるための、作りかけの3本です。</p>
   <ul class="trials">
     <li><a href="./lessons/coding/index.html">
@@ -86,30 +92,6 @@ a { color: var(--main); display: inline-block; padding: .5rem 0; }
       <svg viewBox="0 0 88 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="88" height="104" fill="#d9cdfb"/><path d="M44 24v62M30 50h28M30 84h28" stroke="#ff8a1f" stroke-width="4"/><rect x="28" y="12" width="32" height="16" rx="4" fill="#ff8a1f"/><g fill="#fff"><rect x="10" y="38" width="24" height="24" rx="4"/><rect x="54" y="38" width="24" height="24" rx="4"/><rect x="10" y="72" width="24" height="24" rx="4"/><rect x="54" y="72" width="24" height="24" rx="4"/></g></svg>
       <span><strong>3か月後、仕様変更が来た</strong>直す場所は、1か所か、それとも。1日目の置き場所で決まります。</span></a></li>
   </ul>
-
-  <h2 class="next">題材の地図</h2>
-  <p>広いところから始めて、少しずつ細かく見ていきます。</p>
-
-  <ol class="map">
-    <li class="level">
-      <h3>全体像</h3>
-      <p>アプリとは何か、まず全体をつかみます。</p>
-      <ol class="lessons">
-        <li><strong>アプリはどうやって動いているのか</strong><span class="soon">準備中</span></li>
-        <li><strong>アプリの種類</strong><span class="soon">準備中</span></li>
-      </ol>
-    </li>
-    <li class="level">
-      <h3>分野</h3>
-      <p>全体を分野に分けて、それぞれの役割を知ります。</p>
-      <p class="soon">準備中</p>
-    </li>
-    <li class="level">
-      <h3>細部</h3>
-      <p>一つひとつの仕組みと、危ない作り方を見分けます。</p>
-      <p class="soon">準備中</p>
-    </li>
-  </ol>
 </main>
 
 <footer>
