@@ -7,7 +7,7 @@ import { parse } from './parse.ts'
 import { createSearch, excerpt } from './search.ts'
 
 const { map, details } = parse(resolve(import.meta.dirname, '..'))
-const { places, lessons, routes } = map
+const { places, lessons, routes, terms } = map
 const world = layout(places, lessons)
 
 test('一覧の項目が、もれなく地図に載る', () => {
@@ -50,7 +50,7 @@ test('先に見るレッスンをたどると、必ず終わる', () => {
   lessons.forEach((_, i) => visit(i, []))
 })
 
-const search = createSearch(lessons, places)
+const search = createSearch(map)
 search.use(details)
 const top = (q: string, n = 8) => search.find(q).slice(0, n).map((h) => lessons[h.index].id)
 
@@ -73,8 +73,8 @@ test('言葉と困りごとで探せる', () => {
 
 test('本文で見つかったときだけ、その文を見せる', () => {
   const i = lessons.findIndex((l) => l.id === 'A05')
-  assert.equal(excerpt(details[i].why, 'localhost', lessons[i]), '')
-  assert.match(excerpt(details[i].why, '外から届く', lessons[i]), /外から届く/)
+  assert.equal(excerpt(details[i].why, 'localhost', lessons[i], terms), '')
+  assert.match(excerpt(details[i].why, '外から届く', lessons[i], terms), /外から届く/)
 })
 
 test('カメラは、行き先にぴったり着く', () => {

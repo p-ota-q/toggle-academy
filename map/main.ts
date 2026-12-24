@@ -1,25 +1,21 @@
 import data from 'virtual:lesson-map'
-import { $, calm } from '../shared/dom.ts'
+import { $, calm, el } from '../shared/dom.ts'
 import { readSlugs, setRead } from '../shared/read.ts'
 import { ease, flight, type View } from './camera.ts'
 import { COLOR, createPainter, READABLE, type Mark, type Thread } from './draw.ts'
 import { layout, TILE_H, TILE_W, type Rect } from './layout.ts'
+import { createLinks } from './links.ts'
 import { createSearch, excerpt } from './search.ts'
+import { createTerms } from './terms.ts'
 import type { Details } from './types.ts'
 
-const { places, lessons, routes } = data
+const { places, lessons, routes, terms } = data
 const world = layout(places, lessons)
 const placeOf = new Map(places.map((p) => [p.key, p]))
 const regionOf = new Map(world.regions.map((r) => [r.key, r]))
 const bySlug = new Map(lessons.map((l, i) => [l.slug, i]))
-/** この次に見るとよいもの。「先に見ると分かりやすい」を逆にたどる */
-const after: number[][] = lessons.map(() => [])
-lessons.forEach((l, i) => l.before.forEach((b) => after[b].push(i)))
-after.forEach((list) => list.sort((a, b) => Number(lessons[b].ready) - Number(lessons[a].ready) || lessons[a].priority - lessons[b].priority))
-/** 題材が近いもの。片方からしか書いていなくても、両方から見えるようにする */
-const near = lessons.map((l) => new Set(l.near))
-near.forEach((_, i) => lessons[i].near.forEach((n) => near[n].add(i)))
-near.forEach((list, i) => [...lessons[i].before, ...after[i], i].forEach((n) => list.delete(n)))
+const { after, near } = createLinks(lessons)
+const index = createTerms(terms, lessons)
 
 const canvas = $<HTMLCanvasElement>('#canvas')
 const panel = $('.panel')
@@ -28,8 +24,9 @@ const cards = $('#cards')
 const hand = $('#hand')
 const input = $<HTMLInputElement>('#search')
 const out = $<HTMLButtonElement>('#out')
+const toList = $<HTMLAnchorElement>('#list')
 const painter = createPainter(canvas, world, lessons)
-const search = createSearch(lessons, places)
+const search = createSearch(data, index)
 
 let read = new Set<number>()
 const loadRead = () => {
@@ -178,7 +175,7 @@ function countNames() {
 }
 
 /* ---- 今どこを見ているか。URL に入れるので、戻るボタンでも戻れる ---- */
-interface State { place?: string; lesson?: string; route?: number; q?: string; set?: 'ready' | 'next' | 'read' }
+interface State { place?: string; lesson?: string; term?: string; route?: number; q?: string; set?: 'ready' | 'next' | 'read' }
 const encode = (s: State) => {
   const [key, value] = Object.entries(s)[0] ?? []
   return key ? `#${key}=${encodeURIComponent(String(value))}` : '#'
@@ -193,6 +190,7 @@ function decode(): State {
   }
   if (key === 'place' && placeOf.has(text)) return { place: text }
   if (key === 'lesson' && bySlug.has(text)) return { lesson: text }
+  if (key === 'term' && index.named(text).length) return { term: text }
   if (key === 'route' && routes[Number(text)]) return { route: Number(text) }
   if (key === 'q' && text) return { q: text }
   if (key === 'set' && (text === 'ready' || text === 'next' || text === 'read')) return { set: text }
@@ -218,12 +216,6 @@ out.onclick = () => {
   }
 }
 
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
-  const e = document.createElement(tag)
-  e.className = className
-  e.textContent = text
-  return e
-}
 const say = (text: string) => ($('#live').textContent = text)
 const homeName = (i: number) => {
   const p = placeOf.get(lessons[i].place)!
@@ -253,9 +245,11 @@ function show(s: State) {
   cards.hidden = true
   cards.replaceChildren()
   out.hidden = !Object.keys(s).length
+  toList.href = `../list/index.html${s.set ? `#by=lessons${s.set === 'next' ? '' : `&done=${s.set}`}` : s.place ? `${encode(s)}&by=lessons` : encode(s)}`
   if (s.q !== input.value && document.activeElement !== input) input.value = s.q ?? ''
   if (s.lesson !== undefined) showLesson(bySlug.get(s.lesson)!)
   else if (s.place !== undefined) showPlace(s.place)
+  else if (s.term !== undefined) showTerm(s.term)
   else if (s.route !== undefined) showSet(routes[s.route].name, routes[s.route].about, routes[s.route].steps, true)
   else if (s.set !== undefined) showSet(...namedSet(s.set))
   else if (s.q) showSearch(s.q)
@@ -366,6 +360,24 @@ function showPlace(key: string) {
   measure()
   flyTo(fit(regionOf.get(key)!, 0.62, 1.4))
 }
+/** 見出し語のレッスンを、読む順に線でつなぐ */
+function showTerm(name: string) {
+  const [t] = index.named(name)
+  // 多すぎると、線が絡んで順番が読めないので、光らせるだけにする
+  const { steps } = index.path(t)
+  showSet(terms[t].name, '', steps, steps.length <= 40)
+}
+/** 見出し語のボタン。押すと、そのことばのレッスンが地図に光る */
+function wordsOf(list: number[]) {
+  const p = el('p', 'words', '分かることば: ')
+  for (const t of list) {
+    const b = el('button', '', terms[t].name)
+    b.type = 'button'
+    b.onclick = () => go({ term: terms[t].name })
+    p.append(b)
+  }
+  return p
+}
 const tilesIn = (key: string, group: number) =>
   lessons.flatMap((l, i) => (l.place === key && l.group === group ? [i] : [])).sort((a, b) => world.tiles[a].y - world.tiles[b].y || world.tiles[a].x - world.tiles[b].x)
 
@@ -388,10 +400,16 @@ function showSearch(q: string) {
   const list = hits.map((h) => h.index)
   $('#here').textContent = `${list.length}本`
   mark = { lit: new Set(list) }
+  const named = search.terms(q, 6)
+  if (named.length) {
+    const row = el('div', 'chips')
+    row.append(...named.map((n) => chip(terms[n.index].name, { term: terms[n.index].name })))
+    info.append(row)
+  }
   if (!list.length) {
     info.append(el('p', 'lead', details ? '見つかりませんでした。短い言葉や、起きた困りごとで試してください。' : '探しています…'))
   }
-  fillCards(list, (i) => (details && excerpt(details[i].why, q, lessons[i])) || placeOf.get(lessons[i].place)!.name)
+  fillCards(list, (i) => (details && excerpt(details[i].why, q, lessons[i], terms)) || placeOf.get(lessons[i].place)!.name)
   measure()
   flyTo(whole())
   say(`${list.length}本見つかりました`)
@@ -456,7 +474,7 @@ function showLesson(index: number) {
     bringCard(index)
   }
   row.append(spot)
-  info.append(title, ...(l.words.length ? [el('p', 'words', `分かることば: ${l.words.join('、')}`)] : []), can, row)
+  info.append(title, ...(l.terms[0].length ? [wordsOf(l.terms[0])] : []), can, row)
   title.focus({ preventScroll: true })
 
   hand.replaceChildren()
