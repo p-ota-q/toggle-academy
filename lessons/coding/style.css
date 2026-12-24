@@ -103,3 +103,7 @@ details li { margin-top: .4rem; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .controls button.peek { flex: 0 0 auto; padding-inline: .9rem; }
+/* 「どこでも大丈夫」と答えたとき: 道は隠して、お店の結果だけを見せる */
+.track > * { transition: filter .3s, opacity .3s; }
+.track.veiled > .stone, .track.veiled > .gap, .track.veiled > .walker { filter: blur(4px); opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .track > * { transition: none; } }
