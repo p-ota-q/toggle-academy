@@ -34,6 +34,17 @@ async function look(page: Page, where: string, problems: string[]) {
     return violations.map((v: any) => `${v.help} [${v.id}] ${v.nodes.slice(0, 3).map((n: any) => n.target.join(' ')).join(' / ')}`)
   })
   for (const f of found) problems.push(`${where}: ${f}`)
+  // W19: 吹き出しや札の文字が、枠からはみ出さない。枠(rect)と文字(text)を同じ <g> に入れた絵を見る
+  const spills = await page.evaluate(() => [...document.querySelectorAll('svg g')].flatMap((g) => {
+    const box = [...g.children].find((c): c is SVGRectElement => c instanceof SVGRectElement && c.getAttribute('visibility') !== 'hidden')
+    if (!box || getComputedStyle(g).visibility === 'hidden') return []
+    const b = box.getBBox()
+    return [...g.children].filter((c): c is SVGTextElement => c instanceof SVGTextElement && Boolean(c.textContent?.trim())).filter((t) => {
+      const r = t.getBBox()
+      return r.width > 0 && (r.x < b.x - 1 || r.y < b.y - 1 || r.x + r.width > b.x + b.width + 1 || r.y + r.height > b.y + b.height + 1)
+    }).map((t) => t.textContent!.trim().slice(0, 20))
+  }))
+  for (const t of new Set(spills)) problems.push(`${where}: 「${t}」が枠からはみ出しています(W19)`)
 }
 const scene = (page: Page, to?: number) =>
   page.evaluate((to) => {
@@ -73,7 +84,10 @@ async function checkPage(file: string): Promise<string[]> {
     await page.goto(`${origin}/toggle-academy/${file}`)
     await settle(page)
     await look(page, file, problems)
-    if (file.startsWith('lessons/')) await checkScenes(page, file, problems)
+    if (file.startsWith('lessons/')) {
+      await checkScenes(page, file, problems)
+      await pressAll(page, file, problems)
+    }
     // 横向きや、広い画面でもはみ出さない
     for (const size of [{ width: 844, height: 390 }, { width: 1280, height: 800 }]) {
       await page.setViewportSize(size)
@@ -118,6 +132,74 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
       else if (after !== fresh) problems.push(`${where}: 戻った先の文や操作が、初めて来たときと違います。場面に入るたびに、状態を一から作り直します(基準1)`)
     }
     fresh = now
+  }
+}
+
+/** 画面の中身の目印。動いたかどうかを比べるのに使う */
+const shape = (page: Page, part = 'body') => page.evaluate((part) => document.querySelector(part)?.innerHTML ?? '', part)
+/** 押して確かめる候補。戻る、言葉の補足、ほかのページへのリンクは別に見る */
+const CHOICES = 'main button:visible:enabled:not(.term):not(.term-note-close), #controls button:visible:enabled:not(.term):not(.term-note-close)'
+
+/** docs/walkthrough.md のうち、機械で押して分かるもの。場面ごとに、ボタンを1つずつ押す */
+async function pressAll(page: Page, file: string, problems: string[]) {
+  const { count = 0 } = await scene(page)
+  for (let i = 0; i < count; i++) {
+    const where = `${file} の場面${i + 1}`
+    await scene(page, i)
+    await settle(page)
+    // W14: 言葉の補足は、押すと開く
+    const term = page.locator('.term:visible').first()
+    if (await term.count()) {
+      await term.click()
+      if (!(await page.locator('.term-note:visible').count())) problems.push(`${where}: 言葉「${(await term.innerText()).trim()}」を押しても、説明が開きません(W14)`)
+      await term.click().catch(() => {})
+    }
+    const total = Math.min(8, await page.locator(CHOICES).count())
+    for (let k = 0; k < total; k++) {
+      await scene(page, i)
+      await settle(page)
+      const choice = page.locator(CHOICES).nth(k)
+      if (!(await choice.count())) break
+      const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20) || (await choice.getAttribute('aria-label')) || `${k + 1}番目のボタン`
+      const before = await shape(page)
+      const beforeMain = await shape(page, 'main')
+      await choice.click()
+      // W10: 押したら、3秒以内に必ず何かが動く
+      let moved = false
+      for (let t = 0; t < 10 && !moved; t++) {
+        await page.waitForTimeout(300)
+        moved = (await shape(page)) !== before
+      }
+      if (!moved) {
+        problems.push(`${where}: 「${name}」を押しても、3秒たっても何も変わりません。止まったように見えます(W10)`)
+        continue
+      }
+      await settle(page)
+      const { index } = await scene(page)
+      if (index !== i) continue // 次の場面へ進むボタン
+      // W21: ダイアログは画面のまん中に開く
+      const dialog = await page.locator('dialog[open]').evaluateAll((all) => all.map((d) => { const r = d.getBoundingClientRect(); return (r.top + r.height / 2) / innerHeight }))
+      for (const middle of dialog) if (Math.abs(middle - 0.5) > 0.15) problems.push(`${where}: 「${name}」で開く窓が、画面のまん中から外れています(W21)`)
+      if (dialog.length) {
+        await page.keyboard.press('Escape')
+        continue
+      }
+      const wrong = page.locator('.verdict.wrong:visible')
+      if (await wrong.count()) {
+        // W11: 不正解でも、絵の中で何かが起きる
+        if ((await shape(page, 'main')) === beforeMain) problems.push(`${where}: 「${name}」は不正解ですが、絵の中が何も変わりません。その答えで何が起きるかを見せます(W11)`)
+        // W23: 不正解のあと、同じ場面でもう一度選べる
+        if (!(await page.locator(CHOICES).count())) problems.push(`${where}: 「${name}」で不正解のあと、もう一度選べるボタンがありません(W23)`)
+      }
+      // W13: 続けて別の答えを押したら、前の ○× はすぐ消える
+      const verdict = await page.locator('.verdict:visible').elementHandle()
+      const other = page.locator(CHOICES).nth(k === 0 ? 1 : 0)
+      if (verdict && (await other.count())) {
+        await other.click()
+        await page.waitForTimeout(150)
+        if (await verdict.evaluate((v) => v.isConnected && (v as HTMLElement).offsetParent !== null)) problems.push(`${where}: 「${name}」のあとに別の答えを押しても、前の ○× が残っています(W13)`)
+      }
+    }
   }
 }
 

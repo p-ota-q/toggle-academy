@@ -135,18 +135,29 @@ export function checkLock(lock: { packages: Record<string, { resolved?: string; 
 
 /* ---- プルリクエストの決まり ---- */
 export interface Change { status: string; path: string }
-export function checkPullRequest(changes: Change[], existing: Set<string>, body: string): string[] {
+/** docs/walkthrough.md の「見ること」の番号(W01 など) */
+export const walkIds = (walkthrough: string) => [...new Set([...walkthrough.matchAll(/^- \[ \] (W\d{2})\b/gm)].map((m) => m[1]))]
+/** <!-- から --> までを落とす。閉じていないものは、最後まで落とす */
+const withoutComments = (body: string) => body.split('<!--').map((part, i) => (i ? part.split('-->').slice(1).join('-->') : part)).join('')
+const section = (body: string, title: string) => body.match(new RegExp(`^## ${title}[^\\n]*\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`, 'm'))?.[1].trim()
+
+export function checkPullRequest(changes: Change[], existing: Set<string>, body: string, ids: string[] = []): string[] {
   const problems: string[] = []
-  const added = new Set(changes.map((c) => c.path.match(/^lessons\/([^/]+)\//)?.[1]).filter((s): s is string => Boolean(s) && !existing.has(s!)))
-  if (!added.size) return []
+  const touched = new Set(changes.map((c) => c.path.match(/^lessons\/([^/]+)\//)?.[1]).filter((s): s is string => Boolean(s)))
+  if (!touched.size) return []
+  const clean = withoutComments(body)
+  // どのレッスンの変更でも、スマホの幅で全部押して、一覧の全部にチェックを付ける(docs/walkthrough.md)
+  const pressed = section(clean, 'スマホの幅で押したもの')
+  if (!pressed || !/\d+\s*px/.test(pressed)) problems.push('本文の「スマホの幅で押したもの」に、幅(例: 390px)と、押した場面と答えを書いてください(docs/walkthrough.md)')
+  const missing = ids.filter((id) => !new RegExp(`^- \\[[xX]\\] ${id}\\b`, 'm').test(clean))
+  if (missing.length) problems.push(`押して確かめる一覧の ${missing.join('、')} に、チェックがありません。当てはまらないものは、行の後ろに理由を書いてチェックを付けてください(docs/walkthrough.md)`)
+  const added = new Set([...touched].filter((s) => !existing.has(s)))
+  if (!added.size) return problems
   if (added.size > 1) problems.push(`新しいレッスンは、1つのプルリクエストに1本だけにします(今は ${[...added].join('、')})`)
   // 一覧は、フォルダ名を変えたときの「置き場所」の直しのために許す
   const others = changes.filter((c) => ![...added].some((s) => c.path.startsWith(`lessons/${s}/`)) && !c.path.startsWith('docs/lesson-list/'))
   for (const o of others) problems.push(`${o.path}: 新しいレッスンのプルリクエストでは、そのレッスンのフォルダだけを変えます。共通の部品や設定は、別のプルリクエストにします`)
-  // <!-- から --> までを落とす。閉じていないものは、最後まで落とす
-  const clean = body.split('<!--').map((part, i) => (i ? part.split('-->').slice(1).join('-->') : part)).join('')
-  const answer = clean.match(/## 見終わった人に、何と言ってほしいか[^\n]*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m)?.[1].trim()
-  if (!answer) problems.push('本文の「見終わった人に、何と言ってほしいか」を、1文で書いてください')
+  if (!section(clean, '見終わった人に、何と言ってほしいか')) problems.push('本文の「見終わった人に、何と言ってほしいか」を、1文で書いてください')
   if (!/- \[[ xX]\]/.test(clean)) problems.push('本文に、人が見る基準のチェックがありません。.github/pull_request_template.md を写してください')
   if (/- \[ \]/.test(clean)) problems.push('人が見る基準に、まだチェックの付いていないものがあります。当てはまらないものは、行の後ろに理由を書いてチェックを付けてください')
   return problems
