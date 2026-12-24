@@ -138,7 +138,8 @@ export function checkPullRequest(changes: Change[], existing: Set<string>, body:
   // 一覧は、フォルダ名を変えたときの「置き場所」の直しのために許す
   const others = changes.filter((c) => ![...added].some((s) => c.path.startsWith(`lessons/${s}/`)) && !c.path.startsWith('docs/lesson-list/'))
   for (const o of others) problems.push(`${o.path}: 新しいレッスンのプルリクエストでは、そのレッスンのフォルダだけを変えます。共通の部品や設定は、別のプルリクエストにします`)
-  const clean = body.replace(/<!--[\s\S]*?-->/g, '')
+  // <!-- から --> までを落とす。閉じていないものは、最後まで落とす
+  const clean = body.split('<!--').map((part, i) => (i ? part.split('-->').slice(1).join('-->') : part)).join('')
   const answer = clean.match(/## 見終わった人に、何と言ってほしいか[^\n]*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m)?.[1].trim()
   if (!answer) problems.push('本文の「見終わった人に、何と言ってほしいか」を、1文で書いてください')
   if (!/- \[[ xX]\]/.test(clean)) problems.push('本文に、人が見る基準のチェックがありません。.github/pull_request_template.md を写してください')

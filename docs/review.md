@@ -22,7 +22,7 @@
 | 1本 700KB まで。Pages に置けるのは全部で約1GB で、1100本を超えるため | | `checks/site.ts` |
 | 本物らしいメールアドレス、電話番号、IP アドレス、URL、PC のフォルダ名がない | | `checks/source.ts` |
 | 鍵やパスワードが、履歴も含めて入っていない(gitleaks) | | `check.yml` |
-| 部品に知られた弱点がなく、npm の公式の場所から来ている。週に1回、変更がなくても見る | | `check.yml`、`pr.yml` |
+| 部品に知られた弱点がなく、npm の公式の場所から来ている。週に1回、変更がなくても見る | | `check.yml`、`checks/source.ts` |
 | 危ない書き方がない(CodeQL)。Actions は、コミットの番号で指定し、権限が最小になっている | | `codeql.yml`、`checks/source.ts` |
 
 `main` に入ったあとも、同じ確認が全部通ってから公開する。
@@ -80,9 +80,9 @@ npm run build && node checks/pages.ts who-and-what   # 1本だけ、ブラウザ
 1. **main を守る**: Settings → Rules → Rulesets → New branch ruleset。対象は Default branch。次を選ぶ
    - Restrict deletions、Block force pushes
    - Require a pull request before merging
-   - Require status checks to pass: 「全部の確認」と「変えた範囲と本文」と「足した部品」。Require branches to be up to date は**選ばない**(並行して作ると、1本入るたびに全員がやり直しになる)
+   - Require status checks to pass: 「全部の確認」と「変えた範囲と本文」。Require branches to be up to date は**選ばない**(並行して作ると、1本入るたびに全員がやり直しになる)
 2. **秘密の情報が入るのを、送る前に止める**: Settings → Advanced Security で、Secret Protection と Push protection を有効にする
-3. **部品の弱点の知らせ**: 同じ画面で、Dependabot alerts と Dependabot security updates を有効にする
+3. **部品の弱点の知らせ**: 同じ画面で、Dependency graph(今は無効)を有効にしてから、Dependabot alerts と Dependabot security updates を有効にする。これをしなくても、`npm audit` は毎回と週に1回動く
 4. **Actions の権限**: Settings → Actions → General。Workflow permissions は Read repository contents。「Require actions to be pinned to a full-length commit SHA」を選ぶ
 5. **出してはいけない言葉**(任意): Settings → Secrets and variables → Actions に、`PRIVATE_WORDS` という名前で、勤務先や取引先の名前をカンマ区切りで入れる。言葉そのものも、どこで見つかったかも、記録には出ない。外の人の fork からのプルリクエストでは動かない
 
