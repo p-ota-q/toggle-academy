@@ -196,6 +196,22 @@ class Stage {
     return result.say
   }
 
+  /** コードの道は隠したまま、2人を order の順に進める。お店に出る結果だけを見せる(どこで割り込まれたかは明かさない) */
+  async runHidden(order: number[], alive: Alive) {
+    this.reset()
+    track.classList.add('veiled')
+    for (const who of order) {
+      if (!(await sleep(420, alive))) return false
+      const before = Object.values(this.world.db)[0]
+      const result = advance(this.program, this.world, who)
+      if (Object.values(this.world.db)[0] !== before) this.showDb(true)
+      if (result.win) this.give(who)
+    }
+    if (!(await sleep(500, alive))) return false
+    track.classList.remove('veiled')
+    return true
+  }
+
   /** 割り込まれると事故になる範囲を、道の上に塗る */
   showGap(follow = true) {
     const gaps = this.program.steps.map((_, i) => i + 1).filter((g) => cutInCausesAccident(this.program, g))
@@ -463,9 +479,13 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
       lock(true)
       return finish(verdict(true))
     }
+    // 事故になる割り込み方で動かして、結果だけを見せる。場所は、学ぶ人が探す
+    lock(true)
+    voice.textContent = ''
+    if (!(await stage.runHidden(orderWithCutIn(puzzle.program, firstDanger), alive))) return
     misses += 1
-    voice.innerHTML = `${verdict(false)}このコードには、割り込まれると事故になるすき間があります。`
-    ask()
+    voice.innerHTML = `${verdict(false)}割り込まれる場所によっては、${puzzle.accident}。`
+    lock(false)
   }
 
   async function reveal() {
