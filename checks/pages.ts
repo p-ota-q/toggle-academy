@@ -7,9 +7,18 @@ import { extname, join } from 'node:path'
 import { readFileSync } from 'node:fs'
 import { chromium, type Page } from 'playwright'
 import { filesIn, report, root } from './files.ts'
+import { mkdirSync } from 'node:fs'
 
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
 const only = process.argv.slice(2)
+// SHOTS=フォルダ のとき、場面ごとと、押したあとの画面を残す(npm run shots)。レビュー役が見るため
+const SHOTS = process.env.SHOTS
+async function shot(page: Page, file: string, name: string) {
+  if (!SHOTS || !file.startsWith('lessons/')) return
+  const dir = join(root, SHOTS, file.split('/')[1])
+  mkdirSync(dir, { recursive: true })
+  await page.screenshot({ path: join(dir, `${name}.png`) })
+}
 const files = new Set(filesIn('dist').map((f) => f.slice(5)))
 const targets = [...files].filter((f) => f.endsWith('.html')).filter((f) => !only.length || !f.startsWith('lessons/') || only.includes(f.split('/')[1]))
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' }
@@ -110,6 +119,7 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
     const where = `${file} の場面${i + 1}`
     await scene(page, i)
     const now = await settle(page)
+    await shot(page, file, `scene-${i + 1}`)
     if (!now.trim()) problems.push(`${where}: 何をする場面かの文も、操作もありません`)
     await look(page, where, problems)
     // 基準2: 主な操作は親指の届く下に、押しやすい大きさで
@@ -143,6 +153,7 @@ const CHOICES = 'main button:visible:enabled:not(.term):not(.term-note-close), #
 /** docs/walkthrough.md のうち、機械で押して分かるもの。場面ごとに、ボタンを1つずつ押す */
 async function pressAll(page: Page, file: string, problems: string[]) {
   const { count = 0 } = await scene(page)
+  let pressed = 0
   for (let i = 0; i < count; i++) {
     const where = `${file} の場面${i + 1}`
     await scene(page, i)
@@ -164,6 +175,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       const before = await shape(page)
       const beforeMain = await shape(page, 'main')
       await choice.click()
+      pressed += 1
       // W10: 押したら、3秒以内に必ず何かが動く
       let moved = false
       for (let t = 0; t < 10 && !moved; t++) {
@@ -175,6 +187,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         continue
       }
       await settle(page)
+      await shot(page, file, `scene-${i + 1}-press-${k + 1}`)
       const { index } = await scene(page)
       if (index !== i) continue // 次の場面へ進むボタン
       // W21: ダイアログは画面のまん中に開く
@@ -202,6 +215,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       }
     }
   }
+  console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した`)
 }
 
 const browser = await chromium.launch()

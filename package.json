@@ -12,7 +12,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "node --test \"{lessons,shared,map,list,checks}/**/*.test.ts\""
+    "test": "node --test \"{lessons,shared,map,list,checks}/**/*.test.ts\"",
+    "shots": "SHOTS=shots node checks/pages.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
