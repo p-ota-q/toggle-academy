@@ -3,13 +3,15 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { extras } from './extras.ts'
+import { createTermTable } from './terms.ts'
 import type { Details, Lesson, MapData, Place } from './types.ts'
 
 const FIELD = /^- \*\*(.+?)\*\*: (.*)$/
 const REFERENCE = /(?<![A-Za-z0-9])([A-Z]\d{2,3})(?=「)/g
 
 const plain = (text: string) => text.replaceAll('`', '').replaceAll('**', '').trim()
-const words = (text = '') => plain(text).split('、').map((w) => w.trim()).filter(Boolean)
+/** 「、」で切る。かっこの中の「、」では切らない(「命令セット(x86、ARM)」は1語) */
+const words = (text = '') => plain(text).split(/、(?![^()]*\))/).map((w) => w.trim()).filter(Boolean)
 const references = (text = '') => [...text.matchAll(REFERENCE)].map((m) => m[1])
 const cells = (line: string) => line.split('|').slice(1, -1).map((c) => c.trim())
 
@@ -19,6 +21,7 @@ export function parse(root: string): { map: MapData; details: Details[] } {
   const listDir = join(root, 'docs/lesson-list')
   const index = readFileSync(join(root, 'docs/lesson-list.md'), 'utf8')
   const places: (Place & { file: string })[] = []
+  const table = createTermTable(readFileSync(join(root, 'docs/terms.md'), 'utf8'))
   const raws: Raw[] = []
 
   // まとまりの順番と名前は、「全体の地図」の表から取る
@@ -57,8 +60,11 @@ export function parse(root: string): { map: MapData; details: Details[] } {
     details.push({ why: plain(raw.fields['原因と結果'] ?? ''), can: plain(raw.fields['判断できるようになること'] ?? '') })
     return {
       id: raw.id, slug, title: raw.title, place: raw.place, group: raw.group, priority, ready: ready.has(slug),
-      words: words(raw.fields['土台から説明することば']),
-      topics: [...words(raw.fields['題材']), ...words(raw.fields['中で短く説明することば'])],
+      terms: [
+        table.indexes(words(raw.fields['土台から説明することば'])),
+        table.indexes([...words(raw.fields['見出し語']), ...words(raw.fields['中で短く説明することば'])]),
+        table.indexes(words(raw.fields['題材'])),
+      ],
       before: [], near: [],
       beforeIds: references(raw.fields['対象と前提']), nearIds: references(raw.fields['関連']),
     }
@@ -68,7 +74,7 @@ export function parse(root: string): { map: MapData; details: Details[] } {
     const place = places.find((p) => p.key === e.place)
     const group = place?.groups.indexOf(e.group) ?? -1
     if (group < 0) throw new Error(`map/extras.ts の ${e.id} の置き場所(${e.place} / ${e.group})が一覧にありません`)
-    lessons.push({ id: e.id, slug: e.slug, title: e.title, place: e.place, group, priority: 1, ready: ready.has(e.slug), words: e.words, topics: e.topics, before: [], near: [], beforeIds: [], nearIds: [] })
+    lessons.push({ id: e.id, slug: e.slug, title: e.title, place: e.place, group, priority: 1, ready: ready.has(e.slug), terms: [table.indexes(e.words), table.indexes(e.inside), table.indexes(e.topics)], before: [], near: [], beforeIds: [], nearIds: [] })
     details.push({ why: e.why, can: e.can })
   }
 
@@ -98,13 +104,20 @@ export function parse(root: string): { map: MapData; details: Details[] } {
     const [names, target = ''] = cells(line)
     for (const id of references(target)) {
       const lesson = lessons[find('ことばの索引', id)]
-      for (const w of words(names)) if (!lesson.words.includes(w)) lesson.words.push(w)
+      lesson.terms[0] = [...new Set([...lesson.terms[0], ...table.indexes(words(names))])]
     }
+  }
+
+  // 同じことばは、いちばん主な所にだけ残す
+  for (const { terms } of lessons) {
+    terms[1] = terms[1].filter((t) => !terms[0].includes(t))
+    terms[2] = terms[2].filter((t) => !terms[0].includes(t) && !terms[1].includes(t))
   }
 
   return {
     map: {
       places: places.map(({ key, name, about, groups }) => ({ key, name, about, groups })),
+      terms: table.terms,
       lessons: lessons.map(({ beforeIds, nearIds, ...l }) => ({
         ...l,
         before: beforeIds.map((id) => find(l.id, id)),

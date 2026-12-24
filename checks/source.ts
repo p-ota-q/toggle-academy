@@ -6,7 +6,7 @@ import { checkCode, checkLesson, checkLock, checkPrivacy, checkWorkflow, hasPriv
 
 const docs = ['README.md', ...filesIn('docs').filter((f) => f.endsWith('.md'))]
 // 公開するプログラムと文。フォルダが増えたら足す
-const pages = ['index.html', ...['lessons', 'shared', 'map'].flatMap(filesIn)].filter((f) => /\.(html|ts|css|svg|json)$/.test(f))
+const pages = ['index.html', ...['lessons', 'shared', 'map', 'list'].flatMap(filesIn)].filter((f) => /\.(html|ts|css|svg|json)$/.test(f))
 const list = filesIn('docs/lesson-list')
 const listed = new Set(list.flatMap((f) => [...read(f).matchAll(/\*\*置き場所\*\*: `lessons\/([^/`]+)\/`/g)].map((m) => m[1])))
 

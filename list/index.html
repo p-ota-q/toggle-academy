@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef8ff">
+<title>索引と一覧 | Toggle Academy</title>
+<meta name="description" content="「クリーンアーキテクチャ」「JWT」「Kubernetes」のような、技術や分野の名前からレッスンを探せる索引。1100本あまりを一覧でも見渡せます。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">トップへ</a>
+  <h1>索引と一覧</h1>
+  <p id="here"></p>
+</header>
+<main id="main" tabindex="-1"></main>
+<section class="panel" aria-label="探す">
+  <div id="actions" hidden></div>
+  <nav id="rail" aria-label="見出しへ飛ぶ" hidden></nav>
+  <div id="filters" hidden>
+    <label><span class="visually-hidden">分野</span><select id="place"></select></label>
+    <label><span class="visually-hidden">深さ</span><select id="level"><option value="">深さ</option><option value="1">はじめに</option><option value="2">次に</option><option value="3">さらに深く</option></select></label>
+    <label><span class="visually-hidden">読んだかどうか</span><select id="done"><option value="">状態</option><option value="ready">開ける</option><option value="left">まだ読んでいない</option><option value="read">読んだ</option></select></label>
+  </div>
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="並べ方">
+      <button type="button" id="terms">ことば</button><button type="button" id="lessons">レッスン</button>
+    </div>
+    <a id="map" href="../map/index.html">地図で見る</a>
+  </div>
+  <div class="bar">
+    <button type="button" id="out" hidden>← もどる</button>
+    <form id="form" role="search"><input id="search" type="search" enterkeyhint="search" autocomplete="off" aria-label="技術や分野の名前、困りごとで探す" placeholder="JWT、設計、困りごと…"></form>
+  </div>
+</section>
+<p class="visually-hidden" id="live" aria-live="polite"></p>
+<noscript><p>索引を使うには JavaScript が必要です。</p></noscript>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -27,7 +27,7 @@ const blockNetwork: Plugin = {
   ],
 }
 
-// 教材の一覧(docs/lesson-list)から、地図のデータを作る。
+// 教材の一覧(docs/lesson-list)と見出し語の表(docs/terms.md)から、地図と索引のデータを作る。
 // 詳しい文は重いので分けておき、要るときだけ読み込む。CSP で fetch も止めているので、JSON ではなく JS として渡す
 const lessonMap: Plugin = {
   name: 'lesson-map',
@@ -41,7 +41,7 @@ const lessonMap: Plugin = {
   configureServer(server) {
     server.watcher.add(resolve(root, 'docs'))
     server.watcher.on('change', (file) => {
-      if (!file.includes('lesson-list')) return
+      if (!/lesson-list|docs.terms\.md/.test(file)) return
       server.moduleGraph.invalidateAll()
       server.ws.send({ type: 'full-reload' })
     })
@@ -54,6 +54,6 @@ export default defineConfig({
   build: {
     modulePreload: { polyfill: false },
     assetsInlineLimit: 0,
-    rolldownOptions: { input: [resolve(root, 'index.html'), resolve(root, 'map/index.html'), ...lessons] },
+    rolldownOptions: { input: [resolve(root, 'index.html'), resolve(root, 'map/index.html'), resolve(root, 'list/index.html'), ...lessons] },
   },
 })
