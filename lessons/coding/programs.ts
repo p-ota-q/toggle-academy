@@ -43,7 +43,6 @@ export const cakeInOneBreath: Program = {
   steps: [
     {
       code: ['const ok = await db.takeOne()'],
-      writes: true,
       explain: 'DB に「残っていれば1個減らして」と頼みます。DB は、確かめると減らすを、ほかの人を待たせて一度にやり、取れたかどうか(ok)を返します。',
       run: (db, memo) => {
         memo.ok = db.stock > 0 ? 1 : 0

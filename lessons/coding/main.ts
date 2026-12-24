@@ -189,7 +189,7 @@ class Stage {
       this.showDb(true)
       this.markStale(1 - who)
     }
-    if (!this.prize && this.program.steps[result.line].writes) this.takeOrClash(who, before, after)
+    if (!this.prize) this.takeOrClash(who, before, after, Boolean(this.program.steps[result.line].writes))
     if (result.win) this.give(who)
     else if (result.end) this.leave(who, result.line)
     this.place()
@@ -287,14 +287,14 @@ class Stage {
   }
 
   /** ケーキの店で、DB の在庫を書きかえた瞬間。減らせた人がケースからケーキを取る。減らないのに書いたら、そこでぶつかっている */
-  private takeOrClash(who: number, before: number, after: number) {
+  private takeOrClash(who: number, before: number, after: number, wrote: boolean) {
     if (after < before) {
       this.holder = who
       $('.case', shop).classList.add('empty')
       shop.querySelectorAll('.hand')[who].innerHTML = CAKE
       return
     }
-    if (this.holder === null || this.holder === who) return
+    if (!wrote || this.holder === null || this.holder === who) return
     const clash = document.createElement('span')
     clash.className = 'clash'
     clash.textContent = '上書き'
