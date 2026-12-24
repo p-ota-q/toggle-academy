@@ -52,6 +52,7 @@ map.innerHTML = `
   ${OTHER_DOORS.map((x) => `<rect x="${x - 8}" y="${WALL_TOP + 6}" width="16" height="28" rx="2" fill="#8a7793"/>`).join('')}
   ${door(443)}${door(5432)}
   <g id="rays"></g>
+  <path class="ask-db" d="M150 358H236"/>
   ${doorText(443)}${doorText(5432)}
   ${phone(28)}${phone(64)}${phone(100)}<text x="64" y="72">お客さん</text>
   <g transform="translate(182 34)" fill="var(--attacker)"><path d="M0-22c15 0 19 14 19 26v18h-38V4c0-12 4-26 19-26z"/><path d="M-11-3Q0-15 11-3 9 9 0 10-9 9-11-3z" fill="#fff"/><circle cx="-4.5" cy="0" r="2.2"/><circle cx="4.5" cy="0" r="2.2"/></g><text x="182" y="72">攻撃者</text>
@@ -331,7 +332,7 @@ const flow = createScenes([
     const lines: [string, string, boolean][] = [
       ['攻撃者「全員のパスワードを見せて」', '受付「その窓口はありません」✕', false],
       ['攻撃者「ほかの人の注文を見せて」', '受付「ログインした本人の分だけ」✕', false],
-      ['攻撃者「ケーキの一覧を見せて」', '受付「どうぞ。公開している情報です」○', true],
+      ['攻撃者「ケーキの一覧を見せて」', '受付「どうぞ。公開中の情報です」○', true],
     ]
     const explain = () => {
       mission.textContent = '扉の前では、お客さんか攻撃者か見分けられません。だから443番は全員に開けて、守るのは受付です。'
@@ -349,7 +350,7 @@ const flow = createScenes([
         if (!(await sleep(1300, alive))) return
         answer.textContent = a
         talk.classList.add(ok ? 'ok' : 'no')
-        map.classList.toggle('allowed', ok) // 受付が通したものだけ、DB への線が光る
+        map.classList.toggle('allowed', ok) // 受付が通したものだけ、攻撃者の色の線が DB まで伸びる
         if (!(await sleep(1900, alive))) return
       }
       if (!talkSeen) {
@@ -404,7 +405,7 @@ const RESULT: Record<Rule, { right: boolean; mission: string; voice: () => strin
   anyone: {
     right: false,
     mission: '「どの住所からでも」の中に、攻撃者も入っています。',
-    voice: () => `${verdict(false)}今の設定のままです。`,
+    voice: () => `${verdict(false)}今の設定のままなので、攻撃者も DB に届きます。`,
   },
   home: {
     right: true,
@@ -416,7 +417,7 @@ const RESULT: Record<Rule, { right: boolean; mission: string; voice: () => strin
     right: false,
     mission: '攻撃者は止まりました。自分も入れません。',
     voice: () =>
-      `${verdict(false)}ただ、家から見る用事がすんだら、閉じるのがいちばん安全です。お客さんの画面は、内側の線で DB を使うので、そのまま動きます。`,
+      `${verdict(false)}今は家から DB を見たいので、閉じると困ります。ただ、見る用事がすんだら、閉じるのがいちばん安全です。お客さんの画面は、内側の線で DB を使うので、閉じても動きます。`,
   },
 }
 
@@ -428,6 +429,10 @@ function puzzle() {
       pressed: rules[5432] === rule,
       run: () => {
         rules[5432] = rule
+        // 選んだ結果をすぐ見せるため、攻撃者を 5432 番の前に止める。届くか、扉の前で止まるかが一目で分かる
+        holdAttacker = true
+        sweepAt = sweep.indexOf(5432)
+        sweepWait = 0
         solved ||= RESULT[rule].right
         refresh()
         closeTerms()
