@@ -35,6 +35,14 @@ h1 { font-size: 1rem; }
 .stone + .stone { margin-top: 20px; }
 .stone code { display: block; white-space: pre-wrap; font-size: clamp(.74rem, 3.4vw, .9rem); line-height: 1.5; font-weight: 600; }
 .stone small { display: block; min-height: 1.5em; font-size: .75rem; line-height: 1.5; font-weight: 700; }
+/* 行の意味。右上の「?」で開く */
+.stone { padding-right: 2.6rem; }
+.explain { margin: 0; font-size: .8rem; }
+.explain summary { position: absolute; top: 2px; right: 2px; width: 36px; height: 36px; min-height: 0; justify-content: center; border-radius: 50%; background: var(--bg); font-weight: 800; text-decoration: none; list-style: none; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain[open] summary { background: var(--ink); color: #fff; }
+.explain p { margin-top: .3rem; padding-top: .3rem; border-top: 1.5px dashed rgb(43 33 24 / .3); line-height: 1.55; font-weight: 500; }
+.track.puzzle .stone { min-height: 40px; }
 .stone.at-0 { border-color: var(--a); } .stone.at-1 { border-color: var(--b); }
 .stone.at-0.at-1 { border-color: var(--a) var(--b) var(--b) var(--a); }
 .stone small.by-0 { color: var(--a); } .stone small.by-1 { color: var(--b); }
@@ -73,6 +81,10 @@ h1 { font-size: 1rem; }
 .dots i { width: 11px; height: 11px; border-radius: 50%; background: #4fd08c; animation: arrive .25s backwards; }
 .dots i.bad { background: #ff5d73; border-radius: 2px; }
 
+.why { margin: 1rem 0 0; background: #fff; border-radius: 14px; padding: 0 1rem .5rem; font-size: .92rem; scroll-margin-bottom: 200px; }
+.why summary { font-weight: 700; }
+.why ol { margin: 0; padding-left: 1.3rem; }
+.why li { margin-top: .45rem; line-height: 1.6; }
 .ending { background: #fff; border-radius: 16px; padding: 1.25rem; margin-top: .5rem; }
 .ending q { display: block; font-size: 1.35rem; line-height: 1.5; font-weight: 800; quotes: none; }
 .ending p { margin-top: .75rem; }

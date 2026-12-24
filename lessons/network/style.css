@@ -30,6 +30,28 @@ main { padding: 0; }
 @keyframes hit { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .bubble rect { fill: var(--attacker); } .bubble text { fill: #fff; }
 
+/* 受付での会話 */
+.talk rect { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.talk text { font-size: 11px !important; }
+.talk .ask { fill: var(--attacker) !important; }
+.talk.no rect { stroke: var(--attacker); stroke-width: 3; }
+.talk.ok rect { stroke: var(--home); stroke-width: 3; }
+.talk.ok .answer { fill: var(--home) !important; }
+.inside { transition: stroke-width .3s; }
+.allowed .inside { stroke-width: 7; }
+
+.what { position: absolute; left: 1.5%; top: 61%; min-height: 36px; padding: 0 .7rem; border: 2px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); font-size: .8rem; font-weight: 700; }
+dialog { width: min(24rem, calc(100vw - 1.5rem)); border: 3px solid var(--ink); border-radius: 16px; padding: 0 0 1rem; color: var(--ink); background: #fff; }
+dialog::backdrop { background: rgb(28 33 64 / .6); }
+dialog h2 { background: var(--ink); color: #fff; font-size: 1rem; padding: .55rem 1rem; }
+dialog svg { display: block; width: 100%; height: auto; margin: .75rem 0 .25rem; padding: 0 .5rem; }
+dialog svg text { font: 700 12px/1 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
+dialog ul { margin: 0; padding: 0 1rem 0 2.2rem; font-size: .9rem; line-height: 1.6; }
+dialog li { margin-top: .4rem; }
+dialog svg text.w { fill: #fff; }
+dialog svg text.s { font-size: 10px; }
+#port-close { display: block; width: calc(100% - 2rem); min-height: 48px; margin: .9rem 1rem 0; border: 0; border-radius: 12px; background: var(--sky); color: var(--ink); font-weight: 700; }
+
 .door { position: absolute; width: 20%; height: 17%; transform: translate(-50%, -50%); background: none; border: 0; border-radius: 10px; }
 #door443 { left: 31.1%; top: 43%; } #door5432 { left: 75.5%; top: 43%; }
 
@@ -38,6 +60,7 @@ main { padding: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
 .controls button, .controls a { flex: 1; min-height: 52px; border: 2px solid transparent; border-radius: 12px; background: var(--sky); color: var(--ink); font-weight: 700; padding: .3rem; line-height: 1.35; text-decoration: none; display: grid; place-items: center; text-align: center; }
 .controls [aria-pressed] ~ button:nth-child(4) { flex-basis: 100%; }
+.step-back { min-height: 40px; margin: -.3rem 0 .1rem -.3rem; padding: 0 .3rem; border: 0; background: none; color: #fff; font-size: .85rem; text-decoration: underline; }
 .controls [aria-pressed] { font-size: .9rem; }
 .controls [aria-pressed=false] { background: none; color: #fff; border-color: #fff; }
 details { font-size: .88rem; }
