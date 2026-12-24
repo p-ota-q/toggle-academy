@@ -56,3 +56,10 @@ document.addEventListener('click', (event) => {
   button.setAttribute('aria-expanded', 'true')
   note.scrollIntoView({ block: 'nearest' })
 })
+
+// 説明の元になった言葉が画面から消えたら(場面の文が書きかわったら)、説明も閉じる
+new MutationObserver(() => {
+  document.querySelectorAll<HTMLElement>('.term-note').forEach((note) => {
+    if (!document.querySelector(`.term[aria-controls="${note.id}"]`)) note.remove()
+  })
+}).observe(document.body, { childList: true, subtree: true })
