@@ -41,8 +41,8 @@ h1 { font-size: 1rem; }
 .controls { display: flex; gap: .5rem; margin-top: .5rem; }
 .controls button, .controls a, #close { flex: 1; min-height: 52px; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); font-weight: 700; padding: .4rem .6rem; text-decoration: none; display: grid; place-items: center; }
 
-/* 裏側は下から開く。「画面にもどす」が親指の届く場所に来るように */
-dialog { margin: auto auto max(.75rem, env(safe-area-inset-bottom)); width: min(24rem, calc(100vw - 1.5rem)); border: 3px solid var(--ink); border-radius: 16px; padding: 0 0 1rem; color: var(--ink); background: #fff; }
+/* 裏側は、ふつうに画面のまん中に開く */
+dialog { margin: auto; width: min(24rem, calc(100vw - 1.5rem)); border: 3px solid var(--ink); border-radius: 16px; padding: 0 0 1rem; color: var(--ink); background: #fff; }
 dialog[open] { animation: flip .4s; }
 dialog::backdrop { background: rgb(38 26 68 / .6); }
 @keyframes flip { from { transform: perspective(900px) rotateY(90deg); } }

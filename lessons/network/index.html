@@ -23,11 +23,6 @@
     <button type="button" class="door" id="door443" aria-label="443番の扉"></button>
     <button type="button" class="door" id="door5432" aria-label="5432番の扉"></button>
   </div>
-</main>
-<section class="panel" aria-label="操作">
-  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
-  <p class="voice" id="voice" aria-live="polite"></p>
-  <div class="controls" id="controls"></div>
   <details id="more" hidden><summary>もう少し詳しく</summary><ul>
     <li>だれを通すかの設定は「ファイアウォール」や「セキュリティグループ」と呼ばれます。設定は「どの番号の扉(ポート)を」「どの住所(IP アドレス)から」の2つの組で書きます。</li>
     <li>受付が断る仕組みは、「だれか」を確かめる認証、「何をしていいか」を決める認可、頼まれた中身のチェックなどです。443番の先のアプリも、作りが甘ければ破られます。</li>
@@ -35,6 +30,11 @@
     <li>「自分の家だけ」も、家の回線の番号が変わると入れなくなります。仕事では、DB の扉は外に開けず、VPN や中継用のサーバーを通る方法がよく使われます。</li>
     <li>この絵は簡略化しています。実際に外から届くには、扉のほかに、公開用の住所(IP アドレス)や経路の設定も要ります。5432番は PostgreSQL という DB がふつう使う番号です。</li>
   </ul></details>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
 </section>
 <script type="module" src="./main.ts"></script>
 </body>
