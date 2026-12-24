@@ -194,6 +194,7 @@ function frame(now: number) {
 /* ここから下は、場面の進め方。どの場面にも「1つ前へ」で戻れるように、場面ごとに状態を作り直す */
 
 let scene = 0
+let talkSeen = false
 let token = 0
 const live = (my: number) => () => my === token
 // 読む時間が要るので、動きを減らす設定でも待ち時間は縮めない
@@ -298,7 +299,12 @@ const scenes: ((alive: () => boolean) => Promise<void> | void)[] = [
       ['攻撃者「ほかの人の注文を見せて」', '受付「ログインした本人の分だけ」✕', false],
       ['攻撃者「ケーキの一覧を見せて」', '受付「どうぞ。公開している情報です」○', true],
     ]
-    let round = 0
+    const explain = () => {
+      mission.textContent = '扉の前では、お客さんか攻撃者か見分けられません。だから443番は全員に開けて、守るのは受付です。'
+      voice.textContent = '受付は「何を頼まれたか」を見て断るので、DB まで届きません。ただし受付の作りが甘いと、ここが破られます。'
+      setControls({ label: '次へ', run: () => go(2) })
+    }
+    if (talkSeen) explain() // 戻ってきたときは、もう一度ひと回り待たせない
     while (alive()) {
       for (const [q, a, ok] of lines) {
         talk.setAttribute('visibility', 'visible')
@@ -314,11 +320,9 @@ const scenes: ((alive: () => boolean) => Promise<void> | void)[] = [
         await pause(1900)
         if (!alive()) return
       }
-      round += 1
-      if (round === 1) {
-        mission.textContent = '扉の前では、お客さんか攻撃者か見分けられません。だから443番はだれにでも開けて、受付が「何を頼まれたか」を見て断ります。'
-        voice.textContent = '受付にない頼みは、DB まで届きません。ただし受付の作りが甘いと、ここが破られます。'
-        setControls({ label: '次へ', run: () => go(2) })
+      if (!talkSeen) {
+        talkSeen = true
+        explain()
       }
     }
   },
