@@ -137,14 +137,12 @@ class Stage {
     stage = this
   }
 
-  /** 下のボタンで動く人と、その人が次に実行する行を光らせる。押す前に、何が動くかわかるように */
+  /** 下のボタンで動く人を光らせる。押す前に、だれが動くかわかるように */
   ready(who: number[]) {
-    this.stones.forEach((s) => s.classList.remove('next-0', 'next-1'))
     this.walkers.forEach((walker, i) => {
       const w = this.world.walkers[i]
       const can = who.includes(i) && !w.done
       walker.classList.toggle('can', can)
-      if (can) this.stones[w.next]?.classList.add(`next-${i}`)
     })
   }
 
@@ -193,6 +191,7 @@ class Stage {
     }
     if (!this.prize && this.program.steps[result.line].writes) this.takeOrClash(who, before, after)
     if (result.win) this.give(who)
+    else if (result.end) this.leave(who, result.line)
     this.place()
     stone.scrollIntoView({ block: 'nearest', behavior: SCROLL })
     if (result.end) this.walkers[who].classList.add('done')
@@ -209,6 +208,7 @@ class Stage {
       const result = advance(this.program, this.world, who)
       if (Object.values(this.world.db)[0] !== before) this.showDb(true)
       if (result.win) this.give(who)
+      else if (result.end) this.leave(who, result.line)
     }
     if (!(await sleep(500, alive))) return false
     track.classList.remove('veiled')
@@ -277,6 +277,13 @@ class Stage {
       this.holder === who
         ? `${CAKE}<span class="slip">買えました</span>`
         : '<span class="slip bad">払ったのに<br>ケーキがない</span>'
+  }
+
+  /** 何ももらわずに帰った人にも、受け取った答え(「売り切れ」など)を手元に出す。買えた人とそろえて、両方の結果が見えるように */
+  private leave(who: number, line: number) {
+    const said = this.program.steps[line].code.join('\n').match(/return "([^"]+)"/)?.[1]
+    if (!said) return
+    shop.querySelectorAll('.hand')[who].innerHTML = `<span class="slip out">${said}</span>`
   }
 
   /** ケーキの店で、DB の在庫を書きかえた瞬間。減らせた人がケースからケーキを取る。減らないのに書いたら、そこでぶつかっている */
@@ -443,6 +450,8 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   const gapButtons = [...track.querySelectorAll<HTMLButtonElement>('.gap')]
   const dangerous = gapButtons.map((_, gap) => cutInCausesAccident(puzzle.program, gap))
   const firstDanger = dangerous.indexOf(true)
+  // 「大丈夫」が正解のとき、例として割り込ませる場所。1行目と最後の行のあいだ
+  const middle = Math.max(1, Math.floor((gapButtons.length - 1) / 2))
 
   const ask = () =>
     act(
@@ -497,7 +506,9 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   async function sayItIsSafe() {
     if (busy) return
     if (firstDanger < 0) {
+      // 正解でも、割り込ませて無事なことを動きで見せる
       lock(true)
+      if (!(await play(middle))) return
       return finish(verdict(true))
     }
     // 事故になる割り込み方で動かして、結果だけを見せる。場所は、学ぶ人が探す
@@ -512,7 +523,10 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   async function reveal() {
     if (busy) return
     lock(true)
-    if (firstDanger < 0) return finish('答えは「どこに割り込まれても大丈夫」でした。')
+    if (firstDanger < 0) {
+      if (!(await play(middle))) return
+      return finish('答えは「どこに割り込まれても大丈夫」でした。')
+    }
     voice.textContent = '答えのすき間に、割り込ませます。'
     if (!(await sleep(700, alive))) return
     if (!(await play(firstDanger))) return

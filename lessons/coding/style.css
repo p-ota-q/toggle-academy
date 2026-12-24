@@ -26,6 +26,7 @@ h1 { font-size: 1rem; }
 .hand svg { width: 38px; }
 .hand .slip { background: #fff; border: 1.5px solid currentColor; border-radius: 4px; padding: 2px 5px; animation: arrive .4s; }
 .hand.a { color: var(--a); } .hand.b { color: var(--b); }
+.hand .slip.out { color: #5b5147; border-color: #a99d90; }
 .hand .slip.bad { background: var(--danger); border-color: var(--danger); color: #fff; }
 @keyframes arrive { from { transform: translateY(26px); opacity: 0; } }
 
@@ -55,9 +56,6 @@ h1 { font-size: 1rem; }
 .walker.can svg { border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 6px currentColor; animation: can 1.4s ease-in-out infinite; }
 @keyframes can { 50% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px currentColor; } }
 .memo { display: block; }
-.stone.next-0 { outline: 3px dashed var(--a); outline-offset: 3px; }
-.stone.next-1 { outline: 3px dashed var(--b); outline-offset: 3px; }
-.stone.next-0.next-1 { outline-color: var(--ink); }
 .panel .ask { color: #fff; }
 .mission .setting { font-weight: 500; }
 .memo { margin: 1px auto 0; background: #fff; border: 1.5px solid currentColor; border-radius: 3px; font: 700 .62rem/1.2 ui-monospace, Menlo, monospace; padding: 1px 0 2px; }
