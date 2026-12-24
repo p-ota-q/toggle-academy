@@ -153,6 +153,7 @@ const CHOICES = 'main button:visible:enabled:not(.term):not(.term-note-close), #
 /** docs/walkthrough.md のうち、機械で押して分かるもの。場面ごとに、ボタンを1つずつ押す */
 async function pressAll(page: Page, file: string, problems: string[]) {
   const { count = 0 } = await scene(page)
+  let pressed = 0
   for (let i = 0; i < count; i++) {
     const where = `${file} の場面${i + 1}`
     await scene(page, i)
@@ -174,6 +175,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       const before = await shape(page)
       const beforeMain = await shape(page, 'main')
       await choice.click()
+      pressed += 1
       // W10: 押したら、3秒以内に必ず何かが動く
       let moved = false
       for (let t = 0; t < 10 && !moved; t++) {
@@ -213,6 +215,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       }
     }
   }
+  console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した`)
 }
 
 const browser = await chromium.launch()
