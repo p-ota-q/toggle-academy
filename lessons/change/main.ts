@@ -33,6 +33,23 @@ function setControl(label?: string, run?: () => void) {
 }
 const press = (label: string) => new Promise<void>((done) => setControl(label, done))
 
+/** カードを開いて裏のコードを見るまでは、先へ進めない */
+let onClose = () => {}
+const pressAfterLooking = (label: string, s: Screen) =>
+  new Promise<void>((done) => {
+    setControl(label, done)
+    const button = $<HTMLButtonElement>('button', controls)
+    button.disabled = true
+    cardOf(s).classList.add('nudge')
+    onClose = () => {
+      if (!opened.has(s.id)) return
+      onClose = () => {}
+      button.disabled = false
+      cardOf(s).classList.remove('nudge')
+      voice.textContent = '裏側では、5000 という数が直接書かれていました。では、1か月進めます。'
+    }
+  })
+
 const limitOf = (s: Screen) => (changed.has(split && s.usesRule ? 'rule' : s.id) ? NEW : OLD)
 const cardOf = (s: Screen) => $(`[data-id="${s.id}"]`, cards)
 
@@ -107,6 +124,7 @@ let whenClosed = () => {}
 sheet.addEventListener('close', () => {
   if (split) whenClosed()
   else shown.forEach(draw)
+  onClose()
 })
 
 /* 決まりの置き場所から、使っている画面へ線をのばす */
@@ -176,8 +194,8 @@ async function writtenInside() {
   split = false
   clearBoard()
   addScreens(0)
-  say('カートの画面に「5,000円以上で送料無料」と直接書きました。ちゃんと動きます。', 'カードをタップすると、裏のコードが見えます。')
-  await press('1か月進める')
+  say('カートの画面に「5,000円以上で送料無料」と直接書きました。ちゃんと動きます。', 'まず、カートのカードをタップして、裏のコードを見てください。')
+  await pressAfterLooking('1か月進める', screens[0])
   addScreens(1)
   say('ほかの画面にも、送料を出したくなりました。', 'カートの書き方をまねれば、すぐ完成です。')
   await press('もう1か月進める')

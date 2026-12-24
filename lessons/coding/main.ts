@@ -1,5 +1,5 @@
 import { $, calm, wait } from '../../shared/dom.ts'
-import { cakeInOneBreath, cakeWithGap, puzzles, type Puzzle } from './programs.ts'
+import { cakeInOneBreath, cakeWithGap, puzzles, rewriteWhy, rushWhy, type Puzzle } from './programs.ts'
 import {
   advance, createWorld, cutInCausesAccident, isAccident, orderWithCutIn, totalWins, tryEveryOrder,
   type Program, type World,
@@ -19,6 +19,17 @@ const voice = $('#voice')
 const controls = $('#controls')
 const dots = $('#dots')
 const progress = $('#progress')
+const why = $<HTMLDetailsElement>('#why')
+
+/** 結果が出たあとに、「なぜ、こうなったの？」を開けるようにする */
+function showWhy(items: string[]) {
+  $('ol', why).innerHTML = items.map((item) => `<li>${item}</li>`).join('')
+  why.open = false
+  why.hidden = false
+}
+why.addEventListener('toggle', () => {
+  if (why.open) why.scrollIntoView({ block: 'nearest', behavior: SCROLL })
+})
 
 const chapters: (() => void)[] = [
   chapterOneByOne,
@@ -34,6 +45,7 @@ function open(index: number) {
   chapter = index
   progress.innerHTML = chapters.map((_, i) => `<i class="${i <= index ? 'on' : ''}"></i>`).join('')
   dots.hidden = true
+  why.hidden = true
   voice.textContent = ''
   stage = null
   chapters[index]()
@@ -74,12 +86,18 @@ class Stage {
     track.className = options.onGap ? 'track puzzle' : 'track'
     track.innerHTML =
       program.steps
-        .map((s, i) => `${gap(i)}<div class="stone"><code>${s.code.join('\n')}</code><small></small></div>`)
+        .map(
+          (s, i) =>
+            `${gap(i)}<div class="stone"><code>${s.code.join('\n')}</code><small></small>` +
+            `<details class="explain"><summary aria-label="この行の意味">?</summary><p>${s.explain}</p></details></div>`,
+        )
         .join('') +
       gap(program.steps.length) +
       ['A', 'B'].map((l, i) => `<div class="walker w${i}">${PERSON(l)}<div class="memo" hidden></div></div>`).join('')
     this.stones = [...track.querySelectorAll<HTMLElement>('.stone')]
     this.walkers = [...track.querySelectorAll<HTMLElement>('.walker')]
+    // 行の説明を開くと行の高さが変わるので、人とすき間の位置を合わせ直す
+    track.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => this.relayout()))
     track.querySelectorAll<HTMLElement>('.gap').forEach((b) => {
       b.onclick = () => options.onGap?.(Number(b.dataset.gap))
     })
@@ -270,6 +288,7 @@ function chapterRush() {
   const start = () => {
     stage.reset()
     dots.hidden = true
+    why.hidden = true
     mission.textContent = '発売日、2人が同時に来ました。1個のケーキが2人に売れてしまう順番を、探せますか？'
     voice.textContent = tries >= 2 ? 'ヒント: 2人とも、先に1行目を通してみると…？' : '好きな順番で進めてください。'
     freeWalk(stage, end)
@@ -289,6 +308,7 @@ function chapterRush() {
     mission.textContent = 'どの行も間違っていません。危ないのは、見てから書くまでの「すき間」です。'
     const { all, bad } = await showOrders(cakeWithGap)
     voice.textContent = `2人の進み方 ${all}通りのうち、${bad}通りで事故。ふだんは1人ずつ来るので、気づきにくいのです。`
+    showWhy(rushWhy)
     setControls({ label: 'すき間を、なくすには？', run: next })
   }
   start()
@@ -314,6 +334,7 @@ function chapterRewrite() {
           const { all } = await showOrders(cakeInOneBreath)
           mission.textContent = '見た瞬間に、もう取っている。だから、あいだに入れません。'
           voice.textContent = `${all}通り、全部1人だけでした。`
+          showWhy(rewriteWhy)
           setControls({ label: '知らないコードを読んでみる', run: next })
         },
       },
@@ -373,6 +394,7 @@ function chapterPuzzle(puzzle: Puzzle) {
           ? `事故でした。${puzzle.accident}。`
           : 'そのとおり。どこに割り込まれても無事です。'
       voice.textContent = lead + puzzle.why
+      showWhy(puzzle.detail)
       setControls({ label: chapter === chapters.length - 2 ? 'まとめ' : '次のコード', run: next })
     } else {
       busy = false

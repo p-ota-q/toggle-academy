@@ -25,6 +25,9 @@ h1 { font-size: 1rem; }
 .card .name { display: block; background: var(--ink); color: #fff; font-size: .75rem; font-weight: 700; border-radius: 8px 8px 0 0; padding: .1rem; }
 .card .view { display: grid; align-content: center; min-height: 66px; padding: .25rem .3rem 0; font-size: .78rem; line-height: 1.45; }
 .card .view b { font-size: 1.02rem; }
+.card.nudge { box-shadow: 0 0 0 4px #fff; animation: arrive .5s backwards, nudge 1.3s .6s infinite; }
+@keyframes nudge { 50% { box-shadow: 0 0 0 9px rgb(255 255 255 / .35); } }
+.controls button:disabled { opacity: .35; cursor: default; }
 .card.visiting { outline: 5px solid #fff; }
 .card.wrong { border-color: var(--bad); background: #ffe3e7; } .card.wrong .name { background: var(--bad); }
 .card.right { border-color: var(--ok); } .card.right .name { background: var(--ok); }

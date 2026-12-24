@@ -22,18 +22,47 @@
     <svg id="map" viewBox="0 0 360 412" role="img" aria-label="上がインターネット、まん中が扉の並ぶ壁、下が自分たちのサーバーと DB"></svg>
     <button type="button" class="door" id="door443" aria-label="443番の扉"></button>
     <button type="button" class="door" id="door5432" aria-label="5432番の扉"></button>
+    <button type="button" class="what" id="what-port">番号って？</button>
   </div>
 </main>
 <section class="panel" aria-label="操作">
+  <button type="button" class="step-back" id="step-back" hidden>← 1つ前へ</button>
   <p class="voice" id="voice" aria-live="polite"></p>
   <div class="controls" id="controls"></div>
   <details id="more" hidden><summary>もう少し詳しく</summary><ul>
     <li>扉の番号は「ポート」、だれを通すかの設定は「ファイアウォール」や「セキュリティグループ」と呼ばれます。0.0.0.0/0 は「どこからでも」という意味です(IPv6 では ::/0)。</li>
-    <li>443番の先のアプリも、作りが甘ければ破られます。受付がいるから、いつでも安全というわけではありません。</li>
+    <li>受付が断る仕組みは、「だれか」を確かめる認証、「何をしていいか」を決める認可、頼まれた中身のチェックなどです。443番の先のアプリも、作りが甘ければ破られます。</li>
+    <li>扉の前に、怪しい通信をまとめてはじく仕組み(WAF)を置くこともあります。それでも、最後に守るのは受付です。</li>
     <li>「自分の家だけ」も、家の回線の番号が変わると入れなくなります。仕事では、DB の扉は外に開けず、VPN や中継用のサーバーを通る方法がよく使われます。</li>
     <li>この絵は簡略化しています。実際に外から届くには、扉のほかに、公開用の住所(IP アドレス)や経路の設定も要ります。5432番は PostgreSQL という DB がふつう使う番号です。</li>
   </ul></details>
 </section>
+<dialog id="port-sheet" aria-labelledby="port-title">
+  <h2 id="port-title">扉の番号(ポート)って？</h2>
+  <svg viewBox="0 0 300 168" role="img" aria-label="住所が書かれた1つの建物に、443、5432、22 の番号の扉があり、それぞれの先で別のプログラムが待っている。443番あての手紙は443番の扉に届く">
+    <rect x="70" y="14" width="220" height="146" rx="8" fill="#fffdf6" stroke="#1c2140" stroke-width="2.5"/>
+    <rect x="70" y="14" width="220" height="26" rx="8" fill="#1c2140"/>
+    <text class="w" x="180" y="32">住所 203.0.113.10</text>
+    <g font-size="12">
+      <rect x="82" y="54" width="40" height="30" rx="4" fill="#bfe0ff" stroke="#1c2140" stroke-width="2"/><text x="102" y="74">443</text>
+      <text x="220" y="74">Web の受付</text>
+      <rect x="82" y="92" width="40" height="30" rx="4" fill="#8a7793"/><text class="w" x="102" y="112">5432</text>
+      <text x="220" y="112">DB</text>
+      <rect x="82" y="130" width="40" height="24" rx="4" fill="#8a7793"/><text class="w" x="102" y="147">22</text>
+      <text x="220" y="147">管理用の入口</text>
+    </g>
+    <path d="M128 69h30M128 107h30M128 142h30" stroke="#1c2140" stroke-width="2" stroke-dasharray="4 3"/>
+    <g transform="translate(6 56)"><rect width="56" height="26" rx="3" fill="#fff" stroke="#0f5fd0" stroke-width="2"/><path d="M0 0l28 14 28-14" fill="none" stroke="#0f5fd0" stroke-width="2"/></g>
+    <text class="s" x="34" y="100">443番あて</text>
+    <path d="M62 69h16" stroke="#0f5fd0" stroke-width="3"/>
+  </svg>
+  <ul>
+    <li>サーバー1台に、住所(IP アドレス)が1つ。その中で、いくつものプログラムが動いています。</li>
+    <li>届く通信には「何番あて」かが書いてあり、その番号の扉で待つプログラムが受け取ります。これがポートです。</li>
+    <li>どの番号の扉を、だれに向けて開けるかを決めるのが、ファイアウォール(セキュリティグループ)の設定です。</li>
+  </ul>
+  <button type="button" id="port-close">とじる</button>
+</dialog>
 <script type="module" src="./main.ts"></script>
 </body>
 </html>

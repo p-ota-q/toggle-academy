@@ -6,6 +6,8 @@ export type Db = Record<string, number>
 export interface Step {
   /** 画面に出すコード。配列の1要素が1行 */
   code: string[]
+  /** この行の意味を、コードを読まない人にもわかる言葉で */
+  explain: string
   /** この行がしたことを、ふつうの言葉で返す */
   run(db: Db, memo: Memo): { say: string; win?: boolean; end?: boolean }
 }
