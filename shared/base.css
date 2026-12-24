@@ -52,3 +52,8 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragin
 
 /* 説明がまだないときは、下の操作欄にすき間を作らない */
 .panel .voice:empty { display: none; }
+
+/* 答えへの「正解・不正解」(shared/verdict.ts)。すぐあとに、なぜそうなったかを続ける */
+.verdict { display: inline-block; margin-right: .4em; padding: 0 .55em; border-radius: 6px; color: #fff; font-weight: 800; white-space: nowrap; }
+.verdict.right { background: #0f7b3e; }
+.verdict.wrong { background: #c4122f; }

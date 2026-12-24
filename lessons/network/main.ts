@@ -1,6 +1,7 @@
 import { $, calm } from '../../shared/dom.ts'
 import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
+import { verdict } from '../../shared/verdict.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 
 type Port = 443 | 5432
@@ -398,30 +399,44 @@ const flow = createScenes([
   },
 ])
 
-const RESULT: Record<Rule, [string, string]> = {
-  anyone: ['「どの住所からでも」の中に、攻撃者も入っています。', 'ほかの相手も試してみてください。'],
-  home: ['自分の線だけが、通りました。', `${term('one', '/32')} は「この1つの住所だけ」。同じ扉でも、どの住所に向けて開けるかで、届く線が変わります。`],
-  nobody: ['攻撃者は止まりました。自分も入れません。', 'お客さんの画面はそのまま。サイトは内側の線で DB を使うので、この扉は要りません。'],
+/** 選んだら、すぐに正解か不正解かと、その理由を出す。ねらいは「攻撃者を止めて、自分は DB を見られる」 */
+const RESULT: Record<Rule, { right: boolean; mission: string; voice: () => string }> = {
+  anyone: {
+    right: false,
+    mission: '「どの住所からでも」の中に、攻撃者も入っています。',
+    voice: () => `${verdict(false)}今のままなので、攻撃者も DB に届きます。`,
+  },
+  home: {
+    right: true,
+    mission: '自分の線だけが、通りました。',
+    voice: () =>
+      `${verdict(true)}${term('one', '/32')} は「この1つの住所だけ」。同じ扉でも、どの住所に向けて開けるかで、届く線が変わります。`,
+  },
+  nobody: {
+    right: false,
+    mission: '攻撃者は止まりました。自分も入れません。',
+    voice: () =>
+      `${verdict(false)}自分も DB を見られません。ただ、家から見る用事がすんだら、閉じるのがいちばん安全です。お客さんの画面は、内側の線で DB を使うので、そのまま動きます。`,
+  },
 }
 
 function puzzle() {
-  const seen = new Set<Rule>()
+  let solved = false
   const show = () => {
     const choices = (['anyone', 'home', 'nobody'] as const).map((rule) => ({
       label: rule === 'nobody' ? '扉を閉じる' : RULES[rule].name,
       pressed: rules[5432] === rule,
       run: () => {
         rules[5432] = rule
-        seen.add(rule)
+        solved ||= RESULT[rule].right
         refresh()
         closeTerms()
-        mission.textContent = RESULT[rule][0]
-        voice.innerHTML = RESULT[rule][1]
+        mission.textContent = RESULT[rule].mission
+        voice.innerHTML = RESULT[rule].voice()
         show()
         $('[aria-pressed=true]', controls).focus({ preventScroll: true })
       },
     }))
-    const solved = seen.has('home') && seen.has('nobody')
     setControls([...choices, ...(solved ? [{ label: 'まとめ', run: flow.next }] : [])], '5432番の扉を、だれに向けて開けますか？')
   }
   show()

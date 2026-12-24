@@ -2,6 +2,7 @@ import { $, calm } from '../../shared/dom.ts'
 import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
+import { verdict } from '../../shared/verdict.ts'
 import { cakeInOneBreath, cakeWithGap, puzzles, rewriteWhy, rushWhy, type Puzzle } from './programs.ts'
 import {
   advance, createWorld, cutInCausesAccident, isAccident, orderWithCutIn, totalWins, tryEveryOrder,
@@ -396,29 +397,38 @@ function chapterRewrite(alive: Alive) {
   start()
 }
 
-/* 4〜6. 初めて見るコードで、すき間を探す。答えは、コードの上で選ぶ */
+/* 4〜6. 初めて見るコードで、すき間を探す。答えは、コードの上で選ぶ。答えるたびに、正解か不正解かと、その理由をすぐ見せる */
 function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   let busy = false
-  const stage = new Stage(puzzle.program, { prize: puzzle.prize, onGap: (gap) => void answer(gap) })
+  let misses = 0
+  const stage = new Stage(puzzle.program, { prize: puzzle.prize, onGap: (gap) => void pick(gap) })
   mission.innerHTML = `${puzzle.title}<br><span class="setting">${puzzle.setting}</span><br>2人目が割り込むと事故になる「すき間」は、どこでしょう。`
   const gapButtons = [...track.querySelectorAll<HTMLButtonElement>('.gap')]
   const dangerous = gapButtons.map((_, gap) => cutInCausesAccident(puzzle.program, gap))
+  const firstDanger = dangerous.indexOf(true)
+  const picked = new Set<number>()
+
   const ask = () =>
-    act('すき間は、コードの中の「ここに2人目」をタップして答えます。', {
-      label: 'どこに割り込まれても大丈夫',
-      run: () => void answer(null),
-    })
+    act(
+      'すき間は、コードの中の「ここに2人目」をタップして答えます。',
+      { label: 'どこに割り込まれても大丈夫', run: () => void sayItIsSafe() },
+      ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void reveal() }] : []),
+    )
   const lock = (locked: boolean) => {
+    busy = locked
     gapButtons.forEach((b) => (b.disabled = locked))
     if (locked) setControls()
     else ask()
   }
 
+  /** すき間に、割り込ませた結果を書く。選んだ所には ○ か × もつける */
   const mark = (gap: number) => {
     gapButtons[gap].classList.add(dangerous[gap] ? 'bad' : 'good')
-    $('span', gapButtons[gap]).textContent = dangerous[gap] ? '事故になる' : '無事'
+    const result = dangerous[gap] ? '事故になる' : '無事'
+    $('span', gapButtons[gap]).textContent = picked.has(gap) ? `${dangerous[gap] ? '○' : '×'} ${result}` : result
   }
 
+  /** 2人目を gap に割り込ませて、最後まで歩かせる */
   async function play(gap: number) {
     stage.reset()
     for (const who of orderWithCutIn(puzzle.program, gap)) {
@@ -430,39 +440,61 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     return true
   }
 
-  async function answer(gap: number | null) {
-    if (busy) return
-    busy = true
-    lock(true)
-    const firstDanger = dangerous.indexOf(true)
-    const saysSafe = gap === null
-    if (gap !== null) {
-      if (!(await play(gap))) return
-    } else if (firstDanger >= 0) {
-      voice.textContent = '本当でしょうか。割り込ませてみます。'
-      if (!(await sleep(900, alive))) return
-      if (!(await play(firstDanger))) return
-    }
+  /** 答えがわかったあと: すき間を全部見せて、次へ */
+  function finish(lead: string) {
+    dangerous.forEach((_, g) => mark(g))
+    stage.showGap()
+    voice.innerHTML = lead + puzzle.why
+    showWhy(puzzle.detail)
+    setControls({ label: flow.index === flow.count - 2 ? 'まとめ' : '次のコード', run: next })
+  }
 
-    const found = gap !== null && dangerous[gap]
-    if (found || saysSafe) {
-      dangerous.forEach((_, g) => mark(g))
-      stage.showGap()
-      const lead = found
-        ? `見つけました。${puzzle.accident}。`
-        : firstDanger >= 0
-          ? `事故でした。${puzzle.accident}。`
-          : 'そのとおり。どこに割り込まれても無事です。'
-      voice.textContent = lead + puzzle.why
-      showWhy(puzzle.detail)
-      setControls({ label: flow.index === flow.count - 2 ? 'まとめ' : '次のコード', run: next })
-    } else {
-      busy = false
-      lock(false)
-      voice.textContent = 'ここは無事でした。ほかの場所は？'
+  async function pick(gap: number) {
+    if (busy) return
+    lock(true)
+    picked.add(gap)
+    if (!(await play(gap))) return
+    if (dangerous[gap]) return finish(`${verdict(true)}${puzzle.accident}。${whyAccident()}`)
+    misses += 1
+    voice.innerHTML = `${verdict(false)}ここに割り込まれても、無事でした。${whySafe(puzzle.program, gap)}`
+    lock(false)
+  }
+
+  async function sayItIsSafe() {
+    if (busy) return
+    if (firstDanger < 0) {
+      lock(true)
+      return finish(`${verdict(true)}どこに割り込まれても無事です。`)
     }
+    misses += 1
+    voice.innerHTML = `${verdict(false)}このコードには、割り込まれると事故になるすき間があります。「ここに2人目」で探してみてください。`
+    ask()
+  }
+
+  async function reveal() {
+    if (busy) return
+    lock(true)
+    if (firstDanger < 0) return finish('答えは「どこに割り込まれても大丈夫」でした。')
+    voice.textContent = '答えのすき間に、割り込ませます。'
+    if (!(await sleep(700, alive))) return
+    if (!(await play(firstDanger))) return
+    finish(`答えはここでした。${puzzle.accident}。`)
   }
   ask()
+}
+
+/** 事故になったとき、なぜかを一言で */
+const whyAccident = () => 'A さんが DB を読んでから書きかえるまでのあいだに、B さんも同じ DB を読みました。'
+
+/** 割り込んでも無事だったとき、なぜかを一言で。A さんがどこまで進んでいたかで決まる */
+function whySafe(program: Program, gap: number) {
+  if (gap === 0) return 'A さんが始める前なので、2人が順番に並んだのと同じです。'
+  const world = createWorld(program, 2)
+  for (let i = 0; i < gap && !world.walkers[0].done; i++) advance(program, world, 0)
+  if (world.walkers[0].done) return 'A さんが終わったあとなので、2人が順番に並んだのと同じです。'
+  if (JSON.stringify(world.db) !== JSON.stringify(program.db))
+    return 'A さんがもう DB を書きかえていたので、B さんは書きかえたあとの DB を読みました。'
+  return 'B さんが最後まで進んだあとで、A さんが DB を読み直したので、B さんが書きかえたあとの数を使いました。'
 }
 
 /* 7. 持ち帰るのは、質問ひとつ */
