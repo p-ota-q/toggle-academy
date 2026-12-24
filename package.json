@@ -8,6 +8,7 @@
   },
   "scripts": {
     "check": "npm test && npm run build && node checks/source.ts && node checks/site.ts && node checks/pages.ts",
+    "find-private": "node checks/find-private.ts",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",

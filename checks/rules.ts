@@ -91,10 +91,15 @@ export function checkPrivacy(file: string, text: string): string[] {
 }
 
 /** 出してはいけない言葉。どの言葉がどこにあったかは、公開の記録に残るので書かない */
+/** PRIVATE_WORDS を、比べる形にそろえる。カンマか改行で区切り、全角と半角、大文字と小文字を同じに扱う。1文字の言葉は使わない */
+export const privateWordList = (words: string) =>
+  words.split(/[\n,]/).map((w) => w.trim().normalize('NFKC').toLowerCase()).filter((w) => w.length >= 2)
+export const forPrivateCheck = (text: string) => text.normalize('NFKC').toLowerCase()
+
 export function hasPrivateWord(texts: string[], words: string): boolean {
-  const list = words.split(/[\n,]/).map((w) => w.trim().normalize('NFKC').toLowerCase()).filter((w) => w.length >= 2)
+  const list = privateWordList(words)
   return texts.some((t) => {
-    const text = t.normalize('NFKC').toLowerCase()
+    const text = forPrivateCheck(t)
     return list.some((w) => text.includes(w))
   })
 }
