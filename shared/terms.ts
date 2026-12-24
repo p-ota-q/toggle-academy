@@ -1,0 +1,58 @@
+// 初めての人がつまずく言葉に、その場で開ける短い説明を付ける部品。
+// 文の中の言葉をタップすると、その文のすぐ下に説明が開く。もう一度タップするか「とじる」で閉じる。
+
+export interface Term {
+  title: string
+  /** 説明の本文(HTML)。誤解しやすい点を先回りして書く */
+  body: string
+}
+
+const dictionary: Record<string, Term> = {}
+
+/** 文の中に入れる、タップできる言葉 */
+export const term = (key: string, label = dictionary[key]?.title ?? key) =>
+  `<button type="button" class="term" data-term="${key}" aria-expanded="false">${label}</button>`
+
+export function addTerms(terms: Record<string, Term>) {
+  Object.assign(dictionary, terms)
+}
+
+/** 開いている説明をすべて閉じる。場面が変わるときに呼ぶ */
+export function closeTerms() {
+  document.querySelectorAll('.term-note').forEach((note) => note.remove())
+  document.querySelectorAll('.term[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false'))
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target as Element
+  const close = target.closest('.term-note-close')
+  if (close) {
+    const note = close.closest('.term-note')
+    document.querySelector(`.term[aria-controls="${note?.id}"]`)?.setAttribute('aria-expanded', 'false')
+    note?.remove()
+    return
+  }
+  const button = target.closest<HTMLButtonElement>('button.term')
+  if (!button) return
+  const key = button.dataset.term ?? ''
+  const id = `term-note-${key}`
+  const open = document.getElementById(id)
+  if (open) {
+    open.remove()
+    button.setAttribute('aria-expanded', 'false')
+    return
+  }
+  const entry = dictionary[key]
+  if (!entry) return
+  const note = document.createElement('div')
+  note.className = 'term-note'
+  note.id = id
+  note.setAttribute('role', 'note')
+  note.innerHTML = `<b>${entry.title}</b>${entry.body}<button type="button" class="term-note-close">とじる</button>`
+  // 言葉を含む文のすぐ下に開く
+  const host = button.closest('p, li, figcaption, .term-host') ?? button.parentElement
+  host?.after(note)
+  button.setAttribute('aria-controls', id)
+  button.setAttribute('aria-expanded', 'true')
+  note.scrollIntoView({ block: 'nearest' })
+})
