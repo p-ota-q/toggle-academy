@@ -1,0 +1,86 @@
+// 確認そのものの確認。悪い例を、ちゃんと見つけるか
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { checkBuiltHtml, checkCode, checkLesson, checkLock, checkPrivacy, checkPullRequest, checkWorkflow, CSP, hasPrivateWord } from './rules.ts'
+
+const one = (problems: string[], pattern: RegExp) => {
+  assert.equal(problems.length, 1, problems.join('\n') || '見つかりませんでした')
+  assert.match(problems[0], pattern)
+}
+
+test('通信を呼ぶ書き方を見つける。見せるための文字は見逃す', () => {
+  one(checkCode('a.ts', 'const x: number = 1; void fetch("/a" + x)'), /fetch/)
+  one(checkCode('a.ts', 'navigator.sendBeacon("/a")'), /sendBeacon/)
+  one(checkCode('a.ts', 'new globalThis["WebSocket"]("x")'), /WebSocket/)
+  one(checkCode('a.ts', 'import x from "https://cdn.example.com/x.js"; x'), /外部のアドレス/)
+  one(checkCode('a.ts', 'eval("1")'), /eval/)
+  one(checkCode('a.test.ts', 'test.skip("x", () => {})'), /飛ばす/)
+  assert.deepEqual(checkCode('a.ts', 'const code = `fetch("/orders")` // fetch(1)\nshow(code)'), [])
+})
+
+const html = `<!DOCTYPE html><html lang="ja"><head><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>題名 | Toggle Academy</title><link rel="stylesheet" href="../../shared/base.css"></head><body><a class="back" href="../../index.html">トップへ</a><h1>題名</h1><button id="scene-back"></button></body></html>`
+const main = `import { createScenes } from '../../shared/scenes.ts'\ncreateScenes([])`
+const lesson = (change: Partial<{ slug: string; html: string; main: string }> = {}) =>
+  checkLesson({ slug: change.slug ?? 'good', files: { 'index.html': change.html ?? html, 'main.ts': change.main ?? main } }, new Set(['good']))
+
+test('レッスンの作り', () => {
+  assert.deepEqual(lesson(), [])
+  one(lesson({ slug: 'other' }), /置き場所/)
+  one(lesson({ html: html.replace('width=device-width', 'width=device-width, user-scalable=no') }), /拡大/)
+  one(lesson({ html: html.replace('id="scene-back"', '') }), /基準1/)
+  one(lesson({ main: 'show()' }), /createScenes/)
+  one(lesson({ main: `${main}; show('× 不正解')` }), /基準4/)
+  one(lesson({ html: html.replace('<h1>', '<textarea></textarea><h1>') }), /打ち込む/)
+})
+
+test('本物らしい宛先を見つける。例のためのものは見逃す', () => {
+  one(checkPrivacy('a', '連絡先 taro@real-shop.co.jp'), /メール/)
+  one(checkPrivacy('a', 'https://intra.real-shop.co.jp/x'), /URL/)
+  one(checkPrivacy('a', '接続先は 52.10.20.30 です'), /IP/)
+  one(checkPrivacy('a', '電話 03-1234-5678'), /電話/)
+  one(checkPrivacy('a', '/Users/taro/work'), /フォルダ/)
+  assert.deepEqual(checkPrivacy('a', 'a@example.com https://shop.example/x 203.0.113.7/32 0.0.0.0/0 192.168.0.5 090-0000-0000 2026-01-0203 version 1.2.3'), [])
+})
+
+test('出してはいけない言葉', () => {
+  assert.equal(hasPrivateWord(['株式会社ＡＢＣ商店の話'], 'abc商店, xyz'), true)
+  assert.equal(hasPrivateWord(['別の話'], 'abc商店,,\n'), false)
+})
+
+test('GitHub Actions の危ない書き方', () => {
+  const ok = 'permissions:\n  contents: read\njobs:\n  a:\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7\n      - run: echo hi\n        env:\n          A: ${{ github.ref }}\n'
+  assert.deepEqual(checkWorkflow('a', ok), [])
+  one(checkWorkflow('a', ok.replace(/@\w{40}/, '@v7')), /コミットの番号/)
+  one(checkWorkflow('a', ok.replace('echo hi', 'echo ${{ github.event.pull_request.title }}')), /env/)
+  one(checkWorkflow('a', ok.replace('- run: echo hi', '- run: |\n          echo ${{ github.head_ref }}')), /env/)
+  one(checkWorkflow('a', `on: pull_request_target\n${ok}`), /pull_request_target/)
+})
+
+test('部品の出どころ', () => {
+  const p = (resolved: string, integrity: string | undefined = 'sha512-x') => checkLock({ packages: { '': {}, 'node_modules/a': { resolved, integrity } } })
+  assert.deepEqual(p('https://registry.npmjs.org/a/-/a-1.tgz'), [])
+  one(p('https://evil.example/a.tgz'), /公式/)
+})
+
+test('新しいレッスンのプルリクエスト', () => {
+  const body = '## 見終わった人に、何と言ってほしいか\n\n「ほかの人は入れませんか？」\n\n## 人が見る基準\n- [x] a\n- [X] b'
+  const add = (path: string) => ({ status: 'A', path })
+  const old = new Set(['coding'])
+  assert.deepEqual(checkPullRequest([add('lessons/new/index.html'), add('docs/lesson-list/basics.md')], old, body), [])
+  assert.deepEqual(checkPullRequest([add('shared/a.ts'), add('lessons/coding/main.ts')], old, ''), [], '今あるレッスンや共通の部品の変更には、かからない')
+  one(checkPullRequest([add('lessons/new/a'), add('shared/a.ts')], old, body), /そのレッスンのフォルダだけ/)
+  one(checkPullRequest([add('lessons/new/a'), add('lessons/new2/a')], old, body), /1本だけ/)
+  one(checkPullRequest([add('lessons/new/a')], old, body.replace('[X]', '[ ]')), /チェックの付いていない/)
+  one(checkPullRequest([add('lessons/new/a')], old, body.replace('「ほかの人は入れませんか？」', '<!-- 1文で -->')), /1文で/)
+})
+
+test('できあがったページ', () => {
+  const page = (inside: string) => `<meta http-equiv="Content-Security-Policy" content="${CSP.replaceAll("'", '&#39;')}">${inside}`
+  const check = (text: string) => checkBuiltHtml('lessons/a/index.html', text, (p) => p === 'index.html', () => '<h2 id="top">')
+  assert.deepEqual(check(page('<a href="../../index.html#top">x</a><a href="https://github.com/">y</a>')), [])
+  one(check(page('<a href="../b/index.html">x</a>')), /リンク切れ/)
+  one(check(page('<a href="../../index.html#none">x</a>')), /見出し/)
+  one(check(page('<img src="https://example.com/a.png">')), /外部から/)
+  one(check(page('<a href="/index.html">x</a>')).slice(0, 1), /\/ で始まる/)
+  one(check('<p>x</p>'), /CSP/)
+})

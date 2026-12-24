@@ -312,6 +312,7 @@ const flow = createScenes(
       rebuild(0)
       makeRule()
       drawThreads()
+      say('決まりを1か所に置いたまま、画面が増えていきます。')
       for (const month of [1, 2, 3]) {
         addScreens(month)
         if (!(await sleep(850, alive))) return

@@ -1,0 +1,15 @@
+# 部品と Actions の新しい版を、月に1回まとめて知らせる。出たばかりの版は、乗っ取られていることがあるので7日待つ
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      npm: { patterns: ['*'] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ['*'] }
