@@ -29,7 +29,7 @@ npm test         # 計算部分のテスト
 npm run build    # 型検査とビルド。dist/ にできる
 ```
 
-レッスンを足すときは、`lessons/<名前>/index.html` を作り、トップページにリンクを置く。
+レッスンを足すときは、`lessons/<名前>/index.html` を作る。フォルダ名を[教材の一覧](lesson-list.md)の「置き場所」に合わせると、[地図](map.md)の札が自動で「開ける」に変わる。地図やトップページを直す必要はない。
 
 場面の戻り方(`shared/scenes.ts`)、言葉の補足(`shared/terms.ts`)、答えへの正解・不正解(`shared/verdict.ts`)は共通の部品を使う。決まりは[方向性](direction.md)の「どのレッスンにも守ること」にある。
 

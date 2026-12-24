@@ -29,6 +29,8 @@ Toggle Academy は、その判断に必要な基礎知識を、スマホで「�
 
 ## 現在の状況
 
+作る予定の1100本あまりを、1枚の絵から探せる[レッスンの地図](https://p-ota-q.github.io/toggle-academy/map/)があります(今は試作)。
+
 方向性を確かめるための試作が3本あります。[公開ページ](https://p-ota-q.github.io/toggle-academy/)からさわれます。
 
 - **最後の1個のケーキ**: コードの処理の流れを読み、危ないすき間に気づく
@@ -38,7 +40,7 @@ Toggle Academy は、その判断に必要な基礎知識を、スマホで「�
 ## 作り方
 
 - 考え方は[方向性](docs/direction.md)、見せ方の理由は[試作3本](docs/prototypes.md)、技術と動かし方は[技術の選定](docs/tech.md)にあります。
-- これから作る教材の候補は[教材の一覧](docs/lesson-list.md)にあります。
+- これから作る教材の候補は[教材の一覧](docs/lesson-list.md)、それを探すための地図は[レッスンの地図](docs/map.md)にあります。
 - Vite と TypeScript で作り、静的サイトとして GitHub Pages に公開します。
 - 外部との通信やアクセス解析は入れません。
 - 変更はプルリクエストで行います。`main` に入ると自動で公開されます。
