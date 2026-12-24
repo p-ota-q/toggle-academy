@@ -77,7 +77,7 @@ function setControls(...actions: Action[]) {
   )
 }
 
-/** 下の操作のすぐ上に、そのボタンで何が起きるかを1行で書く。指示と操作を離さない */
+/** 下の操作のすぐ上に、絵とボタンの名前だけでは伝わらないことを1行で書く。絵で伝わることは書かない */
 function act(ask: string, ...actions: Action[]) {
   setControls(...actions)
   const p = document.createElement('p')
@@ -293,7 +293,7 @@ function chapterOneByOne() {
       return
     }
     stage.ready([who])
-    act(`${NAMES[who]}が、枠で光っている行を実行します。`, {
+    setControls({
       label: `${NAMES[who]}を1行進める`,
       style: 'ab'[who],
       run: () => {
@@ -314,8 +314,7 @@ function freeWalk(stage: Stage, onEnd: () => void) {
       return onEnd()
     }
     stage.ready([0, 1])
-    act(
-      '枠で光っているのが、それぞれが次に実行する行です。',
+    setControls(
       ...NAMES.map((name, who) => ({
         label: `${name}を1行`,
         style: 'ab'[who],
@@ -405,7 +404,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   const gapButtons = [...track.querySelectorAll<HTMLButtonElement>('.gap')]
   const dangerous = gapButtons.map((_, gap) => cutInCausesAccident(puzzle.program, gap))
   const ask = () =>
-    act('コードの行と行のあいだの「ここに2人目」をタップ。どこにもないと思ったら、こちら。', {
+    act('すき間は、コードの中の「ここに2人目」をタップして答えます。', {
       label: 'どこに割り込まれても大丈夫',
       run: () => void answer(null),
     })
