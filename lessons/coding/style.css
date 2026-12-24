@@ -102,3 +102,4 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 details li { margin-top: .4rem; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.controls button.peek { flex: 0 0 auto; padding-inline: .9rem; }

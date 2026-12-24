@@ -404,7 +404,7 @@ const RESULT: Record<Rule, { right: boolean; mission: string; voice: () => strin
   anyone: {
     right: false,
     mission: '「どの住所からでも」の中に、攻撃者も入っています。',
-    voice: () => `${verdict(false)}今のままなので、攻撃者も DB に届きます。`,
+    voice: () => `${verdict(false)}今の設定のままです。`,
   },
   home: {
     right: true,
@@ -416,7 +416,7 @@ const RESULT: Record<Rule, { right: boolean; mission: string; voice: () => strin
     right: false,
     mission: '攻撃者は止まりました。自分も入れません。',
     voice: () =>
-      `${verdict(false)}自分も DB を見られません。ただ、家から見る用事がすんだら、閉じるのがいちばん安全です。お客さんの画面は、内側の線で DB を使うので、そのまま動きます。`,
+      `${verdict(false)}ただ、家から見る用事がすんだら、閉じるのがいちばん安全です。お客さんの画面は、内側の線で DB を使うので、そのまま動きます。`,
   },
 }
 
