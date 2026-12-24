@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { filesIn, lessonSlugs, read, report, root } from './files.ts'
-import { checkCode, checkLesson, checkLock, checkPrivacy, checkWorkflow, hasPrivateWord, markdownLinks } from './rules.ts'
+import { checkCode, checkLesson, checkLock, checkPrivacy, checkWorkflow, hasPrivateWord, markdownLinks, walkIds } from './rules.ts'
 
 const docs = ['README.md', ...filesIn('docs').filter((f) => f.endsWith('.md'))]
 // 公開するプログラムと文。フォルダが増えたら足す
@@ -35,5 +35,8 @@ const same = (title: string) => title.replace(/[「」『』`]/g, '')
 report('一覧の番号と題名', [...list, 'docs/lesson-list.md'].flatMap((f) => [...read(f).matchAll(/(?<![A-Za-z0-9])([A-Z]\d{2,3})「((?:[^「」]|「[^」]*」)*)」/g)].flatMap(([, id, title]) =>
   /^C0[123]$/.test(id) ? [] : !titles.has(id) ? [`${f}: ${id} がありません`] : same(titles.get(id)!) !== same(title) ? [`${f}: ${id} の題名が違います(${title})`] : [])))
 
+// 押して確かめる一覧(docs/walkthrough.md)の番号が、プルリクエストのひな形に全部ある
+const template = read('.github/pull_request_template.md')
+report('ひな形に、押して確かめる一覧が全部ある', walkIds(read('docs/walkthrough.md')).filter((id) => !new RegExp(`^- \\[ \\] ${id}\\b`, 'm').test(template)).map((id) => `.github/pull_request_template.md: docs/walkthrough.md の ${id} がありません`))
 report('GitHub Actions', filesIn('.github/workflows').flatMap((f) => checkWorkflow(f, read(f))))
 report('部品の出どころ', checkLock(JSON.parse(read('package-lock.json'))))

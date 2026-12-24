@@ -1,7 +1,7 @@
 // 確認そのものの確認。悪い例を、ちゃんと見つけるか
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { checkBuiltHtml, checkCode, checkLesson, checkLock, checkPrivacy, checkPullRequest, checkWorkflow, CSP, hasPrivateWord } from './rules.ts'
+import { checkBuiltHtml, checkCode, checkLesson, checkLock, checkPrivacy, checkPullRequest, checkWorkflow, CSP, hasPrivateWord, walkIds } from './rules.ts'
 
 const one = (problems: string[], pattern: RegExp) => {
   assert.equal(problems.length, 1, problems.join('\n') || '見つかりませんでした')
@@ -62,16 +62,22 @@ test('部品の出どころ', () => {
   one(p('https://evil.example/a.tgz'), /公式/)
 })
 
-test('新しいレッスンのプルリクエスト', () => {
-  const body = '## 見終わった人に、何と言ってほしいか\n\n「ほかの人は入れませんか？」\n\n## 人が見る基準\n- [x] a\n- [X] b'
+test('レッスンのプルリクエスト', () => {
+  const ids = ['W01', 'W02']
+  const walked = '## スマホの幅で押したもの\n\n390px で、全部の場面と答えを押した\n\n## 押して確かめる一覧\n- [x] W01 目的\n- [x] W02 進めない(当てはまらない: 進む操作がない)\n'
+  const body = `## 見終わった人に、何と言ってほしいか\n\n「ほかの人は入れませんか？」\n\n${walked}\n## 人が見る基準\n- [x] a\n- [X] b`
   const add = (path: string) => ({ status: 'A', path })
   const old = new Set(['coding'])
-  assert.deepEqual(checkPullRequest([add('lessons/new/index.html'), add('docs/lesson-list/basics.md')], old, body), [])
-  assert.deepEqual(checkPullRequest([add('shared/a.ts'), add('lessons/coding/main.ts')], old, ''), [], '今あるレッスンや共通の部品の変更には、かからない')
-  one(checkPullRequest([add('lessons/new/a'), add('shared/a.ts')], old, body), /そのレッスンのフォルダだけ/)
-  one(checkPullRequest([add('lessons/new/a'), add('lessons/new2/a')], old, body), /1本だけ/)
-  one(checkPullRequest([add('lessons/new/a')], old, body.replace('[X]', '[ ]')), /チェックの付いていない/)
-  one(checkPullRequest([add('lessons/new/a')], old, body.replace('「ほかの人は入れませんか？」', '<!-- 1文で -->')), /1文で/)
+  assert.deepEqual(checkPullRequest([add('lessons/new/index.html'), add('docs/lesson-list/basics.md')], old, body, ids), [])
+  assert.deepEqual(checkPullRequest([add('shared/a.ts'), add('docs/a.md')], old, '', ids), [], 'レッスンを変えないものには、かからない')
+  assert.deepEqual(checkPullRequest([add('lessons/coding/main.ts')], old, walked, ids), [], '今あるレッスンの直しは、押した記録と一覧だけ')
+  one(checkPullRequest([add('lessons/coding/main.ts')], old, walked.replace('[x] W02', '[ ] W02'), ids), /W02/)
+  one(checkPullRequest([add('lessons/coding/main.ts')], old, walked.replace('390px', '<!-- 幅 -->'), ids), /スマホの幅で押したもの/)
+  one(checkPullRequest([add('lessons/new/a'), add('shared/a.ts')], old, body, ids), /そのレッスンのフォルダだけ/)
+  one(checkPullRequest([add('lessons/new/a'), add('lessons/new2/a')], old, body, ids), /1本だけ/)
+  one(checkPullRequest([add('lessons/new/a')], old, body.replace('[X]', '[ ]'), ids), /チェックの付いていない/)
+  one(checkPullRequest([add('lessons/new/a')], old, body.replace('「ほかの人は入れませんか？」', '<!-- 1文で -->'), ids), /1文で/)
+  assert.deepEqual(walkIds('- [ ] W01 a\n- [ ] W02 b\n- [x] W09 c\n- [ ] 番号なし'), ['W01', 'W02'])
 })
 
 test('できあがったページ', () => {
