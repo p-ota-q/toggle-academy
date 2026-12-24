@@ -406,13 +406,12 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   const gapButtons = [...track.querySelectorAll<HTMLButtonElement>('.gap')]
   const dangerous = gapButtons.map((_, gap) => cutInCausesAccident(puzzle.program, gap))
   const firstDanger = dangerous.indexOf(true)
-  const picked = new Set<number>()
 
   const ask = () =>
     act(
       'すき間は、コードの中の「ここに2人目」をタップして答えます。',
       { label: 'どこに割り込まれても大丈夫', run: () => void sayItIsSafe() },
-      ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void reveal() }] : []),
+      ...(misses ? [{ label: '答えを見る', style: 'quiet peek', run: () => void reveal() }] : []),
     )
   const lock = (locked: boolean) => {
     busy = locked
@@ -421,11 +420,10 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     else ask()
   }
 
-  /** すき間に、割り込ませた結果を書く。選んだ所には ○ か × もつける */
+  /** すき間に、割り込ませた結果を書く。正解・不正解は下の欄に出す(色の意味が混ざらないように) */
   const mark = (gap: number) => {
     gapButtons[gap].classList.add(dangerous[gap] ? 'bad' : 'good')
-    const result = dangerous[gap] ? '事故になる' : '無事'
-    $('span', gapButtons[gap]).textContent = picked.has(gap) ? `${dangerous[gap] ? '○' : '×'} ${result}` : result
+    $('span', gapButtons[gap]).textContent = dangerous[gap] ? '事故になる' : '無事'
   }
 
   /** 2人目を gap に割り込ませて、最後まで歩かせる */
@@ -452,9 +450,8 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   async function pick(gap: number) {
     if (busy) return
     lock(true)
-    picked.add(gap)
     if (!(await play(gap))) return
-    if (dangerous[gap]) return finish(`${verdict(true)}${puzzle.accident}。${whyAccident()}`)
+    if (dangerous[gap]) return finish(`${verdict(true)}${puzzle.accident}。`)
     misses += 1
     voice.innerHTML = `${verdict(false)}ここに割り込まれても、無事でした。${whySafe(puzzle.program, gap)}`
     lock(false)
@@ -482,9 +479,6 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   }
   ask()
 }
-
-/** 事故になったとき、なぜかを一言で */
-const whyAccident = () => 'A さんが DB を読んでから書きかえるまでのあいだに、B さんも同じ DB を読みました。'
 
 /** 割り込んでも無事だったとき、なぜかを一言で。A さんがどこまで進んでいたかで決まる */
 function whySafe(program: Program, gap: number) {
