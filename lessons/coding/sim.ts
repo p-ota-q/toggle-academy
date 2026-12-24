@@ -8,7 +8,7 @@ export interface Step {
   code: string[]
   /** この行の意味を、コードを読まない人にもわかる言葉で */
   explain: string
-  /** DB の数を書きかえる行。ケーキの店では、ここで数を減らせた人がケーキを手にする */
+  /** 残りを確かめずに、DB の数をそのまま書きかえる行。もうケーキが無いのに書くと、上書きになる */
   writes?: boolean
   /** この行がしたことを、ふつうの言葉で返す */
   run(db: Db, memo: Memo): { say: string; win?: boolean; end?: boolean }
