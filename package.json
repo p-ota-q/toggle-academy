@@ -7,6 +7,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "check": "npm test && npm run build && node checks/source.ts && node checks/site.ts && node checks/pages.ts",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
@@ -14,6 +15,8 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
   }

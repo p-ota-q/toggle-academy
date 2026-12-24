@@ -116,7 +116,7 @@ class Stage {
       ['A', 'B']
         .map(
           (l, i) =>
-            `<div class="walker w${i}" aria-label="${NAMES[i]}">${PERSON(l)}<span class="memo" hidden></span></div>`,
+            `<div class="walker w${i}" role="group" aria-label="${NAMES[i]}">${PERSON(l)}<span class="memo" hidden></span></div>`,
         )
         .join('')
     this.stones = [...track.querySelectorAll<HTMLElement>('.stone')]

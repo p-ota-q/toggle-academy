@@ -1,0 +1,103 @@
+# 品質と安全の確認。プルリクエストと、公開の前(pages.yml)と、週に1回動く
+name: 確認
+
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    # 何も変えなくても、使っている部品に問題が見つかることがある。月曜の朝(日本時間)
+    - cron: '23 21 * * 0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  source:
+    name: 書いたもの
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx tsc
+      - run: npm test
+      - run: node checks/source.ts
+        env:
+          # 出してはいけない言葉。登録していなければ、この確認だけ飛ばす
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+
+  pages:
+    name: できあがったページ
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node checks/site.ts
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: ブラウザで開いて確かめる
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # レッスンだけの変更なら、そのレッスンだけ。共通の部品などを変えたら全部
+          lessons=()
+          if [ -n "$BASE_REF" ]; then
+            files=$(git diff --name-only --no-renames "origin/$BASE_REF...HEAD")
+            if [ -n "$files" ] && ! grep -qvE '^(lessons/[^/]+/|docs/|[^/]+\.md$)' <<<"$files"; then
+              mapfile -t lessons < <(sed -nE 's#^lessons/([^/]+)/.*#\1#p' <<<"$files" | sort -u)
+            fi
+          fi
+          node checks/pages.ts "${lessons[@]}"
+
+  security:
+    name: 部品と秘密の情報
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: 鍵やパスワードが入っていないか(履歴も含めて)
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  ${RUNNER_TEMP}/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . --redact --no-banner
+      - name: 使っている部品に、知られた弱点がないか
+        run: npm audit --audit-level=moderate
+
+  # ブランチ保護で「必須」にするのは、これ1つでよい
+  all:
+    name: 全部の確認
+    if: always()
+    needs: [source, pages, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
+        run: test "$FAILED" = false

@@ -27,6 +27,7 @@ npm ci
 npm run dev      # 手元で見る
 npm test         # 計算部分のテスト
 npm run build    # 型検査とビルド。dist/ にできる
+npm run check    # プルリクエストと同じ確認を、手元で全部
 ```
 
 レッスンを足すときは、`lessons/<名前>/index.html` を作る。フォルダ名を[教材の一覧](lesson-list.md)の「置き場所」に合わせると、[地図](map.md)の札が自動で「開ける」に変わる。地図やトップページを直す必要はない。
@@ -35,6 +36,6 @@ npm run build    # 型検査とビルド。dist/ にできる
 
 ## 公開
 
-`main` に入ると `.github/workflows/pages.yml` がテスト、ビルド、公開をする。プルリクエストではテストとビルドだけを行う。
+プルリクエストでは、品質と安全を自動で確かめる。`main` に入ると、`.github/workflows/pages.yml` が同じ確認をもう一度してから公開する。何を確かめるか、人が何を見るかは[確認の仕組み](review.md)にある。
 
 最初の1回だけ、リポジトリの Settings → Pages → Build and deployment → Source を「GitHub Actions」に変える必要がある。

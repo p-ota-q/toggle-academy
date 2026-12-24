@@ -23,6 +23,13 @@ export function createScenes(scenes: Scene[], options: { onEnter?: (index: numbe
     void scenes[index](() => my === token)
   }
   if (back) back.onclick = () => go(index - 1)
+  // 自動の確認(checks/pages.ts)が、どの場面にも直接入れるようにする。どの場面も一から作り直す決まりなので、途中から始めても成り立つ
+  document.addEventListener('toggle-academy:scene', (event) => {
+    const { detail } = event as CustomEvent<{ to?: number; index?: number; count?: number }>
+    if (detail.to !== undefined) go(detail.to)
+    detail.index = index
+    detail.count = scenes.length
+  })
   return {
     go,
     next: () => go(index + 1),
