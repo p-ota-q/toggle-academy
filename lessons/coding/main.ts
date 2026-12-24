@@ -462,8 +462,11 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   const lock = (locked: boolean) => {
     busy = locked
     gapButtons.forEach((b) => (b.disabled = locked))
-    if (locked) setControls()
-    else ask()
+    if (locked) {
+      // 前の答えの ○×を、次の答えの動きのあいだ残さない
+      voice.textContent = ''
+      setControls()
+    } else ask()
   }
 
   /** すき間に、割り込ませた結果を書く。正解・不正解は下の欄に出す(色の意味が混ざらないように) */
@@ -513,7 +516,6 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     }
     // 事故になる割り込み方で動かして、結果だけを見せる。場所は、学ぶ人が探す
     lock(true)
-    voice.textContent = ''
     if (!(await stage.runHidden(orderWithCutIn(puzzle.program, firstDanger), alive))) return
     misses += 1
     voice.innerHTML = `${verdict(false)}割り込まれる場所によっては、${puzzle.accident}。`
