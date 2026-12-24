@@ -461,10 +461,10 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     if (busy) return
     if (firstDanger < 0) {
       lock(true)
-      return finish(`${verdict(true)}どこに割り込まれても無事です。`)
+      return finish(verdict(true))
     }
     misses += 1
-    voice.innerHTML = `${verdict(false)}このコードには、割り込まれると事故になるすき間があります。「ここに2人目」で探してみてください。`
+    voice.innerHTML = `${verdict(false)}このコードには、割り込まれると事故になるすき間があります。`
     ask()
   }
 
@@ -475,7 +475,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     voice.textContent = '答えのすき間に、割り込ませます。'
     if (!(await sleep(700, alive))) return
     if (!(await play(firstDanger))) return
-    finish(`答えはここでした。${puzzle.accident}。`)
+    finish(`答えは、赤い斜線のところでした。${puzzle.accident}。`)
   }
   ask()
 }
@@ -488,7 +488,7 @@ function whySafe(program: Program, gap: number) {
   if (world.walkers[0].done) return 'A さんが終わったあとなので、2人が順番に並んだのと同じです。'
   if (JSON.stringify(world.db) !== JSON.stringify(program.db))
     return 'A さんがもう DB を書きかえていたので、B さんは書きかえたあとの DB を読みました。'
-  return 'B さんが最後まで進んだあとで、A さんが DB を読み直したので、B さんが書きかえたあとの数を使いました。'
+  return 'A さんが、B さんが書いたあとの DB を読み直しました。'
 }
 
 /* 7. 持ち帰るのは、質問ひとつ */
