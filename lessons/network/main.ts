@@ -1,4 +1,7 @@
 import { $, calm } from '../../shared/dom.ts'
+import { clearHints, pointAt } from '../../shared/hint.ts'
+import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
+import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 
 type Port = 443 | 5432
 type Source = 'visitor' | 'home' | 'attacker'
@@ -191,24 +194,54 @@ function frame(now: number) {
   requestAnimationFrame(frame)
 }
 
-/* ここから下は、場面の進め方。どの場面にも「1つ前へ」で戻れるように、場面ごとに状態を作り直す */
+/* 初めての人がつまずく言葉。出てきたその場で開ける */
+const PORT_PICTURE = `<svg viewBox="0 0 300 150" role="img" aria-label="住所が1つの建物に、443、5432、22 の番号の扉があり、それぞれの先で別のプログラムが待っている">
+  <rect x="70" y="6" width="226" height="138" rx="8" fill="#fffdf6" stroke="#1c2140" stroke-width="2.5"/>
+  <rect x="70" y="6" width="226" height="24" rx="8" fill="#1c2140"/>
+  <text x="183" y="23" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">住所(IP アドレス) 203.0.113.10</text>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="82" y="40" width="42" height="28" rx="4" fill="#bfe0ff" stroke="#1c2140" stroke-width="2"/><text x="103" y="59">443</text><text x="225" y="59">Web の受付</text>
+    <rect x="82" y="76" width="42" height="28" rx="4" fill="#8a7793"/><text x="103" y="95" fill="#fff">5432</text><text x="225" y="95">DB</text>
+    <rect x="82" y="112" width="42" height="26" rx="4" fill="#8a7793"/><text x="103" y="130" fill="#fff">22</text><text x="225" y="130">管理用の入口</text>
+  </g>
+  <path d="M130 54h40M130 90h40M130 125h40" stroke="#1c2140" stroke-width="2" stroke-dasharray="4 3"/>
+  <g transform="translate(6 41)"><rect width="56" height="26" rx="3" fill="#fff" stroke="#0f5fd0" stroke-width="2"/><path d="M0 0l28 14 28-14" fill="none" stroke="#0f5fd0" stroke-width="2"/></g>
+  <text x="34" y="84" font-size="10" font-weight="700" text-anchor="middle">443番あて</text>
+  <path d="M62 54h16" stroke="#0f5fd0" stroke-width="3"/>
+</svg>`
 
-let scene = 0
+addTerms({
+  port: {
+    title: 'ポート(扉の番号)',
+    body: `${PORT_PICTURE}<p>1台のサーバーの中では、いくつものプログラムが動いています。届く通信には「何番あて」かが書いてあり、その番号の扉で待つプログラムが受け取ります。443番は Web ページ、5432番は PostgreSQL という DB がふつう使う番号です。</p>`,
+  },
+  ip: {
+    title: 'IP アドレス(住所)',
+    body: '<p>インターネットにつながる機械1台ずつに付く住所です。203.0.113.7 のように、数字を4つ並べて書きます。通信には「どこから来たか」の住所が書いてあるので、扉はそれを見て通すかどうかを決めます。</p>',
+  },
+  anyone: {
+    title: '0.0.0.0/0',
+    body: '<p>「<strong>すべての住所</strong>」という意味です。<strong>すべての扉(ポート)ではありません。</strong>どの扉を開けるかは、443 のように番号で別に決めます。だから「443番を 0.0.0.0/0 に開ける」は、「443番の扉だけを、世界中のだれにでも開ける」という意味です。</p><p>/ のあとの数字は、住所の範囲の広さです。/0 はすべて、/32 は「この1つの住所だけ」。新しい形式の住所(IPv6)では ::/0 が同じ「すべて」です。</p>',
+  },
+  one: {
+    title: '/32',
+    body: '<p>「この1つの住所だけ」という意味です。203.0.113.7/32 なら、203.0.113.7 から来た通信だけが通れます。</p>',
+  },
+})
+
+/* ここから下は、場面の進め方。どの場面にも「1つ前の場面」で戻れるように、場面ごとに状態を作り直す */
+
 let talkSeen = false
-let token = 0
-const live = (my: number) => () => my === token
-// 読む時間が要るので、動きを減らす設定でも待ち時間は縮めない
-const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
-const until = async (ok: () => boolean, alive: () => boolean) => {
+const until = async (ok: () => boolean, alive: Alive) => {
   while (alive() && !ok()) await new Promise(requestAnimationFrame)
+  return alive()
 }
 
-const stepBack = $<HTMLButtonElement>('#step-back')
-stepBack.onclick = () => go(scene - 1)
-
 interface Action { label: string; run(): void; pressed?: boolean }
-function setControls(...actions: Action[]) {
+/** ask は、選ぶボタンのすぐ上に置く問い */
+function setControls(actions: Action[], ask = '') {
   controls.replaceChildren(
+    ...(ask ? [Object.assign(document.createElement('p'), { className: 'ask', textContent: ask })] : []),
     ...actions.map(({ label, run, pressed }) => {
       const b = document.createElement('button')
       b.type = 'button'
@@ -220,12 +253,13 @@ function setControls(...actions: Action[]) {
   )
 }
 
-/** その扉がタップされるのを待つ */
-function tap(port: Port) {
+/** その扉がタップされるのを待つ。触る場所は、扉のすぐ上で指さす */
+function tap(port: Port, label: string) {
   const button = $<HTMLButtonElement>(`#door${port}`)
   const frameLine = $(`#d${port} .wanted`)
   frameLine.setAttribute('visibility', 'visible')
   button.disabled = false
+  pointAt(button, label, 'above')
   return new Promise<void>((done) => {
     button.onclick = () => {
       closeDoors()
@@ -234,6 +268,7 @@ function tap(port: Port) {
   })
 }
 function closeDoors() {
+  clearHints()
   for (const port of [443, 5432] as const) {
     const button = $<HTMLButtonElement>(`#door${port}`)
     button.disabled = true
@@ -241,11 +276,12 @@ function closeDoors() {
     $(`#d${port} .wanted`).setAttribute('visibility', 'hidden')
   }
 }
-const choose = (label: string) => new Promise<void>((done) => setControls({ label, run: done }))
+const choose = (label: string) => new Promise<void>((done) => setControls([{ label, run: done }]))
 
 /** 場面の始めの状態。戻ったときも、ここから作り直す */
 function setup(state: { 443: Rule; 5432: Rule; home: boolean; hold?: boolean }) {
   closeDoors()
+  closeTerms()
   rules[443] = state[443]
   rules[5432] = state[5432]
   homeCalls = state.home
@@ -255,42 +291,36 @@ function setup(state: { 443: Rule; 5432: Rule; home: boolean; hold?: boolean }) 
   $('#talk').setAttribute('visibility', 'hidden')
   map.classList.remove('allowed')
   $('#more').hidden = true
+  controls.replaceChildren()
+  voice.textContent = ''
   refresh()
 }
 
-const scenes: ((alive: () => boolean) => Promise<void> | void)[] = [
+const flow = createScenes([
   /* 1. 443 番を開けて、お客さんにページを届ける */
   async (alive) => {
     setup({ 443: 'nobody', 5432: 'nobody', home: false })
-    mission.textContent = 'お店のサイトを公開しました。でも、お客さんの画面は真っ白です。'
-    voice.textContent = '線が止まっている扉をタップ。'
-    setControls()
-    await tap(443)
+    mission.textContent = 'お店のサイトを公開しました。でも、お客さんの画面は真っ白です。お客さんの線を、サーバーまで届けてください。'
+    await tap(443, '線が止まっている扉をタップ')
     rules[443] = 'anyone'
     refresh()
-    voice.textContent = '443番は、Web ページを見に来る人が使う扉です。'
-    await until(() => map.classList.contains('served'), alive)
-    if (!alive()) return
+    voice.innerHTML = `443番の${term('port', '扉(ポート)')}を、${term('anyone', '0.0.0.0/0')}に向けて開けました。どの${term('ip', '住所(IP アドレス)')}から来た人でも、この扉を通れます。`
+    if (!(await until(() => map.classList.contains('served'), alive))) return
     mission.textContent = '線がサーバーまで届いて、ページが出ました。'
-    await pause(2200)
-    if (!alive()) return
+    if (!(await sleep(2200, alive))) return
     sweepAt = sweep.indexOf(443)
     holdAttacker = true
     aimAttacker()
     mission.textContent = '同じ扉から、攻撃者の線も入ってきます。'
-    voice.textContent = '443番は「だれでも」なので、攻撃者も通れます。'
-    await pause(1500)
-    if (!alive()) return
+    if (!(await sleep(1500, alive))) return
     await choose('攻撃者を入れて、大丈夫？')
-    if (alive()) go(1)
+    if (alive()) flow.next()
   },
 
   /* 2. 受付で起きていること。入口はだれにでも開いていて、守るのは受付 */
   async (alive) => {
     setup({ 443: 'anyone', 5432: 'nobody', home: false, hold: true })
-    mission.textContent = '攻撃者も、受付の前まで来ました。何を頼むでしょう。'
-    voice.textContent = ''
-    setControls()
+    mission.textContent = '攻撃者も、受付の前まで来ました。何を頼んで、どうなるか見てください。'
     const talk = $('#talk')
     const ask = $('#ask')
     const answer = $('#answer')
@@ -302,7 +332,7 @@ const scenes: ((alive: () => boolean) => Promise<void> | void)[] = [
     const explain = () => {
       mission.textContent = '扉の前では、お客さんか攻撃者か見分けられません。だから443番は全員に開けて、守るのは受付です。'
       voice.textContent = '受付は「何を頼まれたか」を見て断るので、DB まで届きません。ただし受付の作りが甘いと、ここが破られます。'
-      setControls({ label: '次へ', run: () => go(2) })
+      setControls([{ label: '次へ', run: flow.next }])
     }
     if (talkSeen) explain() // 戻ってきたときは、もう一度ひと回り待たせない
     while (alive()) {
@@ -312,13 +342,11 @@ const scenes: ((alive: () => boolean) => Promise<void> | void)[] = [
         map.classList.remove('allowed')
         ask.textContent = q
         answer.textContent = ''
-        await pause(1300)
-        if (!alive()) return
+        if (!(await sleep(1300, alive))) return
         answer.textContent = a
         talk.classList.add(ok ? 'ok' : 'no')
         map.classList.toggle('allowed', ok) // 受付が通したものだけ、DB への線が光る
-        await pause(1900)
-        if (!alive()) return
+        if (!(await sleep(1900, alive))) return
       }
       if (!talkSeen) {
         talkSeen = true
@@ -330,33 +358,27 @@ const scenes: ((alive: () => boolean) => Promise<void> | void)[] = [
   /* 3. 家から DB を見たくて、5432 番を「だれでも」で開けてしまう */
   async (alive) => {
     setup({ 443: 'anyone', 5432: 'nobody', home: true })
-    mission.textContent = '家から、DB の中身を直接見たくなりました。'
-    voice.textContent = '緑の線が止まっている扉をタップ。'
-    setControls()
-    await tap(5432)
+    mission.textContent = '家から、DB の中身を直接見たくなりました。緑の線を DB まで届けてください。'
+    await tap(5432, '緑の線が止まっている扉をタップ')
     sweepAt = 0 // 緑の線が届いたのを見せてから、攻撃者が順番にたどり着く
     sweepWait = 0
     rules[5432] = 'anyone'
     refresh()
-    voice.textContent = '5432番は、DB と直接話すための扉です。'
-    await until(() => homeRay.arrived, alive)
-    if (!alive()) return
+    voice.innerHTML = `5432番は、DB と直接話すための扉です。これも ${term('anyone', '0.0.0.0/0')} で開けました。`
+    if (!(await until(() => homeRay.arrived, alive))) return
     mission.textContent = '見られました！'
-    await until(attackerIsAtDb, alive)
-    if (!alive()) return
+    if (!(await until(attackerIsAtDb, alive))) return
     mission.textContent = '攻撃者も、DB に届きました。'
     voice.textContent = '扉を端からたたいていたら、開いていただけ。DB の前には受付がいないので、当たるまで何度でも試せます。'
-    await pause(2600)
-    if (!alive()) return
+    if (!(await sleep(2600, alive))) return
     await choose('なぜ通れたの？')
-    if (alive()) go(3)
+    if (alive()) flow.next()
   },
 
   /* 4. だれに向けて開けるかを、自分で選ぶ */
   () => {
     setup({ 443: 'anyone', 5432: 'anyone', home: true })
-    mission.textContent = 'あなたのために開けた扉ですが、設定は「だれでも」でした。'
-    voice.textContent = '攻撃者だけを止めて、自分は DB を見るには？ 5432番の扉を、だれに向けて開けますか。'
+    mission.innerHTML = `あなたのために開けた扉ですが、設定は ${term('anyone', '0.0.0.0/0')}(だれでも)でした。攻撃者だけを止めて、自分は DB を見られるようにしてください。`
     puzzle()
   },
 
@@ -364,26 +386,18 @@ const scenes: ((alive: () => boolean) => Promise<void> | void)[] = [
   () => {
     setup({ 443: 'anyone', 5432: 'home', home: true })
     mission.textContent = '「この扉は、だれに向けて開いていますか？」'
-    voice.textContent = '設定画面で 0.0.0.0/0 を見たら、「だれでも」です。扉の先に、受付はいますか。それとも DB ですか。'
+    voice.innerHTML = `設定画面で ${term('anyone', '0.0.0.0/0')} を見たら、「どの住所からでも」です。扉の先に、受付はいますか。それとも DB ですか。`
     $('#more').hidden = false
-    setControls()
     const top = document.createElement('a')
     top.href = '../../index.html'
     top.textContent = 'トップへもどる'
     controls.append(top)
   },
-]
-
-function go(index: number) {
-  token += 1
-  scene = index
-  stepBack.hidden = index === 0
-  void scenes[index](live(token))
-}
+])
 
 const RESULT: Record<Rule, [string, string]> = {
-  anyone: ['「だれでも」の中に、攻撃者も入っています。', 'ほかの相手も試してみてください。'],
-  home: ['自分の線だけが、通りました。', '同じ扉でも、「だれに向けて開けるか」で、届く線が変わります。'],
+  anyone: ['「どの住所からでも」の中に、攻撃者も入っています。', 'ほかの相手も試してみてください。'],
+  home: ['自分の線だけが、通りました。', `${term('one', '/32')} は「この1つの住所だけ」。同じ扉でも、どの住所に向けて開けるかで、届く線が変わります。`],
   nobody: ['攻撃者は止まりました。自分も入れません。', 'お客さんの画面はそのまま。サイトは内側の線で DB を使うので、この扉は要りません。'],
 }
 
@@ -397,25 +411,19 @@ function puzzle() {
         rules[5432] = rule
         seen.add(rule)
         refresh()
-        ;[mission.textContent, voice.textContent] = RESULT[rule]
+        closeTerms()
+        mission.textContent = RESULT[rule][0]
+        voice.innerHTML = RESULT[rule][1]
         show()
         $('[aria-pressed=true]', controls).focus({ preventScroll: true })
       },
     }))
     const solved = seen.has('home') && seen.has('nobody')
-    setControls(...choices, ...(solved ? [{ label: 'まとめ', run: () => go(4) }] : []))
+    setControls([...choices, ...(solved ? [{ label: 'まとめ', run: flow.next }] : [])], '5432番の扉を、だれに向けて開けますか？')
   }
   show()
 }
 
-/* 「番号って？」の説明 */
-const portSheet = $<HTMLDialogElement>('#port-sheet')
-$('#what-port').onclick = () => portSheet.showModal()
-$('#port-close').onclick = () => portSheet.close()
-portSheet.addEventListener('click', (e) => {
-  if (e.target === portSheet) portSheet.close()
-})
-
 refresh()
 requestAnimationFrame(frame)
-go(0)
+flow.go(0)

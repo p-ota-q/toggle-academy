@@ -31,6 +31,8 @@ npm run build    # 型検査とビルド。dist/ にできる
 
 レッスンを足すときは、`lessons/<名前>/index.html` を作り、トップページにリンクを置く。
 
+場面の戻り方(`shared/scenes.ts`)、触る場所の指さし(`shared/hint.ts`)、言葉の補足(`shared/terms.ts`)は共通の部品を使う。決まりは[方向性](direction.md)の「どのレッスンにも守ること」にある。
+
 ## 公開
 
 `main` に入ると `.github/workflows/pages.yml` がテスト、ビルド、公開をする。プルリクエストではテストとビルドだけを行う。

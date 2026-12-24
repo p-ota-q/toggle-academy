@@ -47,10 +47,18 @@ h1 { font-size: 1rem; }
 .stone.at-0.at-1 { border-color: var(--a) var(--b) var(--b) var(--a); }
 .stone small.by-0 { color: var(--a); } .stone small.by-1 { color: var(--b); }
 
-.walker { position: absolute; top: 0; z-index: 2; width: 44px; text-align: center; transition: transform .38s cubic-bezier(.5, 0, .3, 1.25), opacity .3s; color: var(--a); }
+.walker { position: absolute; top: 0; z-index: 2; width: 44px; padding: 0; border: 0; border-radius: 10px; background: none; font: inherit; text-align: center; transition: transform .38s cubic-bezier(.5, 0, .3, 1.25), opacity .3s; color: var(--a); }
 .walker.w0 { left: 0; } .walker.w1 { right: 0; color: var(--b); }
 .walker svg { display: block; width: 32px; margin: 0 auto; }
 .walker.done { opacity: .45; }
+.walker:disabled { cursor: default; }
+/* 今タップできる人は、輪で知らせる */
+.walker.can svg { border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 6px currentColor; animation: can 1.4s ease-in-out infinite; }
+@keyframes can { 50% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px currentColor; } }
+.memo { display: block; }
+.safe-answer { position: relative; z-index: 1; display: block; width: 100%; min-height: 48px; margin-top: 1rem; border: 2px dashed var(--ink); border-radius: 12px; background: rgb(255 255 255 / .6); font-weight: 700; }
+.safe-answer:disabled { opacity: .5; }
+.mission .setting { font-weight: 500; }
 .memo { margin: 1px auto 0; background: #fff; border: 1.5px solid currentColor; border-radius: 3px; font: 700 .62rem/1.2 ui-monospace, Menlo, monospace; padding: 1px 0 2px; }
 .memo b { display: block; font-size: 1.05rem; line-height: 1; }
 .memo.stale { background: var(--danger); border-color: var(--danger); color: #fff; animation: shake .4s; }
