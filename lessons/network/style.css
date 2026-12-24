@@ -38,7 +38,8 @@ main { padding: 0; }
 .talk.ok rect { stroke: var(--home); stroke-width: 3; }
 .talk.ok .answer { fill: var(--home) !important; }
 .inside { transition: stroke-width .3s; }
-.allowed .inside { stroke-width: 7; }
+.ask-db { fill: none; stroke: var(--attacker); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 9 8; visibility: hidden; }
+.allowed .ask-db { visibility: visible; }
 
 
 .door { position: absolute; width: 20%; height: 17%; transform: translate(-50%, -50%); background: none; border: 0; border-radius: 10px; }

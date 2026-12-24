@@ -21,6 +21,7 @@ let editable = false // 仕様変更が来て、直してよいときか
 let shown: Screen[] = []
 let changed = new Set<string>() // 数を直した場所
 let opened = new Set<string>()
+let lastOpened = ''
 
 /** 上に場面の目的、下にその場の様子。どちらも言葉の補足(term)を入れられる */
 const say = (m: string, v = '') => {
@@ -39,9 +40,18 @@ addTerms({
     body: '<p>「5,000円以上で送料無料」という決まりを、定数や関数として1か所に書き、ほかの画面はそれを呼び出して使う書き方です。決まりが変わったら、その1か所を直せば、使っている画面すべてに届きます。</p>',
   },
 })
-function setControl(label?: string, run?: () => void) {
+/** quiet は、主な操作の横に置く控えめな操作(もう一度、答えを見る など) */
+function setControl(label?: string, run?: () => void, quiet?: { label: string; run: () => void }) {
   document.querySelectorAll('.panel .ask').forEach((a) => a.remove())
   controls.replaceChildren()
+  if (quiet) {
+    const q = document.createElement('button')
+    q.type = 'button'
+    q.className = 'quiet'
+    q.textContent = quiet.label
+    q.onclick = quiet.run
+    controls.append(q)
+  }
   if (!label) return
   const b = document.createElement('button')
   b.type = 'button'
@@ -109,6 +119,7 @@ function draw(s: Screen) {
 
 function openCode(id: string, name: string, lines: Line[]) {
   opened.add(id)
+  lastOpened = id
   $('#sheet-title').textContent = `${name}の裏側`
   const hint = $('#hint')
   hint.textContent = editable ? '直す行をタップ。関係なければ、そのまま戻します。' : ''
@@ -288,7 +299,8 @@ const flow = createScenes(
         ].filter(Boolean)
         if (results.length) say(verdict(false) + results.join(''), '同じ決まりが5か所に散っていて、1つは「4999」と書かれていました。')
         else say(`${verdict(true)}全部直せました。お見事です。`, `でも、${looked}画面を開いて探しました。次の変更でも、また同じ探し物です。`)
-        setControl('1日目にもどって、やり直す', flow.next)
+        // 外したときは、同じ3か月後でもう一度探せる。先へ進む道も残す
+        setControl('1日目にもどって、やり直す', flow.next, results.length ? { label: 'もう一度探す', run: () => flow.go(3) } : undefined)
       }
     },
     /* もう一度1日目。決まりを外に出す */
@@ -319,14 +331,41 @@ const flow = createScenes(
       }
       editable = true
       say(`${term('spec')}です。「4,000円以上で送料無料」になりました。`, 'どこを直せばいいでしょう？')
+      const mypage = screens.find((s) => s.id === 'mypage')!
+      // 外したあとは、答えを見る道を出す。決まりの裏側を開いて、直す行を示す
+      const offerAnswer = () =>
+        setControl('答えを見る', () => {
+          openCode('rule', '送料の決まり', ruleCode)
+          $('#hint').textContent = '送料の決まりは、ここ1か所だけです。数の行をタップして直します。'
+        })
       const done = await new Promise<boolean>((resolve) => {
         whenClosed = () => {
           if (!alive()) return resolve(false)
           drawRule()
+          if (changed.has('rule')) {
+            voice.textContent = ''
+            setControl()
+            return resolve(true)
+          }
           if (changed.has('mypage')) {
-            changed.delete('mypage')
-            voice.innerHTML = `${verdict(false)}それは会員ランクの数なので、元に戻しました。送料の決まりは、どこにありますか？`
-          } else if (changed.has('rule')) resolve(true)
+            // 直したら何が起きるかを見せてから、元に戻す
+            draw(mypage)
+            cardOf(mypage).classList.add('wrong')
+            voice.innerHTML = `${verdict(false)}それは会員ランクの数です。4,200ポイントの人が、金会員になってしまいました。元に戻します。`
+            void sleep(1600, alive).then((ok) => {
+              if (!ok || !changed.has('mypage')) return
+              changed.delete('mypage')
+              draw(mypage)
+              cardOf(mypage).classList.remove('wrong')
+              voice.innerHTML = `${verdict(false)}会員ランクの数は、元に戻しました。送料の決まりは、どこにありますか？`
+            })
+            offerAnswer()
+          } else if (lastOpened === 'rule') {
+            voice.textContent = '数の行をタップすると、直せます。'
+          } else if (opened.size) {
+            voice.textContent = 'その画面には、送料の数が書いてありませんでした。送料の決まりは、どこにありますか？'
+            offerAnswer()
+          }
         }
       })
       whenClosed = () => {}
