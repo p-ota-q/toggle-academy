@@ -61,15 +61,10 @@ const pressAfterLooking = (label: string, s: Screen, run: () => void) => {
   look.textContent = `${s.name}の裏側を見る`
   look.onclick = () => openCode(s.id, s.name, split ? s.shared : s.direct)
   controls.prepend(look)
-  const ask = document.createElement('p')
-  ask.className = 'ask'
-  ask.textContent = `光っている${s.name}の、裏側のコードを見てから進みます。`
-  controls.before(ask)
   cardOf(s).classList.add('nudge')
   onClose = () => {
     if (!opened.has(s.id)) return
     onClose = () => {}
-    ask.remove()
     look.remove()
     button.disabled = false
     cardOf(s).classList.remove('nudge')

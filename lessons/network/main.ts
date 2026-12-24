@@ -254,7 +254,7 @@ function setControls(actions: Action[], ask = '') {
 }
 
 /** 扉を開ける操作を待つ。操作は親指の届く下のボタンに置き、開く扉は絵の中で光らせる。扉を直接タップしてもよい */
-function tap(port: Port, ask: string) {
+function tap(port: Port) {
   const button = $<HTMLButtonElement>(`#door${port}`)
   const frameLine = $(`#d${port} .wanted`)
   frameLine.setAttribute('visibility', 'visible')
@@ -266,7 +266,8 @@ function tap(port: Port, ask: string) {
       done()
     }
     button.onclick = open
-    setControls([{ label: `${port}番の扉を開ける`, run: open }], ask)
+    // 開く扉は絵の中で光り、ボタンの名前で何をするかわかるので、説明の文は付けない
+    setControls([{ label: `${port}番の扉を開ける`, run: open }])
   })
 }
 function closeDoors() {
@@ -303,7 +304,7 @@ const flow = createScenes([
   async (alive) => {
     setup({ 443: 'nobody', 5432: 'nobody', home: false })
     mission.textContent = 'お店のサイトを公開しました。でも、お客さんの画面は真っ白です。お客さんの線を、サーバーまで届けてください。'
-    await tap(443, 'お客さんの線が止まっている、光った扉を開けます。')
+    await tap(443)
     rules[443] = 'anyone'
     refresh()
     voice.innerHTML = `443番の${term('port', '扉(ポート)')}を、${term('anyone', '0.0.0.0/0')}に向けて開けました。どの${term('ip', '住所(IP アドレス)')}から来た人でも、この扉を通れます。`
@@ -361,7 +362,7 @@ const flow = createScenes([
   async (alive) => {
     setup({ 443: 'anyone', 5432: 'nobody', home: true })
     mission.textContent = '家から、DB の中身を直接見たくなりました。緑の線を DB まで届けてください。'
-    await tap(5432, '緑の線が止まっている、光った扉を開けます。')
+    await tap(5432)
     sweepAt = 0 // 緑の線が届いたのを見せてから、攻撃者が順番にたどり着く
     sweepWait = 0
     rules[5432] = 'anyone'
