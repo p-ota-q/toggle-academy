@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#d9efff">
+<title>レッスンの地図 | Toggle Academy</title>
+<meta name="description" content="1100本あまりのレッスンを、アプリの世界の断面図から探せる地図。言葉や困りごとからも探せます。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">トップへ</a>
+  <h1>レッスンの地図</h1>
+  <p id="here"></p>
+</header>
+<main id="stage">
+  <canvas id="canvas" tabindex="0" role="img" aria-label="アプリの世界の断面図。上ほど人に近く、下ほど機械に近い。矢印キーで動かし、+ と - で拡大と縮小"></canvas>
+  <nav id="places" aria-label="場所"></nav>
+  <div id="hand" hidden></div>
+  <div class="zoom"><button type="button" id="in" aria-label="拡大">＋</button><button type="button" id="less" aria-label="縮小">−</button></div>
+</main>
+<section class="panel" aria-label="探す">
+  <div id="info"></div>
+  <ul id="cards" hidden></ul>
+  <div class="bar">
+    <button type="button" id="out" hidden>← もどる</button>
+    <form id="form" role="search"><input id="search" type="search" enterkeyhint="search" autocomplete="off" aria-label="言葉や困りごとで探す" placeholder="困りごとや言葉で探す"></form>
+  </div>
+</section>
+<p class="visually-hidden" id="live" aria-live="polite"></p>
+<noscript><p>地図を動かすには JavaScript が必要です。</p></noscript>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,6 +1,8 @@
 // どのレッスンでも、場面を1つ前に戻れるようにするための部品。
 // 場面の関数は、入るたびに状態を一から作り直すこと。戻ったときに、前の続きが残らないようにするため。
 
+import { currentSlug, setRead } from './read.ts'
+
 /** その場面がまだ表示中か。戻る・進むで別の場面に移ると false になる */
 export type Alive = () => boolean
 export type Scene = (alive: Alive) => void | Promise<void>
@@ -15,6 +17,9 @@ export function createScenes(scenes: Scene[], options: { onEnter?: (index: numbe
     index = Math.max(0, Math.min(scenes.length - 1, to))
     if (back) back.hidden = index === 0
     options.onEnter?.(index)
+    // 最後の場面まで来たら、地図の上で「読んだ」になる
+    const slug = currentSlug()
+    if (slug && index === scenes.length - 1) setRead(slug, true)
     void scenes[index](() => my === token)
   }
   if (back) back.onclick = () => go(index - 1)

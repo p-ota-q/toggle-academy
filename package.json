@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "node --test \"lessons/**/*.test.ts\""
+    "test": "node --test \"lessons/**/*.test.ts\" \"map/**/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

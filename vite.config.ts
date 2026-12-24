@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
+import { parse } from './map/parse.ts'
 
 const root = import.meta.dirname
 
@@ -26,12 +27,33 @@ const blockNetwork: Plugin = {
   ],
 }
 
+// 教材の一覧(docs/lesson-list)から、地図のデータを作る。
+// 詳しい文は重いので分けておき、要るときだけ読み込む。CSP で fetch も止めているので、JSON ではなく JS として渡す
+const lessonMap: Plugin = {
+  name: 'lesson-map',
+  resolveId: (id) => (id === 'virtual:lesson-map' || id === 'virtual:lesson-details' ? `\0${id}` : undefined),
+  load(id) {
+    if (id !== '\0virtual:lesson-map' && id !== '\0virtual:lesson-details') return
+    const { map, details } = parse(root)
+    const json = JSON.stringify(id.endsWith('map') ? map : details)
+    return `export default JSON.parse(${JSON.stringify(json)})`
+  },
+  configureServer(server) {
+    server.watcher.add(resolve(root, 'docs'))
+    server.watcher.on('change', (file) => {
+      if (!file.includes('lesson-list')) return
+      server.moduleGraph.invalidateAll()
+      server.ws.send({ type: 'full-reload' })
+    })
+  },
+}
+
 export default defineConfig({
   base: './', // どの URL の下に置いても動くようにする
-  plugins: [blockNetwork],
+  plugins: [blockNetwork, lessonMap],
   build: {
     modulePreload: { polyfill: false },
     assetsInlineLimit: 0,
-    rolldownOptions: { input: [resolve(root, 'index.html'), ...lessons] },
+    rolldownOptions: { input: [resolve(root, 'index.html'), resolve(root, 'map/index.html'), ...lessons] },
   },
 })

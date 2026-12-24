@@ -1,0 +1,71 @@
+:root { --ink: #16203c; --foot: 0px; --side: 0px; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { background: #9cc4e4; color: var(--ink); }
+header { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: .7rem; padding: env(safe-area-inset-top) .75rem 0; background: #eef8ff; font-size: .85rem; }
+h1 { font-size: .95rem; white-space: nowrap; }
+#here { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; outline-offset: -4px; }
+
+/* 場所の名前 */
+#places button { position: fixed; top: 0; left: 0; z-index: 1; width: max-content; min-height: 24px; padding: .1rem .4rem; border: 0; border-radius: 7px; background: #fff; color: var(--ink); font-size: .66rem; line-height: 1.2; text-align: center; text-wrap: balance; word-break: auto-phrase; box-shadow: 0 1px 4px rgb(10 20 50 / .35); }
+#places small { font-size: .69rem; font-weight: 800; color: #0a6b4a; }
+#places small:not(:empty) { margin-left: .3em; }
+#places .none { opacity: .45; }
+#places .some { background: #ffe9e3; }
+#places .some small { color: #a92a0b; }
+
+.zoom { position: fixed; right: .6rem; bottom: calc(var(--foot) + .6rem); z-index: 2; display: grid; gap: .4rem; }
+.zoom button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; font-size: 1.3rem; line-height: 1; box-shadow: 0 1px 5px rgb(10 20 50 / .4); }
+
+/* 下の欄。主な操作は、全部ここでできる */
+.panel { position: fixed; inset: auto 0 0; z-index: 3; max-height: 62svh; overflow: auto; padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -2px 14px rgb(10 20 50 / .25); }
+#info > *, .bar { margin-inline: .75rem; }
+.lead { font-size: .88rem; line-height: 1.5; text-wrap: pretty; word-break: auto-phrase; }
+.bar { display: flex; gap: .5rem; margin-top: .55rem; }
+#form { flex: 1; min-width: 0; }
+input { width: 100%; height: 48px; padding: 0 .9rem; border: 2px solid var(--ink); border-radius: 24px; background: #fff; color: inherit; font: inherit; }
+input::placeholder { color: #5a6480; opacity: 1; }
+#out { flex: none; height: 48px; padding: 0 .9rem; border: 0; border-radius: 24px; background: #e6ebf6; font-weight: 700; font-size: .9rem; }
+#info .chips { display: flex; gap: .4rem; margin: .5rem 0 0; padding: 2px .75rem; overflow-x: auto; scrollbar-width: none; }
+.chip { flex: none; min-height: 40px; padding: 0 .8rem; border: 0; border-radius: 20px; background: #e6ebf6; font-size: .85rem; font-weight: 700; }
+.chip i { display: inline-block; width: .8em; height: .8em; margin-right: .4em; border: 1.5px solid var(--ink); border-radius: 3px; vertical-align: -.05em; }
+
+#cards { display: flex; gap: .5rem; margin: .5rem 0 0; padding: 2px .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
+#cards::before, #cards::after { content: ""; flex: none; width: calc(50% - 132px); }
+#cards::before { width: 0; }
+#cards li { flex: none; width: 240px; scroll-snap-align: center; }
+.card { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 92px; padding: .45rem .7rem; border: 2px solid #ccd4e6; border-radius: 12px; background: #fff; text-align: left; }
+.card small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .72rem; line-height: 1.35; color: #4b5677; }
+.card b { font-size: .9rem; line-height: 1.35; word-break: auto-phrase; }
+.card em { margin-top: auto; font-size: .7rem; font-style: normal; color: #4b5677; }
+.card.ready { border-color: var(--ink); background: #fff6bf; }
+.card.read { border-color: #0b7a55; background: #e2f5ec; }
+
+/* 手に取ったレッスン */
+.words { margin-top: .2rem; font-size: .8rem; color: #4b5677; }
+.can { margin-top: .3rem; font-size: .88rem; line-height: 1.55; min-height: 2.8em; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem !important; }
+.actions > * { flex: 1; min-height: 46px; display: grid; place-items: center; border-radius: 12px; font-weight: 700; font-size: .85rem; text-align: center; white-space: nowrap; padding: 0 .6rem; }
+.open { background: #ffd400; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-size: 1rem; }
+.done { border: 2px solid #ccd4e6; background: #fff; }
+.done[aria-pressed=true] { background: #0b7a55; border-color: #0b7a55; color: #fff; }
+.soon { background: #eef1f8; color: #4b5677; }
+
+#hand { position: fixed; inset: calc(44px + env(safe-area-inset-top)) 0 var(--foot) var(--side); z-index: 2; display: flex; flex-direction: column; justify-content: safe center; gap: .55rem; overflow-y: auto; pointer-events: none; padding: .4rem 0; }
+#hand.flying { overflow: visible; }
+.shelf > p { width: fit-content; margin: 0 auto .25rem; padding: 0 .6rem; border-radius: 9px; background: var(--ink); color: var(--way); font-size: .75rem; font-weight: 700; }
+#hand ul { display: flex; justify-content: safe center; gap: .4rem; margin: 0; padding: 2px .6rem; list-style: none; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
+#hand.flying ul { overflow: visible; }
+#hand li { flex: 0 0 7.4rem; }
+#hand li button { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 60px; padding: .3rem .45rem; border: 2px solid var(--way); border-radius: 10px; background: #fff; text-align: left; }
+#hand li small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .65rem; line-height: 1.3; color: #4b5677; }
+#hand li b { font-size: .75rem; line-height: 1.3; word-break: auto-phrase; }
+#hand li .ready { background: #ffe975; } #hand li .read { background: #c8efdd; }
+.me { align-self: center; width: min(17rem, 80%); padding: .6rem .8rem; border-radius: 12px; background: #ff5a36; color: var(--ink); text-align: center; line-height: 1.4; box-shadow: 0 0 0 4px #fff; word-break: auto-phrase; }
+
+/* 広い画面では、下の欄を左に寄せる */
+@media (min-width: 800px) {
+  #cards, #info .chips, #hand ul { scrollbar-width: thin; } /* マウスでも横に動かせるように */
+  .panel { inset: auto auto 1rem 1rem; width: 25rem; border-radius: 16px; }
+  .zoom { bottom: 1rem; right: 1rem; }
+}
