@@ -84,6 +84,6 @@ npm run build && node checks/pages.ts who-and-what   # 1本だけ、ブラウザ
 2. **秘密の情報が入るのを、送る前に止める**: Settings → Advanced Security で、Secret Protection と Push protection を有効にする
 3. **部品の弱点の知らせ**: 同じ画面で、Dependency graph(今は無効)を有効にしてから、Dependabot alerts と Dependabot security updates を有効にする。これをしなくても、`npm audit` は毎回と週に1回動く
 4. **Actions の権限**: Settings → Actions → General。Workflow permissions は Read repository contents。「Require actions to be pinned to a full-length commit SHA」を選ぶ
-5. **出してはいけない言葉**(任意): Settings → Secrets and variables → Actions に、`PRIVATE_WORDS` という名前で、勤務先や取引先の名前をカンマ区切りで入れる。言葉そのものも、どこで見つかったかも、記録には出ない。外の人の fork からのプルリクエストでは動かない
+5. **出してはいけない言葉**(任意): Settings → Secrets and variables → Actions に、`PRIVATE_WORDS` という名前で、勤務先や取引先の名前をカンマ区切りで入れる。言葉そのものも、どこで見つかったかも、記録には出ない。見つかったときは、手元で `PRIVATE_WORDS='言葉1,言葉2' npm run find-private` を動かすと、ファイルと行が出る。外の人の fork からのプルリクエストでは動かない
 
 CodeQL はファイル(`codeql.yml`)で動かしているので、画面の「Default setup」は有効にしない。両方を有効にすると、ぶつかって失敗する。
