@@ -1,5 +1,5 @@
 import { $, calm } from '../../shared/dom.ts'
-import { clearHints, pointAt } from '../../shared/hint.ts'
+import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { NEW, OLD, ruleCode, screens, type Line, type Screen } from './screens.ts'
@@ -39,6 +39,7 @@ addTerms({
   },
 })
 function setControl(label?: string, run?: () => void) {
+  document.querySelectorAll('.panel .ask').forEach((a) => a.remove())
   controls.replaceChildren()
   if (!label) return
   const b = document.createElement('button')
@@ -50,20 +51,31 @@ function setControl(label?: string, run?: () => void) {
 
 /** カードを開いて裏のコードを見るまでは、先へ進めない */
 let onClose = () => {}
-const pressAfterLooking = (label: string, s: Screen, run: () => void) =>
-  new Promise<void>(() => {
-    setControl(label, run)
-    const button = $<HTMLButtonElement>('button', controls)
-    button.disabled = true
-    cardOf(s).classList.add('nudge')
-    onClose = () => {
-      if (!opened.has(s.id)) return
-      onClose = () => {}
-      button.disabled = false
-      cardOf(s).classList.remove('nudge')
-      voice.textContent = '裏側では、5000 という数が直接書かれていました。では、1か月進めます。'
-    }
-  })
+// 見る操作も、親指の届く下に置く。どのカードを開くかは、絵の中で光らせる。カードを直接タップしてもよい
+const pressAfterLooking = (label: string, s: Screen, run: () => void) => {
+  setControl(label, run)
+  const button = $<HTMLButtonElement>('button', controls)
+  button.disabled = true
+  const look = document.createElement('button')
+  look.type = 'button'
+  look.textContent = `${s.name}の裏側を見る`
+  look.onclick = () => openCode(s.id, s.name, split ? s.shared : s.direct)
+  controls.prepend(look)
+  const ask = document.createElement('p')
+  ask.className = 'ask'
+  ask.textContent = `光っている${s.name}の、裏側のコードを見てから進みます。`
+  controls.before(ask)
+  cardOf(s).classList.add('nudge')
+  onClose = () => {
+    if (!opened.has(s.id)) return
+    onClose = () => {}
+    ask.remove()
+    look.remove()
+    button.disabled = false
+    cardOf(s).classList.remove('nudge')
+    voice.textContent = '裏側では、5000 という数が直接書かれていました。では、1か月進めます。'
+  }
+}
 
 const limitOf = (s: Screen) => (changed.has(split && s.usesRule ? 'rule' : s.id) ? NEW : OLD)
 const cardOf = (s: Screen) => $(`[data-id="${s.id}"]`, cards)
@@ -236,8 +248,7 @@ const flow = createScenes(
       say(
         'カートの画面に「5,000円以上で送料無料」と直接書きました。ちゃんと動きます。カードの裏側の、コードを見てみましょう。',
       )
-      pointAt(cardOf(screens[0]), 'タップして裏側を見る', 'right')
-      void pressAfterLooking('1か月進める', screens[0], flow.next)
+      pressAfterLooking('1か月進める', screens[0], flow.next)
     },
     /* 1か月後 */
     () => {

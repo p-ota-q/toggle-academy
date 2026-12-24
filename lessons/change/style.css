@@ -59,3 +59,5 @@ dialog::backdrop { background: rgb(38 26 68 / .6); }
 .ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
 .ending p { margin-top: .6rem; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.panel .ask { color: #fff; }

@@ -1,5 +1,5 @@
 import { $, calm } from '../../shared/dom.ts'
-import { clearHints, pointAt } from '../../shared/hint.ts'
+import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { cakeInOneBreath, cakeWithGap, puzzles, rewriteWhy, rushWhy, type Puzzle } from './programs.ts'
@@ -51,6 +51,7 @@ const flow = createScenes(
       why.hidden = true
       voice.textContent = ''
       controls.replaceChildren()
+      clearAsk()
       stage = null
       clearHints()
       closeTerms()
@@ -62,6 +63,7 @@ const next = () => flow.next()
 
 interface Action { label: string; run(): void; style?: string; disabled?: boolean }
 function setControls(...actions: Action[]) {
+  clearAsk()
   controls.replaceChildren(
     ...actions.map(({ label, run, style = '', disabled = false }) => {
       const button = document.createElement('button')
@@ -75,13 +77,23 @@ function setControls(...actions: Action[]) {
   )
 }
 
+/** 下の操作のすぐ上に、そのボタンで何が起きるかを1行で書く。指示と操作を離さない */
+function act(ask: string, ...actions: Action[]) {
+  setControls(...actions)
+  const p = document.createElement('p')
+  p.className = 'ask'
+  p.textContent = ask
+  controls.before(p)
+}
+const clearAsk = () => document.querySelectorAll('.panel .ask').forEach((a) => a.remove())
+
 /** コードの道と、そこを歩く2人。計算は sim.ts にまかせて、結果を見せるだけ */
 class Stage {
   world: World
   private program: Program
   private prize: string | null
   private stones: HTMLElement[]
-  private walkers: HTMLButtonElement[]
+  private walkers: HTMLElement[]
   private hasTaken = false
 
   constructor(program: Program, options: { prize?: string; onGap?: (gap: number) => void } = {}) {
@@ -103,12 +115,11 @@ class Stage {
       ['A', 'B']
         .map(
           (l, i) =>
-            `<button type="button" class="walker w${i}" aria-label="${NAMES[i]}を1行進める" disabled>${PERSON(l)}<span class="memo" hidden></span></button>`,
+            `<div class="walker w${i}" aria-label="${NAMES[i]}">${PERSON(l)}<span class="memo" hidden></span></div>`,
         )
-        .join('') +
-      (options.onGap ? '<button type="button" class="safe-answer">どこに割り込まれても大丈夫</button>' : '')
+        .join('')
     this.stones = [...track.querySelectorAll<HTMLElement>('.stone')]
-    this.walkers = [...track.querySelectorAll<HTMLButtonElement>('.walker')]
+    this.walkers = [...track.querySelectorAll<HTMLElement>('.walker')]
     // 行の説明を開くと行の高さが変わるので、人とすき間の位置を合わせ直す
     track.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => this.relayout()))
     track.querySelectorAll<HTMLElement>('.gap').forEach((b) => {
@@ -123,18 +134,15 @@ class Stage {
     stage = this
   }
 
-  /** 進めてよい人だけを、タップできるようにする。進め方を教えるのは、その人のすぐ横 */
-  walkable(who: number[], onStep: (who: number) => void) {
+  /** 下のボタンで動く人と、その人が次に実行する行を光らせる。押す前に、何が動くかわかるように */
+  ready(who: number[]) {
+    this.stones.forEach((s) => s.classList.remove('next-0', 'next-1'))
     this.walkers.forEach((walker, i) => {
-      const can = who.includes(i) && !this.world.walkers[i].done
-      walker.disabled = !can
+      const w = this.world.walkers[i]
+      const can = who.includes(i) && !w.done
       walker.classList.toggle('can', can)
-      walker.onclick = can ? () => onStep(i) : null
+      if (can) this.stones[w.next]?.classList.add(`next-${i}`)
     })
-  }
-
-  person(who: number) {
-    return this.walkers[who]
   }
 
   /** 横幅が変わると行の高さも変わるので、人とすき間の位置を合わせ直す */
@@ -145,6 +153,7 @@ class Stage {
   }
 
   reset() {
+    this.ready([])
     this.world = createWorld(this.program, 2)
     this.hasTaken = false
     this.walkers.forEach((w) => {
@@ -274,25 +283,24 @@ function stepAndTell(stage: Stage, who: number) {
 function chapterOneByOne() {
   const stage = new Stage(cakeWithGap)
   mission.innerHTML = `ケーキは残り1個。在庫の数は${term('db', 'DB')}にあります。お客さんを1行ずつ進めて、それぞれの行が何をするか見てみましょう。`
-  let first = true
   const update = () => {
     const who = stage.world.walkers.findIndex((w) => !w.done)
     if (who < 0) {
-      stage.walkable([], () => {})
+      stage.ready([])
       mission.textContent = 'A さんは買えて、B さんは「売り切れ」。ちゃんと動いています。'
       voice.textContent = 'テストは合格。お店を開きましょう。'
       setControls({ label: '発売日へ', run: next })
       return
     }
-    stage.walkable([who], (w) => {
-      stepAndTell(stage, w)
-      update()
+    stage.ready([who])
+    act(`${NAMES[who]}が、枠で光っている行を実行します。`, {
+      label: `${NAMES[who]}を1行進める`,
+      style: 'ab'[who],
+      run: () => {
+        stepAndTell(stage, who)
+        update()
+      },
     })
-    // 最初の1回と、次の人に替わるときだけ、触る場所を指さす
-    if (first || stage.world.walkers[who].next === 0) {
-      pointAt(stage.person(who), `${NAMES[who]}をタップして、1行進める`, who === 0 ? 'right' : 'left')
-      first = false
-    }
   }
   update()
 }
@@ -301,13 +309,23 @@ function chapterOneByOne() {
 function freeWalk(stage: Stage, onEnd: () => void) {
   const update = () => {
     if (stage.world.walkers.every((w) => w.done)) {
-      stage.walkable([], () => {})
+      stage.ready([])
+      setControls()
       return onEnd()
     }
-    stage.walkable([0, 1], (who) => {
-      stepAndTell(stage, who)
-      update()
-    })
+    stage.ready([0, 1])
+    act(
+      '枠で光っているのが、それぞれが次に実行する行です。',
+      ...NAMES.map((name, who) => ({
+        label: `${name}を1行`,
+        style: 'ab'[who],
+        disabled: stage.world.walkers[who].done,
+        run: () => {
+          stepAndTell(stage, who)
+          update()
+        },
+      })),
+    )
   }
   update()
 }
@@ -321,9 +339,8 @@ function chapterRush(alive: Alive) {
     controls.replaceChildren()
     dots.hidden = true
     why.hidden = true
-    mission.textContent = '発売日、2人が同時に来ました。A さんと B さんを好きな順にタップして、1個のケーキが2人に売れてしまう順番を探してください。'
+    mission.textContent = '発売日、2人が同時に来ました。2人を好きな順に進めて、1個のケーキが2人に売れてしまう順番を探してください。'
     voice.textContent = tries >= 2 ? 'ヒント: 2人とも、先に1行目を通してみると…？' : ''
-    if (tries === 0) pointAt(stage.person(1), 'B さんも、タップで進めます', 'left')
     freeWalk(stage, () => void end())
   }
   const end = async () => {
@@ -355,7 +372,7 @@ function chapterRewrite(alive: Alive) {
     controls.replaceChildren()
     why.hidden = true
     dots.hidden = true
-    mission.innerHTML = `「残っていれば1個減らす」を、${term('db', 'DB')}に一度でやってもらう形にしました。2人を好きな順にタップして、今度も事故を起こせるか試してください。`
+    mission.innerHTML = `「残っていれば1個減らす」を、${term('db', 'DB')}に一度でやってもらう形にしました。2人を好きな順に進めて、今度も事故を起こせるか試してください。`
     voice.textContent = ''
     freeWalk(stage, end)
   }
@@ -384,12 +401,19 @@ function chapterRewrite(alive: Alive) {
 function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   let busy = false
   const stage = new Stage(puzzle.program, { prize: puzzle.prize, onGap: (gap) => void answer(gap) })
-  mission.innerHTML = `${puzzle.title}<br><span class="setting">${puzzle.setting}</span><br>2人目が割り込むと事故になる「すき間」を、コードの中からタップしてください。`
+  mission.innerHTML = `${puzzle.title}<br><span class="setting">${puzzle.setting}</span><br>2人目が割り込むと事故になる「すき間」は、どこでしょう。`
   const gapButtons = [...track.querySelectorAll<HTMLButtonElement>('.gap')]
-  const safe = $<HTMLButtonElement>('.safe-answer', track)
-  safe.onclick = () => void answer(null)
   const dangerous = gapButtons.map((_, gap) => cutInCausesAccident(puzzle.program, gap))
-  const lock = (locked: boolean) => [...gapButtons, safe].forEach((b) => (b.disabled = locked))
+  const ask = () =>
+    act('コードの行と行のあいだの「ここに2人目」をタップ。どこにもないと思ったら、こちら。', {
+      label: 'どこに割り込まれても大丈夫',
+      run: () => void answer(null),
+    })
+  const lock = (locked: boolean) => {
+    gapButtons.forEach((b) => (b.disabled = locked))
+    if (locked) setControls()
+    else ask()
+  }
 
   const mark = (gap: number) => {
     gapButtons[gap].classList.add(dangerous[gap] ? 'bad' : 'good')
@@ -425,7 +449,6 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     if (found || saysSafe) {
       dangerous.forEach((_, g) => mark(g))
       stage.showGap()
-      safe.hidden = true
       const lead = found
         ? `見つけました。${puzzle.accident}。`
         : firstDanger >= 0
@@ -440,6 +463,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
       voice.textContent = 'ここは無事でした。ほかの場所は？'
     }
   }
+  ask()
 }
 
 /* 7. 持ち帰るのは、質問ひとつ */
