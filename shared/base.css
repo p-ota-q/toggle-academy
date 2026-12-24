@@ -30,7 +30,7 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragin
 .term-note-close { display: block; min-height: 36px; margin: .3rem 0 0 auto; padding: 0 .6rem; border: 0; background: none; color: inherit; font-size: .85rem; text-decoration: underline; }
 
 /* 次に触る場所の指さし(shared/hint.ts) */
-.hint { position: absolute; z-index: 20; width: max-content; max-width: 11rem; padding: .3rem .6rem; border-radius: 8px; background: #1d1a26; color: #fff; font: 700 .8rem/1.4 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; text-align: left; white-space: normal; pointer-events: none; animation: hint-bob 1.2s ease-in-out infinite; }
+.hint { position: absolute; z-index: 20; width: max-content; max-width: min(15rem, 70vw); padding: .3rem .6rem; border-radius: 8px; background: #1d1a26; color: #fff; font: 700 .8rem/1.4 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; text-align: left; white-space: normal; pointer-events: none; animation: hint-bob 1.2s ease-in-out infinite; }
 .hint::before { content: ""; position: absolute; border: 7px solid transparent; }
 .hint.right { left: calc(100% + 10px); top: 50%; translate: 0 -50%; }
 .hint.right::before { right: 100%; top: 50%; translate: 0 -50%; border-right-color: #1d1a26; }
@@ -46,3 +46,6 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragin
 .ask { margin: 0 0 .4rem; font-size: .9rem; font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
+
+/* 何も表示するものがないときは、下の操作欄ごと隠す */
+.panel:not(:has(> :not([hidden]):not(:empty))) { display: none; }
