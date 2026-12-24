@@ -19,14 +19,14 @@
 | 500 |  | Internal Server Error、500 エラー、サーバーエラー |  |
 | 502 |  | Bad Gateway、502 エラー |  |
 | 504 |  | Gateway Timeout、504 エラー |  |
-| 5G |  | 第5世代移動通信、4G、LTE |  |
+| 5G |  | 第5世代移動通信 | 4G、LTE |
 | A/B テスト |  | AB テスト、A/B testing、スプリットテスト |  |
 | ACID |  | ACID 特性 |  |
 | ADR |  | アーキテクチャ決定記録、Architecture Decision Record |  |
 | AD 変換 | ADへんかん | アナログデジタル変換、ADC |  |
 | AI |  | 人工知能、artificial intelligence |  |
 | AI エージェント |  | エージェント、AI agent、agent、自律型 AI | LangChain |
-| AI コーディング |  | vibe coding、バイブコーディング、AI coding、コード生成、Claude Code、GitHub Copilot、Codex、Cursor |  |
+| AI コーディング |  | vibe coding、バイブコーディング、AI coding、コード生成 | Claude Code、GitHub Copilot、Codex、Cursor |
 | AI セキュリティ |  | AI security |  |
 | AI のバイアス |  | AI bias |  |
 | AI 依存 | AIいぞん |  |  |
@@ -99,7 +99,7 @@
 | CSR |  | クライアントサイドレンダリング、client-side rendering |  |
 | CSRF |  | クロスサイトリクエストフォージェリ、cross-site request forgery、XSRF、シーサーフ |  |
 | CSS |  | スタイルシート、Cascading Style Sheets |  |
-| CSS 設計 | CSSせっけい | BEM |  |
+| CSS 設計 | CSSせっけい |  | BEM |
 | CSS の継承 | CSSのけいしょう |  |  |
 | CSS 変数 | CSSへんすう | カスタムプロパティ、CSS variables |  |
 | CSV |  | カンマ区切り、comma-separated values |  |
@@ -244,7 +244,7 @@
 | N+1 問題 | N+1もんだい | N+1、N+1 problem、N+1 クエリ |  |
 | NAT |  | ネットワークアドレス変換、network address translation、NAPT |  |
 | Next.js |  | ネクストジェイエス | Remix、Astro |
-| NFC |  | 近距離無線通信、非接触 IC、FeliCa |  |
+| NFC |  | 近距離無線通信、非接触 IC | FeliCa |
 | NFT |  | 非代替性トークン |  |
 | nginx |  | エンジンエックス、Apache |  |
 | NoSQL |  | ノーエスキューエル、非リレーショナル | DynamoDB、Cassandra |
@@ -262,7 +262,7 @@
 | OpenAPI |  | OpenAPI Specification、Swagger |  |
 | OpenID Connect |  | OIDC、オープンIDコネクト |  |
 | OR |  | または(OR)、OR 条件 |  |
-| ORM |  | O/R マッパー、object-relational mapping、Prisma | Hibernate、Entity Framework、SQLAlchemy |
+| ORM |  | O/R マッパー、object-relational mapping | Hibernate、Entity Framework、SQLAlchemy、Prisma |
 | OS |  | オペレーティングシステム、operating system、基本ソフト |  |
 | OSI 参照モデル | OSIさんしょうもでる | OSI、OSI model |  |
 | OT |  | 制御技術、operational technology |  |
@@ -484,7 +484,7 @@
 | イベントソーシング |  | event sourcing |  |
 | イベントループ |  | event loop |  |
 | イメージ |  | コンテナイメージ、container image、Docker イメージ、イメージとコンテナの違い |  |
-| イメージ署名 | いめーじしょめい | image signing、cosign |  |
+| イメージ署名 | いめーじしょめい | image signing | cosign |
 | イメージの軽量化 | いめーじのけいりょうか |  |  |
 | 医用画像 | いようがぞう | medical imaging、レントゲン |  |
 | 色 | いろ | color、配色 |  |
@@ -502,7 +502,7 @@
 | インターフェース |  | interface |  |
 | インタープリター言語 | いんたーぷりたーげんご | interpreter、インタプリタ、スクリプト言語 |  |
 | インタビュー |  | ユーザーインタビュー、user interview |  |
-| インデックス |  | index、索引、DB インデックス、添字 |  |
+| インデックス |  | index、索引、DB インデックス |  |
 | インデント |  | 字下げ、indent |  |
 | インフォグラフィック |  | infographic |  |
 | 引用 | いんよう | quotation、citation |  |
@@ -845,7 +845,7 @@
 | 権限昇格 | けんげんしょうかく | privilege escalation |  |
 | 権限の見直し | けんげんのみなおし |  |  |
 | 健康情報 | けんこうじょうほう |  |  |
-| 検索エンジン | けんさくえんじん | search engine、Google 検索、Bing |  |
+| 検索エンジン | けんさくえんじん | search engine | Google 検索、Bing |
 | 検索結果0件 | けんさくけっかぜろけん |  |  |
 | 検索順位 | けんさくじゅんい |  |  |
 | 検索精度 | けんさくせいど |  |  |
@@ -854,7 +854,7 @@
 | 原子性 | げんしせい | atomicity |  |
 | 懸賞 | けんしょう |  |  |
 | 合意形成 | ごういけいせい |  |  |
-| 公開鍵 | こうかいかぎ | public key、公開鍵暗号、public-key cryptography、RSA |  |
+| 公開鍵 | こうかいかぎ | public key、公開鍵暗号、public-key cryptography | RSA |
 | 公開設定 | こうかいせってい |  |  |
 | 公開範囲 | こうかいはんい |  |  |
 | 広告モデル | こうこくもでる |  |  |
@@ -1222,6 +1222,7 @@
 | ソースマップ |  | source map |  |
 | ソート |  | 並べ替え、sort、整列 | バブルソート、挿入ソート |
 | 属人化 | ぞくじんか | key person dependency、バス係数 |  |
+| 添字 | そえじ | 配列の番号、array index |  |
 | 疎結合 | そけつごう | loose coupling |  |
 | ソルト |  | salt、ペッパー |  |
 | 損益分岐点 | そんえきぶんきてん | break-even point |  |
@@ -1560,7 +1561,7 @@
 | パッケージ構成 | ぱっけーじこうせい |  |  |
 | パッケージマネージャー |  | パッケージマネージャー(npm、NuGet、pip)、package manager、NuGet、pip | Homebrew、Composer、Maven |
 | パッケージレジストリ |  | package registry |  |
-| ハッシュ |  | hash、ハッシュ化、ハッシュ関数、hash function、SHA-256 |  |
+| ハッシュ |  | hash、ハッシュ化、ハッシュ関数、hash function | SHA-256 |
 | ハッシュテーブル |  | hash table、ハッシュマップ、辞書型、dictionary |  |
 | ハッシュの衝突 | はっしゅのしょうとつ | hash collision |  |
 | バッチ処理 | ばっちしょり | batch processing、バッチ |  |
@@ -1851,7 +1852,7 @@
 | モーダル |  | modal、モーダルダイアログ、ポップアップ |  |
 | モザイク |  | mosaic、pixelate |  |
 | 文字組み | もじぐみ |  |  |
-| 文字コード | もじこーど | character encoding、エンコーディング(文字)、Shift_JIS |  |
+| 文字コード | もじこーど | character encoding、エンコーディング(文字) | Shift_JIS |
 | 文字数 | もじすう |  |  |
 | 文字入力 | もじにゅうりょく |  |  |
 | 文字化け | もじばけ | mojibake |  |
