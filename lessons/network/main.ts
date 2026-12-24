@@ -1,5 +1,5 @@
 import { $, calm } from '../../shared/dom.ts'
-import { clearHints, pointAt } from '../../shared/hint.ts'
+import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 
@@ -253,18 +253,20 @@ function setControls(actions: Action[], ask = '') {
   )
 }
 
-/** その扉がタップされるのを待つ。触る場所は、扉のすぐ上で指さす */
-function tap(port: Port, label: string) {
+/** 扉を開ける操作を待つ。操作は親指の届く下のボタンに置き、開く扉は絵の中で光らせる。扉を直接タップしてもよい */
+function tap(port: Port, ask: string) {
   const button = $<HTMLButtonElement>(`#door${port}`)
   const frameLine = $(`#d${port} .wanted`)
   frameLine.setAttribute('visibility', 'visible')
   button.disabled = false
-  pointAt(button, label, 'above')
   return new Promise<void>((done) => {
-    button.onclick = () => {
+    const open = () => {
       closeDoors()
+      controls.replaceChildren()
       done()
     }
+    button.onclick = open
+    setControls([{ label: `${port}番の扉を開ける`, run: open }], ask)
   })
 }
 function closeDoors() {
@@ -301,7 +303,7 @@ const flow = createScenes([
   async (alive) => {
     setup({ 443: 'nobody', 5432: 'nobody', home: false })
     mission.textContent = 'お店のサイトを公開しました。でも、お客さんの画面は真っ白です。お客さんの線を、サーバーまで届けてください。'
-    await tap(443, '線が止まっている扉をタップ')
+    await tap(443, 'お客さんの線が止まっている、光った扉を開けます。')
     rules[443] = 'anyone'
     refresh()
     voice.innerHTML = `443番の${term('port', '扉(ポート)')}を、${term('anyone', '0.0.0.0/0')}に向けて開けました。どの${term('ip', '住所(IP アドレス)')}から来た人でも、この扉を通れます。`
@@ -359,7 +361,7 @@ const flow = createScenes([
   async (alive) => {
     setup({ 443: 'anyone', 5432: 'nobody', home: true })
     mission.textContent = '家から、DB の中身を直接見たくなりました。緑の線を DB まで届けてください。'
-    await tap(5432, '緑の線が止まっている扉をタップ')
+    await tap(5432, '緑の線が止まっている、光った扉を開けます。')
     sweepAt = 0 // 緑の線が届いたのを見せてから、攻撃者が順番にたどり着く
     sweepWait = 0
     rules[5432] = 'anyone'
