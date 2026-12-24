@@ -192,7 +192,8 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         if (!(await page.locator(CHOICES).count())) problems.push(`${where}: 「${name}」で不正解のあと、もう一度選べるボタンがありません(W23)`)
       }
       // W13: 続けて別の答えを押したら、前の ○× はすぐ消える
-      const verdict = await page.locator('.verdict:visible').elementHandle()
+      const shown = page.locator('.verdict:visible')
+      const verdict = (await shown.count()) ? await shown.first().elementHandle() : null
       const other = page.locator(CHOICES).nth(k === 0 ? 1 : 0)
       if (verdict && (await other.count())) {
         await other.click()
