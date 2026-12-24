@@ -1,6 +1,7 @@
 import { $, calm } from '../../shared/dom.ts'
 import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
+import { verdict } from '../../shared/verdict.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { NEW, OLD, ruleCode, screens, type Line, type Screen } from './screens.ts'
 
@@ -285,8 +286,8 @@ const flow = createScenes(
           missed && `${missed}か所、直しもれ。`,
           brokeOther && '会員ランクの 5000 は、送料と関係のない数でした。',
         ].filter(Boolean)
-        if (results.length) say(results.join(''), '同じ決まりが5か所に散っていて、1つは「4999」と書かれていました。')
-        else say('全部直せました。お見事です。', `でも、${looked}画面を開いて探しました。次の変更でも、また同じ探し物です。`)
+        if (results.length) say(verdict(false) + results.join(''), '同じ決まりが5か所に散っていて、1つは「4999」と書かれていました。')
+        else say(`${verdict(true)}全部直せました。お見事です。`, `でも、${looked}画面を開いて探しました。次の変更でも、また同じ探し物です。`)
         setControl('1日目にもどって、やり直す', flow.next)
       }
     },
@@ -323,7 +324,7 @@ const flow = createScenes(
           drawRule()
           if (changed.has('mypage')) {
             changed.delete('mypage')
-            voice.textContent = 'それは会員ランクの数なので、元に戻しました。送料の決まりは、どこにありますか？'
+            voice.innerHTML = `${verdict(false)}それは会員ランクの数なので、元に戻しました。送料の決まりは、どこにありますか？`
           } else if (changed.has('rule')) resolve(true)
         }
       })
@@ -339,7 +340,7 @@ const flow = createScenes(
       if (!(await sleep(700, alive))) return
       if (!(await publish(alive))) return
       if (ruleButton) ruleButton.disabled = true
-      say('直したのは1か所。5つの画面が、いっしょに変わりました。', '違いは、1日目に決まりをどこへ置いたかだけです。')
+      say(`${verdict(true)}直したのは1か所。5つの画面が、いっしょに変わりました。`, '違いは、1日目に決まりをどこへ置いたかだけです。')
       setControl('まとめ', flow.next)
     },
     /* まとめ */
