@@ -96,7 +96,7 @@ export class Stage {
     const react = isReact(setup.mode)
     this.code.hidden = false
     this.code.innerHTML = setup.blocks
-      .map((b) => `${b.before ? `<p class="part">${b.before}</p>` : ''}<details class="block"><summary aria-label="${esc(b.lines[0][1].trim())} の意味">${b.lines.map(([role, code]) => `<code class="ln" data-role="${role}">${esc(code)}</code>`).join('')}</summary><p>${b.explain}</p></details>`)
+      .map((b) => `${b.before ? `<p class="part">${b.before}</p>` : ''}<details class="block"><summary>${b.lines.map(([role, code]) => `<code class="ln" data-role="${role}">${esc(code)}</code>`).join('')}</summary><p>${b.explain}</p></details>`)
       .join('')
     this.lineEls = [...this.code.querySelectorAll<HTMLElement>('.ln')]
     const bell = setup.mode === 'ref'
