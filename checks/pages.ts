@@ -77,7 +77,7 @@ async function settle(page: Page) {
   }
   return before
 }
-/** 結果が出るまで待ち、かかった時間を返す。文が1秒変わらず、押せる操作が出たら「出た」とみなす(長くても20秒) */
+/** 結果が出るまで待ち、かかった時間を返す。文が1秒変わらず、押せる操作が出たら「出た」とみなす。押せる操作が出ないまま10秒変わらなければ、そこで止める */
 async function settleTimed(page: Page) {
   const start = Date.now()
   let before = await words(page)
@@ -90,7 +90,7 @@ async function settleTimed(page: Page) {
       before = now
       last = Date.now() - start
       still = 0
-    } else if (++still >= 4 && (await page.locator('#controls button:enabled, #controls a').count())) break
+    } else if (++still >= 4 && (still >= 40 || (await page.locator(`${CHOICES}, #controls a`).count()))) break
   }
   return { text: before, ms: last }
 }
