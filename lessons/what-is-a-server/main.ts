@@ -359,13 +359,11 @@ const flow = createScenes([
   },
 
   /* 4. 大きな機械を買っても、待つプログラムがいなければ返事はない */
-  async (alive) => {
+  (alive) => {
     const start = (): Partial<View> => ({ kind: 'rack', port: 443, phoneName: 'お客さんのスマホ', machineName: 'サーバー用の機械' })
-    setup(start())
-    say('お店のために「サーバー」として売られている大きな機械を買い、電源を入れました。お客さんが頼みます。')
-    // 頼む操作は場面1で済ませたので、ここでは自動で1回頼む。答えのボタンは、そのあとすぐに出す
-    if (!(await sleep(calm ? 300 : 900, alive)) || !(await request(alive))) return
-    say('大きな機械なのに、断られました。')
+    // 頼む操作は場面1で済ませたので、断られたところから始める。答えのボタンは、場面に入ったときから出しておく
+    setup({ ...start(), refused: true, phone: 'fail' })
+    say('「サーバー」として売られている大きな機械を買い、電源も入れました。でも、頼むと断られます。')
     let solved = false
     const ANSWERS = [
       { label: '機械の力が足りない', right: false },
