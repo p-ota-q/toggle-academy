@@ -3,7 +3,13 @@ import assert from 'node:assert/strict'
 import { lineHtml, runAll, step, indents } from './sim.ts'
 import { points, stampCard, total } from './programs.ts'
 
-const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"')
+/** 画面に出す文字だけを取り出す(テストで比べるため。HTML として使うものではない) */
+const text = (html: string) =>
+  html
+    .split('<')
+    .map((part, i) => (i ? part.slice(part.indexOf('>') + 1) : part))
+    .join('')
+    .replaceAll('&quot;', '"')
 
 test('画面に出すコードは、JavaScript として読める形になっている', () => {
   const lines = (p: typeof total) => p.map((l, i) => text(lineHtml(l.stmt, indents(p)[i]))).join('\n')
