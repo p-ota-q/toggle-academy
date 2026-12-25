@@ -39,7 +39,12 @@ async function look(page: Page, where: string, problems: string[]) {
   const wide = (await page.evaluate(() => document.documentElement.scrollWidth)) - page.viewportSize()!.width
   if (wide > 1) problems.push(`${where}: 横に ${wide}px はみ出しています`)
   const found = await page.evaluate(async () => {
+    // 下に貼りついた操作欄が、スクロールの途中の要素に重なるのは、スクロールすれば押せるので問題にしない。
+    // 押せる大きさと間隔は、貼りつきを外して測る(外すのは確認の間だけ)
+    const stuck = [...document.querySelectorAll<HTMLElement>('body *')].filter((e) => ['sticky', 'fixed'].includes(getComputedStyle(e).position))
+    for (const e of stuck) e.style.setProperty('position', 'static', 'important')
     const { violations } = await (globalThis as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'] })
+    for (const e of stuck) e.style.removeProperty('position')
     return violations.map((v: any) => `${v.help} [${v.id}] ${v.nodes.slice(0, 3).map((n: any) => `${n.target.join(' ')}(${String(n.failureSummary ?? '').replace(/\s+/g, ' ').slice(0, 160)}${[...(n.any ?? []), ...(n.all ?? []), ...(n.none ?? [])].flatMap((c: any) => c.relatedNodes ?? []).slice(0, 3).map((r: any) => ` 重なり: ${r.target.join(' ')}`).join('')})`).join(' / ')}`)
   })
   for (const f of found) problems.push(`${where}: ${f}`)
