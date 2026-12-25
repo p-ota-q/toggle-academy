@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#c8efd9">
+<title>関数を書いた。でも、何も起きない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>書いたのに、何も起きない</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="code" id="code" aria-label="コード"></section>
+  <section class="ending" id="ending" hidden>
+    <q>「ここは、しまっている所ですか、呼んでいる所ですか。何を渡して、何が返りますか？」</q>
+    <p><code>function</code> と書いた所は、手順をしまっているだけです。名前に ( ) が付いた所で、はじめて動きます。返ってきた答えを、だれが受け取っているかまで見てください。</p>
+    <details><summary>もう少し詳しく</summary><ul>
+      <li>JavaScript の <code>function</code> で書いた関数は、上から動かし始める前に、まとめて用意されます(巻き上げ)。だから、呼ぶ行が関数より上にあっても動きます。Python の <code>def</code> のように、その行を通ったときに用意する言語もあります。どちらでも、書いた所を通るだけでは、中の手順は動きません。</li>
+      <li>関数の側の名前(合計)を「仮引数」、呼ぶときに渡す値(4200)を「実引数」と呼び分けることもあります。英語では parameter と argument です。</li>
+      <li>return に届かずに最後まで進んだ関数は、undefined(値が無い、という印)を返します。この絵の「空」の箱も、中身は undefined です。</li>
+      <li>受け取らない呼び方が、いつも間違いとは限りません。画面に出す、保存するなど、何かをするための関数は、答えを受け取らずに呼ぶことがよくあります。答えがほしくて呼んだのに受け取っていないときが、問題です。</li>
+      <li>かっこを付けずに名前だけを書くと、手順そのものを箱に入れたり、ほかの関数に渡したりできます。「ボタンを押したら、この手順を動かして」と頼むときなどに、わざとこう書きます。</li>
+      <li>呼ばれた関数が終わったあと、どこへ戻ればいいかは、コンピューターが「呼び出しの記録(コールスタック)」に覚えています。この絵の行きと帰りの矢印は、それを見せたものです。</li>
+      <li>JavaScript では、日本語の名前も使えます。実際のコードでは、shippingFee のような英語の名前がよく使われます。</li>
+    </ul></details>
+  </section>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
