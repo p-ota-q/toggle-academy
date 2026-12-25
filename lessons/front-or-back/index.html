@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e2efe9">
+<title>このコードは、だれの機械で動きますか | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>だれの機械で動きますか</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="stage" id="stage" aria-label="左がお店のサーバー、右がお客さんの端末"></section>
+  <section class="ending" id="ending" hidden>
+    <ul>
+      <li>端末に届くコードは、持ち主に読まれ、書きかえられます。</li>
+      <li>秘密と、お金や在庫のような最後の決定は、サーバーに置きます。</li>
+      <li>ボタンの色のように、その人の画面だけで済むことは、端末で動かしてかまいません。</li>
+    </ul>
+  </section>
+  <details id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>実際は、画面にも目安の合計を出し、サーバーでもう一度計算する、という両方に置く形がよく使われます。最後に決めるのはサーバーです。入力のチェックも同じで、画面でのチェックはお客さんを助けるため、サーバーでのチェックはお店を守るためです。</li>
+    <li>端末から届く注文の中身も、送る人が自由に作れます。サーバーは、届いたものを「頼みごと」として受け取り、決まりに合うかを自分で確かめます。</li>
+    <li>画面の形をサーバーで作ってから送る作り方もあります。そのときも、押すと動く部分のコードは端末に届きます。</li>
+    <li>全部をサーバーで動かすこともできます。ただ、押すたびに返事を待つので、画面の反応は遅くなります。</li>
+    <li>通信を暗号にする HTTPS は、途中で盗み見られないための仕組みです。届いた先の端末では、コードはふつうに読めます。コードを縮めたり読みにくくしたりしても、読む手間が増えるだけです。</li>
+    <li>スマホのアプリも、お客さんの端末で動くので同じです。中のコードや鍵は、取り出せます。</li>
+    <li>この絵では、注文の記録をサーバーの中に描きました。実際は、記録(DB)を別の機械に置き、外から直接さわれないようにすることが多いです。</li>
+    <li>サーバーのコードも、サーバーが乗っ取られたり、設定を間違えてファイルを公開したりすると、見られることがあります。</li>
+    <li>書きかえは、自分で作ったサイトだけで試してください。人のお店で値段を書きかえて注文すると、罪になることがあります。</li>
+  </ul></details>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
