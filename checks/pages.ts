@@ -290,6 +290,7 @@ const choiceNames = (page: Page, which = CHOICES) => page.locator(which).evaluat
 async function pressNext(page: Page, file: string, i: number, k: number, first: string, problems: string[]) {
   const where = `${file} の場面${i + 1}`
   let names: string[] = []
+  let spot: { x: number; y: number; width: number; height: number } | null = null
   const enter = async () => {
     await scene(page, i)
     await settle(page)
@@ -299,12 +300,16 @@ async function pressNext(page: Page, file: string, i: number, k: number, first: 
     names = await choiceNames(page)
     const choice = page.locator(CHOICES).nth(k)
     if (!(await choice.count())) return false
+    spot = await choice.boundingBox()
     await choice.click()
     await settleTimed(page, true)
     return (await scene(page)).index === i
   }
   if (!(await enter())) return 0
-  const fresh = [...new Set(await choiceNames(page, FRESH))].filter((n) => n && !names.includes(n)).slice(0, 3)
+  // 押した答えが、文字を変えて同じ場所に作り直されたものも、新しいボタンに数えない
+  const found = await page.locator(FRESH).evaluateAll((all) => all.map((b) => { const r = b.getBoundingClientRect(); return { name: (b.textContent ?? '').trim().replace(/\s+/g, ' ') || b.getAttribute('aria-label') || '', x: r.x + r.width / 2, y: r.y + r.height / 2 } }))
+  const same = (f: { x: number; y: number }) => spot !== null && Math.abs(f.x - (spot.x + spot.width / 2)) < spot.width / 2 && Math.abs(f.y - (spot.y + spot.height / 2)) < spot.height / 2
+  const fresh = [...new Set(found.filter((f) => f.name && !names.includes(f.name) && !same(f)).map((f) => f.name))].slice(0, 3)
   let pressed = 0
   for (let j = 0; j < fresh.length; j++) {
     if (j > 0 && !(await enter())) break
