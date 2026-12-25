@@ -282,29 +282,33 @@ async function pressAll(page: Page, file: string, problems: string[]) {
   console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した`)
 }
 
-const choiceNames = (page: Page) => page.locator(CHOICES).evaluateAll((all) => all.map((b) => (b.textContent ?? '').trim().replace(/\s+/g, ' ') || b.getAttribute('aria-label') || ''))
+const FRESH = CHOICES.split(', ').map((s) => `${s}:not([data-pressed-before])`).join(', ')
+const choiceNames = (page: Page, which = CHOICES) => page.locator(which).evaluateAll((all) => all.map((b) => (b.textContent ?? '').trim().replace(/\s+/g, ' ') || b.getAttribute('aria-label') || ''))
 
 /** 場面 i で k 番目を押したあとに、新しく出たボタンを1つずつ押す。押すたびに場面に入り直し、k 番目を押してから押す。
  *  W10(押したら動く)、W11 と W23(不正解でも動き、選び直せる)、W24(「答えを見る」で動く)を、答えのあとのボタンでも見る */
 async function pressNext(page: Page, file: string, i: number, k: number, first: string, problems: string[]) {
   const where = `${file} の場面${i + 1}`
+  let names: string[] = []
   const enter = async () => {
     await scene(page, i)
     await settle(page)
-    const before = await choiceNames(page)
+    // 押す前からあったボタンに印を付ける。答えたあとに文字が変わっただけのボタンは、新しいボタンに数えない
+    // 押し直しで作り直された同じ名前のボタンも、新しいボタンに数えない
+    await page.locator(CHOICES).evaluateAll((all) => all.forEach((b) => b.setAttribute('data-pressed-before', '')))
+    names = await choiceNames(page)
     const choice = page.locator(CHOICES).nth(k)
-    if (!(await choice.count())) return null
+    if (!(await choice.count())) return false
     await choice.click()
     await settleTimed(page, true)
-    return (await scene(page)).index === i ? before : null
+    return (await scene(page)).index === i
   }
-  const before = await enter()
-  if (!before) return 0
-  const fresh = [...new Set((await choiceNames(page)).filter((n) => n && !before.includes(n)))].slice(0, 3)
+  if (!(await enter())) return 0
+  const fresh = [...new Set(await choiceNames(page, FRESH))].filter((n) => n && !names.includes(n)).slice(0, 3)
   let pressed = 0
   for (let j = 0; j < fresh.length; j++) {
     if (j > 0 && !(await enter())) break
-    const next = page.locator(CHOICES).filter({ hasText: fresh[j] }).first()
+    const next = page.locator(FRESH).filter({ hasText: fresh[j] }).first()
     if (!(await next.count())) continue
     const shapeBefore = await shape(page)
     const mainBefore = await shape(page, 'main')
