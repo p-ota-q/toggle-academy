@@ -94,3 +94,5 @@ details { margin: 1rem .75rem; padding: 0 1rem .5rem; border-radius: 14px; backg
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
 details ul { margin: 0; padding-left: 1.2rem; }
 details li { margin-bottom: .5rem; }
+/* 「答えを見る」で出した答えの札。正解・不正解(shared/verdict.ts)とは別の色にする */
+.answer-tag { display: inline-block; margin-right: .4em; padding: 0 .55em; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 800; white-space: nowrap; }

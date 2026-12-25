@@ -173,6 +173,10 @@ addTerms({
     title: 'クライアント',
     body: '<p>頼む側のことです。ここでは、友だちのスマホのブラウザ。サーバーが、別のサーバーに頼むこともあります。そのときは、頼んだほうがクライアントです。どちらも、機械ではなく役目の名前です。</p>',
   },
+  wait: {
+    title: '待つプログラム',
+    body: '<p>決まった番号の扉で、頼みが来るのを待ち続け、来たら返事をするプログラムです。ふつうは画面がないので、動いていても目に見えません。Web のページを返すものは「Web サーバー」とも呼ばれます。</p>',
+  },
   server: {
     title: 'サーバー',
     body: '<p>頼みを待って、答える役目のことです。その役目のプログラムも、それを動かしている機械も、サーバーと呼ばれます。機械の大きさや値段では決まりません。</p>',
@@ -216,6 +220,9 @@ async function busy<T>(run: () => Promise<T>) {
     for (const b of buttons) b.disabled = false
   }
 }
+
+/** 「答えを見る」で出すときは、○ 正解 ではなく「答え」の札を付ける */
+const mark = (right: boolean, shown: boolean) => (shown ? '<b class="answer-tag">答え</b>' : verdict(right))
 
 /** 文を書きかえる。言葉の補足を開いていたら閉じる */
 function say(top: string, bottom = '') {
@@ -274,7 +281,7 @@ const flow = createScenes([
     view.machine.program = 'waiting'
     view.glow = 'phone'
     draw()
-    say('もう一度、友だちのスマホから頼んでみます。')
+    say('もう一度、友だちのスマホから頼んでみます。', `${term('wait', '待つプログラム')}には、ふつう画面がありません。目には見えないまま、待っています。`)
     await press('もう一度、スマホから頼む')
     if (!alive() || !(await busy(() => request(alive)))) return
     say(
@@ -305,8 +312,8 @@ const flow = createScenes([
     })
     codeCard.replaceChildren(...lines)
     const offer = () =>
-      setControls(solved ? [{ label: '次へ', run: flow.next }] : [{ label: '答えを見る', run: () => choose(2), quiet: true }])
-    const choose = async (i: number) => {
+      setControls(solved ? [{ label: '次へ', run: flow.next }] : [{ label: '答えを見る', run: () => choose(2, true), quiet: true }])
+    const choose = async (i: number, shown = false) => {
       say('')
       lines.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)))
       setup({ machine: { power: true, program: CODE[i].after } }, 'code')
@@ -316,7 +323,7 @@ const flow = createScenes([
       if (!(await busy(() => request(alive)))) return
       const right = i === 2
       solved ||= right
-      say(`${verdict(right)}${REASON[i]}`)
+      say(`${mark(right, shown)}${REASON[i]}`)
       offer()
     }
     offer()
@@ -375,11 +382,11 @@ const flow = createScenes([
       setControls(
         [
           ...ANSWERS.map((a, i) => ({ label: a.label, run: () => answer(i), pressed: picked === i })),
-          solved ? { label: '次へ', run: flow.next } : { label: '答えを見る', run: () => answer(2), quiet: true },
+          solved ? { label: '次へ', run: flow.next } : { label: '答えを見る', run: () => answer(2, true), quiet: true },
         ],
         'なぜ、返事がないのでしょう？',
       )
-    const answer = async (i: number) => {
+    const answer = async (i: number, shown = false) => {
       picked = i
       setup({ ...start(), refused: true, phone: 'fail' })
       say('')
@@ -402,7 +409,7 @@ const flow = createScenes([
       })
       if (!ok) return
       solved ||= ANSWERS[i].right
-      say(`${verdict(ANSWERS[i].right)}${REASON[i]}`)
+      say(`${mark(ANSWERS[i].right, shown)}${REASON[i]}`)
       show()
     }
     show()
@@ -428,11 +435,11 @@ const flow = createScenes([
           { label: '機械を買い替えますか？', run: () => answer(0), pressed: picked === 0 },
           { label: 'しばらく待ちますか？', run: () => answer(1), pressed: picked === 1 },
           { label: '機械とプログラムの、どちらが止まりましたか？', run: () => answer(2), pressed: picked === 2, wide: true },
-          { label: '答えを見る', run: () => answer(2), quiet: true },
+          { label: '答えを見る', run: () => answer(2, true), quiet: true },
         ],
         '最初に、何を聞きますか？',
       )
-    const answer = async (i: number) => {
+    const answer = async (i: number, shown = false) => {
       picked = i
       setup(start())
       say('')
@@ -441,7 +448,7 @@ const flow = createScenes([
         // 中を見ると、機械は動いていて、プログラムが止まっていた
         view.cover = false
         draw()
-        say(`${verdict(true)}機械は動いていて、止まっていたのはプログラムでした。`, '止まったものによって、直し方が変わります。')
+        say(`${mark(true, shown)}機械は動いていて、止まっていたのはプログラムでした。`, '止まったものによって、直し方が変わります。')
         await press('プログラムを動かし直す')
         if (!alive()) return
         say('')
@@ -466,7 +473,7 @@ const flow = createScenes([
       say(
         i === 0
           ? `${verdict(false)}新しい機械にも、待つプログラムはまだいません。前の機械も、止まっていませんでした。`
-          : `${verdict(false)}止まったプログラムは、だれかが動かし直すまで、止まったままです。`,
+          : `${verdict(false)}動かし直す人や仕組みがなければ、止まったプログラムは、止まったままです。`,
       )
       show()
     }
