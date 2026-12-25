@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fde7d4">
+<title>1ページ開いただけなのに、30回頼んでいた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>1ページで、30回頼んでいた</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <div class="stage" id="stage">
+    <figure class="phone-col">
+      <div class="phone" id="phone">
+        <div class="bar"><span class="address" id="address"></span></div>
+        <div class="screen" id="screen" role="img" aria-label=""></div>
+      </div>
+      <figcaption id="phone-name"></figcaption>
+    </figure>
+    <div class="mid">
+      <div class="line-box">
+        <p class="count">頼んだ回数 <b id="count">0</b></p>
+        <div class="wire" id="wire" aria-hidden="true"><div class="lane"></div><div class="lane"></div></div>
+        <div class="server" id="server"><span class="server-box"><i></i><i></i><i></i></span><span class="server-name">サーバー</span></div>
+      </div>
+      <div class="sheet" id="sheet" role="region" aria-label="届いたものと、頼みの記録" tabindex="0"></div>
+    </div>
+  </div>
+  <p class="note" id="note"></p>
+  <section class="ending" id="ending" hidden></section>
+  <details id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>ブラウザは、いくつもの頼みを同時に送ります。HTTP/2 という新しい形では、1本のつながりの上で、たくさんの頼みと返事がまとめて行き来します。絵の中の順番と速さは、目安です。</li>
+    <li>一度受け取った写真や見た目のファイルは、ブラウザがしまっておき(キャッシュ)、次は頼まずに使うことがあります。そのため、2回目に開くと、回数が減ることもあります。</li>
+    <li>見た目(CSS)が届くまで、ブラウザは画面を出さずに待つことが多いです。写真は、届いたものから順に出ます。写真の返事が 404 のときは、代わりの文字(alt)や、欠けた印が出ます。</li>
+    <li>実際には、頼む前に、サーバーの住所を調べたり、つなぐ準備をしたりする手順もあります(DNS など)。この絵では省きました。</li>
+    <li>厳密には、最後の返事の前に、途中の知らせ(100番台の番号)が届くこともあります。最後の返事は、1つの頼みに1つです。</li>
+    <li>絵の中の HTML は、短くしています。本物では &lt;link rel="stylesheet" href="style.css"&gt; のように書き、&lt;script&gt; には閉じる &lt;/script&gt; も要ります。</li>
+    <li>404 の返事にも、ふつう「見つかりません」と書いた小さなページが付いてきます。</li>
+    <li>ページが開いたあとに、JavaScript が、あとから頼みを足すこともあります。そのときも、頼みは記録に1行ずつ並びます。</li>
+    <li>チャットのように、新しいものが向こうから届くアプリもあります。WebSocket などの別の仕組みで、これも最初はブラウザから頼んで、つながりを開いておきます。</li>
+  </ul></details>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <div class="controls" id="controls">
+    <p class="voice" id="voice" aria-live="polite"></p>
+    <p class="ask" id="ask"></p>
+    <div class="choices" id="choices"></div>
+  </div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
