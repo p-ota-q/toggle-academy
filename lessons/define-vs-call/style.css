@@ -1,0 +1,87 @@
+:root { --bg: #c8efd9; --ink: #10302a; --paper: #fff; --now: #ffe36e; --go: #0b5cb8; --back: #a63f06; --val: #ffb347; --dim: #4f625b; --ok: #12784a; --bad: #c4122f; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+header, main { width: 100%; max-width: 27rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; min-height: 3em; }
+
+/* コード。左のすき間は、行きと帰りの矢印の通り道 */
+.code { position: relative; margin-top: .5rem; padding: .35rem .4rem .35rem 24px; border-radius: 14px; background: var(--paper); font-size: clamp(.76rem, 3.6vw, .86rem); }
+.code code { flex: 1; min-width: 0; white-space: pre-wrap; font-weight: 600; line-height: 1.45; }
+.line { margin: 0; }
+.row { position: relative; display: flex; align-items: center; gap: .3rem; min-height: 30px; padding: 1px .25rem 1px 0; border-radius: 6px; list-style: none; cursor: pointer; transition: background-color .2s; }
+div.row { cursor: default; }
+summary.row::-webkit-details-marker { display: none; }
+.mark { flex: none; width: 1.05rem; text-align: center; font: 800 .8rem/1 system-ui, sans-serif; }
+/* 今動いている行。動いたことのある行には、印を残す */
+.row.now, .edge.now { background: var(--now); }
+.row.now .mark::before, .edge.now::before { content: "▶"; }
+.line.ran > .row:not(.now) .mark::before { content: "✓"; color: var(--ok); }
+.q { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid currentColor; border-radius: 50%; font: 800 .75rem/1 system-ui, sans-serif; }
+details[open] > .row .q { background: var(--ink); color: #fff; }
+.explain { margin: .15rem .2rem .35rem 1.35rem; padding-top: .25rem; border-top: 1.5px dashed rgb(16 48 42 / .35); font: 500 .8rem/1.55 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+
+.edge { display: flex; gap: .3rem; align-items: center; min-height: 24px; padding-left: .2rem; border-radius: 6px; color: var(--dim); font: 700 .72rem/1 system-ui, sans-serif; }
+.edge::before { content: ""; width: .85rem; text-align: center; color: var(--ink); }
+
+/* 関数のまとまり。しまってあるあいだは点線、動いているあいだは実線で光る */
+.block { position: relative; margin: 12px 0 8px; padding: 9px 0 2px; border: 2px dashed #7d938b; border-radius: 10px; transition: border-color .25s, background-color .25s; }
+.block.stored { border-color: var(--ink); }
+.block.running { border-style: solid; border-color: var(--go); background: #e9f2ff; }
+.state { position: absolute; top: -.75em; right: .5rem; padding: 0 .35rem; border-radius: 6px; background: var(--paper); font: 700 .7rem/1.5 system-ui, sans-serif; }
+.block.running .state { background: var(--go); color: #fff; }
+.name { border-radius: 4px; }
+.name.picked { background: var(--val); }
+
+/* 箱。引数の箱は、呼ばれているあいだだけ中身がある */
+.box { flex: none; display: grid; min-width: 3.7rem; padding: 0 .3rem 1px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); text-align: center; line-height: 1.2; visibility: hidden; }
+.box.param { border-style: dashed; }
+.box.shown { visibility: visible; }
+.box small { font: 700 .62rem/1.3 system-ui, sans-serif; color: var(--dim); }
+.box b { font-size: .95em; }
+.box.procedure b { font: 700 .72rem/1.3 system-ui, sans-serif; }
+
+.call.calling { border-radius: 4px; outline: 2.5px solid var(--go); outline-offset: 1px; }
+.val { padding: 0 .35em; border-radius: 5px; background: var(--val); font-weight: 800; }
+.val.dropped { background: #e3e7e5; color: var(--dim); text-decoration: line-through; }
+.lost { margin-left: .4em; color: var(--bad); font: 700 .72rem/1 system-ui, sans-serif; }
+.pill { display: inline-block; margin-left: .4em; padding: 0 .45em; border-radius: 99px; background: var(--ink); color: #fff; font: 700 .7rem/1.5 system-ui, sans-serif; white-space: nowrap; }
+.hole { display: inline-block; padding: 0 .5em; border: 2px dashed #7d938b; border-radius: 6px; color: var(--dim); font: 700 .75rem/1.6 system-ui, sans-serif; }
+
+/* 飛んでいく値 */
+.chip { position: absolute; z-index: 4; height: 26px; padding: 0 .5em; border: 2px solid var(--ink); border-radius: 7px; background: var(--val); font: 800 .85rem/22px ui-monospace, Menlo, monospace; white-space: nowrap; pointer-events: none; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
+
+.jumps { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.jumps path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: draw .45s ease-out; }
+.jumps .go { stroke: var(--go); }
+.jumps .back { stroke: var(--back); }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+.panel { position: sticky; bottom: 0; z-index: 5; margin-top: 1rem; padding: .6rem max(.75rem, calc((100% - 25.5rem) / 2)) calc(.75rem + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; }
+.voice { font-size: .92rem; line-height: 1.5; }
+.voice .term { color: #fff; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .45rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 4rem; min-height: 50px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls button.code { flex: 1 1 auto; font: 700 .82rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; white-space: nowrap; }
+.controls button.quiet { flex: 1.3 1 0; min-width: 6rem; background: none; color: #fff; border: 2px solid var(--bg); }
+.controls button:disabled { opacity: .35; cursor: default; }
+
+.ending { margin-top: .5rem; padding: 1.1rem; border-radius: 16px; background: var(--paper); }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; line-height: 1.6; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
+.ending ul { margin: 0; padding-left: 1.2rem; }
+.ending li { margin-top: .4rem; }
+
+/* 背の低い画面(ブラウザのバーが出た状態など)でも、コード全体と下の操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .95rem; min-height: 0; }
+  .row { min-height: 24px; }
+  .code code { line-height: 1.35; }
+  .edge { min-height: 18px; }
+  .block { margin: 10px 0 6px; padding-top: 7px; }
+  .box { line-height: 1.1; }
+  .voice { font-size: .88rem; }
+  .controls button, .controls a { min-height: 46px; }
+}
