@@ -77,12 +77,15 @@ async function settle(page: Page) {
   }
   return before
 }
-/** 結果が出るまで待ち、かかった時間を返す。文が1秒変わらず、押せる操作が出たら「出た」とみなす。押せる操作が出ないまま10秒変わらなければ、そこで止める */
-async function settleTimed(page: Page) {
+/** 結果が出るまで待ち、かかった時間を返す。文が1秒変わらず、押せる操作が出たら「出た」とみなす。
+ *  押したあと(press)は、文が一度は変わるまで待つ。3秒たっても文が変わらなければ、絵だけが変わる操作とみなして止める。
+ *  押せる操作が出ないまま10秒変わらなければ、そこで止める */
+async function settleTimed(page: Page, press = false) {
   const start = Date.now()
   let before = await words(page)
   let last = 0
   let still = 0
+  let changed = false
   while (Date.now() - start < 20000) {
     await page.waitForTimeout(250)
     const now = await words(page)
@@ -90,7 +93,15 @@ async function settleTimed(page: Page) {
       before = now
       last = Date.now() - start
       still = 0
-    } else if (++still >= 4 && (still >= 40 || (await page.locator(`${CHOICES}, #controls a`).count()))) break
+      changed = true
+      continue
+    }
+    still += 1
+    if (press && !changed) {
+      if (still >= 12) break
+      continue
+    }
+    if (still >= 40 || (still >= 4 && (await page.locator(`${CHOICES}, #controls a`).count()))) break
   }
   return { text: before, ms: last }
 }
@@ -231,7 +242,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         problems.push(`${where}: 「${name}」を押しても、3秒たっても何も変わりません。止まったように見えます(W10)`)
         continue
       }
-      calmTimes.set(`${file}#${i}:${k}`, (await settleTimed(page)).ms + 300)
+      calmTimes.set(`${file}#${i}:${k}`, (await settleTimed(page, true)).ms + 300)
       const shifted = await page.evaluate(() => (globalThis as any).__shift as number)
       if (shifted >= 0.25) problems.push(`${where}: 「${name}」を押したあと、並びが大きくずれます(${shifted.toFixed(2)})。画面が跳んだように見えます(W27)`)
       await shot(page, file, `scene-${i + 1}-press-${k + 1}`)
@@ -309,7 +320,7 @@ async function checkShortAndMoving(file: string, problems: string[]) {
         const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20)
         await choice.click()
         await page.waitForTimeout(300)
-        compare(`${file}#${i}:${k}`, `${file} の場面${i + 1}「${name}」`, (await settleTimed(page)).ms + 300)
+        compare(`${file}#${i}:${k}`, `${file} の場面${i + 1}「${name}」`, (await settleTimed(page, true)).ms + 300)
       }
       await scene(page, i)
       await settle(page)
