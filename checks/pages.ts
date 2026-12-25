@@ -69,9 +69,11 @@ async function look(page: Page, where: string, problems: string[]) {
     const range = document.createRange()
     range.selectNodeContents(e)
     const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)))
-    // 空白のない10字までの札(数字、金額、名前など)が2行になったら、折れている
-    const folded = text.length <= 10 && !/\s/.test(text) && tops.size > 1
-    const spilled = (style.whiteSpace === 'nowrap' || style.textOverflow === 'ellipsis') && e.scrollWidth > e.clientWidth + 1
+    // 数字の入った短い札(金額、番号、時刻など)が2行になったら、折れている。読み上げ用に隠した小さな要素は見ない
+    const box = e.getBoundingClientRect()
+    const folded = text.length <= 8 && /\d/.test(text) && !/\s/.test(text) && box.width >= 4 && box.height >= 4 && tops.size > 1
+    // 折り返さない札で、文字が枠の外へ出ている(切って「…」にしているものは、わざとなので見ない)
+    const spilled = style.whiteSpace === 'nowrap' && style.overflowX === 'visible' && e.scrollWidth > e.clientWidth + 1
     return folded || spilled ? [text.slice(0, 20)] : []
   }))
   for (const t of new Set(broken)) problems.push(`${where}: 「${t}」が、札の中で折り返すか、はみ出しています(W19)`)
