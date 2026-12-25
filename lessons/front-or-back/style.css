@@ -69,8 +69,8 @@ button.pick { min-height: 46px; border-radius: 5px; }
 
 .others p { font-size: .66rem; font-weight: 700; }
 .others div { display: flex; gap: .4rem; }
-.mini { width: 52px; min-height: 50px; padding: 3px 4px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
-.mini span { display: block; min-height: 1.3em; font-size: .62rem; font-weight: 700; }
+.mini { min-width: 52px; min-height: 50px; padding: 3px 4px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
+.mini span { display: block; min-height: 1.3em; white-space: nowrap; font-size: .62rem; font-weight: 700; }
 .mini i { display: block; height: 5px; margin-top: 3px; border-radius: 2px; background: var(--front); }
 .mini i.leak { height: 7px; background: var(--bad); }
 
