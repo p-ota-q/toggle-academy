@@ -78,7 +78,8 @@ async function look(page: Page, where: string, problems: string[]) {
     const box = e.getBoundingClientRect()
     const folded = text.length <= 8 && /\d/.test(text) && !/\s/.test(text) && box.width >= 4 && box.height >= 4 && tops.size > 1
     // 折り返さない札で、文字が枠の外へ出ている(切って「…」にしているものは、わざとなので見ない)
-    const spilled = style.whiteSpace === 'nowrap' && style.overflowX === 'visible' && e.scrollWidth > e.clientWidth + 1
+    // 字の間隔などで1〜2px 出るのは見て分からないので、3px を超えたときだけ
+    const spilled = e instanceof HTMLElement && style.display !== 'inline' && style.whiteSpace === 'nowrap' && style.overflowX === 'visible' && e.scrollWidth > e.clientWidth + 3
     return folded || spilled ? [text.slice(0, 20)] : []
   }))
   for (const t of new Set(broken)) problems.push(`${where}: 「${t}」が、札の中で折り返すか、はみ出しています(W19)`)
