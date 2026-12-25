@@ -1,0 +1,124 @@
+/* 色の意味: 青は「箱の中を見る」、だいだいは「箱に入れる」。どの場面でも同じにする */
+:root { --bg: #cfe6f5; --ink: #14283a; --read: #1857b8; --read-bg: #dbe8ff; --write: #b83a08; --write-bg: #ffdcc4; --calc: #fff1a8; --ok: #12784a; --bad: #c4122f; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; min-height: 3em; }
+.mission code, .voice code, .ending code, .term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .6); }
+.voice code { background: rgb(255 255 255 / .18); }
+
+/* ---- 1. 算数の天びん ---- */
+.balance { margin: .6rem 0 0; padding: .7rem .75rem .6rem; background: #fff; border-radius: 16px; text-align: center; }
+.eqline { display: inline-block; padding: .15rem .6rem; border-radius: 8px; background: #eef3f8; font-size: 1.1rem; font-weight: 700; }
+.scale { position: relative; height: 150px; margin-top: .4rem; }
+.beam { position: absolute; top: 34px; left: 18%; right: 18%; height: 8px; border-radius: 4px; background: var(--ink); transition: rotate .45s ease-out; }
+.post { position: absolute; top: 34px; left: 50%; width: 0; height: 0; translate: -50% 0; border: 14px solid transparent; border-top: 0; border-bottom: 46px solid var(--ink); }
+.pan { position: absolute; top: 42px; width: 42%; display: grid; justify-items: center; gap: 2px; padding-top: 22px; transition: translate .45s ease-out; }
+.pan::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 22px; background: var(--ink); }
+.pan.left { left: -3%; } .pan.right { right: -3%; }
+.pan .expr { min-width: 6.5rem; padding: .25rem .4rem; border: 2.5px solid var(--ink); border-radius: 0 0 14px 14px; background: #f6f8fb; font: 700 .95rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pan b { min-height: 1.5em; font-size: .9rem; }
+.pan.left b { color: var(--read); } .pan.right b { color: var(--write); }
+/* 右が重い。皿は回さず、上下にだけ動かす(文字が傾かないように) */
+.scale.tilt .beam { rotate: 7deg; }
+.scale.tilt .pan.left { translate: 0 -14px; }
+.scale.tilt .pan.right { translate: 0 14px; }
+#scale-note { font-size: .88rem; line-height: 1.5; }
+
+/* ---- 2〜7. コードと箱 ---- */
+.machine { margin-top: .5rem; }
+.code { margin: 0; padding: .35rem .3rem; list-style: none; background: #fff; border-radius: 14px; counter-reset: line; }
+.line { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .4rem; min-height: 38px; padding: .2rem 2.5rem .2rem 1.7rem; border-radius: 9px; transition: background-color .2s; scroll-margin: 70px 0 220px; }
+.line::before { counter-increment: line; content: counter(line); position: absolute; left: .3rem; top: .45rem; width: 1rem; color: #4f6577; font: 600 .72rem/1.5 ui-monospace, Menlo, monospace; text-align: right; }
+.src { white-space: pre-wrap; font-size: clamp(.8rem, 3.7vw, .95rem); line-height: 1.6; font-weight: 600; }
+.line.next { background: #fff7cc; box-shadow: inset 4px 0 0 var(--ink); }
+.line.now { background: #fff1a8; }
+.line.skipped .src, .line.skipped .src * { color: #56636e; }
+.line.fixed { box-shadow: inset 4px 0 0 var(--ok); }
+.kw { color: #6b2fa8; }
+.cmp { color: var(--read); font-weight: 800; }
+.src mark { padding: 0 .2em; border-radius: 5px; color: var(--ink); font-weight: 800; }
+.src mark.r { background: var(--read-bg); box-shadow: inset 0 0 0 2px var(--read); }
+.src mark.c { background: var(--calc); }
+.src mark.w { background: var(--write-bg); box-shadow: inset 0 0 0 2px var(--write); animation: slide .45s ease-out; }
+.arrow { display: inline-block; color: var(--write); font-weight: 900; animation: pop .35s; }
+.tgt.on { padding: 0 .15em; border-radius: 5px; background: var(--write-bg); }
+@keyframes slide { from { translate: 1.4em 0; } }
+@keyframes pop { from { scale: 1.6; } }
+/* 行の横に残る、その行のあとの箱の中身 */
+.stamp { margin-left: auto; font: 700 .74rem/1.5 ui-monospace, Menlo, monospace; color: var(--write); white-space: nowrap; }
+.stamp:empty { display: none; }
+/* 入れた行は、だいだい。見ただけの行(比べた if)は、青。飛ばした行は、灰色 */
+.line.done .stamp, .line.skipped .stamp { padding: 0 .4em; border-radius: 99px; color: var(--read); background: #eef4ff; box-shadow: inset 0 0 0 1.5px var(--read); }
+.line.done.wrote .stamp { color: var(--write); background: #fff3ea; box-shadow: inset 0 0 0 1.5px var(--write); }
+.line.skipped .stamp { color: #4f5d68; background: #f1f3f5; box-shadow: inset 0 0 0 1.5px #8a97a1; }
+/* 行の意味。実行した行の右の「?」で開く */
+.explain { flex-basis: 100%; font-size: .82rem; }
+.explain summary { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain[open] summary { background: var(--ink); color: #fff; }
+.explain p { margin: .25rem 0 .2rem; padding-top: .3rem; border-top: 1.5px dashed rgb(20 40 58 / .3); line-height: 1.55; font-weight: 500; }
+
+/* 探す場面: コードの中の = を押して答える */
+.eqb { display: inline-grid; place-items: center; min-width: 34px; min-height: 34px; margin: 0 .05em; padding: 0; border: 2px dashed var(--ink); border-radius: 8px; background: #fff; font: 800 1.05rem/1 ui-monospace, Menlo, monospace; vertical-align: middle; }
+.eqb.picked { border-style: solid; background: var(--ink); color: #fff; }
+.eqb:disabled { opacity: 1; }
+
+.below { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.shelf { flex: 1 1 10rem; min-height: 84px; padding: .3rem .5rem .5rem; border: 2px dashed rgb(20 40 58 / .35); border-radius: 14px; }
+.shelf-title { font-size: .75rem; font-weight: 700; color: #3f5567; }
+.boxes { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .15rem; }
+.box { display: grid; min-width: 5.2rem; max-width: 100%; border: 2.5px solid var(--ink); border-radius: 8px; background: #fff; text-align: center; transition: background-color .25s, border-color .25s, box-shadow .25s; }
+.box.new { animation: drop .4s ease-out; }
+@keyframes drop { from { translate: 0 -10px; opacity: 0; } }
+.box .label { background: var(--ink); color: #fff; font: 700 .75rem/1.6 ui-monospace, Menlo, monospace; border-radius: 5px 5px 0 0; padding: 0 .4rem; }
+.box .val { display: flex; justify-content: center; align-items: baseline; gap: .35rem; min-height: 2rem; padding: .1rem .4rem; font: 800 1.1rem/1.6 ui-monospace, Menlo, monospace; }
+.box .val .in { animation: slide .45s ease-out; }
+.box .old { color: #4a5966; font-size: .85rem; font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: var(--write); }
+.box.read { border-color: var(--read); box-shadow: 0 0 0 3px var(--read-bg), 0 0 0 5px var(--read); }
+.box.write { border-color: var(--write); background: var(--write-bg); }
+.box.write .label { background: var(--write); }
+
+/* お客さんから見えるもの */
+.view { flex: 1 1 8.5rem; display: grid; align-content: start; gap: .25rem; padding: .35rem .6rem .5rem; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; transition: border-color .25s, background-color .25s; }
+.view-title { font-size: .75rem; font-weight: 700; color: #3f5567; }
+.view .dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.view .dots i { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; transition: background-color .25s; }
+.view .dots i.on { background: var(--write); border-color: var(--write); }
+.view.overwritten { border-color: var(--bad); background: #fff0f2; }
+.view .gift { display: flex; align-items: center; gap: .3rem; font-size: .85rem; font-weight: 700; color: #4f6577; }
+.view .gift.got { color: var(--write); }
+.view .gift svg { width: 22px; height: 22px; }
+.view .pt { font-size: 1.15rem; }
+.view .pt.lost { color: var(--bad); }
+.view .msg { font-size: .85rem; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 下の操作欄 ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin-top: 1rem; padding: .6rem max(.75rem, calc((100% - 28.5rem) / 2)) calc(.75rem + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; }
+.panel .ask { color: #fff; }
+.voice { font-size: .93rem; line-height: 1.5; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .num { flex: 1 1 22%; font: 800 1.05rem/1 ui-monospace, Menlo, monospace; }
+.controls .wide { flex: 3 1 60%; }
+.controls .quiet { flex: 0 1 auto; background: none; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+
+/* 背の低い画面でも、コードと箱が、下の操作欄の上に収まるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; min-height: 0; }
+  .line { min-height: 32px; padding-block: .05rem; }
+  .src { font-size: clamp(.78rem, 3.6vw, .9rem); line-height: 1.5; }
+  .scale { height: 132px; }
+  .shelf { min-height: 76px; }
+  .controls button, .controls a { min-height: 46px; }
+}
