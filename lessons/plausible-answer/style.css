@@ -9,11 +9,11 @@ main { padding: 0; }
 
 /* ---- やりとりの吹き出し ---- */
 .chat { display: grid; gap: .3rem; margin: .4rem .75rem 0; }
-.msg { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .15rem .35rem; align-items: start; }
+.msg { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .15rem .35rem; align-items: start; }
 .msg .who { grid-column: 1; grid-row: 1; justify-self: center; margin-top: .2rem; padding: .05rem .35rem; border-radius: 99px; background: #fff; font-size: .68rem; font-weight: 800; line-height: 1.5; white-space: nowrap; }
 .msg.ai .who { background: var(--ink); color: #fff; }
 .msg .bubble, .msg .tag { grid-column: 2; justify-self: start; }
-.msg.you { grid-template-columns: minmax(0, 1fr) 2.6rem; }
+.msg.you { grid-template-columns: minmax(0, 1fr) 3rem; }
 .msg.you .who { grid-column: 2; }
 .msg.you .bubble { grid-column: 1; grid-row: 1; justify-self: end; background: var(--you); color: #fff; }
 .bubble { min-height: 2.2em; padding: .3rem .65rem; border-radius: 14px; background: #fff; font-size: .92rem; line-height: 1.55; }
