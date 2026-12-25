@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6e7c8">
+<title>ゴールド会員なのに、割引が5%になる | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>ゴールド会員なのに、5%引き</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="people" id="people" aria-label="通す人"></section>
+  <section class="code" id="code" aria-label="コード"></section>
+  <details class="why" id="why" hidden><summary>なぜ、こうなったの？</summary><ol></ol></details>
+  <section class="ending" id="ending" hidden>
+    <q>「この行に、たどり着く人はいますか？」</q>
+    <p>if の並びは、上から順に調べて、最初に当てはまった所で決まります。広い条件が先にあると、その下の狭い条件には、だれも来ません。エラーは出ないので、行ごとに「ここに来るのはだれか」を聞かないと気づけません。</p>
+    <details><summary>もう少し詳しく</summary><ul>
+      <li>JavaScript の <code>if … else if … else</code> は、条件を上から順に調べ、最初に当てはまった所の { } の中だけを動かします。残りの <code>else if</code> は調べません。ほかの多くの言語(Python の <code>elif</code> など)も同じです。</li>
+      <li><code>else</code> は、すぐ上の <code>if</code> につながります。if を2つに分けると、2つ目の if も必ず調べ、else は2つ目の if にだけかかります。</li>
+      <li>別の直し方として、条件が重ならないように <code>会員 &amp;&amp; !ゴールド</code>(<code>!</code> は「〜でない」)と書く方法もあります。順番に左右されにくくなりますが、条件が長くなります。よく使うのは、狭い条件を先に置く書き方です。</li>
+      <li>コードを調べる道具(たとえば ESLint の no-dupe-else-if)は、<code>if (会員)</code> のあとの <code>else if (ゴールド &amp;&amp; 会員)</code> のように、式の形だけで来ないと分かる行を見つけられます。「ゴールド会員は、みんな会員」というお店の決まりは式に書いていません。式だけを見れば、会員でないゴールドの人が <code>else if (ゴールド)</code> に来られるので、このずれは道具では見つけられません。</li>
+      <li>テストで、どの行を何回通ったかを数える仕組みがあり、カバレッジと呼びます。0回の行は、「だれもたどり着かない行」の手がかりになります。</li>
+      <li>この教材では、割引を <code>"5%"</code> という文字にしています。実際のアプリでは、0.05 のような数で持つことが多いです。また JavaScript では日本語の名前も使えますが、実際には isMember のような英語の名前がよく使われます。</li>
+    </ul></details>
+  </section>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
