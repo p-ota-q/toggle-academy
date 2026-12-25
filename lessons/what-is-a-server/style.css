@@ -1,0 +1,96 @@
+:root { --bg: #d4efe2; --ink: #17302a; --ask: #1565c0; --answer: #0b7a3e; --refuse: #c4122f; --program: #e8590c; --badge: #ffb74d; --glow: #f59f00; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+header, main { width: 100%; max-width: 27rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+main { padding: 0; }
+/* 3行まで。行の数が変わっても、下の絵が跳ばないように高さを取っておく(W27) */
+.mission { padding: 0 .75rem; font-weight: 700; font-size: 1.1rem; line-height: 1.5; min-height: 4.5em; }
+
+/* 背の低い画面でも、スマホと機械が、下の操作欄の上に収まるようにする。上の文と操作欄の分を引いた高さに合わせて、絵を縮める(W26) */
+.scene { width: clamp(220px, calc((100svh - 380px) * 1.8), 100%); margin-inline: auto; }
+/* コードの場面は、絵とコードの両方を収める。上の文は2行までにしてある */
+[data-layout=code] .scene { width: clamp(220px, calc((100svh - 390px) * 1.8), 100%); }
+[data-layout=code] .mission { min-height: 3em; }
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; }
+  .voice { font-size: .9rem; }
+}
+.scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scene text { font: 700 11px/1 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
+.scene text.end { text-anchor: end; }
+.label.small text { font-size: 10px; }
+
+#wire-line { fill: none; stroke: #7d8a86; stroke-width: 3; stroke-dasharray: 5 5; transition: stroke .15s; }
+
+/* 機械 */
+.box rect, .box path { fill: var(--ink); }
+.box.back rect { fill: #3f5a52; }
+.slots rect { fill: #56706a; }
+.display rect { transition: fill .3s; }
+.display.on rect { fill: #eaf7f1; }
+.display.off rect { fill: #1d2422; }
+.lamp circle { transition: fill .3s; }
+.lamp.on circle { fill: #3ddc84; }
+.lamp.off circle { fill: #59625f; }
+.door rect { fill: #c9d6d1; stroke: var(--ink); stroke-width: 2; }
+.badge { animation: appear .4s; }
+.badge rect { fill: var(--badge); stroke: var(--ink); stroke-width: 2; }
+.badge text { font-size: 13px; }
+.cover rect { fill: #8fa39c; }
+.cover text { fill: #fff; font-size: 13px; }
+
+/* 待つプログラム。待っているあいだ、まわりの輪がゆっくり濃くなったり薄くなったりする(形は動かさない) */
+.program .part { fill: var(--program); }
+.program.ready .part { fill: #f2a46b; }
+.program.stopped .part { fill: #8d9794; }
+.program .listen { fill: none; stroke: var(--program); stroke-width: 2; animation: listen 1.6s ease-in-out infinite; }
+@keyframes listen { 50% { stroke-opacity: .15; } }
+
+/* スマホ */
+.phone .body { fill: var(--ink); }
+.phone .screen { fill: #aab6b2; }
+.phone .screen.page, .phone .screen.wait, .phone .screen.fail { fill: #fff; }
+.phone .bar { fill: var(--program); }
+.phone .hello { font-size: 12px; }
+.phone .dots { font-size: 16px; }
+.phone .x { font-size: 22px; fill: var(--refuse); }
+.phone .tiny { font-size: 10px; }
+
+.refused { animation: appear .3s; }
+.refused rect { fill: #fff; stroke: var(--refuse); stroke-width: 2; }
+.refused text { fill: var(--refuse); font-size: 10px; }
+.note rect { fill: var(--ink); }
+.note text { fill: #fff; }
+
+/* 今のボタンで動くものを光らせる */
+.glow rect, .glow circle { fill: none; stroke: var(--glow); stroke-width: 4; animation: glow 1.2s ease-in-out infinite; }
+@keyframes glow { 50% { stroke-opacity: .2; } }
+@keyframes appear { from { opacity: 0; } }
+
+/* 待つプログラムの中身。行をタップして選ぶ(探すこと自体が学びなので、絵の近くに置く) */
+.code { display: grid; gap: 4px; margin: .4rem .75rem 0; padding: .35rem; border-radius: 12px; background: #fff; }
+.code .line { display: block; width: 100%; min-height: 36px; padding: .25rem .45rem; border: 2px solid transparent; border-radius: 8px; background: #eef6f2; text-align: left; }
+.code .line code { display: block; white-space: pre-wrap; font-size: clamp(.7rem, 3.3vw, .85rem); line-height: 1.45; font-weight: 600; }
+.code .line[aria-pressed=true] { border-color: var(--ink); background: #fff3e6; }
+.code .line:disabled { cursor: default; }
+
+.panel { position: sticky; bottom: 0; z-index: 5; background: var(--ink); color: #fff; margin-top: .75rem; padding: .7rem max(.75rem, calc((100% - 25.5rem) / 2)) calc(.8rem + env(safe-area-inset-bottom)); }
+.voice { font-size: .95rem; line-height: 1.5; }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.controls .ask { flex-basis: 100%; margin: 0; color: #fff; }
+.controls button, .controls a { flex: 1 1 40%; min-height: 48px; border: 2px solid transparent; border-radius: 12px; background: var(--bg); color: var(--ink); font-size: .9rem; font-weight: 700; padding: .3rem .5rem; line-height: 1.3; text-decoration: none; display: grid; place-items: center; text-align: center; }
+.controls .wide { flex: 2 1 55%; }
+.controls .quiet { flex: 1 1 25%; background: transparent; color: #fff; border-color: #fff; }
+.controls [aria-pressed=true] { border-color: #fff; box-shadow: 0 0 0 2px var(--badge); }
+.controls button:disabled { opacity: .45; cursor: default; }
+
+.ending { margin: .25rem .75rem 0; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+.ending li { margin-top: .35rem; line-height: 1.6; }
+details { margin: 1rem .75rem; padding: 0 1rem .5rem; border-radius: 14px; background: #fff; font-size: .92rem; line-height: 1.6; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
+details ul { margin: 0; padding-left: 1.2rem; }
+details li { margin-bottom: .5rem; }

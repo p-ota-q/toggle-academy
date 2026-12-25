@@ -1,0 +1,493 @@
+import { $, calm } from '../../shared/dom.ts'
+import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
+import { verdict } from '../../shared/verdict.ts'
+import { addTerms, closeTerms, term } from '../../shared/terms.ts'
+import { CODE, ask, powerOff, type Machine, type Outcome, type Program } from './model.ts'
+
+const mission = $('#mission')
+const voice = $('#voice')
+const controls = $('#controls')
+const picture = $<SVGSVGElement>('#picture')
+const art = $('#art')
+const tripLayer = $('#trip')
+const wire = $('#wire-line')
+const codeCard = $('#code')
+const ending = $('#ending')
+const more = $<HTMLDetailsElement>('#more')
+const sceneBox = $('#scene')
+
+/* ---- 絵 ---- */
+
+type Kind = 'laptop' | 'rack' | 'bigrack'
+type Screen = 'blank' | 'page' | 'wait' | 'fail'
+type Glow = 'phone' | 'door' | 'lamp' | ''
+interface View {
+  kind: Kind
+  machine: Machine
+  phone: Screen
+  glow: Glow
+  /** 機械の中が見えない(遠くの建物にある) */
+  cover: boolean
+  /** 線の上に出す札(「30分後」など) */
+  note: string
+  /** 機械の OS が「だれも待っていません」と断っている */
+  refused: boolean
+  port: number
+  phoneName: string
+  machineName: string
+}
+let view: View
+
+const DOOR_X = 226
+const LAMP: Record<Kind, [number, number]> = { laptop: [340, 137], rack: [336, 166], bigrack: [336, 166] }
+const PROGRAM_TEXT: Record<Program, string> = { none: '', ready: 'まだ扉にいません', waiting: '扉で待っています', stopped: '止まっています' }
+
+/** 待つプログラム。waiting は扉のすぐ内側、ready は扉から離れたところにいる */
+function figure(program: Program) {
+  if (program === 'none') return ''
+  const x = program === 'ready' ? 318 : 258
+  const eyes = program === 'stopped'
+    ? '<path d="M-5-15l3 3m0-3l-3 3M2-15l3 3m0-3l-3 3" stroke="#fff" stroke-width="1.6"/>'
+    : '<circle cx="-3" cy="-13" r="1.6" fill="#fff"/><circle cx="3" cy="-13" r="1.6" fill="#fff"/>'
+  const ring = program === 'waiting' ? '<circle class="listen" r="17" cy="-4"/>' : ''
+  return `<g class="program ${program}" transform="translate(${x} 106)">${ring}<circle class="part" cy="-12" r="7"/><rect class="part" x="-9" y="-4" width="18" height="18" rx="6"/>${eyes}</g>
+    <g class="label small"><text x="292" y="70">${PROGRAM_TEXT[program]}</text></g>`
+}
+
+function machineArt() {
+  const { kind, machine } = view
+  const on = machine.power ? 'on' : 'off'
+  const [lx, ly] = LAMP[kind]
+  const body =
+    kind === 'laptop'
+      ? `<g class="box"><rect x="236" y="48" width="112" height="84" rx="7"/><path d="M226 132h132l-8 10H234z"/></g>`
+      : `${kind === 'bigrack' ? '<g class="box back"><rect x="250" y="6" width="104" height="164" rx="7"/></g>' : ''}
+        <g class="box"><rect x="236" y="14" width="112" height="164" rx="7"/></g>
+        <g class="slots">${[24, 34, 134, 144, 154].map((y) => `<rect x="246" y="${y}" width="80" height="5" rx="2"/>`).join('')}</g>`
+  const lamp = `<g class="lamp ${on}"><circle cx="${lx}" cy="${ly}" r="${kind === 'laptop' ? 3 : 4}"/></g>`
+  const display = `<g class="display ${on}"><rect x="244" y="56" width="96" height="68" rx="2"/></g>`
+  const door = `<g class="door"><rect x="${DOOR_X + 2}" y="84" width="12" height="38" rx="2"/></g>
+    <g class="label small"><text class="end" x="${DOOR_X - 2}" y="96">${view.port}番</text></g>`
+  const badge = machine.power && machine.program === 'waiting'
+    ? '<g class="badge"><rect x="252" y="20" width="80" height="24" rx="12"/><text x="292" y="37">サーバー</text></g>' : ''
+  const cover = view.cover ? '<g class="cover"><rect x="230" y="4" width="124" height="178" rx="8"/><text x="292" y="90">中は</text><text x="292" y="108">見えません</text></g>' : ''
+  const name = `<g class="label"><text x="292" y="${kind === 'laptop' ? 160 : 194}">${view.machineName}</text></g>`
+  return body + display + lamp + door + (machine.power ? figure(machine.program) : '') + badge + cover + name
+}
+
+function phoneArt() {
+  const screens: Record<Screen, string> = {
+    blank: '',
+    page: '<rect class="bar" x="5" y="12" width="52" height="11"/><text x="31" y="50" class="hello">hello</text>',
+    wait: '<text x="31" y="55" class="dots">…</text>',
+    fail: '<text x="31" y="46" class="x">×</text><text x="31" y="66" class="tiny">つながり</text><text x="31" y="79" class="tiny">ません</text>',
+  }
+  return `<g class="phone" transform="translate(20 52)"><rect class="body" width="62" height="104" rx="9"/><rect class="screen ${view.phone}" x="5" y="12" width="52" height="78" rx="2"/>${screens[view.phone]}</g>
+    <g class="label"><text x="51" y="174">${view.phoneName}</text></g>`
+}
+
+const GLOW: Record<Exclude<Glow, ''>, () => string> = {
+  phone: () => '<rect x="14" y="46" width="74" height="116" rx="13"/>',
+  door: () => `<rect x="${DOOR_X - 3}" y="78" width="24" height="50" rx="5"/>`,
+  lamp: () => `<circle cx="${LAMP[view.kind][0]}" cy="${LAMP[view.kind][1]}" r="10"/>`,
+}
+
+function draw() {
+  const notes = [
+    view.refused ? '<g class="refused"><rect x="90" y="114" width="132" height="24" rx="12"/><text x="156" y="130">だれも待っていません</text></g>' : '',
+    view.note ? `<g class="note"><rect x="106" y="64" width="102" height="24" rx="6"/><text x="157" y="80">${view.note}</text></g>` : '',
+  ].join('')
+  art.innerHTML = machineArt() + phoneArt() + notes + (view.glow ? `<g class="glow">${GLOW[view.glow]()}</g>` : '')
+  const { machine } = view
+  const inside = view.cover
+    ? '中は見えません'
+    : !machine.power
+      ? '電源が切れています'
+      : `電源が入っています。${PROGRAM_TEXT[machine.program] ? `待つプログラムは${PROGRAM_TEXT[machine.program]}` : '待つプログラムは動いていません'}${machine.program === 'waiting' ? '。サーバーの札が付いています' : ''}`
+  const screen: Record<Screen, string> = { blank: '何も出ていません', page: 'ページが出ています', wait: '返事を待っています', fail: '「つながりません」と出ています' }
+  picture.setAttribute('aria-label', `左は${view.phoneName}。画面には${screen[view.phone]}。右は${view.machineName}。${inside}。`)
+}
+
+/* ---- 頼みと返事が、線の上を行き来する ---- */
+
+const COLOR = { ask: 'var(--ask)', answer: 'var(--answer)', refuse: 'var(--refuse)' }
+/** 線の上を、点が1回渡る。動きを減らしているときは、点を動かさず、線の色だけを変える(待ち時間は長くしない) */
+async function cross(to: 'machine' | 'phone', color: string, alive: Alive, fade = false) {
+  if (calm) {
+    wire.style.stroke = color
+    const ok = await sleep(200, alive)
+    wire.style.stroke = ''
+    return ok
+  }
+  const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+  dot.setAttribute('r', '6')
+  dot.setAttribute('cy', '104')
+  dot.setAttribute('cx', to === 'machine' ? '86' : String(DOOR_X - 2))
+  dot.style.fill = color
+  tripLayer.append(dot)
+  const distance = DOOR_X - 2 - 86
+  const frames: Keyframe[] = [{ transform: 'translateX(0)' }, { transform: `translateX(${to === 'machine' ? distance : -distance}px)` }]
+  if (fade) frames.push({ transform: `translateX(${distance}px)`, opacity: 0 })
+  dot.animate(frames, { duration: fade ? 900 : 650, easing: 'ease-in-out', fill: 'forwards' })
+  const ok = await sleep(fade ? 900 : 650, alive)
+  dot.remove()
+  return ok
+}
+
+/** スマホから1回頼み、返事か、断りか、時間切れまでを見せる */
+async function request(alive: Alive): Promise<Outcome | undefined> {
+  const outcome = ask(view.machine)
+  view.phone = 'wait'
+  view.refused = false
+  view.glow = ''
+  draw()
+  if (!(await cross('machine', COLOR.ask, alive, outcome === 'timeout'))) return
+  if (outcome === 'answered') {
+    if (!(await cross('phone', COLOR.answer, alive))) return
+  } else if (outcome === 'refused') {
+    view.refused = true
+    draw()
+    if (!(await cross('phone', COLOR.refuse, alive))) return
+  } else if (!(await sleep(calm ? 500 : 900, alive))) return
+  view.phone = outcome === 'answered' ? 'page' : 'fail'
+  draw()
+  return outcome
+}
+
+/* ---- 言葉 ---- */
+
+addTerms({
+  request: {
+    title: '頼みと返事',
+    body: '<p>スマホのブラウザが「このページをください」と送るのが、頼み(リクエスト)。待っていたプログラムが送り返すのが、返事(レスポンス)です。</p>',
+  },
+  port: {
+    title: 'ポート(扉の番号)',
+    body: '<p>1台の機械には、番号の付いた扉がたくさんあります。頼みは「何番の扉あて」と決めて届きます。どの番号で待つかは、待つプログラムの側で決めます。手元で試すときは3000番、Web のお店は443番がよく使われます。</p>',
+  },
+  os: {
+    title: 'OS',
+    body: '<p>機械の土台になるプログラムです。届いた頼みを、番号ごとに、その扉で待っているプログラムへ渡します。だれも待っていなければ、OS がその場で断ります。電源が切れていると、OS も動いていないので、断る人もいません。</p>',
+  },
+  client: {
+    title: 'クライアント',
+    body: '<p>頼む側のことです。ここでは、友だちのスマホのブラウザ。サーバーが、別のサーバーに頼むこともあります。そのときは、頼んだほうがクライアントです。どちらも、機械ではなく役目の名前です。</p>',
+  },
+  server: {
+    title: 'サーバー',
+    body: '<p>頼みを待って、答える役目のことです。その役目のプログラムも、それを動かしている機械も、サーバーと呼ばれます。機械の大きさや値段では決まりません。</p>',
+  },
+})
+
+/* ---- 操作 ---- */
+
+interface Action {
+  label: string
+  run: () => void
+  quiet?: boolean
+  wide?: boolean
+  pressed?: boolean
+}
+/** 主な操作は、親指の届く下に置く。ask は、ボタンのすぐ上に置く問い */
+function setControls(actions: Action[], ask = '') {
+  controls.replaceChildren(
+    ...(ask ? [Object.assign(document.createElement('p'), { className: 'ask', textContent: ask })] : []),
+    ...actions.map(({ label, run, quiet, wide, pressed }) => {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.textContent = label
+      if (quiet) b.classList.add('quiet')
+      if (wide) b.classList.add('wide')
+      if (pressed !== undefined) b.setAttribute('aria-pressed', String(pressed))
+      b.onclick = run
+      return b
+    }),
+  )
+}
+const press = (label: string) => new Promise<void>((done) => setControls([{ label, run: done }]))
+
+/** 点が渡っているあいだは、ボタンを押せなくする。続けて押して、結果が混ざらないようにする */
+async function busy<T>(run: () => Promise<T>) {
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#controls button, #code button')]
+  for (const b of buttons) b.disabled = true
+  try {
+    return await run()
+  } finally {
+    for (const b of buttons) b.disabled = false
+  }
+}
+
+/** 文を書きかえる。言葉の補足を開いていたら閉じる */
+function say(top: string, bottom = '') {
+  closeTerms()
+  mission.innerHTML = top
+  voice.innerHTML = bottom
+}
+
+/** 場面の始めの状態。戻ったときも、ここから作り直す */
+function setup(v: Partial<View>, layout: 'picture' | 'code' | 'ending' = 'picture') {
+  closeTerms()
+  tripLayer.replaceChildren()
+  wire.style.stroke = ''
+  view = {
+    kind: 'laptop',
+    machine: { power: true, program: 'none' },
+    phone: 'blank',
+    glow: '',
+    cover: false,
+    note: '',
+    refused: false,
+    port: 3000,
+    phoneName: '友だちのスマホ',
+    machineName: 'あなたの PC',
+    ...v,
+  }
+  view.machine = { ...view.machine }
+  say('')
+  controls.replaceChildren()
+  document.body.dataset.layout = layout
+  sceneBox.hidden = layout === 'ending'
+  codeCard.hidden = layout !== 'code'
+  ending.hidden = layout !== 'ending'
+  more.hidden = layout !== 'ending'
+  more.open = false
+  draw()
+}
+
+/* ---- 場面 ---- */
+
+const flow = createScenes([
+  /* 1. 自分の PC でも、待つプログラムを動かせばサーバーになる */
+  async (alive) => {
+    setup({ glow: 'phone' })
+    say(`同じ Wi-Fi にいる友だちが、スマホから、あなたの PC にページを${term('request', '頼みます')}。`)
+    await press('スマホから頼む')
+    if (!alive() || !(await busy(() => request(alive)))) return
+    say(
+      'PC は動いているのに、断られました。',
+      `${term('port', '3000番の扉')}で待つプログラムがいないので、PC の${term('os', 'OS')}が、すぐに断りました。`,
+    )
+    view.glow = 'door'
+    draw()
+    await press('PC で、待つプログラムを動かす')
+    if (!alive()) return
+    view.machine.program = 'waiting'
+    view.glow = 'phone'
+    draw()
+    say('もう一度、友だちのスマホから頼んでみます。')
+    await press('もう一度、スマホから頼む')
+    if (!alive() || !(await busy(() => request(alive)))) return
+    say(
+      'PC は同じまま。動いているプログラムが1つ増えただけで、返事が届きました。',
+      `頼む側を${term('client', 'クライアント')}、待って答える側を${term('server', 'サーバー')}と呼びます。`,
+    )
+    setControls([{ label: '次へ', run: flow.next }])
+  },
+
+  /* 2. プログラムの中身。どの行で、サーバーになるか */
+  (alive) => {
+    setup({}, 'code')
+    say('さっき動かしたプログラムです。どの行まで動かすと、PC はサーバーになりますか？')
+    let solved = false
+    const REASON = [
+      '部品を読み込んだだけです。まだ、何も待っていません。',
+      '何を返すかを決めただけで、まだ扉の前にいません。',
+      'listen(聞く)で、3000番の扉で待ち始めました。ここからサーバーです。',
+    ]
+    const lines = CODE.map((line, i) => {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.className = 'line'
+      b.innerHTML = `<code>${line.text}</code>`
+      b.setAttribute('aria-pressed', 'false')
+      b.onclick = () => choose(i)
+      return b
+    })
+    codeCard.replaceChildren(...lines)
+    const offer = () =>
+      setControls(solved ? [{ label: '次へ', run: flow.next }] : [{ label: '答えを見る', run: () => choose(2), quiet: true }])
+    const choose = async (i: number) => {
+      say('')
+      lines.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)))
+      setup({ machine: { power: true, program: CODE[i].after } }, 'code')
+      codeCard.replaceChildren(...lines)
+      offer()
+      // 選んだ行まで動かしたプログラムに、友だちのスマホから頼む
+      if (!(await busy(() => request(alive)))) return
+      const right = i === 2
+      solved ||= right
+      say(`${verdict(right)}${REASON[i]}`)
+      offer()
+    }
+    offer()
+  },
+
+  /* 3. 止め方は2つ。外からは同じに見える */
+  (alive) => {
+    setup({ machine: { power: true, program: 'waiting' }, phone: 'page' })
+    say('友だちに返事をしなくなる止め方が、2つあります。両方ためして、スマホの画面をくらべてください。')
+    const tried = new Set<string>()
+    const RESULT = {
+      program: 'PC は動いたまま。扉で待つプログラムがいないので、PC が断りました。',
+      power: 'PC ごと止まり、中のプログラムも止まりました。断る人もいないので、時間切れです。',
+    }
+    const show = () =>
+      setControls([
+        { label: 'プログラムだけ止める', run: () => stop('program') },
+        { label: 'PC の電源を切る', run: () => stop('power') },
+        ...(tried.size === 2 ? [{ label: '次へ', run: flow.next, wide: true }] : []),
+      ])
+    const stop = async (how: 'program' | 'power') => {
+      setup({ machine: { power: true, program: 'waiting' }, phone: 'page' })
+      show()
+      say('')
+      view.machine = how === 'program' ? { power: true, program: 'none' } : powerOff(view.machine)
+      draw()
+      if (!(await busy(() => request(alive)))) return
+      tried.add(how)
+      say(RESULT[how], tried.size === 2 ? 'スマホの画面は、どちらも「つながりません」。外からは、同じに見えます。' : '')
+      show()
+    }
+    show()
+  },
+
+  /* 4. 大きな機械を買っても、待つプログラムがいなければ返事はない */
+  async (alive) => {
+    const start = (): Partial<View> => ({ kind: 'rack', port: 443, phoneName: 'お客さんのスマホ', machineName: 'サーバー用の機械' })
+    setup(start())
+    say('お店のために「サーバー」として売られている大きな機械を買い、電源を入れました。お客さんが頼みます。')
+    // 頼む操作は場面1で済ませたので、ここでは自動で1回頼む。答えのボタンは、そのあとすぐに出す
+    if (!(await sleep(calm ? 300 : 900, alive)) || !(await request(alive))) return
+    say('大きな機械なのに、断られました。')
+    let solved = false
+    const ANSWERS = [
+      { label: '機械の力が足りない', right: false },
+      { label: '電源が入っていない', right: false },
+      { label: '待つプログラムがいない', right: true },
+    ]
+    const REASON = [
+      'もっと大きな機械に替えても、扉で待つプログラムがいなければ、断られます。',
+      'ランプは付いていて、電源は入っていました。入れ直しても、だれも待っていません。',
+      '待つプログラムを動かしたら、返事が来ました。この機械も、ここからサーバーです。',
+    ]
+    let picked = -1
+    const show = () =>
+      setControls(
+        [
+          ...ANSWERS.map((a, i) => ({ label: a.label, run: () => answer(i), pressed: picked === i })),
+          solved ? { label: '次へ', run: flow.next } : { label: '答えを見る', run: () => answer(2), quiet: true },
+        ],
+        'なぜ、返事がないのでしょう？',
+      )
+    const answer = async (i: number) => {
+      picked = i
+      setup({ ...start(), refused: true, phone: 'fail' })
+      say('')
+      show()
+      const ok = await busy(async () => {
+        if (i === 0) {
+          view.kind = 'bigrack'
+          view.machineName = 'もっと大きな機械'
+        } else if (i === 1) {
+          // 電源を入れ直す。ランプが一度消えて、また付く
+          view.glow = 'lamp'
+          view.machine = powerOff(view.machine)
+          draw()
+          if (!(await sleep(calm ? 200 : 450, alive))) return false
+          view.machine = { power: true, program: 'none' }
+        } else view.machine.program = 'waiting'
+        draw()
+        if (!(await sleep(calm ? 100 : 300, alive))) return false
+        return Boolean(await request(alive))
+      })
+      if (!ok) return
+      solved ||= ANSWERS[i].right
+      say(`${verdict(ANSWERS[i].right)}${REASON[i]}`)
+      show()
+    }
+    show()
+  },
+
+  /* 5. 「サーバーが落ちた」と聞いたら */
+  (alive) => {
+    const start = (): Partial<View> => ({
+      kind: 'rack',
+      port: 443,
+      machine: { power: true, program: 'stopped' },
+      cover: true,
+      phone: 'fail',
+      phoneName: 'お客さんのスマホ',
+      machineName: 'お店の機械',
+    })
+    setup(start())
+    say('お店のサイトが開きません。仲間から「サーバーが落ちた」と連絡が来ました。')
+    let picked = -1
+    const show = () =>
+      setControls(
+        [
+          { label: '機械を買い替えますか？', run: () => answer(0), pressed: picked === 0 },
+          { label: 'しばらく待ちますか？', run: () => answer(1), pressed: picked === 1 },
+          { label: '機械とプログラムの、どちらが止まりましたか？', run: () => answer(2), pressed: picked === 2, wide: true },
+          { label: '答えを見る', run: () => answer(2), quiet: true },
+        ],
+        '最初に、何を聞きますか？',
+      )
+    const answer = async (i: number) => {
+      picked = i
+      setup(start())
+      say('')
+      show()
+      if (i === 2) {
+        // 中を見ると、機械は動いていて、プログラムが止まっていた
+        view.cover = false
+        draw()
+        say(`${verdict(true)}機械は動いていて、止まっていたのはプログラムでした。`, '止まったものによって、直し方が変わります。')
+        await press('プログラムを動かし直す')
+        if (!alive()) return
+        say('')
+        view.machine.program = 'waiting'
+        draw()
+        if (!(await busy(() => request(alive)))) return
+        say('返事が戻りました。機械には、何もしていません。')
+        setControls([{ label: '次へ', run: flow.next }])
+        return
+      }
+      const ok = await busy(async () => {
+        if (i === 0) {
+          // 新しい機械にしても、待つプログラムは、まだだれも動かしていない
+          view.note = '新しい機械に交換'
+          view.machine = { power: true, program: 'none' }
+        } else view.note = '30分後'
+        draw()
+        if (!(await sleep(calm ? 200 : 500, alive))) return false
+        return Boolean(await request(alive))
+      })
+      if (!ok) return
+      say(
+        i === 0
+          ? `${verdict(false)}新しい機械にも、待つプログラムはまだいません。前の機械も、止まっていませんでした。`
+          : `${verdict(false)}止まったプログラムは、だれかが動かし直すまで、止まったままです。`,
+      )
+      show()
+    }
+    show()
+  },
+
+  /* 6. まとめ */
+  () => {
+    setup({}, 'ending')
+    say('「サーバーが落ちた」と聞いたら')
+    ending.innerHTML = `<q>「機械が止まったのですか、待っているプログラムが止まったのですか？」</q>
+      <p>${term('server', 'サーバー')}は、機械の大きさや値段の名前ではなく、頼みを待って答える役目の名前です。</p>
+      <ul>
+        <li><b>機械が止まった</b>: 中のプログラムも全部止まります。電源や機械を直してから、プログラムも動かします。</li>
+        <li><b>プログラムが止まった</b>: 機械は動いたままです。プログラムを動かし直し、なぜ止まったかを調べます。</li>
+      </ul>`
+    const top = document.createElement('a')
+    top.href = '../../index.html'
+    top.textContent = 'トップへもどる'
+    controls.append(top)
+  },
+])
+
+flow.go(0)
