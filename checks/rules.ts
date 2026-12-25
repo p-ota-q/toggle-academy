@@ -141,6 +141,9 @@ export const walkIds = (walkthrough: string) => [...new Set([...walkthrough.matc
 const withoutComments = (body: string) => body.split('<!--').map((part, i) => (i ? part.split('-->').slice(1).join('-->') : part)).join('')
 const section = (body: string, title: string) => body.match(new RegExp(`^## ${title}[^\\n]*\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`, 'm'))?.[1].trim()
 
+/** 目で見ていない項目に書く言葉。マージのあと、公開ページで押して確かめる */
+export const LATER = '公開後に確かめる'
+
 export function checkPullRequest(changes: Change[], existing: Set<string>, body: string, ids: string[] = []): string[] {
   const problems: string[] = []
   const touched = new Set(changes.map((c) => c.path.match(/^lessons\/([^/]+)\//)?.[1]).filter((s): s is string => Boolean(s)))
@@ -149,7 +152,9 @@ export function checkPullRequest(changes: Change[], existing: Set<string>, body:
   // どのレッスンの変更でも、スマホの幅で全部押して、一覧の全部にチェックを付ける(docs/walkthrough.md)
   const pressed = section(clean, 'スマホの幅で押したもの')
   if (!pressed || !/\d+\s*px/.test(pressed)) problems.push('本文の「スマホの幅で押したもの」に、幅(例: 390px)と、押した場面と答えを書いてください(docs/walkthrough.md)')
-  const missing = ids.filter((id) => !new RegExp(`^- \\[[xX]\\] ${id}\\b`, 'm').test(clean))
+  // ブラウザのない環境で作ったときは、目で見ていない項目にチェックを付けず「公開後に確かめる」と書く。うそのチェックより正直さを取る
+  const later = (line: string) => line.includes(LATER)
+  const missing = ids.filter((id) => !new RegExp(`^- \\[(?:[xX]\\] ${id}\\b| \\] ${id}\\b.*${LATER})`, 'm').test(clean))
   if (missing.length) problems.push(`押して確かめる一覧の ${missing.join('、')} に、チェックがありません。当てはまらないものは、行の後ろに理由を書いてチェックを付けてください(docs/walkthrough.md)`)
   const added = new Set([...touched].filter((s) => !existing.has(s)))
   if (!added.size) return problems
@@ -159,7 +164,7 @@ export function checkPullRequest(changes: Change[], existing: Set<string>, body:
   for (const o of others) problems.push(`${o.path}: 新しいレッスンのプルリクエストでは、そのレッスンのフォルダだけを変えます。共通の部品や設定は、別のプルリクエストにします`)
   if (!section(clean, '見終わった人に、何と言ってほしいか')) problems.push('本文の「見終わった人に、何と言ってほしいか」を、1文で書いてください')
   if (!/- \[[ xX]\]/.test(clean)) problems.push('本文に、人が見る基準のチェックがありません。.github/pull_request_template.md を写してください')
-  if (/- \[ \]/.test(clean)) problems.push('人が見る基準に、まだチェックの付いていないものがあります。当てはまらないものは、行の後ろに理由を書いてチェックを付けてください')
+  if (clean.split('\n').some((l) => /^- \[ \]/.test(l) && !later(l))) problems.push('人が見る基準に、まだチェックの付いていないものがあります。当てはまらないものは、行の後ろに理由を書いてチェックを付けてください')
   return problems
 }
 
