@@ -28,6 +28,10 @@ docs/direction.md の「見せ方の決め方」の順に、自分の言葉で�
 - 置き場所は issue の「置き場所」のフォルダ。そのフォルダだけを変える
 - 場面は `shared/scenes.ts`、○× は `shared/verdict.ts`、言葉の補足は `shared/terms.ts` を使う
 - 動きは、原因と結果を見せるのに要る分だけにする。JavaScript で動かすところは `shared/dom.ts` の `calm` を使うたびに見て、動きを減らしているときは止めるか、すぐに結果の形にする。待ち時間を長くして動きを減らすことはしない(W31)。CSS の動きは、`shared/base.css` が止める
+- ○× と理由は、そのレッスンの中で同じ場所(`#voice` か `#controls` の中)に出す。CI は `#mission`、`#voice`、`#controls` の文で、押してから結果が出るまでを測る
+- 答えのボタンの文字を、結果の札に書きかえない。結果は別の札に出す
+- 行ごとの「?」など小さな押す場所は、24px 以上にする(CI の axe が止める)
+- ブラウザを開けない環境では、手元で jsdom などで全部の場面を押してから出すと、CI を待つ回数が減る(リポジトリには入れない)
 - 作りながら `npm run check`(または `npm test && npm run build && node checks/source.ts && node checks/pages.ts <フォルダ名>`)を通す
 - 場面ごとの画面を残すときは `npm run shots -- <フォルダ名>`。`shots/` に保存される(コミットしない)
 
