@@ -1,0 +1,111 @@
+:root { --bg: #f4ecdc; --ink: #1f1d2b; --paper: #fff; --dim: #5e5a66; --r1: #0b5fc4; --r2: #b13f05; --idle: #d9d1c1; --read: #6d6a78; --now: #ffcf33; --bad: #c4122f; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1rem; line-height: 1.5; min-height: 3em; }
+
+/* お弁当のアプリの画面。欄に入っている値と、注文ボタン */
+.app { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .35rem; margin-top: .4rem; padding: .3rem .45rem; border-radius: 10px; background: var(--paper); font-size: .78rem; line-height: 1.3; }
+.app .item { font-weight: 800; white-space: nowrap; }
+.field { display: inline-flex; align-items: baseline; gap: .2rem; white-space: nowrap; }
+.field small { color: var(--dim); font-size: .68rem; }
+.field b { display: inline-block; min-width: 1.6em; padding: 0 .3em; border: 1.5px solid var(--ink); border-radius: 4px; text-align: center; }
+.fake-button { margin-left: auto; padding: .15rem .55rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; white-space: nowrap; }
+.fake-button.glow { box-shadow: 0 0 0 3px var(--now); animation: glow 1.6s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 6px var(--now); } }
+.reply { flex-basis: 100%; padding: .15rem .45rem; border-radius: 6px; background: #e8f5ee; font-weight: 700; }
+
+/* ファイルの地図。1本の棒が1行 */
+.map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: .45rem; }
+.card { min-width: 0; padding: 3px 4px 5px; border-radius: 8px; background: var(--paper); }
+.fname { display: block; margin-bottom: 2px; font-size: .62rem; line-height: 1.4; white-space: nowrap; }
+.bars { display: grid; gap: 1px; padding-left: 6px; }
+.bars i { display: block; height: 3px; margin-left: var(--in); width: calc(var(--w) - var(--in) / 2); border-radius: 1px; background: var(--idle); transition: background-color .2s; }
+.bars i.read { background: var(--read); }
+.bars i.on1 { background: var(--r1); }
+.bars i.on2 { background: var(--r2); }
+.bars i.now { background: var(--now); box-shadow: 0 0 0 1.5px var(--ink); }
+.db .rows { display: grid; gap: 3px; font-size: .62rem; line-height: 1.3; }
+.db .empty { color: var(--dim); }
+.db .row { display: grid; padding: 1px 3px; border-radius: 4px; background: #e9f0fb; white-space: nowrap; }
+.db .row.second { background: #fbeee6; }
+.threads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.threads path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.threads .r1 { stroke: var(--r1); }
+.threads .r1.many { stroke-width: 1.6; }
+.threads .r2 { stroke: var(--r2); stroke-dasharray: 5 4; }
+.pin circle { fill: var(--now); stroke: var(--ink); stroke-width: 1.5; }
+.pin.cand circle { fill: var(--paper); stroke: var(--r2); stroke-width: 2; }
+.pin text { fill: var(--ink); font: 800 9px system-ui, sans-serif; }
+
+.meter { min-height: 1.4em; margin-top: .2rem; font-size: .82rem; text-align: right; }
+.meter b { font-size: 1rem; }
+
+/* 開いているコード */
+.lens { margin-top: .2rem; padding: .35rem .45rem .4rem; border-radius: 12px; background: var(--paper); }
+.lens-title { font-size: .78rem; }
+.code { font-size: clamp(.72rem, 3.4vw, .84rem); }
+.line { margin: 0; }
+.row { display: flex; align-items: center; gap: .3rem; min-height: 26px; padding: 1px .2rem; border-radius: 6px; list-style: none; cursor: pointer; }
+div.row { cursor: default; }
+summary.row::-webkit-details-marker { display: none; }
+.row code { flex: 1; min-width: 0; white-space: pre-wrap; font-weight: 600; line-height: 1.4; }
+.no { flex: none; width: 1.5em; color: var(--dim); font: 600 .66rem/1 system-ui, sans-serif; text-align: right; }
+.q { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: 50%; font: 800 .72rem/1 system-ui, sans-serif; }
+details[open] > .row .q { background: var(--ink); color: #fff; }
+.line.now > .row { background: var(--now); }
+.line.now .no { color: var(--ink); }
+.line.dim code { color: var(--dim); font-weight: 500; }
+.explain { margin: .1rem .2rem .35rem 1.8rem; padding-top: .2rem; border-top: 1.5px dashed rgb(31 29 43 / .3); font: 500 .8rem/1.55 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+.fold { margin: 1px 0 1px 1.8em; padding: 0 .4rem; border: 1.5px dashed #a19c90; border-radius: 6px; color: var(--dim); font: 700 .7rem/1.6 system-ui, sans-serif; }
+.pill { flex: none; padding: 0 .4em; border-radius: 99px; background: var(--ink); color: #fff; font: 700 .68rem/1.5 system-ui, sans-serif; white-space: nowrap; }
+
+/* 運んでいる値の札。' で囲んであるのは文字、囲んでいないのは数 */
+.tag { display: flex; align-items: flex-start; gap: .4rem; margin: .15rem 0 .3rem; padding: .25rem .35rem; border-radius: 8px; background: #eef3fb; transition: background-color .25s; }
+.tag.changed { background: #fff2c2; }
+.tag.same { background: #eceef1; }
+.tag.truth { background: #e6f4ec; }
+.holder { flex: none; min-width: 3.2rem; font-size: .8rem; font-weight: 800; line-height: 1.25; }
+.holder small { display: block; color: var(--dim); font-size: .6rem; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.chip { display: inline-grid; padding: 0 .3rem 1px; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper); line-height: 1.2; text-align: center; white-space: nowrap; transition: background-color .25s; }
+.chip small { color: var(--dim); font: 700 .58rem/1.3 system-ui, sans-serif; }
+.chip b { font: 700 .78rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
+.chip b.str { color: #8a3b00; }
+.chip b.num { color: var(--r1); }
+.chip.changed { background: var(--now); }
+.chip.changed small { color: var(--ink); }
+.chip.changed b.num { color: #084a99; }
+.chip.missing { border-style: dashed; border-color: var(--bad); color: var(--bad); }
+.chip.missing small { color: var(--bad); }
+.chip.whole { white-space: normal; text-align: left; }
+
+.panel { position: sticky; bottom: 0; z-index: 5; margin-top: 1rem; padding: .55rem max(.75rem, calc((100% - 28.5rem) / 2)) calc(.7rem + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; }
+.voice { font-size: .9rem; line-height: 1.5; }
+.voice:empty { display: none; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-top: .4rem; }
+.controls .ask { grid-column: 1 / -1; margin: 0; color: #fff; }
+.controls button, .controls a { min-height: 50px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls > :is(button, a):last-child:nth-child(odd):not(:first-child), .controls > :is(button, a):only-child, .controls .ask + button:last-child { grid-column: 1 / -1; }
+.controls button.quiet { background: none; color: #fff; border: 2px solid var(--bg); }
+.controls button:disabled { opacity: .35; cursor: default; }
+
+.ending { margin-top: .6rem; padding: 1.1rem; border-radius: 16px; background: var(--paper); }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; line-height: 1.6; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
+.ending ul { margin: 0; padding-left: 1.2rem; }
+.ending li { margin-top: .4rem; }
+
+/* 背の低い画面(ブラウザのバーが出た状態など)でも、地図とコードと下の操作が、なるべく同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .92rem; min-height: 0; }
+  .app { padding: .2rem .4rem; }
+  .bars i { height: 2px; }
+  .row { min-height: 23px; }
+  .row code { line-height: 1.3; }
+  .voice { font-size: .86rem; }
+  .controls button, .controls a { min-height: 46px; }
+}

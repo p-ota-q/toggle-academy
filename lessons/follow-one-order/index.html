@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4ecdc">
+<title>全部は読まない。1件の注文に、付いていく | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>1件の注文に、付いていく</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="app" id="app" aria-label="お弁当のアプリの画面"></section>
+  <section class="map" id="map" aria-label="アプリのファイルの地図"></section>
+  <p class="meter" id="meter" aria-live="polite"></p>
+  <section class="lens" id="lens" aria-label="開いているコード" hidden></section>
+  <section class="ending" id="ending" hidden>
+    <q>「どの1件を、追いかけますか。今、その値は、どんな形ですか？」</q>
+    <p>コードを開いたら、上から全部は読みません。1件の注文を、値まで全部決めて、押した所から呼ばれる先へ、1本だけたどります。値の形が変わる所に印を付けておくと、どの行で何が入っているかを言えます。できた道は、次の1件でもそのまま使えます。どの1件にするかは、確かめたいこと(困っている注文や、直したい動き)から決めます。</p>
+    <details><summary>もう少し詳しく</summary><ul>
+      <li>この教材のコードは、読みやすいように名前を日本語にしました。本物の JavaScript では、ボタンが押されたときの手順は <code>addEventListener('click', …)</code> で頼み、入力欄の値は <code>.value</code> で読むことが多いです。</li>
+      <li>入力欄の値(<code>value</code>)は、数字に見えても文字です。文字の <code>'2'</code> に <code>+ 1</code> をすると、足し算ではなく、つながって <code>'21'</code> になります。だから注文.js で <code>Number</code> を使って数にしています。空の文字を <code>Number</code> にすると 0 になるので、その前に空かどうかを見ています。</li>
+      <li><code>{ ...注文, 受付: … }</code> の <code>...</code> は、中身を全部写す書き方です(スプレッド構文)。写したあとに欄を足すと、形が変わります。</li>
+      <li>本物のアプリでは、画面のプログラムはスマホやパソコンのブラウザで、DB に書く所はサーバーで動きます。そのあいだは通信で、値はいったん JSON という文字になって送られ、受け取った側で元の形に戻ります。ここも、形が変わる所です。この教材では、通信を省いて、1つのプログラムの中の呼び出しにしました。</li>
+      <li>道具を使うと、たどるのが楽になります。エディターの「定義へ移動」で呼ばれる先へ、「参照へ移動」で呼んでいる所へ飛べます。デバッガーで行に止まる印(ブレークポイント)を置くと、通ってきた呼び出しの並び(コールスタック)と、そのときの値の形が見られます。</li>
+      <li>通らなかった道に問題がありそうなときは、その道を通る1件を決めて、もう1本たどります。全部の道を一度に読むより、1本ずつのほうが迷いません。</li>
+      <li>「1件に決める」とは、画面で入れる値を全部決めることです。本物では、DB にすでにある値(在庫や会員の情報)や、今の時刻でも道が変わることがあります。そういう値も、決めてからたどります。</li>
+      <li>「どんな注文でも」の道の数は、分かれ目ごとに道が変わる値を1つずつ選んで数えたものです(個数は空・2・6・12、受け取りはお店と、配達の近く・少し先・遠く、クーポンはあり・なし)。</li>
+      <li>このアプリは、説明のために7つのファイル、106行にしました。本物のアプリには何百ものファイルがあり、1件の注文で通らない行の割合は、もっと大きくなります。</li>
+    </ul></details>
+  </section>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
