@@ -332,7 +332,9 @@ const flow = createScenes(
         drawCode()
         say('取り出した注文の持ち主と、名札の人を比べる行を足しました。1023 を頼みます。')
         if (!(await send(1023, alive))) return null
-        if (!(await sleep(calm ? 150 : 1200, alive))) return null
+        // ふつうの動きでも、押してから3秒以内に文を1つ変える(W31 の時間を正しく測れるように)
+        say('1023 は、断られました。')
+        if (!(await sleep(calm ? 150 : 1000, alive))) return null
         say('自分の 1024 も、開いてみます。')
         if (!(await send(1024, alive))) return null
         return `${lead}1023 は断られ、自分の 1024 は開けました。持ち主と名札の人が同じときだけ、注文を返します。`
