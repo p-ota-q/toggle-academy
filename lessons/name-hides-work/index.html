@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3e6ff">
+<title>金額を見ただけなのに、クーポンが使われていた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>見ただけで、クーポンが使われた</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <div class="stage" id="stage"></div>
+  <div class="result" id="result" aria-live="polite"></div>
+  <section class="ending" id="ending" hidden>
+    <q>「この関数は、答えを返すだけですか。何かを書きかえますか？」</q>
+    <p>名前は、中で起きることを約束しません。関数は呼ぶたびに中の行が全部動くので、見るだけの画面で呼ぶ関数が記録を書きかえると、見るたびに書きかわります。</p>
+    <p>書きかえは、ボタンを押したときなど、1回だけ起きてほしい所に、書きかえると分かる名前で置きます。答えを返す関数と、書きかえる関数を分けておくと、答えのほうは何回呼んでも安心です。</p>
+    <details><summary>もう少し詳しく</summary><ul>
+      <li>答えを返すだけの関数を「クエリ(問い合わせ)」、何かを書きかえる関数を「コマンド(命令)」と呼び、1つの関数ではどちらか一方だけをする、という考え方を「コマンドクエリ分離」と言います。Bertrand Meyer という人が名付けました。</li>
+      <li>気をつけるのは、関数の外から見える物の書きかえです。関数の中だけで使う箱(このレッスンの「合計」)を変えても、外からは見えないので、ふつうは副作用に数えません。</li>
+      <li>JavaScript では、関数に渡した物の中身を関数の中で変えると、関数の外にも残ります。箱そのものに別の物を入れ直しても、外には残りません。</li>
+      <li>わざと、返すことと書きかえることを1つにまとめる関数もあります。積み重ねた物の一番上を取り出して返す pop がその例です。その場合は、名前と説明で、書きかえることが分かるようにします。</li>
+      <li>画面を作る仕組みは、思ったより何度も関数を呼ぶことがあります。たとえば React は、画面を作る関数は計算だけにして、書きかえはボタンを押したときの処理などに置くよう勧めています。開発中に、わざと2回呼んで、こうした書きかえを見つけやすくする仕組み(Strict Mode)もあります。</li>
+      <li>名前を getTotalAndUseCoupon のように正直にしても、見るだけの画面で呼べば、見るたびに使われます。名前を直すより先に、書きかえを分けます。</li>
+      <li>このレッスンでは、クーポンを、関数の外にある1つの物として書きました。実際のアプリでは、DB に書きこむ処理を呼ぶことが多いです。どちらでも、呼んだ所の1行からは見えません。</li>
+      <li>「合計」「クーポン」などの日本語の名前は、読みやすくするためです。JavaScript では使えますが、実際のコードでは英語の名前がよく使われます。</li>
+    </ul></details>
+  </section>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
