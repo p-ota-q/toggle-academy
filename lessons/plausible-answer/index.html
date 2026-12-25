@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e3eefb">
+<title>AI は、調べたのか、それらしく作ったのか | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>AI は、調べたのか、作ったのか</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="chat" id="chat" aria-label="AI とのやりとり"></section>
+  <section class="stage" id="stage" aria-label="AI の中"></section>
+  <details class="why" id="why" hidden><summary>なぜ、言い切るの？</summary>
+    <p>AI が読んだ文章では、質問のあとには、ふつう答えが続きます。「わかりません」が続く文章は少ないので、その棒は短くなります。</p>
+    <p>言い方の「建てられました」も、年とは別に、続きとしてありそうなものが選ばれます。年がくじのように決まっても、言い方は自信のある形のままです。</p>
+  </details>
+  <section class="ending" id="ending" hidden></section>
+  <details class="more" id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>実際の AI は、言葉よりも小さい「トークン」という単位で、1つずつ選びます。言葉の一部や、1文字のこともあります。このレッスンでは見やすいように、言葉のまとまりで見せました。</li>
+    <li>棒の長さは、たとえです。AI は、言葉の数を数えて覚えているのではありません。たくさんの文章から、「この続きには、この言葉が来やすい」を計算する仕組みを作っています。棒が1本だけ長くても、まちがうことがあります。よく出回っている思いちがいを、そのまま選ぶこともあります。</li>
+    <li>チャットの AI は、ありそうな言葉の中から、くじのように選ぶことが多いです。棒がそろっていると、聞くたびに答えが変わることがあります。</li>
+    <li>最近の AI は、分からないときに「分かりません」と言うように訓練されています。それでも、知らないことに、それらしく答えてしまうことは残っています。AI の成績をはかるテストの多くが、「答えないより、当てずっぽうでも答えたほうが点が高い」作りになっていることも、理由の1つだと言われています。</li>
+    <li>資料を渡す、検索で調べさせる、資料の文をそのまま引かせる、「分からなければ、分からないと言って」と頼む、などで減ります。それでも、なくなりはしません。資料を読みまちがえることや、資料にない所を埋めることがあります。大事なことは、人が確かめます。</li>
+    <li>AI に出典を聞くと、本の名前や Web ページを答えます。その出典も、作られていることがあります。出典を聞いたら、自分で開いて、本当にそう書いてあるかを見ます。</li>
+    <li>このレッスンの町、時計台、本、人、部品は、すべて架空のものです。</li>
+  </ul></details>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
