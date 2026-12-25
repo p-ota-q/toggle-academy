@@ -6,6 +6,8 @@ h1 { font-size: 1rem; }
 main { padding: 0; }
 .mission { padding: 0 .75rem; font-weight: 700; font-size: 1.1rem; line-height: 1.5; min-height: 3em; }
 .scene { position: relative; }
+/* 背の低い画面でも、扉から DB までが、下の操作欄の上に収まるようにする。上の文と操作欄の分(約230px)を引いた高さに合わせて、絵を縮める(W26) */
+.scene { width: min(100%, calc((100svh - 230px) * 360 / 412)); margin-inline: auto; }
 .scene svg { display: block; width: 100%; height: auto; overflow: visible; }
 .scene text { font: 700 12px/1 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
 

@@ -63,3 +63,10 @@ dialog::backdrop { background: rgb(38 26 68 / .6); }
 .panel .ask { color: #fff; }
 
 .controls button.quiet { flex: 0 1 auto; background: transparent; color: #fff; border: 2px solid var(--bg); }
+/* 背の低い画面(ブラウザのバーが出た状態など)でも、決まりと6枚のカードが、下の操作欄の上に収まるようにする(W26) */
+@media (max-height: 700px) {
+  .cards { gap: 10px 24px; }
+  .card { min-height: 76px; }
+  .card .view { min-height: 48px; line-height: 1.3; }
+  #rule button { min-height: 48px; margin-bottom: 12px; }
+}
