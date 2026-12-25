@@ -5,7 +5,7 @@ import { add, name, num, put, same, str, type Line } from './sim.ts'
 export const total: Line[] = [
   {
     stmt: { kind: 'let', name: 'total', value: num(0) },
-    explain: 'let で total という名前の箱を作り、0 を入れます。合計を数え始める前の、からっぽの状態です。',
+    explain: `let で total という名前の箱を作り、0 を入れます。合計を数え始める前の、からっぽの状態です。`,
   },
   {
     stmt: { kind: 'set', name: 'total', value: add(name('total'), num(100)) },

@@ -188,7 +188,7 @@ class Machine {
       .map(
         (l, i) =>
           `<li class="line"><code class="src">${lineHtml(l.stmt, ind[i])}</code><span class="stamp"></span>` +
-          `<details class="explain" hidden><summary aria-label="${i + 1}行目の意味">?</summary><p>${l.explain}</p></details></li>`,
+          `<details class="explain" hidden><summary aria-label="${i + 1}行目の意味">?</summary><p>${l.explain.replace('let で', `${term('let')} で`)}</p></details></li>`,
       )
       .join('')
     this.lines = [...code.querySelectorAll<HTMLElement>('.line')]
