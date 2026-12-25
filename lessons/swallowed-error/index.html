@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffe2cc">
+<title>「保存しました」と出たのに、どこにも残っていない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>「保存しました」のあとで</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <p class="talk" id="talk" hidden></p>
+  <section class="stage" id="stage" aria-label="アプリのようす">
+    <div class="server">
+      <p class="base" id="base">土台</p>
+      <div class="code" id="code" role="group" aria-label="サーバーのコード"></div>
+    </div>
+    <div class="places">
+      <div class="box phone" id="phone">
+        <b class="title">Cさんの画面</b>
+        <span class="memo" id="memo"></span>
+        <span class="status" id="status"></span>
+        <span class="knows" id="user-knows"></span>
+      </div>
+      <div class="box db" id="db">
+        <b class="title">DB</b>
+        <span class="down" id="down">止まっています</span>
+        <span class="shelf" id="shelf"></span>
+      </div>
+      <div class="box log" id="log">
+        <b class="title">記録 <span id="log-count">0件</span></b>
+        <span class="log-lines" id="log-lines"></span>
+        <span class="knows" id="reader-knows"></span>
+      </div>
+    </div>
+    <span class="token" id="token" aria-hidden="true"></span>
+  </section>
+  <section class="ending" id="ending" hidden>
+    <q>「失敗したとき、だれが、どうやって知りますか？」</q>
+    <p><code>catch</code> を見つけたら、中に何が書いてあるかを見てください。空の <code>catch</code> は、失敗を受け止めて、そのまま捨てます。画面は止まらず、記録に残るエラーも減るので、良くなったように見えます。</p>
+    <p>AI が「エラーが出ないようにしました」と言ったら、この質問を返してみてください。</p>
+    <details><summary>もう少し詳しく</summary><ul>
+      <li>このレッスンの「失敗の知らせ」は、プログラムの言葉で「例外」と呼ばれます。<code>try</code> の中で例外が投げられると、残りの行はとばされ、すぐに <code>catch</code> へ移ります。<code>catch</code> が終わると、その次の行へ進みます。</li>
+      <li>本物の保存は時間がかかるので、<code>await db.save(memo)</code> のように <code>await</code> を付けて、終わるのを待つことが多いです。<code>await</code> で待っていれば、保存の失敗は <code>try</code> の中で投げられ、<code>catch</code> で受け止められます。付け忘れると、<code>catch</code> は失敗を受け取れません。このレッスンでは、見やすくするために <code>await</code> を省きました。</li>
+      <li>どこでも受け止められなかった失敗をどう扱うかは、土台(フレームワーク)と、その設定しだいです。多くの土台は、エラーの画面を返します。記録に書くかどうかは書き方しだいなので、このレッスンのアプリでは、いちばん外側で記録に書くようにしてあります。</li>
+      <li><code>db.save</code>、<code>show</code>、<code>log.error</code> は、このレッスンのための名前です。JavaScript では、記録に書くのに <code>console.error</code> や、記録のための部品をよく使います。</li>
+      <li>直し方は、<code>catch</code> を消すことではありません。使う人に伝える、記録に書く、もう一度試す、受け止めずに外へ投げ直す(<code>throw error</code>)など、失敗したときにどうするかを決めて書きます。</li>
+      <li>わざと何もしない <code>catch</code> もあります。失敗しても困らないもの(なくてもよい飾りの読み込みなど)のときです。その場合は、なぜ何もしないかを書き添えておくと、読む人が迷いません。</li>
+      <li>記録に書いても、だれも読まなければ気づけません。記録を見張って、人に知らせる仕組み(監視)も合わせて使います。</li>
+    </ul></details>
+  </section>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
