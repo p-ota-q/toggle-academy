@@ -40,7 +40,7 @@ async function look(page: Page, where: string, problems: string[]) {
   if (wide > 1) problems.push(`${where}: 横に ${wide}px はみ出しています`)
   const found = await page.evaluate(async () => {
     const { violations } = await (globalThis as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'] })
-    return violations.map((v: any) => `${v.help} [${v.id}] ${v.nodes.slice(0, 3).map((n: any) => n.target.join(' ')).join(' / ')}`)
+    return violations.map((v: any) => `${v.help} [${v.id}] ${v.nodes.slice(0, 3).map((n: any) => `${n.target.join(' ')}(${String(n.failureSummary ?? '').replace(/\s+/g, ' ').slice(0, 160)})`).join(' / ')}`)
   })
   for (const f of found) problems.push(`${where}: ${f}`)
   // W19: 吹き出しや札の文字が、枠からはみ出さない。枠(rect)と文字(text)を同じ <g> に入れた絵を見る
