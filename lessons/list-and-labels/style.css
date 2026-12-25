@@ -1,0 +1,93 @@
+:root { --bg: #f1e7d6; --ink: #2a2320; --sub: #5f5248; --paper: #fffdf8; --line: #d6c7ae; --name: #6a3fb8; --tel: #0b6b61; --address: #a3460a; --mail: #36578f; --bad: #c4122f; --good: #0f7b3e; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+header, main { width: 100%; max-width: 28rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+h1 code { font-size: .95em; }
+/* 3行まで。文の長さが変わっても、下の絵が跳ばないように高さを取っておく(W27) */
+.mission { font-weight: 700; font-size: 1.1rem; line-height: 1.5; min-height: 4.5em; }
+.mission code { font-size: .95em; background: var(--paper); padding: 0 .2em; border-radius: 4px; }
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; }
+  .voice { font-size: .88rem; }
+}
+
+/* 並べた値。行は高さを決めて重ね、値だけを動かす。配列の番号と、欄への印は場所に残る */
+.shelf { margin: .4rem 0 0; padding: .35rem .55rem .45rem; border-radius: 12px; background: var(--paper); }
+.shelf figcaption { margin-bottom: .2rem; font-size: .82rem; font-weight: 700; color: var(--sub); }
+.shelf figcaption code { color: var(--ink); font-size: .95rem; }
+.rows { --row: 40px; position: relative; height: calc(var(--n) * var(--row)); }
+@media (max-height: 600px) { .rows { --row: 36px; } }
+.rows > * { position: absolute; top: 0; display: flex; align-items: center; height: calc(var(--row) - 6px); transform: translateY(calc(var(--i, 0) * var(--row))); transition: transform .45s ease, opacity .3s, background-color .3s, border-color .3s; }
+.no { left: 0; width: 2.2rem; justify-content: center; font: 700 .85rem/1 var(--mono); color: var(--sub); }
+.item { gap: .5rem; margin: 0; padding: 0 .5rem; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: inherit; font: 600 .86rem/1.2 var(--mono); text-align: left; white-space: nowrap; }
+.array .item, .ghost { left: 2.4rem; right: 6rem; }
+.object .item { left: 0; right: 0; }
+.ghost { justify-content: center; border: 2px dashed #a8977c; border-radius: 8px; color: var(--sub); font-size: .8rem; font-weight: 700; }
+.key { flex: none; min-width: 4.2rem; font-weight: 800; color: var(--sub); }
+.key::after { content: ":"; }
+.item.new { border-color: var(--mail); background: #e6edf9; animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+/* ラベルの欄への印。配列では番号の場所(右の列)に、オブジェクトでは値の行の中に付く */
+.pin, .finger { justify-content: center; border-radius: 6px; color: #fff; font: 700 .74rem/1.2 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; white-space: nowrap; }
+.rows > .pin, .finger { right: 0; width: 5.7rem; }
+.pin::before, .finger::before { content: "←"; margin-right: .2em; }
+.item .pin { display: flex; align-items: center; height: 24px; margin-left: auto; padding: 0 .4rem; }
+.pin.f-name { background: var(--name); } .pin.f-tel { background: var(--tel); } .pin.f-address { background: var(--address); }
+.pin { animation: appear .3s; }
+/* 1つ目の場面: 先頭から何個進むか */
+.finger { background: var(--ink); }
+button.item { cursor: pointer; }
+.item.mine { outline: 3px dashed var(--ink); outline-offset: 1px; }
+.item.hit { border-color: #b07800; background: #ffe08a; }
+
+/* 宛名ラベル。欄ごとに、取り出すコードと、印刷された文字 */
+.label { position: relative; margin: .5rem 0 0; padding: .35rem .6rem .45rem; border: 2px solid var(--ink); border-radius: 6px; background: #fff; scroll-margin-bottom: 250px; }
+.label figcaption { font-size: .8rem; font-weight: 700; color: var(--sub); }
+.field { display: grid; grid-template-columns: 2.9rem auto 1fr; align-items: center; gap: .4rem; min-height: 32px; margin-top: .15rem; padding-left: .4rem; border-left: 4px solid; }
+.field.f-name { border-color: var(--name); } .field.f-tel { border-color: var(--tel); } .field.f-address { border-color: var(--address); }
+.fname { font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.field .code { white-space: nowrap; }
+.field .code code { font-size: .78rem; }
+.out { min-width: 0; font: 700 .84rem/1.2 var(--mono); white-space: nowrap; }
+.out.bad { color: var(--bad); text-decoration: underline wavy; text-underline-offset: 3px; }
+.stamp { position: absolute; top: .25rem; right: .5rem; padding: 0 .45rem; border: 2.5px solid; border-radius: 6px; font-size: .82rem; font-weight: 800; rotate: -5deg; animation: appear .3s; }
+.stamp.ok { color: var(--good); } .stamp.bad { color: var(--bad); }
+
+/* 初めて見るコード */
+.cards { display: grid; gap: .5rem; margin-top: .4rem; }
+.card { display: grid; gap: .2rem; width: 100%; margin: 0; padding: .45rem .65rem; border: 2px solid var(--line); border-radius: 12px; background: #fff; text-align: left; scroll-margin-bottom: 230px; transition: border-color .3s; }
+.card-title { font-size: .9rem; font-weight: 800; }
+.card .data { display: block; min-height: 3.2em; font-size: .78rem; line-height: 1.6; white-space: normal; }
+.card .el { white-space: nowrap; border-radius: 4px; }
+.card .el.new { background: #dfe8f8; outline: 2px solid var(--mail); animation: appear .4s; }
+.card .i { margin-right: 1px; font-size: .62rem; color: var(--sub); vertical-align: sub; }
+.plus { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%; background: var(--mail); color: #fff; font-weight: 800; }
+.show { font-size: .84rem; white-space: nowrap; }
+.show code { font-size: .8rem; }
+.now { font-family: var(--mono); }
+.card.changed { border-color: var(--bad); } .card.changed .now { color: var(--bad); }
+.card.same { border-color: var(--good); } .card.same .now { color: var(--good); }
+.state { margin-left: .3rem; padding: 0 .35rem; border-radius: 4px; color: #fff; font-size: .74rem; font-style: normal; font-weight: 700; }
+.changed .state { background: var(--bad); } .same .state { background: var(--good); }
+
+.why { position: relative; margin: 1rem 0 0; padding: 0 1rem .5rem; border-radius: 14px; background: #fff; font-size: .9rem; scroll-margin-bottom: 220px; }
+.why summary { font-weight: 700; }
+.why ol { margin: 0; padding-left: 1.3rem; }
+.why li { margin-top: .4rem; line-height: 1.6; }
+
+.ending { margin-top: .5rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.5; quotes: none; }
+.ending p { margin-top: .75rem; }
+details { margin-top: 1rem; font-size: .88rem; }
+summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; }
+details li { margin-top: .4rem; }
+
+.panel { position: sticky; bottom: 0; z-index: 5; margin-top: 1rem; padding: .6rem max(.75rem, calc((100% - 26.5rem) / 2)) calc(.75rem + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; }
+.panel .term { color: #fff; }
+.voice { font-size: .92rem; line-height: 1.5; }
+.voice code { font-size: .92em; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .45rem; }
+.controls button, .controls a { display: grid; flex: 1 1 0; place-items: center; min-width: 0; min-height: 52px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: #ffd35c; color: var(--ink); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; word-break: auto-phrase; }
+.controls .wide { flex-basis: 100%; min-height: 44px; }
+.controls .quiet { border: 2px solid #fff; background: none; color: #fff; }

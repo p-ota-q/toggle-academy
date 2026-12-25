@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f1e7d6">
+<title>users[1] は、2人目 | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1><code>users[1]</code> は、2人目</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="stage" id="stage" aria-label="データと、取り出した結果"></section>
+  <details class="why" id="why" hidden><summary>なぜ、こうなったの？</summary><ol></ol></details>
+  <section class="ending" id="ending" hidden>
+    <q>「番号で取り出していますか、名前ですか。間に1つ増えたら、どうなりますか？」</q>
+    <p class="term-host">番号で取り出すコードは、その番号に<b>何が入っているか</b>を知りません。間に1つ増えると、入れた場所より後ろが1つずつずれ、エラーも出ないまま、別の値を取り出します。</p>
+    <p class="term-host" id="ending-use"></p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンのコードは JavaScript です。配列の番号は0から始まり、最後の番号は「中身の数 − 1」です。</li>
+        <li>配列に無い番号や、オブジェクトに無い名札を取り出しても、エラーにはならず、<code>undefined</code> が返ります。だから、ずれても、止まらずに先へ進みます。</li>
+        <li>0から数える理由は、「先頭から何個進むか」と説明されることがよくあります。言語によっては、1から数えるものもあります(R、Lua など)。</li>
+        <li>名札は、プロパティ名やキーとも呼ばれます。<code>user.address</code> は、<code>user["address"]</code> とも書けます。</li>
+        <li>名札で取り出していても、名札の名前を変えた日には、見つからずに <code>undefined</code> になります。名前を変えるときは、使っている場所を全部直します。</li>
+        <li><code>const [name, tel, address] = user</code> のように、名前が見えていても、配列から並び順で取り出す書き方があります(分割代入)。これも、間に増えるとずれます。名札で取り出すなら <code>const { name, tel, address } = user</code> です。</li>
+        <li>表(CSV やスプレッドシート)を読むときも同じです。「3列目」で読むと、列を足した日にずれます。見出しの名前で読む方法もあります。</li>
+        <li>絵の「メールを入れる」は、データを作るところのコードを書きかえたことを表しています。オブジェクトにも並び順はありますが、名札で取り出すかぎり、取り出す値には関係しません。</li>
+        <li>名前や電話番号、住所、メールアドレスは、すべて作り話です。</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
