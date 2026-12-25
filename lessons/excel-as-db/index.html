@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4ecdc">
+<title>表計算で足りていた予約表。2人で開いた日に、1件消えた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>2人で開いた日に、1件消えた</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="room" id="room" aria-label="予約表のようす"></section>
+  <section class="ending" id="ending" hidden></section>
+  <details class="why" id="why" hidden><summary>なぜ、こうなったの？</summary><ol></ol></details>
+  <details class="why" id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>ファイルを開くと、中身はその PC の作業用の場所(メモリ)に読みこまれます。書いた内容は、保存するまで置き場所のファイルには届きません。この絵では、それを「写し」と呼んでいます。</li>
+    <li>置き場所でそのまま開くと、ほかの人が開いている間は「使用中」として、読み取り専用でしか開けない表計算ソフトもあります。それでも、自分の PC に写しを作って書き、あとで置き場所のファイルを置きかえると、同じように1件が消えます。置き場所によっては、ぶつかったときに、片方を別の名前のファイルとして残すものもあります。どちらの場合も、人が見比べて合わせ直します。</li>
+    <li>同時に編集できる表計算サービスでは、何人かが同じファイルを開いて書けます。ファイルを丸ごと置きかえる使い方ではないので、この消え方は起きにくくなります。</li>
+    <li>表計算にも、入れてよい値を決める機能(入力規則)があります。ただ、決まりが確かめるのは、マスに打ちこんだときです。貼り付けた値や、前から入っている値には、知らせが出ないことがあります。DB の決まりは、どの画面やプログラムから書いても、書きこむたびに確かめます。</li>
+    <li>合計の式(SUM)が、文字の入ったマスを飛ばして足すのは、多くの表計算ソフトで同じです。「=A1+A2」のようにマスを直接足すと、エラーになることがあります。</li>
+    <li>DB は、実際には、たくさんの頼みを同時に進めます。同じ行を同時に書きかえるときなど、ぶつかるところだけ順番を守らせます(トランザクション、ロック)。この絵では、1件ずつ受け取るように描いています。</li>
+    <li>DB の種類や設定によっては、決まりに合わない値を近い値に変えて入れ、注意だけを返すものもあります(数字の列に入れた文字が 0 になる、など)。この絵のように断る設定で使うのが、ふつうです。</li>
+    <li>DB を使っていても、アプリが「読んで、書き直して、丸ごと戻す」作りだと、同じような上書きが起きます(レッスン「最後の1個のケーキ」)。DB にすれば、どんな作りでも安全になるわけではありません。</li>
+    <li>表(テーブル)の形でデータをしまう DB を、リレーショナルデータベースと呼びます。予約、会員、注文など、アプリのデータの多くは、この形でしまわれています。</li>
+  </ul></details>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
