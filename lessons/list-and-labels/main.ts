@@ -438,22 +438,36 @@ function scenePuzzle(alive: Alive) {
   }
   const ask = () => setControls(...(misses ? [{ label: '答えを見る', style: 'quiet wide', run: () => void choose(answer, true) }] : []))
 
-  async function choose(card: Card, reveal = false) {
-    const live = start()
-    say('')
-    why.hidden = true
-    CARDS.forEach((c, i) => {
-      buttons[i].innerHTML = draw(c, false)
-      buttons[i].classList.remove('changed', 'same')
-    })
+  /** 1つ入れたあとの表示を出す。試したカードは結果を残したまま、押せなくする(同じ答えを2回選ばない) */
+  const shown = new Set<Card>()
+  function result(card: Card) {
     const b = buttons[CARDS.indexOf(card)]
-    b.innerHTML = draw(card, true)
-    if (!(await sleep(beat(700), live))) return
+    if (!shown.has(card)) b.innerHTML = draw(card, true)
+    shown.add(card)
     const changed = shifts(card)
     const now = $('.now', b)
     now.textContent = valueAfter(card)
     b.classList.add(changed ? 'changed' : 'same')
+    b.querySelector('.state')?.remove()
     now.insertAdjacentHTML('afterend', `<i class="state">${changed ? '変わった' : 'そのまま'}</i>`)
+    b.disabled = true
+    return { b, changed }
+  }
+
+  async function choose(card: Card, reveal = false) {
+    const live = start()
+    say('')
+    why.hidden = true
+    // 前に試したカードの動きが途中なら、結果の形にしてから次へ
+    CARDS.forEach((c, i) => {
+      if (buttons[i].disabled && !buttons[i].classList.contains('changed') && !buttons[i].classList.contains('same')) result(c)
+    })
+    const b = buttons[CARDS.indexOf(card)]
+    b.innerHTML = draw(card, true)
+    shown.add(card)
+    b.disabled = true
+    if (!(await sleep(beat(700), live))) return
+    const { changed } = result(card)
     b.scrollIntoView({ block: 'nearest', behavior: scroll() })
     showWhy([
       '部活の名簿は、番号2で取り出していました。「りく」を1番に入れたので、1番から後ろが1つずつ後ろへずれ、2番は「3年」になりました。',
@@ -465,6 +479,8 @@ function scenePuzzle(alive: Alive) {
       say(`${verdict(false)}${reasons[card.id]}`)
       return ask()
     }
+    // 答えが分かったら、残りのカードにも入れて、変わらないことを見せる
+    CARDS.forEach((c) => result(c))
     say(`${reveal ? '答えは、部活の名簿でした。' : verdict(true)}${reasons[card.id]}`)
     setControls({ label: 'まとめ', run: next })
   }
