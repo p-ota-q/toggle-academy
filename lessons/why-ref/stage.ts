@@ -6,12 +6,12 @@ import type { Alive } from '../../shared/scenes.ts'
 import { createWorld, type Beat, type Mode, type World } from './model.ts'
 
 export type Role = 'fn' | 'decl' | 'handler' | 'body' | 'view' | 'end'
-export interface Line {
-  code: string
-  /** 開くと出る、この行がしていること(HTML) */
+/** コードのまとまり。まとまりごとにタップして意味を開く(押す場所を 24px 以上にするため、1行ずつにはしない) */
+export interface Block {
+  lines: [Role, string][]
+  /** 開くと出る、このまとまりがしていること(HTML) */
   explain: string
-  role: Role
-  /** この行の前に置く小さな見出し(Vue の「画面の形」など) */
+  /** このまとまりの前に置く小さな見出し(Vue の「画面の形」など) */
   before?: string
 }
 export interface Setup {
@@ -26,7 +26,7 @@ export interface Setup {
   fn?: string
   /** set の関数の名前 */
   setter?: string
-  lines: Line[]
+  blocks: Block[]
   /** 問いのあいだは、箱の種類の札を隠す。答えを先に言わないため */
   veiled?: boolean
 }
@@ -95,10 +95,10 @@ export class Stage {
     this.shown = { stored: setup.initial, snapshot: setup.initial, screen: null, draws: 0, tracked: false }
     const react = isReact(setup.mode)
     this.code.hidden = false
-    this.code.innerHTML = setup.lines
-      .map((l) => `${l.before ? `<p class="part">${l.before}</p>` : ''}<details class="line" data-role="${l.role}"><summary aria-label="${esc(l.code.trim())} の意味"><code>${esc(l.code)}</code></summary><p>${l.explain}</p></details>`)
+    this.code.innerHTML = setup.blocks
+      .map((b) => `${b.before ? `<p class="part">${b.before}</p>` : ''}<details class="block"><summary aria-label="${esc(b.lines[0][1].trim())} の意味">${b.lines.map(([role, code]) => `<code class="ln" data-role="${role}">${esc(code)}</code>`).join('')}</summary><p>${b.explain}</p></details>`)
       .join('')
-    this.lineEls = [...this.code.querySelectorAll<HTMLElement>('.line')]
+    this.lineEls = [...this.code.querySelectorAll<HTMLElement>('.ln')]
     const bell = setup.mode === 'ref'
       ? '<g class="bell" aria-hidden="true"><path d="M78 40q0-8 6-8t6 8v4l2 3h-16l2-3z"/><circle cx="84" cy="49" r="1.8"/></g>' : ''
     this.svg.classList.toggle('react', react)
