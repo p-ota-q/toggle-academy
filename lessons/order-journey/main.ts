@@ -148,7 +148,7 @@ function showEnv(label: string, kind: 'req' | 'res') {
 }
 
 /** 道の上を進む。動きを減らしているときは、区切りごとに一度に進む(待ち時間は、ふつうより短い) */
-const SPEED = 170 // 1秒に進む長さ(絵の単位)
+const SPEED = 200 // 1秒に進む長さ(絵の単位)
 async function move(lane: 'go' | 'back', from: number, to: number, start: number, kind: 'req' | 'res', alive: Alive) {
   const y = laneY(lane)
   if (calm) {
@@ -172,7 +172,7 @@ async function move(lane: 'go' | 'back', from: number, to: number, start: number
 const pause = (normal: number, quiet: number, alive: Alive) => sleep(calm ? quiet : normal, alive)
 
 /** 1回の頼みを、画面から送る。切れた場所で止まり、返事が来なければ、画面が自分で「失敗しました」と出す */
-async function play(cut: Cut, ask: Ask, alive: Alive): Promise<ScreenResult | null> {
+async function play(cut: Cut, ask: Ask, alive: Alive, onLost?: (lane: 'go' | 'back') => void): Promise<ScreenResult | null> {
   const result = run(cut, ask, ledger)
   newTrip()
   setPhone('wait')
@@ -203,6 +203,7 @@ async function play(cut: Cut, ask: Ask, alive: Alive): Promise<ScreenResult | nu
     } else {
       cutMark(step.lane)
       env.classList.add('lost')
+      onLost?.(step.lane)
       if (!(await pause(500, 300, alive))) return null
       env.setAttribute('visibility', 'hidden')
       // 画面は、返事を待ってから、あきらめる
@@ -330,7 +331,11 @@ const flow = createScenes([
       renderRows()
       clearTrails()
       road.querySelectorAll('.spot').forEach((s) => s.classList.toggle('active', s.id === `spot-${cut}`))
-      if (!(await play(cut, 'order', alive))) return
+      // 消えた瞬間には、画面はまだそれを知らない
+      const lost = (lane: 'go' | 'back') =>
+        (mission.textContent = `${lane === 'go' ? '注文' : '返事'}が、${lane === 'go' ? '行き' : '帰り'}の途中で消えました。画面は、まだ返事を待っています。`)
+      if (!(await play(cut, 'order', alive, lost))) return
+      mission.textContent = `${cut === 'go' ? '注文は行き' : '返事は帰り'}で消えました。画面は待ちきれずに「失敗しました」と出しました。`
       tried.set(cut, ledger.length > 0)
       log.hidden = false
       log.innerHTML = (['go', 'back'] as const)
@@ -372,11 +377,13 @@ const flow = createScenes([
       failedOnTheWayBack()
       veil(false)
       if (!(await pause(800, 500, alive))) return
+      mission.textContent = '中では、注文が DB まで届いていました。消えたのは、帰りの返事です。'
+      if (!(await pause(600, 400, alive))) return
       if (kind === 'again') {
         if (!(await play('none', 'order', alive))) return
         misses += 1
         mission.innerHTML = `DB に、同じ注文が2件あります。${term('double', '二重送信')}です。`
-        voice.innerHTML = `${verdict(false)}1件目は、もう入っていました。消えたのは返事だけです。`
+        voice.innerHTML = `${verdict(false)}1件目が入っていたのに、同じ注文をもう1回送りました。`
       } else if (kind === 'giveup') {
         renderRows('kept')
         if (!(await pause(500, 300, alive))) return
@@ -386,7 +393,7 @@ const flow = createScenes([
       } else {
         if (!(await play('none', 'look', alive))) return
         solved = true
-        mission.textContent = '注文は、もう入っていました。消えたのは、返事だけでした。'
+        mission.textContent = '確かめたら、注文1 が入っていました。'
         voice.innerHTML =
           kind === 'check'
             ? `${verdict(true)}どこまで進んだかを確かめたので、2件になりません。`
