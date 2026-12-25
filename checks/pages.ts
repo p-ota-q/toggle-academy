@@ -64,6 +64,25 @@ async function look(page: Page, where: string, problems: string[]) {
     }).map((t) => t.textContent!.trim().slice(0, 20))
   }))
   for (const t of new Set(spills)) problems.push(`${where}: 「${t}」が枠からはみ出しています(W19)`)
+  // W19(HTML): 小さな札の文字が、途中で折り返したり、枠の外へはみ出したりしない。例: 「1,000円」が「1,00 / 0円」に折れていた
+  const broken = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main *, #controls *')].flatMap((e) => {
+    if ([...e.childNodes].some((n) => n.nodeType === Node.ELEMENT_NODE)) return []
+    const text = e.textContent?.trim() ?? ''
+    if (!text || e.closest('.term-note, details:not([open]), [hidden]') || !e.getClientRects().length) return []
+    const style = getComputedStyle(e)
+    if (style.visibility === 'hidden') return []
+    const range = document.createRange()
+    range.selectNodeContents(e)
+    const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)))
+    // 数字の入った短い札(金額、番号、時刻など)が2行になったら、折れている。読み上げ用に隠した小さな要素は見ない
+    const box = e.getBoundingClientRect()
+    const folded = text.length <= 8 && /\d/.test(text) && !/\s/.test(text) && box.width >= 4 && box.height >= 4 && tops.size > 1
+    // 折り返さない札で、文字が枠の外へ出ている(切って「…」にしているものは、わざとなので見ない)
+    // 字の間隔などで1〜2px 出るのは見て分からないので、3px を超えたときだけ
+    const spilled = e instanceof HTMLElement && style.display !== 'inline' && style.whiteSpace === 'nowrap' && style.overflowX === 'visible' && e.scrollWidth > e.clientWidth + 3
+    return folded || spilled ? [text.slice(0, 20)] : []
+  }))
+  for (const t of new Set(broken)) problems.push(`${where}: 「${t}」が、札の中で折り返すか、はみ出しています(W19)`)
 }
 const scene = (page: Page, to?: number) =>
   page.evaluate((to) => {
@@ -113,7 +132,7 @@ async function settleTimed(page: Page, press = false) {
 }
 /** 動きを減らした状態で、場面に入ってから、または押してから、結果が出るまでの時間(W31) */
 const calmTimes = new Map<string, number>()
-const words = (page: Page) => page.evaluate(() => ['#mission', '#controls'].map((s) => document.querySelector<HTMLElement>(s)?.innerText.trim() ?? '').join('\n'))
+const words = (page: Page) => page.evaluate(() => ['#mission', '#voice', '#controls'].map((s) => document.querySelector<HTMLElement>(s)?.innerText.trim() ?? '').join('\n'))
 
 /** 並びのずれ(Layout Shift)を数える。押した直後 0.5 秒のずれは、ブラウザが数えない */
 const SHIFTS = `globalThis.__shift = 0; try { new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) globalThis.__shift += e.value }).observe({ type: 'layout-shift', buffered: true }) } catch {}`
