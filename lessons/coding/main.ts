@@ -9,7 +9,8 @@ import {
   type Program, type World,
 } from './sim.ts'
 
-const SCROLL = calm ? 'auto' : 'smooth'
+/** 動きを減らす設定は途中で変わるので、使うたびに見る */
+const scroll = (): ScrollBehavior => (calm ? 'auto' : 'smooth')
 const NAMES = ['A さん', 'B さん']
 const PERSON = (letter: string) =>
   `<svg viewBox="0 0 32 40" aria-hidden="true"><circle cx="16" cy="10" r="9" fill="currentColor"/><path d="M3 40V31a13 11 0 0 1 26 0v9z" fill="currentColor"/><text x="16" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="system-ui">${letter}</text></svg>`
@@ -32,7 +33,7 @@ function showWhy(items: string[]) {
   why.hidden = false
 }
 why.addEventListener('toggle', () => {
-  if (why.open) why.scrollIntoView({ block: 'nearest', behavior: SCROLL })
+  if (why.open) why.scrollIntoView({ block: 'nearest', behavior: scroll() })
 })
 
 addTerms({
@@ -56,7 +57,7 @@ const flow = createScenes(
       stage = null
       clearHints()
       closeTerms()
-      scrollTo({ top: 0, behavior: SCROLL })
+      scrollTo({ top: 0, behavior: scroll() })
     },
   },
 )
@@ -193,7 +194,7 @@ class Stage {
     if (result.win) this.give(who)
     else if (result.end) this.leave(who, result.line)
     this.place()
-    stone.scrollIntoView({ block: 'nearest', behavior: SCROLL })
+    stone.scrollIntoView({ block: 'nearest', behavior: scroll() })
     if (result.end) this.walkers[who].classList.add('done')
     return result.say
   }
@@ -228,7 +229,7 @@ class Stage {
     zone.style.height = `${last.offsetTop - top}px`
     track.querySelector('.gapzone')?.remove()
     track.append(zone)
-    if (follow) zone.scrollIntoView({ block: 'nearest', behavior: SCROLL })
+    if (follow) zone.scrollIntoView({ block: 'nearest', behavior: scroll() })
   }
 
   place() {

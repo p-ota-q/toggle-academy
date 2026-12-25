@@ -39,8 +39,13 @@ async function look(page: Page, where: string, problems: string[]) {
   const wide = (await page.evaluate(() => document.documentElement.scrollWidth)) - page.viewportSize()!.width
   if (wide > 1) problems.push(`${where}: 横に ${wide}px はみ出しています`)
   const found = await page.evaluate(async () => {
+    // 下に貼りついた操作欄が、スクロールの途中の要素に重なるのは、スクロールすれば押せるので問題にしない。
+    // 押せる大きさと間隔は、貼りつきを外して測る(外すのは確認の間だけ)
+    const stuck = [...document.querySelectorAll<HTMLElement>('body *')].filter((e) => ['sticky', 'fixed'].includes(getComputedStyle(e).position))
+    for (const e of stuck) e.style.setProperty('position', 'static', 'important')
     const { violations } = await (globalThis as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'] })
-    return violations.map((v: any) => `${v.help} [${v.id}] ${v.nodes.slice(0, 3).map((n: any) => n.target.join(' ')).join(' / ')}`)
+    for (const e of stuck) e.style.removeProperty('position')
+    return violations.map((v: any) => `${v.help} [${v.id}] ${v.nodes.slice(0, 3).map((n: any) => `${n.target.join(' ')}(${String(n.failureSummary ?? '').replace(/\s+/g, ' ').slice(0, 160)}${[...(n.any ?? []), ...(n.all ?? []), ...(n.none ?? [])].flatMap((c: any) => c.relatedNodes ?? []).slice(0, 3).map((r: any) => ` 重なり: ${r.target.join(' ')}`).join('')})`).join(' / ')}`)
   })
   for (const f of found) problems.push(`${where}: ${f}`)
   // W19: 吹き出しや札の文字が、枠からはみ出さない。枠(rect)と文字(text)を同じ <g> に入れた絵を見る
@@ -74,6 +79,16 @@ async function settle(page: Page) {
 }
 const words = (page: Page) => page.evaluate(() => ['#mission', '#controls'].map((s) => document.querySelector<HTMLElement>(s)?.innerText.trim() ?? '').join('\n'))
 
+/** 並びのずれ(Layout Shift)を数える。押した直後 0.5 秒のずれは、ブラウザが数えない */
+const SHIFTS = `globalThis.__shift = 0; try { new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) globalThis.__shift += e.value }).observe({ type: 'layout-shift', buffered: true }) } catch {}`
+const shiftSince = async (page: Page, run: () => Promise<unknown>) => {
+  await page.evaluate(() => ((globalThis as any).__shift = 0))
+  await run()
+  return page.evaluate(() => (globalThis as any).__shift as number)
+}
+/** くり返す CSS の動き。duration はミリ秒 */
+const loops = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations === Infinity).map((a) => ({ name: (a as CSSAnimation).animationName ?? '', duration: Number(a.effect?.getTiming().duration) || 0 })))
+
 async function checkPage(file: string): Promise<string[]> {
   const problems: string[] = []
   const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce', locale: 'ja-JP' })
@@ -90,12 +105,14 @@ async function checkPage(file: string): Promise<string[]> {
   try {
     // 確認の道具は、ページの CSP の外から入れる
     await page.addInitScript(axe)
+    await page.addInitScript(SHIFTS)
     await page.goto(`${origin}/toggle-academy/${file}`)
     await settle(page)
     await look(page, file, problems)
     if (file.startsWith('lessons/')) {
       await checkScenes(page, file, problems)
       await pressAll(page, file, problems)
+      await checkShortAndMoving(file, problems)
     }
     // 横向きや、広い画面でもはみ出さない
     for (const size of [{ width: 844, height: 390 }, { width: 1280, height: 800 }]) {
@@ -117,8 +134,14 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
   let fresh = ''
   for (let i = 0; i < count; i++) {
     const where = `${file} の場面${i + 1}`
-    await scene(page, i)
-    const now = await settle(page)
+    let now = ''
+    const shift = await shiftSince(page, async () => {
+      await scene(page, i)
+      now = await settle(page)
+    })
+    if (shift >= 0.25) problems.push(`${where}: 場面に入ったときに、並びが大きくずれます(${shift.toFixed(2)})。画面が跳んだように見えます(W27)`)
+    // W29: 動きを減らしているときは、くり返しの動きが止まる
+    for (const l of await loops(page)) problems.push(`${where}: 動きを減らしているのに、くり返しの動き(${l.name || '名前なし'})が止まりません(W29)`)
     await shot(page, file, `scene-${i + 1}`)
     if (!now.trim()) problems.push(`${where}: 何をする場面かの文も、操作もありません`)
     await look(page, where, problems)
@@ -174,6 +197,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20) || (await choice.getAttribute('aria-label')) || `${k + 1}番目のボタン`
       const before = await shape(page)
       const beforeMain = await shape(page, 'main')
+      await page.evaluate(() => ((globalThis as any).__shift = 0))
       await choice.click()
       pressed += 1
       // W10: 押したら、3秒以内に必ず何かが動く
@@ -187,12 +211,17 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         continue
       }
       await settle(page)
+      const shifted = await page.evaluate(() => (globalThis as any).__shift as number)
+      if (shifted >= 0.25) problems.push(`${where}: 「${name}」を押したあと、並びが大きくずれます(${shifted.toFixed(2)})。画面が跳んだように見えます(W27)`)
       await shot(page, file, `scene-${i + 1}-press-${k + 1}`)
       const { index } = await scene(page)
       if (index !== i) continue // 次の場面へ進むボタン
       // W21: ダイアログは画面のまん中に開く
-      const dialog = await page.locator('dialog[open]').evaluateAll((all) => all.map((d) => { const r = d.getBoundingClientRect(); return (r.top + r.height / 2) / innerHeight }))
-      for (const middle of dialog) if (Math.abs(middle - 0.5) > 0.15) problems.push(`${where}: 「${name}」で開く窓が、画面のまん中から外れています(W21)`)
+      const dialog = await page.locator('dialog[open]').evaluateAll((all) => all.map((d) => { const r = d.getBoundingClientRect(); return { middle: (r.top + r.height / 2) / innerHeight, fits: r.top >= -1 && r.bottom <= innerHeight + 1 } }))
+      for (const d of dialog) {
+        if (Math.abs(d.middle - 0.5) > 0.15) problems.push(`${where}: 「${name}」で開く窓が、画面のまん中から外れています(W21)`)
+        if (!d.fits) problems.push(`${where}: 「${name}」で開く窓が、画面の高さに収まりません(W26)`)
+      }
       if (dialog.length) {
         await page.keyboard.press('Escape')
         continue
@@ -216,6 +245,54 @@ async function pressAll(page: Page, file: string, problems: string[]) {
     }
   }
   console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した`)
+}
+
+/** 背の低いスマホ(ブラウザのバーが出た状態)で、ふつうの動きのまま見る(W26、W28、W29) */
+async function checkShortAndMoving(file: string, problems: string[]) {
+  const context = await browser.newContext({ viewport: { width: 375, height: 548 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference', locale: 'ja-JP' })
+  const page = await context.newPage()
+  page.setDefaultTimeout(8000)
+  try {
+    await context.route('**/*', (route) => (route.request().url().startsWith(origin) || route.request().url().startsWith('data:') ? route.continue() : route.abort()))
+    await page.goto(`${origin}/toggle-academy/${file}`)
+    await settle(page)
+    const { count = 0 } = await scene(page)
+    for (let i = 0; i < count; i++) {
+      const where = `${file} の場面${i + 1}(高さ 548px)`
+      await scene(page, i)
+      await settle(page)
+      // W26: 操作の欄が、画面の半分以上をふさがない。ボタンが隠れない
+      const panel = await page.evaluate(() => {
+        let box = document.querySelector<HTMLElement>('#controls')
+        while (box && !['sticky', 'fixed'].includes(getComputedStyle(box).position)) box = box.parentElement
+        return box ? box.getBoundingClientRect().height / innerHeight : 0
+      })
+      if (panel > 0.5) problems.push(`${where}: 操作の欄が、画面の ${Math.round(panel * 100)}% をふさいでいます。絵が見えなくなります(W26)`)
+      const hidden = await page.locator('#controls button:visible, #controls a:visible').evaluateAll((all) => all.filter((b) => b.getBoundingClientRect().bottom > innerHeight + 1).map((b) => b.textContent?.trim() ?? ''))
+      for (const h of hidden) problems.push(`${where}: 「${h}」が画面の下に隠れています(W26)`)
+      // W28: 速いくり返しの動きがない
+      for (const l of await loops(page)) if (l.duration < 500) problems.push(`${where}: くり返しの動き(${l.name || '名前なし'})が速すぎます(1回 ${l.duration}ms)。酔いやすくなります(W28)`)
+    }
+    // W29: 「動きを減らす」のボタンがあり、押すと、くり返しの動きが止まる
+    const toggle = page.locator('header .calm-toggle')
+    if (!(await toggle.count())) problems.push(`${file}: 「動きを減らす」のボタンがありません(W29)`)
+    else {
+      await scene(page, 0)
+      await toggle.click()
+      await settle(page)
+      if ((await page.evaluate(() => document.documentElement.dataset.motion)) !== 'calm' || (await toggle.getAttribute('aria-pressed')) !== 'true') problems.push(`${file}: 「動きを減らす」を押しても、切り替わりません(W29)`)
+      for (let i = 0; i < count; i++) {
+        await scene(page, i)
+        await settle(page)
+        for (const l of await loops(page)) problems.push(`${file} の場面${i + 1}: 「動きを減らす」を入れても、くり返しの動き(${l.name || '名前なし'})が止まりません(W29)`)
+      }
+      await page.reload()
+      if ((await page.evaluate(() => document.documentElement.dataset.motion)) !== 'calm') problems.push(`${file}: 「動きを減らす」が、開き直すと元に戻ります。この端末に覚えます(W29)`)
+    }
+  } catch (e) {
+    problems.push(`${file}(高さ 548px): 確かめている途中で止まりました(${(e as Error).message.split('\n')[0]})`)
+  }
+  await context.close()
 }
 
 const browser = await chromium.launch()
