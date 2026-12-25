@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3efe6">
+<title>数は増えているのに、画面は0のまま | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>数は増えているのに、画面は0のまま</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <div id="picture">
+    <section class="code" id="code" aria-label="コード。行をタップすると意味が開きます"></section>
+    <div class="stage">
+      <svg id="stage" viewBox="0 0 340 132" role="img" aria-label=""></svg>
+      <button type="button" class="tap" id="tap" disabled aria-label="画面のボタン"></button>
+    </div>
+  </div>
+  <section class="summary" id="summary" hidden>
+    <q>「この値が変わったことを、画面はどうやって知りますか？」</q>
+    <ul>
+      <li><b>ふつうの変数</b>: だれも知らせません。増えても、画面は描いたときのままです。</li>
+      <li><b>Vue の ref</b>: 描くときに読んだ係を覚えていて、<code>.value</code> に書かれたら知らせます。</li>
+      <li><b>React の state</b>: set の関数で頼むと、React が関数をもう一度呼んで描き直します。</li>
+    </ul>
+    <p>画面が変わらないとき、値が増えていないとは限りません。「だれが、画面に知らせているか」を探してください。</p>
+  </section>
+  <details class="more" id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>ふつうの変数の読み書きは、JavaScript では外から見張れません。Vue の ref は、<code>.value</code> を読むところ(getter)で「だれが読んだか」を記録し、書くところ(setter)で知らせます。<code>reactive()</code> で作るオブジェクトも、同じように見張られます。</li>
+    <li>絵の「画面を描く係」は、Vue では部品(コンポーネント)の描く処理です。描き直すのは部品ごとで、前の形と比べて、違う所だけを実際の画面で書きかえます。React も、違う所だけを書きかえます。</li>
+    <li>Vue は、書かれてすぐではなく、少しまとめてから描き直します(<code>nextTick</code>)。何回書いても、1つの部品は1回だけ描き直されます。</li>
+    <li>React の set の関数は、その回の値を書きかえません。「次に描くときの値」を頼むだけです。続けて3回 <code>setCount(count + 1)</code> と書いても、1 しか増えません。</li>
+    <li>React で、預けたオブジェクトの中身を直接書きかえても、React は気づきません。値を変えるときは、いつも set の関数で頼みます。</li>
+    <li>Vue には、むりやり描き直させる <code>$forceUpdate</code> もありますが、ふつうは使いません。場面2の「もう一度描く」は、仕組みを見るためのものです。</li>
+    <li>絵では、ボタンと関数をつなぐ行(Vue の <code>@click</code>、React の <code>onClick</code>)と、<code>ref</code> や <code>useState</code> を読み込む行を省いています。</li>
+  </ul></details>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

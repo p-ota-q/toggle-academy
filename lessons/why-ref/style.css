@@ -1,0 +1,104 @@
+:root { --paper: #f3efe6; --ink: #1d2433; --sub: #4a4a58; --vue: #00695c; --react: #1f5fbf; --mark: #ffb300; --memo: #ffe28a; }
+body { background: var(--paper); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+header, main { width: 100%; max-width: 27rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; line-height: 1.35; }
+.mission { font-weight: 700; line-height: 1.5; min-height: 3em; margin-bottom: .4rem; }
+
+/* コード。行をタップすると、その行の意味が下に開く */
+.code { background: var(--ink); color: #f4f1ea; border-radius: 10px; padding: .35rem .5rem; overflow-x: auto; }
+.code .part { margin: .2rem 0 0; font-size: .68rem; font-weight: 700; color: #b9bfd3; }
+.line summary { position: relative; display: block; list-style: none; padding-right: 1.6rem; border-radius: 4px; cursor: pointer; transition: background-color .2s, color .2s; }
+.line summary::-webkit-details-marker { display: none; }
+.line summary::after { content: "?"; position: absolute; right: .1rem; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: .68rem; font-weight: 800; opacity: .75; }
+.line code { display: block; white-space: pre; font-size: 12px; line-height: 1.45; }
+.line.run summary { background: var(--memo); color: var(--ink); }
+.line p { margin: .2rem 0 .35rem; padding: .45rem .6rem; border-radius: 8px; background: #fff; color: var(--ink); font-size: .85rem; line-height: 1.55; }
+.line p code { display: inline; white-space: normal; font-size: .82rem; }
+
+/* 絵。背の低い画面でも、コードと絵と下の操作が同時に見えるように、高さに合わせて縮める(W26) */
+.stage { position: relative; width: min(100%, calc((100svh - 430px) * 340 / 132)); min-width: 15rem; margin: .4rem auto 0; }
+.stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.stage text { font: 700 11px/1 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
+.stage .name, .stage .snap, .ask-card text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.title { fill: var(--sub) !important; }
+
+.box rect, .card rect { fill: #fff; stroke: var(--ink); stroke-width: 2.5; transition: fill .3s; }
+.box.ref rect { stroke: var(--vue); stroke-width: 3; }
+.box.state rect { stroke: var(--react); stroke-width: 3; }
+.box .name { font-size: 12px; font-weight: 600; }
+.box .value { font-size: 26px; }
+.box.flash rect, .card.flash rect { fill: var(--memo); transition: none; }
+.card .small { font-size: 11px; font-weight: 600; }
+.card .count { font-size: 18px; }
+.card .snap { font-size: 13px; }
+.bell { fill: var(--vue); transition: fill .2s; }
+.ringing .bell { fill: var(--mark); }
+
+/* ref の箱と、それを読んだ係をつなぐ線。読まれたときに現れる */
+.thread { fill: none; stroke: var(--vue); stroke-width: 2.5; stroke-dasharray: 5 3; opacity: 0; transition: opacity .4s, stroke .2s; }
+.tracked .thread { opacity: 1; }
+.ringing .thread { stroke: var(--mark); stroke-width: 3.5; }
+.said { font-size: 10px !important; fill: var(--vue) !important; opacity: 0; transition: opacity .4s; }
+.tracked .said { opacity: 1; }
+.pulse { fill: var(--mark); stroke: var(--ink); stroke-width: 1.5; visibility: hidden; }
+
+/* React が関数をもう一度呼ぶ */
+.call { opacity: 0; transition: opacity .2s; }
+.call path { fill: none; stroke: var(--react); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.call text { font-size: 10px; fill: var(--react) !important; }
+.calling .call { opacity: 1; }
+.react .card rect { stroke: var(--react); }
+
+/* スマホ */
+.phone .body { fill: var(--ink); }
+.phone .screen { fill: #6b6f80; transition: fill .3s; }
+.phone.open .screen { fill: #fff; }
+.phone.flash .screen { fill: #fff6cf; transition: none; }
+.phone .app { font-size: 11px; fill: var(--sub); }
+.phone .number { font-size: 30px; }
+.phone .button { fill: #9aa0b2; }
+.phone.open .button { fill: #0f5fd0; }
+.phone .button-label { font-size: 11px; fill: #fff; }
+.ring, .ring-button { fill: none; stroke: var(--mark); stroke-width: 4; visibility: hidden; }
+.lit-phone .ring, .lit-button .ring-button { visibility: visible; animation: call 1.2s ease-in-out infinite; }
+@keyframes call { 50% { stroke-opacity: .25; } }
+
+.chip, .ask-card { visibility: hidden; }
+.chip.shown, .ask-card.shown, .pulse.shown { visibility: visible; }
+.chip rect { fill: var(--memo); stroke: var(--ink); stroke-width: 2; }
+.chip text { font-size: 13px; }
+.ask-card rect { fill: #fff; stroke: var(--react); stroke-width: 2; }
+.ask-card text { font-size: 10px; font-weight: 600; fill: var(--react); }
+.clock { visibility: hidden; }
+.waiting .clock { visibility: visible; }
+.clock circle, .clock path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.clock text { font-size: 12px; text-anchor: start; }
+
+/* 絵の中の画面のボタン。下の操作と同じことをする */
+.tap { position: absolute; left: 72%; top: 60%; width: 27%; height: 34%; padding: 0; border: 0; border-radius: 10px; background: none; }
+.tap:disabled { cursor: default; }
+
+.summary { margin: .5rem 0; padding: .9rem 1rem; border-radius: 14px; background: #fff; line-height: 1.65; }
+.summary q { display: block; quotes: none; margin-bottom: .6rem; font-size: 1.1rem; font-weight: 800; }
+.summary ul { margin: 0 0 .6rem; padding-left: 1.2rem; }
+.summary li { margin-bottom: .4rem; }
+.more { margin: .75rem 0 1rem; padding: 0 1rem .5rem; border-radius: 14px; background: #fff; font-size: .92rem; line-height: 1.6; }
+.more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
+.more ul { margin: 0; padding-left: 1.2rem; }
+.more li { margin-bottom: .5rem; }
+
+.panel { position: sticky; bottom: 0; z-index: 5; max-height: 50svh; overflow: auto; margin-top: .6rem; background: var(--ink); color: #fff; padding: .6rem max(.75rem, calc((100% - 25.5rem) / 2)) calc(.75rem + env(safe-area-inset-bottom)); }
+.voice { font-size: .92rem; line-height: 1.55; }
+.voice code { font-size: .85em; }
+.controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .45rem; }
+.controls .ask { flex-basis: 100%; margin: 0; color: #fff; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 52px; padding: .3rem .4rem; border: 2px solid transparent; border-radius: 12px; background: var(--paper); color: var(--ink); font-size: .9rem; font-weight: 700; line-height: 1.3; text-decoration: none; display: grid; place-items: center; text-align: center; word-break: auto-phrase; }
+.controls button.quiet { background: none; color: #fff; border-color: #fff; }
+.controls button:disabled { opacity: .55; }
+
+@media (max-height: 620px) {
+  .mission { font-size: .95rem; }
+  .line code { font-size: 11px; line-height: 1.35; }
+  .voice { font-size: .88rem; }
+}
