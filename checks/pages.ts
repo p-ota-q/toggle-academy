@@ -78,7 +78,8 @@ async function settle(page: Page) {
   return before
 }
 /** 結果が出るまで待ち、かかった時間を返す。文が1秒変わらず、押せる操作が出たら「出た」とみなす。
- *  押したあと(press)は、文が一度は変わるまで待つ。3秒たっても文が変わらなければ、絵だけが変わる操作とみなして止める。
+ *  押したあと(press)は、文が一度は変わるまで待つ。動きを見せてから文を出すレッスンもあるので、8秒まで待つ。
+ *  8秒たっても文が変わらなければ、絵だけが変わる操作とみなして止める。
  *  押せる操作が出ないまま10秒変わらなければ、そこで止める */
 async function settleTimed(page: Page, press = false) {
   const start = Date.now()
@@ -98,7 +99,7 @@ async function settleTimed(page: Page, press = false) {
     }
     still += 1
     if (press && !changed) {
-      if (still >= 12) break
+      if (still >= 32) break
       continue
     }
     if (still >= 40 || (still >= 4 && (await page.locator(`${CHOICES}, #controls a`).count()))) break
@@ -274,9 +275,64 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         await page.waitForTimeout(150)
         if (await verdict.evaluate((v) => v.isConnected && (v as HTMLElement).offsetParent !== null)) problems.push(`${where}: 「${name}」のあとに別の答えを押しても、前の ○× が残っています(W13)`)
       }
+      // 押したあとに新しく出たボタン(次へ、答えを見る、もう一度 など)も、1段だけ押す
+      pressed += await pressNext(page, file, i, k, name, problems)
     }
   }
   console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した`)
+}
+
+const choiceNames = (page: Page) => page.locator(CHOICES).evaluateAll((all) => all.map((b) => (b.textContent ?? '').trim().replace(/\s+/g, ' ') || b.getAttribute('aria-label') || ''))
+
+/** 場面 i で k 番目を押したあとに、新しく出たボタンを1つずつ押す。押すたびに場面に入り直し、k 番目を押してから押す。
+ *  W10(押したら動く)、W11 と W23(不正解でも動き、選び直せる)、W24(「答えを見る」で動く)を、答えのあとのボタンでも見る */
+async function pressNext(page: Page, file: string, i: number, k: number, first: string, problems: string[]) {
+  const where = `${file} の場面${i + 1}`
+  const enter = async () => {
+    await scene(page, i)
+    await settle(page)
+    const before = await choiceNames(page)
+    const choice = page.locator(CHOICES).nth(k)
+    if (!(await choice.count())) return null
+    await choice.click()
+    await settleTimed(page, true)
+    return (await scene(page)).index === i ? before : null
+  }
+  const before = await enter()
+  if (!before) return 0
+  const fresh = [...new Set((await choiceNames(page)).filter((n) => n && !before.includes(n)))].slice(0, 3)
+  let pressed = 0
+  for (let j = 0; j < fresh.length; j++) {
+    if (j > 0 && !(await enter())) break
+    const next = page.locator(CHOICES).filter({ hasText: fresh[j] }).first()
+    if (!(await next.count())) continue
+    const shapeBefore = await shape(page)
+    const mainBefore = await shape(page, 'main')
+    await next.click()
+    pressed += 1
+    let moved = false
+    for (let t = 0; t < 10 && !moved; t++) {
+      await page.waitForTimeout(300)
+      moved = (await shape(page)) !== shapeBefore
+    }
+    const label = `「${first}」のあとの「${fresh[j].slice(0, 20)}」`
+    if (!moved) {
+      problems.push(`${where}: ${label}を押しても、3秒たっても何も変わりません。止まったように見えます(W10)`)
+      continue
+    }
+    await settleTimed(page, true)
+    await shot(page, file, `scene-${i + 1}-press-${k + 1}-then-${j + 1}`)
+    if ((await scene(page)).index !== i) continue
+    if (await page.locator('dialog[open]').count()) {
+      await page.keyboard.press('Escape')
+      continue
+    }
+    if (await page.locator('.verdict.wrong:visible').count()) {
+      if ((await shape(page, 'main')) === mainBefore) problems.push(`${where}: ${label}は不正解ですが、絵の中が何も変わりません(W11)`)
+      if (!(await page.locator(CHOICES).count())) problems.push(`${where}: ${label}で不正解のあと、もう一度選べるボタンがありません(W23)`)
+    }
+  }
+  return pressed
 }
 
 /** 背の低いスマホ(ブラウザのバーが出た状態)で、ふつうの動きのまま見る(W26、W28、W29) */

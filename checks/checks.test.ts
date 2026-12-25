@@ -77,6 +77,9 @@ test('レッスンのプルリクエスト', () => {
   one(checkPullRequest([add('lessons/new/a'), add('lessons/new2/a')], old, body, ids), /1本だけ/)
   one(checkPullRequest([add('lessons/new/a')], old, body.replace('[X]', '[ ]'), ids), /チェックの付いていない/)
   one(checkPullRequest([add('lessons/new/a')], old, body.replace('「ほかの人は入れませんか？」', '<!-- 1文で -->'), ids), /1文で/)
+  const later = body.replace('- [x] W02 進めない(当てはまらない: 進む操作がない)', '- [ ] W02 進めない(公開後に確かめる: この環境ではブラウザを開けない)').replace('- [X] b', '- [ ] b(公開後に確かめる)')
+  assert.deepEqual(checkPullRequest([add('lessons/new/a')], old, later, ids), [], '目で見ていない項目は、チェックを付けずに「公開後に確かめる」と書ける')
+  one(checkPullRequest([add('lessons/coding/main.ts')], old, later.replace('- [ ] W02 進めない(公開後に確かめる: この環境ではブラウザを開けない)', '- [ ] W02 進めない(あとで)'), ids), /W02/)
   assert.deepEqual(walkIds('- [ ] W01 a\n- [ ] W02 b\n- [x] W09 c\n- [ ] 番号なし'), ['W01', 'W02'])
 })
 
