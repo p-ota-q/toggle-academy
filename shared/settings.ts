@@ -1,0 +1,68 @@
+// 設定。今は「動きを減らす」だけ。レッスンと地図と索引では、見出しの右の「⋯」から開く。
+// 閉じているときは小さな「⋯」だけにして、本文や絵の上に重ねない(docs/walkthrough.md の W30)。
+// 値はこの端末に覚え、どのページでも同じになる(shared/dom.ts)
+import { calm, calmBySystem, setCalm } from './dom.ts'
+
+/** 「動きを減らす」の切り替え。押すたびに onChange を呼ぶ */
+export function calmSwitch(onChange?: () => void) {
+  const row = document.createElement('div')
+  row.className = 'calm-row'
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.className = 'calm-toggle'
+  button.setAttribute('role', 'switch')
+  button.innerHTML = '<span>動きを減らす</span><i aria-hidden="true"></i>'
+  const note = document.createElement('p')
+  note.className = 'calm-note'
+  const show = () => {
+    button.setAttribute('aria-checked', String(calm))
+    button.disabled = calmBySystem()
+    note.textContent = calmBySystem()
+      ? '端末の設定で、動きを減らしています。'
+      : '形や位置の動きを止めて、色の変化だけにします。この端末に覚えます。'
+  }
+  button.onclick = () => {
+    setCalm(!calm)
+    show()
+    onChange?.()
+  }
+  show()
+  row.append(button, note)
+  return row
+}
+
+/** 見出しの右に「⋯」を置き、押すと設定が開く */
+export function addSettingsMenu(header: Element, onChange?: () => void) {
+  if (header.querySelector('.settings')) return
+  const box = document.createElement('div')
+  box.className = 'settings'
+  const open = document.createElement('button')
+  open.type = 'button'
+  open.className = 'settings-open'
+  open.setAttribute('aria-label', '設定')
+  open.setAttribute('aria-expanded', 'false')
+  open.setAttribute('aria-controls', 'settings-menu')
+  open.textContent = '⋯'
+  const menu = document.createElement('div')
+  menu.className = 'settings-menu'
+  menu.id = 'settings-menu'
+  menu.hidden = true
+  menu.innerHTML = '<p class="settings-title">設定</p>'
+  menu.append(calmSwitch(onChange))
+  const toggle = (show: boolean) => {
+    menu.hidden = !show
+    open.setAttribute('aria-expanded', String(show))
+  }
+  open.onclick = () => toggle(menu.hidden === true)
+  document.addEventListener('click', (e) => {
+    if (!menu.hidden && !box.contains(e.target as Node)) toggle(false)
+  })
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      toggle(false)
+      open.focus()
+    }
+  })
+  box.append(open, menu)
+  header.append(box)
+}

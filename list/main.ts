@@ -4,6 +4,7 @@ import { createSearch, excerpt, nameIn } from '../map/search.ts'
 import { createTerms, keyOf } from '../map/terms.ts'
 import type { Details } from '../map/types.ts'
 import { $, calm, el } from '../shared/dom.ts'
+import { addSettingsMenu } from '../shared/settings.ts'
 import { readSlugs, setRead } from '../shared/read.ts'
 import { decode, encode, headOf, HEADS, type State } from './state.ts'
 
@@ -350,3 +351,6 @@ new ResizeObserver(() => document.documentElement.style.setProperty('--foot', `$
 // レッスンや地図から戻ってきたとき、「読んだ」を映す
 addEventListener('pageshow', (e) => e.persisted && restore())
 restore()
+
+// 設定(動きを減らす)は、見出しの右の「⋯」から開く
+addSettingsMenu($('header'))

@@ -183,7 +183,8 @@ function frame(now: number) {
   if (attackRay.arrived && !caught) {
     sweepWait += seconds
     const inServer = sweep[sweepAt] === 443 && lets(rules[443], 'attacker')
-    if (!holdAttacker && sweepWait > (inServer ? 1.4 : calm ? 1 : 0.28)) {
+    // 動きを減らしても、ふつうより遅くしない(W31)。線を伸ばす時間がないぶん、1つの扉で少しだけ長く止める。1秒に3回より速くは切り替えない(W28)
+    if (!holdAttacker && sweepWait > (inServer ? 1.4 : calm ? 0.35 : 0.28)) {
       sweepWait = 0
       sweepAt = (sweepAt + 1) % sweep.length
       aimAttacker()

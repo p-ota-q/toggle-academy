@@ -1,5 +1,6 @@
 import data from 'virtual:lesson-map'
 import { $, calm, el } from '../shared/dom.ts'
+import { addSettingsMenu } from '../shared/settings.ts'
 import { readSlugs, setRead } from '../shared/read.ts'
 import { ease, flight, type View } from './camera.ts'
 import { COLOR, createPainter, READABLE, type Mark, type Thread } from './draw.ts'
@@ -702,3 +703,6 @@ view = whole()
 history.replaceState(depth, '', location.hash || '#')
 show(decode())
 if (!Object.keys(state).length && !calm) trip = { start: performance.now() + 700 }
+
+// 設定(動きを減らす)は、見出しの右の「⋯」から開く
+addSettingsMenu($('header'))

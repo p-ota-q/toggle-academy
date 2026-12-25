@@ -77,6 +77,36 @@ async function settle(page: Page) {
   }
   return before
 }
+/** 結果が出るまで待ち、かかった時間を返す。文が1秒変わらず、押せる操作が出たら「出た」とみなす。
+ *  押したあと(press)は、文が一度は変わるまで待つ。3秒たっても文が変わらなければ、絵だけが変わる操作とみなして止める。
+ *  押せる操作が出ないまま10秒変わらなければ、そこで止める */
+async function settleTimed(page: Page, press = false) {
+  const start = Date.now()
+  let before = await words(page)
+  let last = 0
+  let still = 0
+  let changed = false
+  while (Date.now() - start < 20000) {
+    await page.waitForTimeout(250)
+    const now = await words(page)
+    if (now !== before) {
+      before = now
+      last = Date.now() - start
+      still = 0
+      changed = true
+      continue
+    }
+    still += 1
+    if (press && !changed) {
+      if (still >= 12) break
+      continue
+    }
+    if (still >= 40 || (still >= 4 && (await page.locator(`${CHOICES}, #controls a`).count()))) break
+  }
+  return { text: before, ms: last }
+}
+/** 動きを減らした状態で、場面に入ってから、または押してから、結果が出るまでの時間(W31) */
+const calmTimes = new Map<string, number>()
 const words = (page: Page) => page.evaluate(() => ['#mission', '#controls'].map((s) => document.querySelector<HTMLElement>(s)?.innerText.trim() ?? '').join('\n'))
 
 /** 並びのずれ(Layout Shift)を数える。押した直後 0.5 秒のずれは、ブラウザが数えない */
@@ -137,7 +167,9 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
     let now = ''
     const shift = await shiftSince(page, async () => {
       await scene(page, i)
-      now = await settle(page)
+      const done = await settleTimed(page)
+      now = done.text
+      calmTimes.set(`${file}#${i}`, done.ms)
     })
     if (shift >= 0.25) problems.push(`${where}: 場面に入ったときに、並びが大きくずれます(${shift.toFixed(2)})。画面が跳んだように見えます(W27)`)
     // W29: 動きを減らしているときは、くり返しの動きが止まる
@@ -210,7 +242,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         problems.push(`${where}: 「${name}」を押しても、3秒たっても何も変わりません。止まったように見えます(W10)`)
         continue
       }
-      await settle(page)
+      calmTimes.set(`${file}#${i}:${k}`, (await settleTimed(page, true)).ms + 300)
       const shifted = await page.evaluate(() => (globalThis as any).__shift as number)
       if (shifted >= 0.25) problems.push(`${where}: 「${name}」を押したあと、並びが大きくずれます(${shifted.toFixed(2)})。画面が跳んだように見えます(W27)`)
       await shot(page, file, `scene-${i + 1}-press-${k + 1}`)
@@ -257,8 +289,39 @@ async function checkShortAndMoving(file: string, problems: string[]) {
     await page.goto(`${origin}/toggle-academy/${file}`)
     await settle(page)
     const { count = 0 } = await scene(page)
+    // W30: 設定は、見出しの中の小さな「⋯」にまとめ、閉じているときは本文や絵に重ねない
+    const gear = await page.evaluate(() => {
+      const open = document.querySelector('header .settings-open')
+      const menu = document.querySelector<HTMLElement>('.settings-menu')
+      const header = document.querySelector('header')
+      if (!open || !header) return null
+      const r = open.getBoundingClientRect()
+      const h = header.getBoundingClientRect()
+      return { small: r.width <= 48 && r.height <= 48, inside: r.bottom <= h.bottom + 1 && r.top >= h.top - 1, closed: !menu || menu.hidden }
+    })
+    if (!gear) problems.push(`${file}: 見出しに、設定の「⋯」がありません(W30)`)
+    else if (!gear.small || !gear.inside || !gear.closed) problems.push(`${file}: 設定の「⋯」が大きいか、見出しからはみ出しているか、最初から開いています。本文に重ねません(W30)`)
+    /** ふつうの動きでの時間と比べる。動きを減らしたほうが、はっきり遅いときだけ止める(W31) */
+    const compare = (key: string, label: string, normal: number) => {
+      const reduced = calmTimes.get(key)
+      if (reduced !== undefined && reduced > normal + 1000 && reduced > normal * 1.3) problems.push(`${label}: 動きを減らすと、結果が出るまで ${(reduced / 1000).toFixed(1)} 秒かかります。ふつうは ${(normal / 1000).toFixed(1)} 秒です。動きを減らしても、遅くしません(W31)`)
+    }
     for (let i = 0; i < count; i++) {
       const where = `${file} の場面${i + 1}(高さ 548px)`
+      await scene(page, i)
+      compare(`${file}#${i}`, `${file} の場面${i + 1}`, (await settleTimed(page)).ms)
+      const total = Math.min(8, await page.locator(CHOICES).count())
+      for (let k = 0; k < total; k++) {
+        if (!calmTimes.has(`${file}#${i}:${k}`)) continue
+        await scene(page, i)
+        await settleTimed(page)
+        const choice = page.locator(CHOICES).nth(k)
+        if (!(await choice.count())) break
+        const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20)
+        await choice.click()
+        await page.waitForTimeout(300)
+        compare(`${file}#${i}:${k}`, `${file} の場面${i + 1}「${name}」`, (await settleTimed(page, true)).ms + 300)
+      }
       await scene(page, i)
       await settle(page)
       // W26: 操作の欄が、画面の半分以上をふさがない。ボタンが隠れない
@@ -273,14 +336,16 @@ async function checkShortAndMoving(file: string, problems: string[]) {
       // W28: 速いくり返しの動きがない
       for (const l of await loops(page)) if (l.duration < 500) problems.push(`${where}: くり返しの動き(${l.name || '名前なし'})が速すぎます(1回 ${l.duration}ms)。酔いやすくなります(W28)`)
     }
-    // W29: 「動きを減らす」のボタンがあり、押すと、くり返しの動きが止まる
+    // W29: 設定の「動きを減らす」で、くり返しの動きが止まる
     const toggle = page.locator('header .calm-toggle')
-    if (!(await toggle.count())) problems.push(`${file}: 「動きを減らす」のボタンがありません(W29)`)
+    if (!(await toggle.count())) problems.push(`${file}: 設定に「動きを減らす」がありません(W29)`)
     else {
       await scene(page, 0)
+      await page.locator('header .settings-open').click()
       await toggle.click()
+      await page.keyboard.press('Escape')
       await settle(page)
-      if ((await page.evaluate(() => document.documentElement.dataset.motion)) !== 'calm' || (await toggle.getAttribute('aria-pressed')) !== 'true') problems.push(`${file}: 「動きを減らす」を押しても、切り替わりません(W29)`)
+      if ((await page.evaluate(() => document.documentElement.dataset.motion)) !== 'calm' || (await toggle.getAttribute('aria-checked')) !== 'true') problems.push(`${file}: 「動きを減らす」を押しても、切り替わりません(W29)`)
       for (let i = 0; i < count; i++) {
         await scene(page, i)
         await settle(page)
