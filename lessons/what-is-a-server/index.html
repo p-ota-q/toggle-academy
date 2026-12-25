@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#d4efe2">
+<title>サーバーは、特別な機械の名前ではない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>サーバーは、機械の名前？</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <div class="scene" id="scene">
+    <svg id="picture" viewBox="0 0 360 200" role="img" aria-label="">
+      <g id="wire"><path id="wire-line" d="M84 104H226"/></g>
+      <g id="art"></g>
+      <g id="trip"></g>
+    </svg>
+  </div>
+  <section class="code" id="code" aria-label="待つプログラムの中身" hidden></section>
+  <section class="ending" id="ending" hidden></section>
+  <details id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>「サーバー」という言葉は、機械を指すこともあります。たくさんの頼みに答えられるように作られた、力の強い機械も「サーバー」と呼ばれます。どちらにしても、返事をするのは、その上で動いて待っているプログラムです。</li>
+    <li>扉で待ち始めることを、英語で listen(聞く)と言います。だれも待っていない番号に頼むと、機械の OS がすぐに断ります(connection refused)。機械が止まっていると、だれも返事をしないので、頼んだ側が待ちきれずにあきらめます(時間切れ)。ブラウザには、どちらも「このサイトにアクセスできません」のように出ます。くわしいエラーの名前は違います。</li>
+    <li>友だちのスマホがあなたの PC に届くのは、同じ Wi-Fi の中にいるときなどです。PC の防火壁(ファイアウォール)の設定で止められることもあります。インターネットの全員に公開するには、ほかの設定も要ります。</li>
+    <li>お店のサイトでは、機械が起動したら待つプログラムも自動で動くように、止まったら自動で動かし直すように、設定しておくことがよくあります。それでも何度も止まるときは、なぜ止まるのかを調べます。</li>
+    <li>1台の機械で、待つプログラムをいくつも動かせます。扉の番号を分けて使います。1つの番号で待てるのは、1つのプログラムだけです。</li>
+    <li>「サーバーが落ちた」には、ほかの場合もあります。機械もプログラムも動いているのに、頼みが多すぎて返事が遅れる、途中の道(ネットワーク)が切れている、などです。</li>
+  </ul></details>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
