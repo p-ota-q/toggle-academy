@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#cfe6f5">
+<title>x = x + 1 は、間違った式ではない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>「=」の読み方</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <figure class="balance" id="balance" hidden>
+    <code class="eqline">total = total + 100</code>
+    <div class="scale" id="scale" aria-hidden="true">
+      <div class="beam"></div>
+      <div class="post"></div>
+      <div class="pan left" id="pan-left"></div>
+      <div class="pan right" id="pan-right"></div>
+    </div>
+    <figcaption id="scale-note"></figcaption>
+  </figure>
+  <section class="machine" id="machine" aria-label="コードと箱" hidden>
+    <ol class="code" id="code" aria-label="コード"></ol>
+    <div class="below">
+      <div class="shelf">
+        <p class="shelf-title">箱(変数)</p>
+        <div class="boxes" id="boxes"></div>
+      </div>
+      <div class="view" id="view" hidden></div>
+    </div>
+  </section>
+  <section class="ending" id="ending" hidden>
+    <q>「この <code>=</code> は、比べていますか、入れていますか？」</q>
+    <p><code>=</code> は「右側を計算して、左の名前の箱に入れる」命令です。比べるのは <code>===</code> です。1行ごとに、どの箱の中身がどう変わったかを追うと、コードが読めます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンのコードは JavaScript です。<code>=</code> は「代入演算子」と呼ばれます。</li>
+        <li>「右を先に計算して、左に入れる」は、見え方を簡単にしたものです。正確には、入れる先(左)を先に決めてから右を計算します。<code>total</code> のような名前1つなら、結果は同じです。</li>
+        <li><code>total = total + 100</code> は、<code>total += 100</code> と短くも書けます。意味は同じです。</li>
+        <li><code>=</code> の式そのものにも、答え(入れた値)があります。だから <code>if (stamps = 10)</code> はエラーにならず、入れた 10 で「はい」か「いいえ」が決まります。MDN(JavaScript の解説)も、if の条件に <code>=</code> を書くのは、ほとんど避けるべきだとしています。</li>
+        <li>if で「いいえ」として扱う値は、<code>false</code>、<code>0</code>、空の文字 <code>""</code> のほか、<code>null</code>、<code>undefined</code>、<code>NaN</code> などです。</li>
+        <li><code>==</code> もありますが、比べる前に型(数か文字か)をそろえようとするので、<code>"1" == 1</code> は <code>true</code> になります。<code>===</code> は、型が違えば <code>false</code> です。</li>
+        <li>if の中の <code>=</code> に注意を出す道具(リンター)もあります。ESLint の no-cond-assign という決まりなどです。</li>
+        <li>箱のたとえは、数や文字なら実物と同じです。配列やオブジェクトでは、箱に入っているのは中身そのものではなく「どこにあるか」です。</li>
+        <li>入れる印や比べる印の形は、言語によって違います。</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
