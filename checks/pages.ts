@@ -20,7 +20,12 @@ async function shot(page: Page, file: string, name: string) {
   await page.screenshot({ path: join(dir, `${name}.png`) })
 }
 const files = new Set(filesIn('dist').map((f) => f.slice(5)))
-const targets = [...files].filter((f) => f.endsWith('.html')).filter((f) => !only.length || !f.startsWith('lessons/') || only.includes(f.split('/')[1]))
+// 分けて押すとき(SHARD と SHARDS)は、レッスンを順に配り、レッスン以外のページは0番が受け持つ
+const shards = Number(process.env.SHARDS ?? 1)
+const shard = Number(process.env.SHARD ?? 0)
+const sorted = [...files].filter((f) => f.endsWith('.html')).filter((f) => !only.length || !f.startsWith('lessons/') || only.includes(f.split('/')[1])).sort()
+const lessonFiles = sorted.filter((f) => f.startsWith('lessons/'))
+const targets = sorted.filter((f) => (f.startsWith('lessons/') ? lessonFiles.indexOf(f) % shards === shard : shard === 0))
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' }
 
 // Pages と同じように、/toggle-academy/ の下に置く
