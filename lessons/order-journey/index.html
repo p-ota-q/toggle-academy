@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffe6d2">
+<title>「失敗しました」と出たのに、注文は入っていた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>「失敗」と出た注文</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <div class="scene">
+    <svg id="road" viewBox="0 0 360 200" role="img" aria-label="左が自分のスマホの画面、まん中が通信、右にサーバーと DB。上の道を注文が右へ進み、下の道を返事が左へ戻る"></svg>
+  </div>
+  <ol class="log" id="log" aria-label="試した結果" hidden></ol>
+  <section class="ending" id="ending" hidden>
+    <q>「エラーが出たとき、処理はどこまで進んでいましたか？」</q>
+    <p>画面に出ることと、DB に残ることは、別のものです。「失敗しました」と出ても、頼みが DB まで届いていれば、データは残っています。</p>
+  </section>
+  <details class="why" id="why" hidden><summary>なぜ、こうなったの？</summary><ol></ol></details>
+  <details class="more" id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>行きと帰りは、実際には同じつながり(接続)の上を、逆向きに流れます。絵では見やすくするため、2本の道に分けました。</li>
+    <li>途切れるのは、通信だけではありません。サーバーが DB に書いたあと、返事を送る前に止まることもあります。画面が待ちきれずにあきらめる(タイムアウト)と、サーバーはまだ処理を続けていて、あとから注文が入ることもあります。</li>
+    <li>この「失敗しました」は、画面のプログラムが「通信が切れた」「返事が来ない」と知って、自分で出す表示です。サーバーが「注文できませんでした」と返してくる失敗とは、別のものです。</li>
+    <li>注文のように、送るたびに新しく作る頼み(HTTP では POST)は、同じものを2回送ると、2件になることがあります。2件にしない作り方は、別のレッスン S25「返事が来ないので、もう一度押した。2回払った」で扱います。</li>
+    <li>サーバーも、返事が画面に届いたかどうかを、いつも知っているわけではありません。だから「どこまで進んだか」は、サーバーの記録(ログ)や DB を見て確かめます。</li>
+    <li>実際には、画面とサーバーのあいだにも、いくつもの機械があります。サーバーも1台とは限りません。この絵では1台ずつにしました。</li>
+  </ul></details>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
