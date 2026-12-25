@@ -191,6 +191,8 @@ class Board {
         pill.className = `pill ${s.result ? 'yes' : 'no'}`
         pill.textContent = s.result ? 'はい' : 'いいえ'
         $('.state', this.rows[s.line]).replaceChildren(pill)
+        // 当てはまらなければ、すぐ下の行(その条件の中身)は飛ばす
+        if (!s.result) this.rows[s.line + 1].classList.add('skip')
       } else if (s.type === 'enter') {
         this.setNow(s.line)
         this.rows[s.line].classList.add('entered')
