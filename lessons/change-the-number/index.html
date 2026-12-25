@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffe5cf">
+<title>URL の番号を1つ変えたら、他人の注文が見えた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>番号を1つ変えたら</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <div class="stage" id="stage">
+    <section class="phone" id="phone" aria-label="あなたのスマホ">
+      <div class="top"><span class="me" id="me">名札 あなた</span><span class="bar" id="bar"></span></div>
+      <div class="page" id="page" aria-live="polite"></div>
+    </section>
+    <section class="server" id="server" aria-label="お店のサーバー">
+      <div class="head"><b id="desk"></b><code id="route"></code></div>
+      <div class="got" id="got"></div>
+      <ol class="code" id="code" aria-label="サーバーのコード"></ol>
+    </section>
+    <section class="db" aria-label="DB(注文をしまう場所)">
+      <div class="db-name term-host" id="db-name"></div>
+      <div class="boxes" id="boxes"></div>
+    </section>
+  </div>
+  <section class="ending" id="ending" hidden>
+    <p>画面にリンクがなくても、番号を変えれば頼めます。ログインの確認でわかるのは「だれか」までです。見る、取り消す、変える。番号を受け取る係ごとに、持ち主を比べる行があるかを聞いてください。</p>
+    <details id="more"><summary>もう少し詳しく</summary><ul>
+      <li>ログインの名札は「セッション」と呼ばれ、多くはクッキーに入れて送られます。ブラウザは、そのサイトへの頼みに、名札を自動で付けます。</li>
+      <li>「だれか」を確かめるのが認証(ログイン)、「その人が、その注文に何をしてよいか」を決めるのが認可です。番号を変えるだけで他人のものに届く弱点は、IDOR(安全でない直接のオブジェクト参照)や、BOLA(オブジェクト単位の認可の不備)と呼ばれます。</li>
+      <li>持ち主の確認は、この絵の if の行のように比べる書き方と、探すときに「名札の人の注文の中から」と絞る書き方があります。どちらでも、番号を受け取るすべての係に要ります。</li>
+      <li>断るときは、404(見つかりません)を返すと、その番号の注文があること自体も知らせずにすみます。403(してはいけません)を返すこともあります。</li>
+      <li>番号を、長くてばらばらな文字にすると、当てにくくなります。それでも、共有したリンクや画面の写真から番号は知られることがあり、持ち主の確認の代わりにはなりません。</li>
+      <li>確かめるときは、自分たちが作っているアプリで、テスト用のアカウントを2つ作り、片方の番号をもう片方で開きます。ほかの人のサービスで番号を変えて試すことは、してはいけません。</li>
+      <li>コードは短くしています。実際には、番号は req.params.id から読み、返事は res.status(404) のように書くことが多いです。</li>
+    </ul></details>
+  </section>
+</main>
+<section class="panel" aria-label="操作">
+  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <div class="controls" id="controls"></div>
+</section>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
