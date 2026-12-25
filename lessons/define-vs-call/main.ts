@@ -31,8 +31,8 @@ addTerms({
   },
 })
 
-/** 動きを減らしているときは、待ち時間も短くする(W31) */
-const pause = (ms: number, alive: Alive) => sleep(calm ? Math.min(ms, 120) : ms, alive)
+/** 動きを減らしているときは、ほとんど待たずに結果の形にする。✓ と矢印と箱が残るので、順番は動きが無くても読める(W31) */
+const pause = (ms: number, alive: Alive) => sleep(calm ? Math.min(ms, 30) : ms, alive)
 
 /** コードと、それを動かすようす。起きることは run.ts が計算し、ここでは見せるだけ */
 class Player {

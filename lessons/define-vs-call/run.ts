@@ -58,7 +58,13 @@ const exprHtml = (e: Expr): string => {
   if ('calc' in e) return `${e.calc[0]} ${e.calc[1]} ${e.calc[2]}`
   return s('call', `${e.call}(${s('arg', String(e.arg))})`)
 }
-const plainOf = (html: string) => html.replace(/<[^>]+>/g, '')
+/** 印を付けない、コードそのもの。HTML から印を外すのではなく、別に組み立てる */
+const exprPlain = (e: Expr): string => {
+  if ('num' in e) return String(e.num)
+  if ('fn' in e) return e.fn
+  if ('calc' in e) return `${e.calc[0]} ${e.calc[1]} ${e.calc[2]}`
+  return `${e.call}(${e.arg})`
+}
 const calcWords = ([name, op, num]: [string, '-' | '/', number]) => `「${name}」${op === '-' ? `から ${num} を引いた数` : `を ${num} で割った数`}`
 
 function explainOf(stmt: Stmt): string | undefined {
@@ -96,36 +102,36 @@ export function layout(program: Stmt[]) {
   const at = new Map<Stmt, number>()
   const walk = (stmts: Stmt[], depth: number, inside?: string) => {
     const pad = '  '.repeat(depth)
-    const add = (stmt: Stmt | null, html: string, extra: Partial<Line> = {}) => {
+    const add = (stmt: Stmt | null, html: string, plain: string, extra: Partial<Line> = {}) => {
       if (stmt) at.set(stmt, lines.length)
-      lines.push({ html: pad + html, plain: pad + plainOf(html), explain: stmt ? explainOf(stmt) : undefined, inside, ...extra })
+      lines.push({ html: pad + html, plain: pad + plain, explain: stmt ? explainOf(stmt) : undefined, inside, ...extra })
     }
     for (const stmt of stmts) {
       switch (stmt.kind) {
         case 'def':
-          add(stmt, `function ${s('name', stmt.name)}(${stmt.param}) {`, { head: stmt.name, inside: undefined, box: { name: stmt.param, param: true } })
+          add(stmt, `function ${s('name', stmt.name)}(${stmt.param}) {`, `function ${stmt.name}(${stmt.param}) {`, { head: stmt.name, inside: undefined, box: { name: stmt.param, param: true } })
           walk(stmt.body, depth + 1, stmt.name)
-          add(null, '}', { explain: `「${stmt.name}」の手順は、ここまでです。` })
+          add(null, '}', '}', { explain: `「${stmt.name}」の手順は、ここまでです。` })
           break
         case 'if':
-          add(stmt, `if (${stmt.param} >= ${stmt.atLeast}) {`)
+          add(stmt, `if (${stmt.param} >= ${stmt.atLeast}) {`, `if (${stmt.param} >= ${stmt.atLeast}) {`)
           walk(stmt.then, depth + 1, inside)
-          add(null, '}')
+          add(null, '}', '}')
           break
         case 'return':
-          add(stmt, `return ${exprHtml(stmt.value)}`)
+          add(stmt, `return ${exprHtml(stmt.value)}`, `return ${exprPlain(stmt.value)}`)
           break
         case 'let':
-          add(stmt, `let ${stmt.name}`, { box: { name: stmt.name } })
+          add(stmt, `let ${stmt.name}`, `let ${stmt.name}`, { box: { name: stmt.name } })
           break
         case 'set':
-          add(stmt, `${stmt.name} = ${exprHtml(stmt.value)}`)
+          add(stmt, `${stmt.name} = ${exprHtml(stmt.value)}`, `${stmt.name} = ${exprPlain(stmt.value)}`)
           break
         case 'expr':
-          add(stmt, exprHtml(stmt.value))
+          add(stmt, exprHtml(stmt.value), exprPlain(stmt.value))
           break
         case 'slot':
-          add(stmt, '', { slot: true })
+          add(stmt, '', '', { slot: true })
           break
       }
     }
