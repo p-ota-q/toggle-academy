@@ -79,10 +79,10 @@ h1 { font-size: 1rem; line-height: 1.35; }
 .sheet-title { font-weight: 700; font-size: .72rem; margin-bottom: 2px; }
 .sheet-title .small { font-weight: 500; }
 .log { margin: 0; padding: 0; list-style: none; }
-.paper .line { display: flex; align-items: baseline; gap: 4px; padding: 1px 2px; border-radius: 4px; white-space: nowrap; }
-.paper .term { flex: none; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .64rem; font-weight: 600; white-space: nowrap; }
+.paper .line { display: flex; align-items: center; gap: 4px; padding: 0 2px; border-radius: 4px; white-space: nowrap; }
+.paper .term { flex: none; display: inline-flex; align-items: center; min-height: 24px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .64rem; font-weight: 600; white-space: nowrap; }
 .paper .line.reading { background: #dbe9fb; }
-.paper .etc { padding-left: 8px; color: #5b524b; font-size: .66rem; }
+.paper .etc { padding-left: 8px; margin-top: -3px; color: #5b524b; font-size: .66rem; }
 .mark { flex: none; margin-left: auto; font-size: .64rem; font-weight: 700; }
 .mark.yet, .mark.text { color: #5b524b; }
 .mark.ok { color: var(--ok); }

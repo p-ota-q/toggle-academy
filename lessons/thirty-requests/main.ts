@@ -147,7 +147,10 @@ function markPaper(done: Request[], reading?: string) {
     const li = sheet.querySelector<HTMLElement>(`[data-line="${i}"]`)
     const mark = li?.querySelector<HTMLElement>('.mark')
     if (!li || !mark) return
-    li.classList.toggle('reading', Boolean(reading && l.res.includes(reading)))
+    const now = Boolean(reading && l.res.includes(reading))
+    // 背の低い画面では紙がスクロールするので、今読んでいる行を見えるところへ送る(ページ全体は動かさない)
+    if (now && !li.classList.contains('reading')) sheet.scrollTop = Math.max(0, li.offsetTop - sheet.clientHeight / 3)
+    li.classList.toggle('reading', now)
     if (!l.res.length) {
       mark.textContent = '文字'
       mark.className = 'mark text'
