@@ -94,7 +94,8 @@ const GLOW: Record<Exclude<Glow, ''>, () => string> = {
 
 function draw() {
   const notes = [
-    view.refused ? '<g class="refused"><rect x="90" y="114" width="132" height="24" rx="12"/><text x="156" y="130">だれも待っていません</text></g>' : '',
+    // 待つプログラムが動き出したら、「だれも待っていません」はもう本当ではないので消す(W07)
+    view.refused && ask(view.machine) === 'refused' ? '<g class="refused"><rect x="90" y="114" width="132" height="24" rx="12"/><text x="156" y="130">だれも待っていません</text></g>' : '',
     view.note ? `<g class="note"><rect x="106" y="64" width="102" height="24" rx="6"/><text x="157" y="80">${view.note}</text></g>` : '',
   ].join('')
   art.innerHTML = machineArt() + phoneArt() + notes + (view.glow ? `<g class="glow">${GLOW[view.glow]()}</g>` : '')
