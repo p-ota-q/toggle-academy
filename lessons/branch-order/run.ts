@@ -36,7 +36,7 @@ const ask = (c: Cond) =>
   c.kind === 'is'
     ? `「${c.field}」が はい か`
     : c.kind === 'and'
-      ? `${c.fields.map((f) => `「${f}」`).join('と')}が、両方とも はい か`
+      ? `${c.fields.map((f) => `「${f}」`).join('と')}が両方とも はい か`
       : `「${c.field}」が ${c.value} ${c.op === '>=' ? '以上' : 'より小さい'}か`
 
 export const condFields = (c: Cond) => (c.kind === 'and' ? c.fields : [c.field])
@@ -57,19 +57,19 @@ export function linesOf(p: Program): Line[] {
       if (bi === 0) {
         lines.push({
           kind: 'if', plain: `if (${condCode(b.cond!)}) {`, chain: ci, branch: bi,
-          explain: `${ask(b.cond!)}を調べます。当てはまれば、すぐ下の行へ。当てはまらなければ、${single ? '{ } の中を飛ばして、} の下へ' : '次の else へ'}進みます。`,
+          explain: `${ask(b.cond!)}を調べます。当てはまればすぐ下の行へ、当てはまらなければ${single ? ' { } の中を飛ばして } の下へ' : '次の else へ'}進みます。`,
         })
       } else if (b.cond) {
         lines.push({
           kind: 'elseif', plain: `} else if (${condCode(b.cond)}) {`, chain: ci, branch: bi,
-          explain: `ここまでの条件に、どれも当てはまらなかった人だけが来ます。${ask(b.cond)}を調べます。`,
+          explain: `ここまでの条件のどれにも当てはまらなかった人だけが来ます。${ask(b.cond)}を調べます。`,
         })
       } else {
-        lines.push({ kind: 'else', plain: '} else {', chain: ci, branch: bi, explain: 'ここまでの条件に、どれも当てはまらなかった人が来ます。調べることは何もなく、すぐ下の行へ進みます。' })
+        lines.push({ kind: 'else', plain: '} else {', chain: ci, branch: bi, explain: 'ここまでの条件のどれにも当てはまらなかった人が来ます。何も調べずに、すぐ下の行へ進みます。' })
       }
       lines.push({
         kind: 'body', plain: `  ${p.target} = ${b.value.code}`, chain: ci, branch: bi,
-        explain: `${p.target}を ${b.value.code} にします。${bi === chain.branches.length - 1 ? '' : 'この並び(if から } まで)の残りの行は、もう見ません。'}`,
+        explain: `${p.target}に ${b.value.code} を入れます。${bi === chain.branches.length - 1 ? '' : 'この並び(if から } まで)の残りの行は、もう調べません。'}`,
       })
     })
     lines.push({ kind: 'close', plain: '}', chain: ci, branch: -1 })
