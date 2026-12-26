@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -10,6 +10,7 @@ const controls = $('#controls')
 const stage = $('#stage')
 const ending = $('#ending')
 const more = $('#more')
+const panel = $('#panel')
 
 const FULL = PRICE * COUNT
 
@@ -20,10 +21,10 @@ type Id = AppId | Feature['id']
 interface Code { title: string; code: string; tampered?: string; explain: string }
 
 const CODES: Record<Id, Code> = {
-  menu: { title: '画面を作る', code: 'showMenu(breads)', explain: 'パン(breads)の一覧と、注文ボタンを、画面に並べます。' },
-  total: { title: '合計を出す', code: 'total = price * n', tampered: 'total = 1', explain: '値段(price)と数(n)をかけて、合計(total)を出します。* はかけ算です。' },
+  menu: { title: '画面を作る', code: 'showMenu(breads)', explain: 'パン(breads)の一覧と注文ボタンを画面に並べます。' },
+  total: { title: '合計を出す', code: 'total = price * n', tampered: 'total = 1', explain: '値段(price)に数(n)をかけて合計(total)を出します。* はかけ算です。' },
   receive: { title: '注文を受ける', code: "app.post('/order')", explain: '端末から届いた注文を受け取る、サーバーの入口です。' },
-  save: { title: '記録する', code: 'db.save(order)', explain: '注文を、お店の記録(DB)に書きこみます。' },
+  save: { title: '記録する', code: 'db.save(order)', explain: '注文を、お店のデータベース(DB)に記録します。' },
   ...Object.fromEntries(features.map((f) => [f.id, f])),
 } as Record<Id, Code>
 
@@ -41,7 +42,7 @@ interface State {
   place: [Id, Place][]
   tampered: Set<Id>
   hot: Set<Id>
-  /** 鍵が、全員の端末で読まれている */
+  /** API キーが、全員の端末で読まれている */
   leaked: boolean
   screen: Screen
   /** ほかのお客さんの画面に出ている合計 */
@@ -100,7 +101,7 @@ function render() {
   const focused = (document.activeElement as HTMLElement | null)?.dataset?.pick
   const front = on(s, 'phone')
   const server = s.opened ? on(s, 'server') : s.place.map(([id]) => id)
-  const shelf = s.opened && !s.compact ? `<div class="shelf"><span>配るファイル</span>${front.map((id) => `<i data-id="${id}@shelf">${CODES[id].title}</i>`).join('')}</div>` : ''
+  const shelf = s.opened && !s.compact ? `<div class="shelf"><span>端末へ送るファイル</span>${front.map((id) => `<i data-id="${id}@shelf">${CODES[id].title}</i>`).join('')}</div>` : ''
   const records = s.records
     ? `<div class="records"><b>注文の記録</b><ol>${s.records.length ? s.records.map((r) => `<li class="${r.bad ? 'bad' : ''}">${r.text}</li>`).join('') : '<li class="dim">まだありません</li>'}</ol></div>`
     : ''
@@ -178,32 +179,51 @@ async function placeOrder(alive: Alive, tampered: boolean) {
 addTerms({
   server: {
     title: 'サーバー',
-    body: '<p>たくさんの人からの頼みに答えるために、動き続けているコンピューターです。ここでは、パン屋さんが用意して、管理しています。</p>',
+    body: '<p>たくさんの人からの頼み(リクエスト)に答えるために動き続けているコンピューターです。ここでは、パン屋さんが用意して管理しています。</p>',
   },
   front: {
     title: 'フロントエンド(画面の側)',
-    body: '<p>お客さんの端末(スマホやパソコン)のブラウザに届いて、そこで動くコードです。画面を作る、押されたボタンに反応する、などを受け持ちます。</p><p>届いたコードは、<strong>その端末の持ち主が読めて、書きかえられます</strong>。</p>',
+    body: '<p>お客さんの端末(スマホやパソコン)のブラウザに届いて、そこで動くコードです。画面を作ったり、押されたボタンに反応したりします。</p><p>届いたコードは、<strong>その端末の持ち主が読んで書きかえられます</strong>。</p>',
   },
   back: {
     title: 'バックエンド(サーバーの側)',
-    body: '<p>お店が管理するサーバーで動くコードです。注文を受ける、記録する、などを受け持ちます。</p><p>コードそのものは外に出ません。外に返すのは、答えだけです。</p>',
+    body: '<p>お店が管理するサーバーで動くコードです。注文を受けたり、記録したりします。</p><p>コードそのものは外に出ず、外に返すのは答えだけです。</p>',
   },
   devtools: {
     title: '開発者ツール',
-    body: '<p>パソコンのブラウザ(Chrome、Edge、Firefox など)に、はじめから入っている道具です。届いたコードを読んだり、書きかえて動かしたりできます。Safari では、設定で「開発」メニューを出すと使えます。</p><p>書きかわるのは、<strong>自分の端末の中のコピーだけ</strong>です。ほかの人の端末や、お店のサーバーのコードは変わりません。</p>',
+    body: '<p>パソコンのブラウザ(Chrome、Edge、Firefox など)に最初から入っている道具です。届いたコードを読んだり、書きかえて動かしたりできます。Safari では、設定で「開発」メニューを出すと使えます。</p><p>書きかわるのは<strong>自分の端末の中のコピーだけ</strong>で、ほかの人の端末やお店のサーバーのコードは変わりません。</p>',
   },
   full: {
     title: 'フルスタック',
-    body: '<p>フロントエンドとバックエンドの両方を作ること、または、それができる人のことです。</p><p>同じ人が、同じフォルダに書いても、コードが動く場所は2つに分かれます。</p>',
+    body: '<p>フロントエンドとバックエンドの両方を作ること、またはそれができる人のことです。</p><p>同じ人が同じフォルダに書いても、コードが動く場所は2つに分かれます。</p>',
   },
 })
 
 /* ---- 操作 ---- */
 
-const say = (m: string, v = '') => {
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が動かない(W37) */
+const MISSION = {
+  open: `パン屋さんの注文サイトです。4つのコードを全部お店の${term('server', 'サーバー')}に置きました。お客さんがサイトを開くと、それぞれどこで動くでしょうか？`,
+  order: 'あなたはお客さんです。パンを4個選びました。注文すると、端末とサーバーのあいだを何が行き来するでしょうか？',
+  edit: `端末に届いたコードは、お客さんの手の中にあります。ブラウザの${term('devtools', '開発者ツール')}を使えば、持ち主ならだれでも書きかえられます。`,
+  edited: 'このまま注文すると、どうなるでしょうか？',
+  fix: '書きかえる人がいても、お店が困らないようにします。',
+  find: '新しいコードを4つ足しました。端末に届くとお店が困るものが2つあります。タップしてサーバーへ移してください。',
+  found: '困る2つをサーバーへ移しました。',
+  ending: '「このコードは、お客さんの端末で動きますか、サーバーで動きますか？」',
+}
+steadyText(mission, Object.values(MISSION))
+
+/** 何をするかの文を変える */
+const aim = (key: keyof typeof MISSION) => {
   closeTerms()
-  mission.innerHTML = m
-  voice.innerHTML = v
+  mission.innerHTML = MISSION[key]
+}
+/** 理由や結果を、絵のすぐ下に出す。下の操作の裏に隠れるときだけ、隠れている分だけ送る(W27、W34) */
+const tell = (html: string) => {
+  closeTerms()
+  voice.innerHTML = html
+  if (html) revealAbove(voice, panel)
 }
 interface Action { label: string; run(): void; pressed?: boolean; quiet?: boolean }
 /** ask は、ボタンのすぐ上に置く問い */
@@ -231,51 +251,48 @@ const flow = createScenes(
     /* 1. サイトを開くと、画面のコードだけが、開いた人全員の端末へコピーされる */
     async (alive) => {
       set({ ...order(), opened: false, screen: { kind: 'blank' }, others: '', records: null })
-      say(`パン屋さんの注文サイトです。4つのコードを、全部お店の${term('server', 'サーバー')}に置きました。お客さんが開くと、どこで動くでしょう。`)
-      await choose('お客さんが、サイトを開く')
+      aim('open')
+      await choose('お客さんがサイトを開く')
       if (!alive()) return
       controls.replaceChildren()
       set({ opened: true, screen: { kind: 'order', total: FULL }, others: yen(FULL) })
       if (!(await pause(900, alive))) return
-      say(
-        `画面を作る${term('front', 'フロントエンド')}は、開いた人全員の端末にコピーが届いて、そこで動きます。注文を受ける${term('back', 'バックエンド')}は、サーバーから出ません。`,
-        'どちらも、同じフォルダに書いたコードでした。',
-      )
+      tell(`同じフォルダに書いたコードでも、画面を作る${term('front', 'フロントエンド')}は、開いた人全員の端末にコピーが届いてそこで動きます。注文を受ける${term('back', 'バックエンド')}はサーバーから出ません。`)
       setControls([{ label: '注文してみる', run: flow.next }])
     },
 
     /* 2. 注文すると、行き来するのは注文の中身と答えだけ */
     async (alive) => {
       set(order())
-      say('あなたはお客さんです。パンを4個えらびました。注文すると、何が行き来するでしょう。')
+      aim('order')
       await choose('注文する')
       if (!alive()) return
       controls.replaceChildren()
       if (!(await placeOrder(alive, false))) return
-      say('端末に戻ってきたのは、答えだけです。サーバーのコードは、一度も端末に届いていません。', `送った「合計${yen(FULL)}」は、端末の「合計を出す」が計算した数です。`)
+      tell(`端末に戻ってきたのは答えだけで、サーバーのコードは一度も届いていません。送った「合計${yen(FULL)}」は、端末の「合計を出す」が計算した数です。`)
       setControls([{ label: '次へ', run: flow.next }])
     },
 
     /* 3. 端末のコピーを書きかえる。サーバーは、届いた合計を信じる */
     async (alive) => {
       set({ ...order(), hot: new Set(['total']) })
-      say(`端末に届いたコードは、お客さんの手の中にあります。ブラウザの${term('devtools', '開発者ツール')}を使えば、持ち主はだれでも書きかえられます。`)
+      aim('edit')
       await choose('合計を「1円」に書きかえる')
       if (!alive()) return
       set({ hot: new Set(), tampered: new Set(['total']), screen: { kind: 'order', total: 1 } })
-      say('このまま注文すると、どうなるでしょう。')
+      aim('edited')
       await choose('このまま注文する')
       if (!alive()) return
       controls.replaceChildren()
       if (!(await placeOrder(alive, true))) return
-      say('お店のサーバーは、届いた合計を信じて、1円で記録しました。', '合計を決めたのが、お客さんの手の中のコードだったからです。')
+      tell('お店のサーバーは届いた合計を信じて、1円で記録しました。合計を決めたのが、お客さんの手の中のコードだったからです。')
       setControls([{ label: 'どうすれば防げる？', run: flow.next }])
     },
 
     /* 4. 合計を出すコードを、どちらで動かすかを選ぶ */
     (alive) => {
       set(order())
-      say('書きかえる人がいても、お店が困らないようにします。')
+      aim('fix')
       let right = false
       let picked: Place | null = null
       const ask = () =>
@@ -285,7 +302,7 @@ const flow = createScenes(
             { label: 'お店のサーバー', pressed: picked === 'server', run: () => void pick('server') },
             ...(right ? [{ label: '次へ', run: flow.next }] : []),
           ],
-          '「合計を出す」を、どこで動かしますか？',
+          '「合計を出す」をどこで動かしますか？',
         )
       const pick = async (place: Place) => {
         const my = ++run
@@ -293,11 +310,11 @@ const flow = createScenes(
         picked = place
         if (place === 'phone') {
           set({ ...order(), tampered: new Set(['total']), screen: { kind: 'order', total: 1 } })
-          voice.innerHTML = `${verdict(false)}端末のコードは、持ち主が書きかえられます。お店は、届いた合計を信じるしかありません。`
+          tell(`${verdict(false)}端末のコードは持ち主が書きかえられるので、お店は届いた合計を信じるしかありません。`)
         } else {
           right = true
           set(order('server'))
-          voice.innerHTML = `${verdict(true)}合計を書き足して送っても、サーバーは自分の値段の表で計算し直します。`
+          tell(`${verdict(true)}書きかえる人が合計を書き足して送っても、サーバーは自分の値段の表で計算し直します。`)
         }
         ask()
         $<HTMLButtonElement>('[aria-pressed=true]', controls).focus({ preventScroll: true })
@@ -316,13 +333,13 @@ const flow = createScenes(
       ]
       const view = (tampered?: Id): Screen => ({ kind: 'menu', sort: tampered === 'sort' ? 'price' : 'new', color: tampered === 'color' ? 'pink' : 'orange' })
       const REASON: Record<string, string> = {
-        color: '書きかえても、変わるのはその人の画面の色だけです。お店は困りません。',
-        sort: '書きかえても、変わるのはその人の画面の並びだけです。お店は困りません。',
-        point: 'ポイントは、お金と同じです。端末で決めると、100倍に書きかえて送れます。',
-        key: '鍵は、書きかえなくても、読まれるだけで使われます。開いた人全員の端末に、配られていました。',
+        color: '書きかえても、変わるのはその人の画面の色だけなので、お店は困りません。',
+        sort: '書きかえても、変わるのはその人の画面の並び順だけなので、お店は困りません。',
+        point: 'ポイントはお金と同じです。端末で決めると、100倍に書きかえて送れてしまいます。',
+        key: 'API キーは、書きかえなくても読まれるだけで使われてしまいます。開いた人全員の端末に届いていました。',
       }
       const finish = () => {
-        mission.textContent = '困る2つを、サーバーへ移しました。'
+        aim('found')
         setControls([{ label: 'まとめ', run: flow.next }])
       }
       /** 困ることを一瞬見せてから、サーバーへ移す */
@@ -337,30 +354,30 @@ const flow = createScenes(
         const my = ++run
         const live = () => alive() && my === run
         const f = features.find((f) => f.id === id)!
-        voice.innerHTML = `${verdict(f.harmful)}${REASON[id]}`
+        tell(`${verdict(f.harmful)}${REASON[id]}`)
         if (f.harmful) void move([id], live)
         else set({ place: placeOf(), tampered: new Set([id]), leaked: false, hot: new Set(), screen: view(id) })
       }
       set({ ...order(), place: placeOf(), records: null, others: '', screen: view(), pick, compact: true })
-      say('新しいコードを4つ足しました。端末に届くと、お店が困るのはどれでしょう。')
+      aim('find')
       setControls(
         [{
           label: '答えを見る',
           quiet: true,
           run: () => {
             const my = ++run
-            voice.innerHTML = '困るのは「ポイントを決める」と「支払い会社の鍵」です。お金に関わる決定と、秘密は、サーバーに置きます。'
+            tell('困るのは「ポイントを決める」と「支払い会社の API キー」です。お金に関わる決定と秘密はサーバーに置きます。')
             void move(['point', 'key'], () => alive() && my === run)
           },
         }],
-        '困るコードをタップすると、サーバーへ移します。2つあります。',
       )
     },
 
     /* 6. まとめ */
     () => {
       set({ ...order(), place: [['menu', 'phone'], ['color', 'phone'], ['sort', 'phone'], ['receive', 'server'], ['total', 'server'], ['point', 'server'], ['key', 'server'], ['save', 'server']], records: null, others: '', screen: { kind: 'menu', sort: 'new', color: 'orange' }, compact: true })
-      say('「このコードは、お客さんの端末で動きますか、サーバーで動きますか？」', `同じフォルダに書いても、動く場所は2つです。両方を書く人を${term('full', 'フルスタック')}と呼びます。`)
+      aim('ending')
+      tell(`同じフォルダに書いても、コードが動く場所は2つに分かれます。両方を書く人を${term('full', 'フルスタック')}と呼びます。`)
       ending.hidden = false
       more.hidden = false
       const top = document.createElement('a')

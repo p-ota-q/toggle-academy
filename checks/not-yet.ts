@@ -6,7 +6,6 @@ export const NOT_YET: Record<string, string[]> = {
   'define-vs-call': ['W34', 'W35', 'W37'],
   'excel-as-db': ['W33', 'W34', 'W35', 'W37'],
   'follow-one-order': ['W34', 'W35', 'W37'],
-  'front-or-back': ['W34', 'W35', 'W37'],
   'list-and-labels': ['W33', 'W34', 'W35'],
   'name-hides-work': ['W35', 'W37'],
   'order-journey': ['W34', 'W35'],
