@@ -29,19 +29,38 @@ const map = $<SVGSVGElement>('#map')
 const mission = $('#mission')
 /** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が上下に動かない(W37) */
 const MISSION = [
-  'お店のサイトを公開しました。でも、お客さんの画面は真っ白です。お客さんの線を、サーバーまで届けてください。',
-  '線がサーバーまで届いて、ページが出ました。',
-  '同じ扉から、攻撃者の線も入ってきます。',
-  '攻撃者も、受付の前まで来ました。何を頼んで、どうなるか見てください。',
-  '扉の前では、お客さんか攻撃者か見分けられません。だから443番は全員に開けて、守るのは受付です。',
-  '家から、DB の中身を直接見たくなりました。緑の線を DB まで届けてください。',
-  '見られました！',
-  '攻撃者も、DB に届きました。',
+  'お店のサイトを公開したのに、お客さんの画面は真っ白のままです。お客さんの線をサーバーまで届けてください。',
+  'お客さんの線がサーバーまで届き、ページが表示されました。',
+  '同じ扉から、攻撃者の線も入ってきました。',
+  '攻撃者も受付の前まで来ました。何を頼んで、どうなるかを見てみましょう。',
+  '扉の前では、お客さんか攻撃者かを見分けられません。だから 443番はだれにでも開けておき、守りは受付に任せます。',
+  '自分の家から、DB の中身を直接見たくなりました。緑の線を DB まで届けてください。',
+  'DB の中身が見られました！',
+  '攻撃者の線も、DB に届いてしまいました。',
   '「この扉は、だれに向けて開いていますか？」',
-  `あなたのために開けた扉ですが、設定は ${term('anyone', '0.0.0.0/0')}(だれでも)でした。攻撃者だけを止めて、自分は DB を見られるようにしてください。`,
+  `自分用に開けた扉が ${term('anyone', '0.0.0.0/0')}(だれでも)のままです。攻撃者を止めて、自分だけが DB を見られるようにしてください。`,
 ]
 const voice = $('#voice')
 const controls = $('#controls')
+const panel = $('.panel')
+/** 理由の文が、下に貼りついた操作の裏に隠れているときだけ、隠れている分だけ送る(W27)。
+ *  上の文や絵は、なるべく画面に残す。操作のボタンが変わると操作の欄の高さも変わるので、そのたびに見る */
+let revealing = 0
+const reveal = () => {
+  // 同じ操作の中で何度呼ばれても、描く直前に1回だけ測って送る
+  cancelAnimationFrame(revealing)
+  revealing = requestAnimationFrame(() => {
+    if (!voice.textContent) return
+    const hidden = voice.getBoundingClientRect().bottom - (innerHeight - panel.offsetHeight - 8)
+    if (hidden > 0) scrollBy({ top: hidden, behavior: calm ? 'auto' : 'smooth' })
+  })
+}
+/** 理由や結果を、変わった絵のすぐ下に出す(W34) */
+const say = (html: string) => {
+  closeTerms()
+  voice.innerHTML = html
+  reveal()
+}
 
 const phone = (x: number) => `<g class="phone" transform="translate(${x} 34)">
   <rect x="-13" y="-20" width="26" height="42" rx="5" fill="var(--ink)"/><rect class="screen" x="-10" y="-15" width="20" height="31" rx="1"/>
@@ -60,7 +79,7 @@ const doorText = (port: Port) => {
     <text class="rule name" x="${x - 26}" y="${WALL_BOTTOM + 20}"></text><text class="rule code" x="${x - 26}" y="${WALL_BOTTOM + 35}"></text></g>`
 }
 map.innerHTML = `
-  <rect x="-1000" y="${WALL_BOTTOM}" width="2360" height="600" fill="var(--ground)"/>
+  <rect x="-1000" y="${WALL_BOTTOM}" width="2360" height="${412 - WALL_BOTTOM}" fill="var(--ground)"/>
   <rect x="-1000" y="${WALL_TOP}" width="2360" height="${WALL_BOTTOM - WALL_TOP}" fill="var(--wall)"/>
   ${OTHER_DOORS.map((x) => `<rect x="${x - 8}" y="${WALL_TOP + 6}" width="16" height="28" rx="2" fill="#8a7793"/>`).join('')}
   ${door(443)}${door(5432)}
@@ -267,9 +286,10 @@ function setControls(actions: Action[], ask = '') {
       return b
     }),
   )
+  reveal()
 }
 
-/** 扉を開ける操作を待つ。操作は親指の届く下のボタンに置き、開く扉は絵の中で光らせる。扉を直接タップしてもよい */
+/** 扉を開ける操作を待つ。操作は絵のすぐ下のボタンに置き、開く扉は絵の中で光らせる。扉を直接タップしてもよい */
 function tap(port: Port) {
   const button = $<HTMLButtonElement>(`#door${port}`)
   const frameLine = $(`#d${port} .wanted`)
@@ -311,7 +331,7 @@ function setup(state: { 443: Rule; 5432: Rule; home: boolean; hold?: boolean }) 
   map.classList.remove('allowed')
   $('#more').hidden = true
   controls.replaceChildren()
-  voice.textContent = ''
+  say('')
   refresh()
 }
 
@@ -323,7 +343,7 @@ const flow = createScenes([
     await tap(443)
     rules[443] = 'anyone'
     refresh()
-    voice.innerHTML = `443番の${term('port', '扉(ポート)')}を、${term('anyone', '0.0.0.0/0')}に向けて開けました。どの${term('ip', '住所(IP アドレス)')}から来た人でも、この扉を通れます。`
+    say(`443番の${term('port', '扉(ポート)')}を ${term('anyone', '0.0.0.0/0')} に向けて開けました。どの${term('ip', '住所(IP アドレス)')}から来た人も、この扉を通れます。`)
     if (!(await until(() => map.classList.contains('served'), alive))) return
     mission.textContent = MISSION[1]
     if (!(await sleep(2200, alive))) return
@@ -332,7 +352,7 @@ const flow = createScenes([
     aimAttacker()
     mission.textContent = MISSION[2]
     if (!(await sleep(1500, alive))) return
-    await choose('攻撃者を入れて、大丈夫？')
+    await choose('攻撃者を入れて大丈夫？')
     if (alive()) flow.next()
   },
 
@@ -350,7 +370,7 @@ const flow = createScenes([
     ]
     const explain = () => {
       mission.textContent = MISSION[4]
-      voice.textContent = '受付は「何を頼まれたか」を見て断るので、DB まで届きません。ただし受付の作りが甘いと、ここが破られます。'
+      say('受付は何を頼まれたかを見て断るので、攻撃者は DB まで届きません。ただし受付の作りが甘いと、ここが破られます。')
       setControls([{ label: '次へ', run: flow.next }])
     }
     if (talkSeen) explain() // 戻ってきたときは、もう一度ひと回り待たせない
@@ -383,12 +403,12 @@ const flow = createScenes([
     sweepWait = 0
     rules[5432] = 'anyone'
     refresh()
-    voice.innerHTML = `5432番は、DB と直接話すための扉です。これも ${term('anyone', '0.0.0.0/0')} で開けました。`
+    say(`5432番は、DB と直接やりとりするための扉です。これも ${term('anyone', '0.0.0.0/0')} に向けて開けました。`)
     if (!(await until(() => homeRay.arrived, alive))) return
     mission.textContent = MISSION[6]
     if (!(await until(attackerIsAtDb, alive))) return
     mission.textContent = MISSION[7]
-    voice.textContent = '扉を端からたたいていたら、開いていただけ。DB の前には受付がいないので、当たるまで何度でも試せます。'
+    say('攻撃者は扉を端から順にたたいていて、開いていたので入れただけです。DB の前には受付がいないので、パスワードが当たるまで何度でも試せます。')
     if (!(await sleep(2600, alive))) return
     await choose('なぜ通れたの？')
     if (alive()) flow.next()
@@ -405,7 +425,7 @@ const flow = createScenes([
   () => {
     setup({ 443: 'anyone', 5432: 'home', home: true })
     mission.textContent = MISSION[8]
-    voice.innerHTML = `設定画面で ${term('anyone', '0.0.0.0/0')} を見たら、「どの住所からでも」です。扉の先に、受付はいますか。それとも DB ですか。`
+    say(`設定画面で ${term('anyone', '0.0.0.0/0')} を見たら、「どの住所からでも」という意味です。その扉の先にいるのは受付ですか、それとも DB ですか。`)
     $('#more').hidden = false
     const top = document.createElement('a')
     top.href = '../../index.html'
@@ -418,20 +438,19 @@ const flow = createScenes([
 const RESULT: Record<Rule, { right: boolean; mission: string; voice: () => string }> = {
   anyone: {
     right: false,
-    mission: '「どの住所からでも」の中に、攻撃者も入っています。',
-    voice: () => `${verdict(false)}今の設定のままなので、攻撃者も DB に届きます。`,
+    mission: '「どの住所からでも」には、攻撃者の住所も入っています。',
+    voice: () => `${verdict(false)}設定が今のままなので、攻撃者も DB に届きます。`,
   },
   home: {
     right: true,
-    mission: '自分の線だけが、通りました。',
+    mission: '自分の線だけが通りました。',
     voice: () =>
-      `${verdict(true)}${term('one', '/32')} は「この1つの住所だけ」。同じ扉でも、どの住所に向けて開けるかで、届く線が変わります。`,
+      `${verdict(true)}${term('one', '/32')} は「この1つの住所だけ」という意味です。同じ扉でも、どの住所に向けて開けるかで、届く線が変わります。`,
   },
   nobody: {
     right: false,
-    mission: '攻撃者は止まりました。自分も入れません。',
-    voice: () =>
-      `${verdict(false)}今は家から DB を見たいので、閉じると困ります。ただ、見る用事がすんだら、閉じるのがいちばん安全です。お客さんの画面は、内側の線で DB を使うので、閉じても動きます。`,
+    mission: '攻撃者は止まりましたが、自分も入れなくなりました。',
+    voice: () => `${verdict(false)}今は家から DB を見たいので、閉じると困ります。見る用事がすんだら閉じるのが、いちばん安全です。`,
   },
 }
 steadyText(mission, [...MISSION, ...Object.values(RESULT).map((r) => r.mission)])
@@ -450,9 +469,8 @@ function puzzle() {
         sweepWait = 0
         solved ||= RESULT[rule].right
         refresh()
-        closeTerms()
         mission.textContent = RESULT[rule].mission
-        voice.innerHTML = RESULT[rule].voice()
+        say(RESULT[rule].voice())
         show()
         $('[aria-pressed=true]', controls).focus({ preventScroll: true })
       },

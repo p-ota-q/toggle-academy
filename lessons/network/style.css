@@ -1,16 +1,17 @@
 :root { --sky: #bfe0ff; --ink: #1c2140; --wall: #4a3a52; --ground: #fffdf6; --visitor: #0f5fd0; --home: #087a43; --attacker: #d1092b; }
-body { background: var(--sky); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+body { background: var(--sky); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
 header, main { width: 100%; max-width: 27rem; margin: 0 auto; padding: 0 .75rem; }
 header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
 main { padding: 0; }
-.mission { padding: 0 .75rem; font-weight: 700; font-size: 1.1rem; line-height: 1.5; min-height: 3em; }
+.mission { padding: 0 .75rem; font-weight: 700; font-size: 1.1rem; line-height: 1.5; }
 .scene { position: relative; }
-/* 背の低い画面でも、扉から DB までが、下の操作欄の上に収まるようにする。上の文と、説明の文が入った操作欄の分(約290px)を引いた高さに合わせて、絵を縮める(W26) */
-.scene { width: min(100%, calc((100svh - 290px) * 360 / 412)); margin-inline: auto; }
+/* 背の低い画面でも、絵と、そのすぐ下の理由の文と操作が、いっしょに見えるようにする。見出し、上の文、理由の文、操作の欄の分(約300px)を引いた高さに合わせて、絵を縮める(W26) */
+.scene { width: min(100%, calc((100svh - 300px) * 360 / 412)); margin-inline: auto; }
 @media (max-height: 700px) {
   .mission { font-size: 1rem; }
   .voice { font-size: .9rem; }
+  .controls button, .controls a { min-height: 46px; }
 }
 .scene svg { display: block; width: 100%; height: auto; overflow: visible; }
 .scene text { font: 700 12px/1 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
@@ -51,15 +52,20 @@ main { padding: 0; }
 .door { position: absolute; width: 20%; height: 17%; transform: translate(-50%, -50%); background: none; border: 0; border-radius: 10px; }
 #door443 { left: 31.1%; top: 43%; } #door5432 { left: 75.5%; top: 43%; }
 
-.panel { position: sticky; bottom: 0; z-index: 5; max-height: 60svh; overflow: auto; background: var(--ink); color: #fff; padding: .7rem max(.75rem, calc((100% - 25.5rem) / 2)) calc(.8rem + env(safe-area-inset-bottom)); }
-.voice { font-size: .95rem; line-height: 1.5; min-height: 3em; }
-.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
-.controls button, .controls a { flex: 1; min-height: 52px; border: 2px solid transparent; border-radius: 12px; background: var(--sky); color: var(--ink); font-weight: 700; padding: .3rem; line-height: 1.35; text-decoration: none; display: grid; place-items: center; text-align: center; }
+/* ---- 答えの理由。変わった絵のすぐ下に、要点だけを出す(W34) ---- */
+.voice { position: relative; margin: .5rem .75rem 0; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。絵のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin-top: .4rem; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--sky); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 52px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; padding: .3rem .5rem; line-height: 1.35; text-decoration: none; display: grid; place-items: center; text-align: center; }
 .controls .ask { flex-basis: 100%; margin: 0; }
 .controls [aria-pressed] ~ button:nth-child(5) { flex-basis: 100%; }
 
 .controls [aria-pressed] { font-size: .9rem; }
-.controls [aria-pressed=false] { background: none; color: #fff; border-color: #fff; }
+.controls [aria-pressed=false] { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 details { position: relative; z-index: 1; margin: 1rem .75rem; background: #fff; border-radius: 14px; padding: 0 1rem .5rem; font-size: .92rem; line-height: 1.6; }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
 details ul { margin: 0; padding-left: 1.2rem; } details li { margin-bottom: .5rem; }
