@@ -10,7 +10,7 @@ h1 { font-size: 1rem; line-height: 1.35; }
 @media (max-height: 700px) { .mission { font-size: 1rem; } .voice { font-size: .9rem; } .choices button, .choices a { min-height: 46px; } }
 
 /* ---- 左にスマホ、右に線とサーバーと紙 ---- */
-.stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; height: var(--h); margin-top: .3rem; }
+.stage { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 8px; height: var(--h); margin-top: .3rem; }
 .phone-col { margin: 0; display: grid; grid-template-rows: auto auto; align-content: start; justify-items: center; }
 .phone { --ph: calc(var(--h) - 20px); height: var(--ph); width: calc(var(--ph) * .58); display: grid; grid-template-rows: auto 1fr; padding: 4px 4px 7px; border-radius: 12px; background: var(--ink); }
 .phone.glow { box-shadow: 0 0 0 3px #f59f00; }
@@ -56,7 +56,8 @@ h1 { font-size: 1rem; line-height: 1.35; }
 .plain .map.ok { background: #bfe3b4; }
 
 /* ---- 線とサーバー ---- */
-.mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; min-width: 0; }
+/* 記録が長くても、紙の中でスクロールさせ、絵の外へはみ出させない */
+.mid { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; min-width: 0; min-height: 0; }
 .line-box { display: grid; grid-template-columns: minmax(0, 1fr) 44px; grid-template-rows: auto auto; column-gap: 4px; align-items: end; }
 .count { grid-column: 1; font-size: .78rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .count b { font-size: 1.15rem; }
@@ -121,14 +122,14 @@ h1 { font-size: 1rem; line-height: 1.35; }
 .ask { margin: .2rem 0 0; }
 .ask:empty { display: none; }
 .choices { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
-.choices button, .choices a { flex: 1 1 40%; min-height: 48px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: .88rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.choices button, .choices a { flex: 1 1 40%; min-height: 48px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: .88rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; text-wrap: balance; }
 .choices .wide { flex-basis: 100%; }
 .choices .quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .choices [aria-pressed=true] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px #e8590c; }
 
 /* ---- まとめ ---- */
 .ending { margin-top: .4rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
-.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; text-wrap: balance; }
 .ending p { margin-top: .6rem; }
 .ending ul { margin: .5rem 0 0; padding-left: 1.2rem; }
 .ending li { margin-top: .35rem; line-height: 1.6; }
@@ -137,3 +138,5 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 details ul { margin: 0; padding-left: 1.2rem; }
 details li { margin-bottom: .5rem; }
 .paper .line.etc { white-space: normal; line-height: 1.3; }
+/* 背の低い画面では、失敗させた画面の見本を小さくして、紙に収める(W26) */
+@media (max-height: 700px) { .mini { width: 50px; height: 82px; } }
