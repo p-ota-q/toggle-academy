@@ -356,6 +356,8 @@ const flow = createScenes(
         const f = features.find((f) => f.id === id)!
         tell(`${verdict(f.harmful)}${REASON[id]}`)
         if (f.harmful) void move([id], live)
+        // 困らないコードは、もう一度押すと元に戻す。押すたびに画面が変わり、止まって見えない(W10)
+        else if (state.tampered.has(id)) set({ place: placeOf(), tampered: new Set(), leaked: false, hot: new Set(), screen: view() })
         else set({ place: placeOf(), tampered: new Set([id]), leaked: false, hot: new Set(), screen: view(id) })
       }
       set({ ...order(), place: placeOf(), records: null, others: '', screen: view(), pick, compact: true })
