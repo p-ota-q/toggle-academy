@@ -89,7 +89,7 @@ const pressAfterLooking = (label: string, s: Screen, run: () => void) => {
   button.disabled = true
   const look = document.createElement('button')
   look.type = 'button'
-  look.textContent = `${s.name}のコードを見る`
+  look.textContent = 'コードを見る'
   look.onclick = () => openCode(s.id, s.name, split ? s.shared : s.direct)
   controls.prepend(look)
   cardOf(s).classList.add('nudge')
