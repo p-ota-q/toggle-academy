@@ -141,63 +141,63 @@ export function serve(handler: Handler, request: Request, before: Order[]): Outc
 
 const LOGIN: Line = {
   code: 'if (!user) return 401',
-  explain: 'user は、頼みに付いてきた名札の人です。名札がなければ(ログインしていなければ)、401 と返して断ります。',
+  explain: 'user は、リクエストに付いてきたセッションから分かる、ログインしている人です。ログインしていなければ 401 を返して断ります。',
   kind: 'login',
 }
 
 /** 注文を見せる係。ログインは見ているが、だれの注文かは見ていない */
 export const SHOW: Handler = {
-  name: '注文を見せる係',
+  name: '注文を見せる処理',
   route: 'GET /orders/:id',
   path: (id) => `/orders/${id}`,
   lines: [
     LOGIN,
     {
       code: 'const order = db.find(id)',
-      explain: 'id は、アドレスの番号です。DB から、その番号の注文を取り出します。',
+      explain: 'id はアドレスの番号です。DB からその番号の注文を取り出します。',
       kind: 'find',
     },
-    { code: 'return order', explain: '取り出した注文を、頼んだ人に返します。', kind: 'show' },
+    { code: 'return order', explain: '取り出した注文を、リクエストを送った人に返します。', kind: 'show' },
   ],
 }
 
 /** 持ち主を比べる行を足したもの */
 export const OWNER_LINE: Line = {
   code: 'if (order.owner !== user) return 404',
-  explain: '取り出した注文の持ち主(owner)と、名札の人(user)を比べます。!== は「同じではない」。違えば、404(見つかりません)と返して断ります。',
+  explain: '取り出した注文の持ち主(owner)と、ログインしている人(user)を比べます。!== は「同じではない」という意味で、違えば 404(見つかりません)を返して断ります。',
   kind: 'mustOwn',
 }
 export const SHOW_FIXED: Handler = { ...SHOW, lines: [SHOW.lines[0], SHOW.lines[1], OWNER_LINE, SHOW.lines[2]] }
 
 /** 取り消す係。どの行も、持ち主を見ていない */
 export const CANCEL: Handler = {
-  name: '取り消す係',
+  name: '注文を取り消す処理',
   route: 'POST /orders/:id/cancel',
   path: (id) => `/orders/${id}/cancel`,
   lines: [
     LOGIN,
     {
       code: 'const order = db.find(id)',
-      explain: 'DB から注文を探します。( ) の中の id(アドレスの番号)が、探す条件です。',
+      explain: 'DB から注文を探します。( ) の中の id(アドレスの番号)が探す条件です。',
       kind: 'find',
     },
-    { code: 'db.cancel(order)', explain: '取り出した注文を、取り消します。', kind: 'cancel' },
+    { code: 'db.cancel(order)', explain: '取り出した注文を取り消します。', kind: 'cancel' },
   ],
 }
 
 /** 届け先を変える係。探すときに、名札の人でも絞っている */
 export const MOVE: Handler = {
-  name: '届け先を変える係',
+  name: '届け先を変える処理',
   route: 'PUT /orders/:id/address',
   path: (id) => `/orders/${id}/address`,
   lines: [
     LOGIN,
     {
       code: 'const order = db.find(id, user)',
-      explain: 'DB から注文を探します。( ) の中の id(アドレスの番号)と user(名札の人)が、探す条件です。',
+      explain: 'DB から注文を探します。( ) の中の id(アドレスの番号)と user(ログインしている人)の両方が探す条件です。',
       kind: 'findMine',
     },
-    { code: 'if (!order) return 404', explain: '見つからなければ、404(見つかりません)と返して断ります。', kind: 'mustExist' },
-    { code: 'order.address = newAddress', explain: '注文の届け先を、新しい住所に書きかえます。', kind: 'move' },
+    { code: 'if (!order) return 404', explain: '見つからなければ 404(見つかりません)を返して断ります。', kind: 'mustExist' },
+    { code: 'order.address = newAddress', explain: '注文の届け先を新しい住所に書きかえます。', kind: 'move' },
   ],
 }
