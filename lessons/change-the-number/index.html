@@ -20,7 +20,7 @@
   <p class="mission" id="mission" aria-live="polite"></p>
   <div class="stage" id="stage">
     <section class="phone" id="phone" aria-label="あなたのスマホ">
-      <div class="top"><span class="me" id="me">名札 あなた</span><span class="bar" id="bar"></span></div>
+      <div class="top"><span class="me" id="me">ログイン中 あなた</span><span class="bar" id="bar"></span></div>
       <div class="page" id="page" aria-live="polite"></div>
     </section>
     <section class="server" id="server" aria-label="お店のサーバー">
@@ -28,28 +28,31 @@
       <div class="got" id="got"></div>
       <ol class="code" id="code" aria-label="サーバーのコード"></ol>
     </section>
-    <section class="db" aria-label="DB(注文をしまう場所)">
+    <section class="db" aria-label="DB(注文を保存する場所)">
       <div class="db-name term-host" id="db-name"></div>
       <div class="boxes" id="boxes"></div>
     </section>
   </div>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
   <section class="ending" id="ending" hidden>
-    <p>画面にリンクがなくても、番号を変えれば頼めます。ログインの確認でわかるのは「だれか」までです。見る、取り消す、変える。番号を受け取る係ごとに、持ち主を比べる行があるかを聞いてください。</p>
+    <p>画面にリンクがなくても、番号を変えればリクエストは送れます。ログインの確認で分かるのは「だれか」までです。注文を見る、取り消す、変えるといった番号を受け取る処理のそれぞれに、持ち主を比べる行があるかを聞いてください。</p>
     <details id="more"><summary>もう少し詳しく</summary><ul>
-      <li>ログインの名札は「セッション」と呼ばれ、多くはクッキーに入れて送られます。ブラウザは、そのサイトへの頼みに、名札を自動で付けます。</li>
-      <li>「だれか」を確かめるのが認証(ログイン)、「その人が、その注文に何をしてよいか」を決めるのが認可です。番号を変えるだけで他人のものに届く弱点は、IDOR(安全でない直接のオブジェクト参照)や、BOLA(オブジェクト単位の認可の不備)と呼ばれます。</li>
-      <li>持ち主の確認は、この絵の if の行のように比べる書き方と、探すときに「名札の人の注文の中から」と絞る書き方があります。どちらでも、番号を受け取るすべての係に要ります。</li>
-      <li>断るときは、404(見つかりません)を返すと、その番号の注文があること自体も知らせずにすみます。403(してはいけません)を返すこともあります。</li>
-      <li>番号を、長くてばらばらな文字にすると、当てにくくなります。それでも、共有したリンクや画面の写真から番号は知られることがあり、持ち主の確認の代わりにはなりません。</li>
-      <li>確かめるときは、自分たちが作っているアプリで、テスト用のアカウントを2つ作り、片方の番号をもう片方で開きます。ほかの人のサービスで番号を変えて試すことは、してはいけません。</li>
-      <li>コードは短くしています。実際には、番号は req.params.id から読み、返事は res.status(404) のように書くことが多いです。</li>
+      <li>ログインしている人を覚えておく仕組みは「セッション」と呼ばれ、多くはクッキーに入れて送られます。ブラウザはそのサイトへのリクエストにクッキーを自動で付けます。</li>
+      <li>「だれか」を確かめるのが認証(ログイン)で、「その人がその注文に何をしてよいか」を決めるのが認可です。番号を変えるだけで他人のものに届く弱点は、IDOR(安全でない直接のオブジェクト参照)や BOLA(オブジェクト単位の認可の不備)と呼ばれます。</li>
+      <li>持ち主の確かめ方には、この絵の if の行のように比べる書き方と、探すときに「ログインしている人の注文の中から」と絞る書き方があります。どちらの書き方でも、番号を受け取るすべての処理に要ります。</li>
+      <li>断るときに 404(見つかりません)を返すと、その番号の注文があること自体も知らせずにすみます。403(してはいけません)を返すこともあります。</li>
+      <li>番号を長くてばらばらな文字にすると、当てにくくはなります。それでも共有したリンクや画面の写真から番号が知られることはあるので、持ち主の確認の代わりにはなりません。</li>
+      <li>確かめるときは、自分たちが作っているアプリでテスト用のアカウントを2つ作り、片方の注文の番号をもう片方で開きます。ほかの人のサービスで番号を変えて試してはいけません。</li>
+      <li>この絵のコードは短くしています。実際には、番号は req.params.id から読み、返事は res.status(404) のように書くことが多いです。</li>
     </ul></details>
   </section>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
 </main>
-<section class="panel" aria-label="操作">
-  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
-  <div class="controls" id="controls"></div>
-</section>
 <script type="module" src="./main.ts"></script>
 </body>
 </html>

@@ -1,11 +1,13 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { verdict } from '../../shared/verdict.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { CANCEL, ME, MOVE, SHOW, SHOW_FIXED, makeDb, serve, type Handler, type Order, type Outcome, type Person } from './model.ts'
 
 const mission = $('#mission')
+const voice = $('#voice')
 const controls = $('#controls')
+const panel = $('.panel')
 const me = $('#me')
 const bar = $('#bar')
 const page = $('#page')
@@ -16,21 +18,25 @@ const code = $<HTMLOListElement>('#code')
 const boxes = $('#boxes')
 const ending = $('#ending')
 
-/** 持ち主ごとの色。名札の人(あなた)の色と、取り出した注文の色が違えば、他人のもの */
+/** 持ち主ごとの色。ログインしている人(あなた)の色と、取り出した注文の色が違えば、他人のもの */
 const COLOR: Record<Person, string> = { あなた: 'o-me', Bさん: 'o-b', Cさん: 'o-c', Dさん: 'o-d' }
 
 addTerms({
+  request: {
+    title: 'リクエスト',
+    body: '<p>ブラウザからサーバーに送る依頼です。どのアドレスに何をしてほしいか(見る、取り消すなど)と、セッションが入っています。</p><p>サーバーにはリクエストに書かれたことしか分かりません。どの画面から送られたかは分かりません。</p>',
+  },
   url: {
     title: 'アドレス(URL)',
-    body: '<p>画面の上の欄に出る、頼みのあて先です。/orders/1024 は「注文の 1024 番」という意味です。</p><p>この欄は、だれでも書きかえられます。リンクを押しても、書きかえて開いても、サーバーに届く頼みは同じ形です。サーバーには、どちらで来たかは分かりません。</p>',
+    body: '<p>画面の上の欄に出る、リクエストのあて先です。/orders/1024 は「注文の 1024 番」という意味です。</p><p>この欄はだれでも書きかえられます。リンクを押しても、書きかえて開いても、サーバーに届くリクエストは同じ形です。</p>',
   },
   tag: {
-    title: 'ログインの名札',
-    body: '<p>ログインすると、サーバーはブラウザに名札(セッション)を渡します。ブラウザは、そのあと送る頼みに、名札を自動で付けます。サーバーは名札を見て「だれか」を知ります。</p><p>名札が教えるのは「だれか」だけです。「だれの注文を見てよいか」は、サーバーのコードが決めます。</p>',
+    title: 'セッション',
+    body: '<p>ログインすると、サーバーはブラウザにセッションの印を渡します。ブラウザはそのあと送るリクエストに、この印を自動で付けます。サーバーはそれを見て、だれがログインしているかを知ります。</p><p>セッションで分かるのは「だれか」だけです。「だれの注文を見てよいか」は、サーバーのコードが決めます。</p>',
   },
   db: {
     title: 'DB(データベース)',
-    body: '<p>お店の注文をしまっておく場所です。番号を言えば、その注文を取り出せます。番号は、注文が来た順に1つずつ増えます。</p>',
+    body: '<p>お店の注文を保存しておく場所です。番号を指定すると、その注文を取り出せます。番号は、注文が来た順に1つずつ増えます。</p>',
   },
 })
 $('#db-name').innerHTML = term('db', 'DB')
@@ -85,11 +91,11 @@ function drawBoxes(show: { picked?: number; skipped?: number } = {}) {
   )
 }
 
-/** サーバーに届いた頼みと、取り出した注文。same は、持ち主と名札の人を比べた結果 */
+/** サーバーに届いたリクエストと、取り出した注文。same は、持ち主とログインしている人を比べた結果 */
 interface Got { id?: number; order?: Order | null; same?: boolean }
 function drawGot(g: Got) {
   if (g.id === undefined) {
-    got.innerHTML = '<span class="wait">頼みを待っています</span>'
+    got.innerHTML = '<span class="wait">リクエストを待っています</span>'
     return
   }
   const compare = g.same === undefined ? '' : g.same ? ' same' : ' diff'
@@ -150,15 +156,15 @@ function drawPage(view: View) {
       const reply = view.reply
       page.classList.toggle('other', reply?.order !== undefined && reply.order.owner !== ME)
       const answer = !reply ? '<span class="dim">待っています</span>' : reply.order ? `注文 ${reply.order.id} <span class="who ${COLOR[reply.order.owner]}">${reply.order.owner}</span> ${reply.order.place}` : `${reply.status} 見つかりません`
-      page.innerHTML = `<p>画面を通さずに送る <code>/orders/${view.id}</code></p><p>返事: ${answer}</p>`
+      page.innerHTML = `<p>画面を通さずにリクエストを送る <code>/orders/${view.id}</code></p><p>返事: ${answer}</p>`
     }
   }
 }
 
-/* ---- 頼みを送って、サーバーのコードを1行ずつ動かす ---- */
+/* ---- リクエストを送って、サーバーのコードを1行ずつ動かす ---- */
 
 let runId = 0
-/** 番号 id の頼みを、名札(あなた)を付けて送る。コードは今の handler。途中で場面が変わったら null */
+/** 番号 id のリクエストを、あなたのセッションを付けて送る。コードは今の handler。途中で場面が変わったら null */
 async function send(id: number, alive: Alive, options: { tool?: boolean; glow?: boolean } = {}): Promise<Outcome | null> {
   const my = ++runId
   const live = () => alive() && my === runId
@@ -223,12 +229,15 @@ function setControls(actions: Action[], columns = 0) {
       return b
     }),
   )
+  revealAbove(voice, panel) // ボタンが変わると、操作の欄の高さも変わる
 }
-/** 頼みが動いているあいだは、押せなくする。押せないのは数秒だけで、動いている絵で分かる */
+/** リクエストが動いているあいだは、押せなくする。押せないのは数秒だけで、動いている絵で分かる */
 const lock = () => document.querySelectorAll<HTMLButtonElement>('#controls button, #page button').forEach((b) => (b.disabled = true))
+/** 理由や結果を、変わった絵のすぐ下に出す(W34)。下に貼りついた操作の裏に隠れたら、隠れた分だけ送る(W27) */
 const say = (html: string) => {
   closeTerms()
-  mission.innerHTML = html
+  voice.innerHTML = html
+  revealAbove(voice, panel)
 }
 
 interface Choice {
@@ -238,7 +247,7 @@ interface Choice {
   answer?: boolean
   play: () => Promise<string | null>
 }
-/** 答えるたびに、その答えのとおりに頼みを動かし、終わったら ○× と理由を上に出す。正解か答えを見たら、次へ進める */
+/** 答えるたびに、その答えのとおりにリクエストを動かし、終わったら ○× と理由を絵の下に出す。正解か答えを見たら、次へ進める */
 function quiz(alive: Alive, columns: number, choices: Choice[]) {
   let solved = false
   const show = () =>
@@ -262,6 +271,17 @@ function quiz(alive: Alive, columns: number, choices: Choice[]) {
 
 /* ---- 場面 ---- */
 
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が上下に動かない(W37) */
+const MISSION = {
+  open: '先週ケーキを注文しました。注文の履歴から、中身を確かめてみましょう。',
+  change: `画面のリンクは自分の注文だけですが、${term('url', 'アドレス')}の番号は書きかえられます。1つ変えて開いてみてください。`,
+  fix: '1023 番のリクエストが来ても、Bさんの注文は返さないようにします。どの直し方が効くでしょうか？',
+  cancel: '今度は注文を取り消す処理です。本人の注文かどうかを見ているのは、どの行でしょうか？',
+  move: '今度は届け先を変える処理です。本人の注文かどうかを見ているのは、どの行でしょうか？',
+  ending: '「番号を変えたら、他人のものが見えませんか？ 本人のものかどうかは、どの行で見ていますか？」',
+}
+steadyText(mission, Object.values(MISSION))
+
 interface Base { handler: Handler; path: string | null; view: View; got?: Got; picked?: number; added?: number }
 function setup(base: Base) {
   runId += 1
@@ -269,7 +289,8 @@ function setup(base: Base) {
   db = makeDb()
   handler = base.handler
   added = base.added ?? -1
-  me.textContent = '名札 あなた'
+  me.textContent = 'ログイン中 あなた'
+  say('')
   me.classList.remove('strict')
   drawCode()
   drawBoxes({ picked: base.picked })
@@ -281,15 +302,14 @@ function setup(base: Base) {
 
 const flow = createScenes(
   [
-    /* 1. ふつうに使う。リンクを押すと、アドレスの番号と名札が、サーバーに届く */
+    /* 1. ふつうに使う。リンクを押すと、アドレスの番号とセッションが、サーバーに届く */
     (alive) => {
       setup({ handler: SHOW, path: '/orders', view: { kind: 'list' } })
-      say('先週、ケーキを注文しました。注文の中身を確かめます。')
+      mission.innerHTML = MISSION.open
       const open = async () => {
         lock()
-        say('注文 1024 を開きます。')
         if (!(await send(1024, alive))) return
-        say(`自分の注文が出ました。リンクを押すと、${term('url', 'アドレス')}の番号と、${term('tag', 'ログインの名札')}が、サーバーに届きます。`)
+        say(`自分の注文が表示されました。リンクを押すと、${term('url', 'アドレス')}の番号と${term('tag', 'セッション')}(だれがログインしているか)が${term('request', 'リクエスト')}としてサーバーに届きます。`)
         setControls([{ label: '次へ', run: flow.next }])
       }
       onRow = () => void open()
@@ -301,7 +321,7 @@ const flow = createScenes(
       const own = orderOf(1024)
       setup({ handler: SHOW, path: '/orders/1024', view: { kind: 'order', order: own }, got: { id: 1024, order: own }, picked: 1024 })
       drawBar('/orders/1024', true)
-      say(`画面のリンクは、自分の注文だけです。でも、${term('url', 'アドレス')}の番号は書きかえられます。1つ変えて、開いてみてください。`)
+      mission.innerHTML = MISSION.change
       let tried = false
       const actions = () => [
         ...[1023, 1025].map((n) => ({ label: `${n} を開く`, run: () => void open(n) })),
@@ -309,10 +329,10 @@ const flow = createScenes(
       ]
       const open = async (n: number) => {
         lock()
-        say(`アドレスの番号を ${n} に書きかえて、開きます。`)
+        say('')
         if (!(await send(n, alive, { glow: true }))) return
         tried = true
-        say('知らない人の注文と、住所が出ました。1行目でログインは確かめましたが、だれの注文かは、どの行も見ていません。')
+        say('知らない人の注文と住所が表示されました。1行目でログインは確かめていますが、だれの注文かはどの行も見ていません。')
         setControls(actions())
       }
       setControls(actions())
@@ -324,20 +344,20 @@ const flow = createScenes(
       const base = () =>
         setup({ handler: SHOW, path: '/orders/1023', view: { kind: 'order', order: orderOf(1023) }, got: { id: 1023, order: leaked }, picked: 1023 })
       base()
-      say('1023 を頼まれても、Bさんの注文を返さないようにします。どれが効きますか？')
+      mission.innerHTML = MISSION.fix
       const owner = async (lead: string) => {
         base()
         handler = SHOW_FIXED
         added = 2
         drawCode()
-        say('取り出した注文の持ち主と、名札の人を比べる行を足しました。1023 を頼みます。')
+        say('取り出した注文の持ち主と、ログインしている人を比べる行を足しました。1023 番のリクエストを送ります。')
         if (!(await send(1023, alive))) return null
         // ふつうの動きでも、押してから3秒以内に文を1つ変える(W31 の時間を正しく測れるように)
-        say('1023 は、断られました。')
+        say('1023 番は断られました。')
         if (!(await sleep(calm ? 150 : 1000, alive))) return null
-        say('自分の 1024 も、開いてみます。')
+        say('自分の 1024 番も開いてみます。')
         if (!(await send(1024, alive))) return null
-        return `${lead}1023 は断られ、自分の 1024 は開けました。持ち主と名札の人が同じときだけ、注文を返します。`
+        return `${lead}1023 番は断られ、自分の 1024 番は開けました。持ち主とログインしている人が同じときだけ、注文を返します。`
       }
       quiz(alive, 2, [
         {
@@ -345,20 +365,20 @@ const flow = createScenes(
           play: async () => {
             base()
             drawBar(null)
-            say('アドレスの欄を、画面から隠しました。画面を通さずに、同じ頼みを送ってみます。')
+            say('アドレスの欄を画面から隠しました。画面を通さずに、同じリクエストを送ってみます。')
             if (!(await send(1023, alive, { tool: true }))) return null
-            return `${verdict(false)}Bさんの注文が返りました。サーバーに届くのは頼みだけで、どの画面から来たかは分かりません。`
+            return `${verdict(false)}Bさんの注文が返ってきました。サーバーに届くのはリクエストだけで、どの画面から送られたかは分かりません。`
           },
         },
         {
           label: 'ログインを厳しくする',
           play: async () => {
             base()
-            me.textContent = '名札 あなた ✓✓'
+            me.textContent = 'ログイン中 あなた ✓✓'
             me.classList.add('strict')
-            say('ログインのとき、もう一度パスワードを確かめるようにしました。1023 を頼みます。')
+            say('ログインのときに、パスワードをもう一度確かめるようにしました。1023 番のリクエストを送ります。')
             if (!(await send(1023, alive))) return null
-            return `${verdict(false)}Bさんの注文が返りました。確かめたのは「だれか」だけで、「だれの注文か」は見ていません。`
+            return `${verdict(false)}Bさんの注文が返ってきました。確かめたのは「だれか」だけで、「だれの注文か」は見ていません。`
           },
         },
         { label: '持ち主を確かめる', right: true, play: () => owner(verdict(true)) },
@@ -366,48 +386,48 @@ const flow = createScenes(
       ])
     },
 
-    /* 4. 取り消す係を読む。持ち主を見ている行は、どこにもない */
+    /* 4. 取り消す処理を読む。持ち主を見ている行は、どこにもない */
     (alive) => {
       const base = () => setup({ handler: CANCEL, path: '/orders/1024', view: { kind: 'order', order: orderOf(1024) } })
       base()
-      say('こちらは、注文を取り消す係です。どの行で、本人の注文かを見ていますか？')
+      mission.innerHTML = MISSION.cancel
       const play = (chosen: number | 'none', result: string) => async () => {
         base()
         drawCode(chosen)
-        say('番号を 1023 に変えて、取り消しを頼みます。')
+        say('番号を 1023 に変えて、取り消しのリクエストを送ります。')
         if (!(await send(1023, alive))) return null
         return result
       }
-      const gone = 'Bさんの注文が、取り消されました。'
-      const why = 'どの行も持ち主を見ていないので、Bさんの注文まで取り消せました。2行目のあとに、比べる行が要ります。'
+      const gone = 'Bさんの注文が取り消されてしまいました。'
+      const why = 'どの行も持ち主を見ていないので、Bさんの注文まで取り消せてしまいました。2行目のあとに、持ち主を比べる行が要ります。'
       quiz(alive, 3, [
-        { label: '1行目', play: play(0, `${verdict(false)}1行目が見ているのは、ログインしているかだけです。${gone}`) },
-        { label: '2行目', play: play(1, `${verdict(false)}2行目は、番号だけで探します。${gone}`) },
-        { label: '3行目', play: play(2, `${verdict(false)}3行目は、取り出した注文を、そのまま取り消します。${gone}`) },
+        { label: '1行目', play: play(0, `${verdict(false)}${gone}1行目が見ているのは、ログインしているかどうかだけです。`) },
+        { label: '2行目', play: play(1, `${verdict(false)}${gone}2行目は番号だけで注文を探しています。`) },
+        { label: '3行目', play: play(2, `${verdict(false)}${gone}3行目は取り出した注文をそのまま取り消します。`) },
         { label: 'どこにもない', right: true, play: play('none', `${verdict(true)}${why}`) },
         { label: '答えを見る', answer: true, play: play('none', `答えは「どこにもない」です。${why}`) },
       ])
     },
 
-    /* 5. 届け先を変える係を読む。探すときに、名札の人でも絞っている */
+    /* 5. 届け先を変える処理を読む。探すときに、ログインしている人でも絞っている */
     (alive) => {
       const base = () => setup({ handler: MOVE, path: '/orders/1024', view: { kind: 'order', order: orderOf(1024) } })
       base()
-      say('こちらは、届け先を変える係です。どの行で、本人の注文かを見ていますか？')
+      mission.innerHTML = MISSION.move
       const play = (chosen: number | 'none', result: string) => async () => {
         base()
         drawCode(chosen)
-        say('番号を 1023 に変えて、届け先の変更を頼みます。')
+        say('番号を 1023 に変えて、届け先を変えるリクエストを送ります。')
         if (!(await send(1023, alive))) return null
         return result
       }
-      const why = '番号と名札の人の両方で探すので、Bさんの注文は見つかりません。'
+      const why = '番号とログインしている人の両方で探すので、Bさんの注文は見つかりません。'
       quiz(alive, 3, [
-        { label: '1行目', play: play(0, `${verdict(false)}1行目は、ログインを見るだけです。止めたのは、名札の人の注文だけを探す2行目です。`) },
-        { label: '2行目', right: true, play: play(1, `${verdict(true)}2行目は、${why}`) },
-        { label: '3行目', play: play(2, `${verdict(false)}3行目は、見つからないときに断るだけです。見つからなくしたのは、2行目です。`) },
-        { label: '4行目', play: play(3, `${verdict(false)}4行目までは、進みませんでした。2行目で、名札の人の注文だけを探しています。`) },
-        { label: 'どこにもない', play: play('none', `${verdict(false)}頼みは断られました。2行目が、名札の人の注文だけを探しているからです。`) },
+        { label: '1行目', play: play(0, `${verdict(false)}1行目はログインを見ているだけです。止めたのは、ログインしている人の注文だけを探す2行目です。`) },
+        { label: '2行目', right: true, play: play(1, `${verdict(true)}2行目は${why}`) },
+        { label: '3行目', play: play(2, `${verdict(false)}3行目は見つからなかったときに断るだけです。見つからないようにしたのは2行目です。`) },
+        { label: '4行目', play: play(3, `${verdict(false)}4行目までは進みませんでした。2行目でログインしている人の注文だけを探しているからです。`) },
+        { label: 'どこにもない', play: play('none', `${verdict(false)}リクエストは断られました。2行目がログインしている人の注文だけを探しているからです。`) },
         { label: '答えを見る', answer: true, play: play(1, `答えは「2行目」です。${why}`) },
       ])
     },
@@ -416,7 +436,7 @@ const flow = createScenes(
     () => {
       const own = orderOf(1024)
       setup({ handler: SHOW_FIXED, added: 2, path: '/orders/1024', view: { kind: 'order', order: own }, got: { id: 1024, order: own, same: true }, picked: 1024 })
-      say('「番号を変えたら、他人のものが見えませんか。どの行で、本人のものかを見ていますか？」')
+      mission.innerHTML = MISSION.ending
       ending.hidden = false
       controls.className = 'controls'
       controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
