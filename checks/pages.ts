@@ -7,6 +7,7 @@ import { extname, join } from 'node:path'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { chromium, type Browser, type Page } from 'playwright'
 import { filesIn, report, root } from './files.ts'
+import { pending } from './not-yet.ts'
 
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
 const only = process.argv.slice(2)
@@ -209,6 +210,7 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
   if (!count) return void problems.push(`${file}: 場面が shared/scenes.ts で作られていません(基準1)`)
   const back = page.locator('#scene-back')
   let fresh = ''
+  const tops: (Awaited<ReturnType<typeof figureTop>>)[] = []
   for (let i = 0; i < count; i++) {
     const where = `${file} の場面${i + 1}`
     let now = ''
@@ -231,9 +233,18 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
     }))
     for (const b of buttons) {
       if (b.height < 44 || b.width < 44) problems.push(`${where}: 「${b.name}」が小さすぎます(${Math.round(b.width)}×${Math.round(b.height)}px。44px 以上に)`)
-      if (b.middle < 0.45) problems.push(`${where}: 「${b.name}」が画面の上のほうにあります。主な操作は親指の届く下に置きます(基準2)`)
+      if (b.middle < 0.3) problems.push(`${where}: 「${b.name}」が画面の上のほうにあります。指が届きにくいので、上から3割より下に置きます(W20)`)
       if (b.bottom > 1) problems.push(`${where}: 「${b.name}」が画面の下に隠れています(基準2)`)
     }
+    const slug = file.split('/')[1]
+    if (!pending(slug, 'W34')) for (const t of await bottomText(page)) problems.push(`${where}: 画面の下に貼りついた欄に、説明の文があります(「${t}」)。理由や結果は、変わった行や箱のそばに要点の1文だけ出します(W34)`)
+    const gap = await contentGap(page)
+    if (!pending(slug, 'W35') && gap !== null && gap > 48) problems.push(`${where}: 主な操作が、内容から ${Math.round(gap)}px 離れています。見ている絵やコードのすぐ下に続けて置きます(W35)`)
+    // W37: 場面が変わっても、同じ絵は同じ場所にある。上の文の行数が変わって、絵が上下にずれない
+    const top = await figureTop(page)
+    if (!pending(slug, 'W37') && top && tops[i - 1]?.key === top.key && Math.abs(top.top - tops[i - 1]!.top) > 4)
+      problems.push(`${where}: 前の場面から進むと、絵(${top.key})が上下に ${Math.round(Math.abs(top.top - tops[i - 1]!.top))}px ずれます。上の文の場所の高さをそろえます(W37)`)
+    tops[i] = top
     // 基準1: どの場面からも戻れて、戻った先に前の続きが残らない
     if ((await back.isVisible()) !== i > 0) problems.push(`${where}: ${i ? '「1つ前の場面」が見えません' : '最初の場面に「1つ前の場面」が出ています'}(基準1)`)
     else if (i > 0) {
@@ -247,10 +258,53 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
   }
 }
 
+/** W34: 画面の下に貼りついた欄にある、ボタン、「1つ前の場面」、短い問い(40字まで)のほかの文。理由の文(#voice)が欄の中にあれば、空でもそう返す */
+const bottomText = (page: Page) => page.evaluate(() => {
+  const out: string[] = []
+  for (const bar of document.querySelectorAll<HTMLElement>('body *')) {
+    const s = getComputedStyle(bar)
+    if (!['sticky', 'fixed'].includes(s.position) || s.bottom === 'auto' || !bar.getClientRects().length) continue
+    if (bar.querySelector('#voice')) out.push('理由の文の置き場所 #voice が、この欄の中にあります')
+    const copy = bar.cloneNode(true) as HTMLElement
+    copy.querySelectorAll('[hidden], button, a, .ask, .hint, .term-note, #voice').forEach((e) => e.remove())
+    const text = copy.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+    if (text) out.push(text.slice(0, 30))
+    for (const ask of bar.querySelectorAll<HTMLElement>('.ask')) if ((ask.textContent?.trim().length ?? 0) > 40) out.push(ask.textContent!.trim().slice(0, 30))
+  }
+  return out
+})
+/** W37: 本文の中でいちばん大きな絵(何をするかの文、理由の文、操作の欄を除く)と、ページの上からの位置 */
+const figureTop = (page: Page) => page.evaluate(() => {
+  let best: { key: string; top: number } | null = null
+  let area = 0
+  for (const e of document.querySelectorAll<HTMLElement>('main > *')) {
+    if (e.matches('#mission, #voice, .mission, .voice, .panel') || e.querySelector('#controls')) continue
+    const r = e.getBoundingClientRect()
+    if (r.width * r.height > area && getComputedStyle(e).visibility !== 'hidden') {
+      area = r.width * r.height
+      best = { key: e.id ? `#${e.id}` : `main > ${e.tagName.toLowerCase()}:nth-child(${[...e.parentElement!.children].indexOf(e) + 1})`, top: r.top + scrollY }
+    }
+  }
+  return area > 20000 ? best : null
+})
+/** W35: 内容が画面に収まっているとき、主な操作の欄が、すぐ上の内容からどれだけ離れているか。収まっていなければ null */
+const contentGap = (page: Page) => page.evaluate(() => {
+  const controls = document.querySelector<HTMLElement>('#controls')
+  if (!controls?.getClientRects().length || document.documentElement.scrollHeight > innerHeight + 1) return null
+  const bar = controls.closest<HTMLElement>('.panel') ?? controls
+  let bottom = 0
+  for (const e of document.querySelectorAll<HTMLElement>('main > *')) {
+    if (bar.contains(e) || e.contains(bar)) continue
+    const r = e.getBoundingClientRect()
+    if (r.height && getComputedStyle(e).visibility !== 'hidden') bottom = Math.max(bottom, r.bottom)
+  }
+  return bottom ? bar.getBoundingClientRect().top - bottom : null
+})
+
 /** 画面の中身の目印。動いたかどうかを比べるのに使う */
 const shape = (page: Page, part = 'body') => page.evaluate((part) => document.querySelector(part)?.innerHTML ?? '', part)
 /** 押して確かめる候補。戻る、言葉の補足、ほかのページへのリンクは別に見る */
-const CHOICES = 'main button:visible:enabled:not(.term):not(.term-note-close), #controls button:visible:enabled:not(.term):not(.term-note-close)'
+const CHOICES = 'main button:visible:enabled:not(.term):not(.term-note-close):not(#scene-back), #controls button:visible:enabled:not(.term):not(.term-note-close)'
 
 /** docs/walkthrough.md のうち、機械で押して分かるもの。場面ごとに、ボタンを1つずつ押す */
 async function pressAll(page: Page, file: string, problems: string[]) {
@@ -280,6 +334,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20) || (await choice.getAttribute('aria-label')) || `${k + 1}番目のボタン`
       // 押すと、ボタンが作り直されることがある。札の文字は押す前に読んでおく
       const label = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ')
+      const start = await figureTop(page)
       const before = await shape(page)
       const beforeMain = await shape(page, 'main')
       await page.evaluate(() => ((globalThis as any).__shift = 0))
@@ -301,6 +356,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       await shot(page, file, `scene-${i + 1}-press-${k + 1}`, `場面${i + 1}で「${name}」を押したあと`)
       const { index } = await scene(page)
       if (index !== i) continue // 次の場面へ進むボタン
+      const after = await figureTop(page)
       // W21: ダイアログは画面のまん中に開く
       const dialog = await page.locator('dialog[open]').evaluateAll((all) => all.map((d) => { const r = d.getBoundingClientRect(); return { middle: (r.top + r.height / 2) / innerHeight, fits: r.top >= -1 && r.bottom <= innerHeight + 1 } }))
       for (const d of dialog) {
@@ -311,6 +367,9 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         await page.keyboard.press('Escape')
         continue
       }
+      if (start && after && start.key === after.key && Math.abs(after.top - start.top) > 4 && !pending(file.split('/')[1], 'W37'))
+        problems.push(`${where}: 「${name}」を押したあと、絵(${start.key})が上下に ${Math.round(Math.abs(after.top - start.top))}px ずれます。上の文の場所の高さをそろえます(W37)`)
+      if (!pending(file.split('/')[1], 'W34')) for (const t of await bottomText(page)) problems.push(`${where}: 「${name}」を押したあと、画面の下に貼りついた欄に、説明の文があります(「${t}」)。理由や結果は、変わった行や箱のそばに要点の1文だけ出します(W34)`)
       const wrong = page.locator('.verdict.wrong:visible')
       if (!right[i] && !(await wrong.count()) && (await page.locator('.verdict:visible').count())) right[i] = { label, after: await seen(page) }
       if (await wrong.count()) {

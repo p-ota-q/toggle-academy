@@ -1,5 +1,6 @@
 // 確認の決まり。ファイルを読まない関数だけを置き、checks.test.ts で確かめる。
 import { parseSync } from 'vite'
+import { pending } from './not-yet.ts'
 
 export interface Lesson { slug: string; files: Record<string, string> }
 
@@ -65,6 +66,14 @@ export function checkLesson({ slug, files }: Lesson, listed: Set<string>): strin
   if (/['"`>](○\s*正解|×\s*不正解)/.test(code + html)) say('「○ 正解」「× 不正解」は、直接書かずに shared/verdict.ts を使います(基準4)')
   // 学ぶ人にコードは書かせない
   if (/<textarea|contenteditable/i.test(html + code)) say('文章やコードを打ち込む欄は置きません(学ぶ人にコードは書かせない)')
+  // W33: 文の途中で手で改行しない。読点やひらがなのすぐあとの <br> は、文の途中で切っている
+  if (!pending(slug, 'W33')) {
+    for (const [f, text] of Object.entries(files)) {
+      const m = text.match(/[、ぁ-ゖ]\s*<br\s*\/?>/)
+      if (m) say(`${f}: 文の途中で <br> を使っています(「${m[0].slice(0, 1)}<br>」)。改行の位置は画面の幅に任せます(W33)`)
+      if (f.endsWith('.css') && /word-break\s*:\s*auto-phrase/.test(text)) say(`${f}: word-break: auto-phrase は使いません。言葉のまとまりで無理に折り返すと、1語だけ次の行に落ちます(W33)`)
+    }
+  }
   return problems
 }
 
