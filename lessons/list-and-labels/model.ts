@@ -1,7 +1,7 @@
 // 値の持ち方の計算。画面(main.ts)とは切り離して、テスト(model.test.ts)で確かめる。
 // 取り出すのは、本物の JavaScript の配列とオブジェクトから。絵の結果は、台本ではなくこの計算で決まる
 
-/** 1つの値。key はオブジェクトのときの名札。配列のときは、絵の中で同じ値を追いかけるための目印にだけ使う */
+/** 1つの値。key はオブジェクトのときのキー。配列のときは、絵の中で同じ値を追いかけるための目印にだけ使う */
 export interface Item {
   key: string
   value: string
@@ -9,7 +9,7 @@ export interface Item {
   num?: boolean
 }
 
-/** 取り出し方。番号(配列)か、名札(オブジェクト)か */
+/** 取り出し方。番号(配列)か、キー(オブジェクト)か */
 export type Ref = { index: number } | { key: string }
 
 export const asArray = (items: Item[]): string[] => items.map((i) => i.value)
@@ -20,7 +20,7 @@ export function insert(items: Item[], at: number, item: Item): Item[] {
   return [...items.slice(0, at), item, ...items.slice(at)]
 }
 
-/** 本物の配列やオブジェクトから取り出す。無い番号や名札なら undefined(エラーにはならない) */
+/** 本物の配列やオブジェクトから取り出す。無い番号やキーなら undefined(エラーにはならない) */
 export function pick(items: Item[], ref: Ref): string | undefined {
   if ('index' in ref) return asArray(items)[ref.index]
   return asObject(items)[ref.key]
@@ -55,7 +55,7 @@ export type FieldKey = (typeof FIELDS)[number]['key']
 
 /** 番号で取り出すラベル。住所の欄の番号は、学ぶ人が選ぶ */
 export const byIndex = (address: number): Ref[] => [{ index: 0 }, { index: 1 }, { index: address }]
-/** 名札で取り出すラベル */
+/** キーで取り出すラベル */
 export const byKey: Ref[] = FIELDS.map((f) => ({ key: f.key }))
 
 /** ラベルを印刷する。欄ごとの文字と、その欄に入るべき値だったか */
