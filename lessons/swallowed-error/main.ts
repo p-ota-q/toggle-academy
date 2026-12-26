@@ -1,11 +1,10 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
 import { ERROR_SCREEN, lines, logOnly, plain, run, swallowed, tellBoth, whoKnows, type Outcome, type Stmt, type Who } from './model.ts'
 
 const mission = $('#mission')
-const talk = $('#talk')
 const stage = $('#stage')
 const code = $('#code')
 const base = $('#base')
@@ -23,6 +22,7 @@ const token = $('#token')
 const ending = $('#ending')
 const voice = $('#voice')
 const controls = $('#controls')
+const panel = $('.panel')
 
 const MEMO = '牛乳を買う'
 /** 1つの出来事を見せる間。動きを減らしているときは、形を動かさずに色だけ変えるので、短くする(W31) */
@@ -31,27 +31,27 @@ const step = () => (calm ? 160 : 650)
 addTerms({
   db: {
     title: 'DB(データベース)',
-    body: '<p>アプリのデータをしまっておく場所です。メモは、ここに入って、はじめて「保存された」ことになります。</p>',
+    body: '<p>アプリのデータを保存しておく場所です。メモはここに入って、はじめて「保存された」ことになります。</p>',
   },
   server: {
     title: 'サーバー',
-    body: '<p>アプリの頼みを受けて、裏で動いているコンピューターです。「保存」を押すと、頼みがサーバーに届き、このコードが動きます。</p>',
+    body: '<p>アプリからの依頼を受けて、裏で処理をするコンピューターです。「保存」を押すと依頼がサーバーに届き、このコードが動きます。</p>',
   },
   exception: {
-    title: '失敗の知らせ(例外)',
-    body: '<p>処理がうまくいかなかったときに、プログラムが投げる知らせです。投げられると、その下の行はとばされ、受け止める所(<code>catch</code>)まで飛びます。どこでも受け止められなければ、いちばん外側の土台まで届きます。</p>',
+    title: '例外',
+    body: '<p>処理がうまくいかなかったことを伝えるために、プログラムが投げるものです。投げられると下の行はとばされ、受け止める所(<code>catch</code>)まで飛びます。どこでも受け止められなければ、いちばん外側のフレームワークまで届きます。</p>',
   },
   base: {
-    title: '土台(フレームワーク)',
-    body: '<p>このコードを呼び出して動かしている、いちばん外側の仕組みです。このアプリでは、受け止められなかった失敗を、記録に書いてから、エラーの画面を返すようにしてあります。</p>',
+    title: 'フレームワーク',
+    body: '<p>このコードを呼び出して動かしている、いちばん外側の仕組みです。このアプリでは、受け止められなかった例外をログに書いてから、エラーの画面を返すようにしてあります。</p>',
   },
   trycatch: {
     title: 'try と catch',
-    body: '<p><code>try { }</code> の中で失敗の知らせが投げられたら、<code>catch { }</code> がそれを受け止めます。受け止めた知らせは、土台までは届きません。<code>catch</code> の中に書いたことをしてから、<code>catch</code> の次の行へ進みます。</p>',
+    body: '<p><code>try { }</code> の中で例外が投げられたら、<code>catch { }</code> がそれを受け止めます。受け止めた例外は、フレームワークまでは届きません。<code>catch</code> の中に書いたことをしてから、その次の行へ進みます。</p>',
   },
   log: {
-    title: '記録(ログ)',
-    body: '<p>プログラムが、何が起きたかを書き残す所です。使う人には見えません。作った人や、困りごとを調べる人が、あとから読みます。</p>',
+    title: 'ログ',
+    body: '<p>プログラムが、何が起きたかを書き残しておく所です。使う人には見えませんが、作った人や困りごとを調べる人があとから読みます。</p>',
   },
 })
 
@@ -85,7 +85,6 @@ function resetPicture(o: { program: Stmt[]; added?: string[]; dbUp: boolean }) {
   drawCode(o.program, o.added)
   stage.hidden = false
   ending.hidden = true
-  talk.hidden = true
   base.classList.remove('hit')
   phone.className = 'box phone'
   memo.textContent = MEMO
@@ -119,7 +118,7 @@ function moveToken(target: Element, kind: 'fail' | 'memo', where: 'right' | 'cen
   const box = stage.getBoundingClientRect()
   const r = target.getBoundingClientRect()
   token.className = `token ${kind} on${jump ? ' jump' : ''}`
-  token.textContent = kind === 'fail' ? '失敗' : MEMO
+  token.textContent = kind === 'fail' ? '例外' : MEMO
   const w = token.offsetWidth
   const h = token.offsetHeight
   const x = where === 'right' ? r.right - box.left - w - 30 : r.left - box.left + r.width / 2 - w / 2
@@ -245,13 +244,13 @@ async function play(outcome: Outcome, alive: Alive) {
 
 /** 失敗したとき、だれが気づけるかを、画面と記録の箱に出す */
 function markWho(who: Who) {
-  userKnows.textContent = who.user ? 'Cさん: 気づける' : 'Cさん: 気づけない'
+  userKnows.textContent = who.user ? 'Cさんは気づける' : 'Cさんは気づけない'
   userKnows.className = `knows ${who.user ? 'yes' : 'no'}`
-  readerKnows.textContent = who.reader ? '読む人: 気づける' : '読む人: 気づけない'
+  readerKnows.textContent = who.reader ? 'ログを読む人は気づける' : 'ログを読む人は気づけない'
   readerKnows.className = `knows ${who.reader ? 'yes' : 'no'}`
 }
 
-/* ---- 下の操作 ---- */
+/* ---- 絵の下の操作 ---- */
 
 interface Action { label: string; run: () => void; quiet?: boolean; disabled?: boolean }
 function setControls(...actions: Action[]) {
@@ -268,8 +267,8 @@ function setControls(...actions: Action[]) {
       return b
     }),
   )
-  // 答えのあとに操作欄が高くなっても、結果の箱が隠れないように
-  if (actions.length && voice.textContent) keepInView()
+  // 答えのあとに操作が変わって高さが変わっても、理由の文が操作の裏に隠れないように
+  if (actions.length && voice.textContent) revealAbove(voice, panel)
 }
 /** 操作のすぐ上に、ボタンの名前だけでは伝わらない問いを1行で */
 function ask(text: string, ...actions: Action[]) {
@@ -280,10 +279,33 @@ function ask(text: string, ...actions: Action[]) {
   controls.before(p)
 }
 
-function say(m: string, v = '') {
+/** 場面ごとの、何をするかの文と、AI や Cさんのひとこと。全部を先に渡して、文の場所の高さをそろえる。
+ *  行数が変わっても、下のコードと箱が動かない(W37) */
+const talkOf = (who: string, text: string) => `<span class="talk"><b>${who}</b>${text}</span>`
+const MISSION = {
+  save: `メモのアプリで「保存」を押すと、${term('server', 'サーバー')}でこの2行が動いて、メモを${term('db', 'DB')}に保存します。保存を押して、1行ずつ何が起きるか見てみましょう。`,
+  stopped: 'ある日、DB が止まりました。同じコードのまま、Cさんがメモを保存します。',
+  swallowed:
+    `AI がエラーの画面を出さないようにコードを直しました。色の付いた行が、足した ${term('trycatch', 'try と catch')} です。` +
+    talkOf('AI', 'エラーの画面が出ないようにしました。'),
+  threeDays:
+    `AI が直してから3日たちました。${term('log', 'ログ')}に残ったエラーは0件で、安定しているように見えます。そこへ Cさんから連絡が来ました。` +
+    talkOf('Cさん', '「保存しました」と出たのに、メモがありません。'),
+  logOnly: `空だった catch の中に、${term('log', 'ログ')}に書く1行を足しました。DB はまた止まっています。`,
+  tellBoth: 'さらに、Cさんに伝える行と、そこで処理を終える行を足しました。DB はまた止まっています。',
+  ending: 'catch を見つけたら、こう聞いてください。',
+}
+steadyText(mission, Object.values(MISSION))
+
+function setMission(m: string) {
   closeTerms()
   mission.innerHTML = m
+}
+/** 理由や結果を、絵のすぐ下に出す。操作の裏に隠れるときだけ、見えるところまで送る(W27、W34) */
+function say(v: string) {
+  closeTerms()
   voice.innerHTML = v
+  if (v) revealAbove(voice, panel)
 }
 
 const flow = createScenes(
@@ -301,14 +323,14 @@ const flow = createScenes(
 /* 1. 保存のコードを読む */
 function sceneSave(alive: Alive) {
   resetPicture({ program: plain, dbUp: true })
-  say(`メモのアプリで「保存」を押すと、${term('server', 'サーバー')}でこの2行が動き、メモを${term('db', 'DB')}にしまいます。保存して、行ごとに何が起きるか見てみましょう。`)
+  setMission(MISSION.save)
   setControls({
     label: '保存する',
     run: async () => {
       setControls()
-      voice.textContent = '保存しています…'
+      say('保存しています…')
       if (!(await play(run(plain, true), alive))) return
-      voice.textContent = ''
+      say('')
       setControls({ label: 'DB が止まった日へ', run: flow.next })
     },
   })
@@ -317,16 +339,16 @@ function sceneSave(alive: Alive) {
 /* 2. 受け止めない失敗は、土台まで届く */
 function sceneStopped(alive: Alive) {
   resetPicture({ program: plain, dbUp: false })
-  say('ある日、DB が止まりました。同じコードで、Cさんがメモを保存します。')
+  setMission(MISSION.stopped)
   setControls({
     label: '保存する',
     run: async () => {
       setControls()
-      voice.textContent = '保存しています…'
+      say('保存しています…')
       const outcome = run(plain, false)
       if (!(await play(outcome, alive))) return
       markWho(whoKnows(outcome))
-      voice.innerHTML = `1行目で${term('exception', '失敗の知らせ')}が投げられ、2行目はとばされて、${term('base', '土台')}まで届きました。止まった画面は困りますが、失敗は隠れていません。`
+      say(`1行目で${term('exception', '例外')}が投げられ、2行目はとばされて${term('base', 'フレームワーク')}まで届きました。エラーの画面は困りますが、失敗は隠れていません。`)
       setControls({ label: 'AI に直してもらう', run: flow.next })
     },
   })
@@ -335,29 +357,32 @@ function sceneStopped(alive: Alive) {
 /* 3. AI が「エラーが出ないように」した。画面に何が出るかを当てる */
 function sceneSwallowed(alive: Alive) {
   resetPicture({ program: swallowed, added: ['try {', '} catch (error) {', '}'], dbUp: false })
-  say(`エラーの画面が出ないように、AI がコードを直しました。足したのは、色の付いた${term('trycatch', 'try と catch')}の行です。`)
-  talk.hidden = false
-  talk.innerHTML = '<b>AI</b>エラーの画面が出ないようにしました。'
+  setMission(MISSION.swallowed)
   let missed = false
   const outcome = run(swallowed, false)
-  const reason = '知らせは catch で受け止められ、中に何も書いていないので、そのまま消えました。そして次の行へ進み、「保存しました」と出しました。'
+  const reason = '例外は catch で受け止められ、中が空なので何もせずに消えました。'
   const choose = async (picked: string | null) => {
     setControls()
-    voice.textContent = picked ? '保存しています…' : '答えの動きを見せます…'
+    say(picked ? '保存しています…' : '答えの動きを見せます…')
     if (!(await play(outcome, alive))) return
     markWho(whoKnows(outcome))
     if (picked === '保存しました' || picked === null) {
-      voice.innerHTML = `${picked ? verdict(true) : '答えは「保存しました」です。'}${reason}DB にメモは入っていません。`
+      say(`${picked ? verdict(true) : '答えは「保存しました」です。'}${reason}そのまま次の行へ進んで「保存しました」と出しましたが、DB にメモは入っていません。`)
       setControls({ label: '3日後へ', run: flow.next })
       return
     }
     missed = true
-    voice.innerHTML = `${verdict(false)}${picked === ERROR_SCREEN ? '失敗は土台まで届きませんでした。' : ''}${reason}`
+    say(
+      `${verdict(false)}` +
+        (picked === ERROR_SCREEN
+          ? '例外は catch で受け止められたので、フレームワークまで届きませんでした。中が空なので何もせずに次の行へ進み、「保存しました」と出しました。'
+          : `${reason}そのまま次の行へ進んで「保存しました」と出しました。`),
+    )
     offer()
   }
   const offer = () =>
     ask(
-      '同じように DB が止まった日。Cさんの画面には、何が出ますか？',
+      'DB が止まっているとき、Cさんの画面には何が出ますか？',
       { label: 'エラーが起きました', run: () => void choose(ERROR_SCREEN) },
       { label: '保存しました', run: () => void choose('保存しました') },
       { label: '何も出ない', run: () => void choose('何も出ない') },
@@ -377,15 +402,13 @@ function sceneThreeDays(alive: Alive) {
     chip.textContent = other
     shelf.append(chip)
   }
-  say(`AI が直してから3日。${term('log', '記録')}に残ったエラーは0件で、安定しているように見えます。そこへ、Cさんから連絡が来ました。`)
-  talk.hidden = false
-  talk.innerHTML = '<b>Cさん</b>「保存しました」と出たのに、メモがありません。'
+  setMission(MISSION.threeDays)
   let missed = false
-  const ANSWER = '記録からは分からない'
+  const ANSWER = 'ログからは分からない'
   const choose = async (picked: string | null) => {
     setControls()
     clearRun()
-    voice.textContent = '記録と DB とコードを調べています…'
+    say('ログと DB とコードを調べています…')
     // 調べる人が見られる所を、順に見る
     for (const box of [log, db]) {
       box.classList.add('look')
@@ -401,20 +424,21 @@ function sceneThreeDays(alive: Alive) {
     shelf.append(missing)
     if (!(await sleep(step(), alive))) return
     if (picked === ANSWER || picked === null) {
-      voice.innerHTML = `${picked ? verdict(true) : `答えは「${ANSWER}」です。`}失敗は catch で捨てられて、記録にも DB にも残っていません。原因を調べることも、Cさんに説明することもできません。`
+      say(`${picked ? verdict(true) : `答えは「${ANSWER}」です。`}例外は catch で捨てられたので、ログにも DB にも何も残っていません。原因を調べることも、Cさんに説明することもできません。`)
       setControls({ label: 'catch の中を読む', run: flow.next })
       return
     }
     missed = true
-    voice.innerHTML =
+    say(
       picked === 'DB が止まっていた'
-        ? `${verdict(false)}前の場面を見たあなたは知っています。でも記録には何も残っていないので、3日後に調べる人は、そうだと言えません。`
-        : `${verdict(false)}そう言える手がかりも、記録にはありません。分からないまま、Cさんのせいにしてしまいます。`
+        ? `${verdict(false)}前の場面を見たあなたは知っています。でもログには何も残っていないので、3日後に調べる人にはそう言える手がかりがありません。`
+        : `${verdict(false)}ログにはそう言える手がかりもありません。分からないまま Cさんのせいにすることになります。`,
+    )
     offer()
   }
   const offer = () =>
     ask(
-      'Cさんのメモが消えたわけを、調べて言えますか？',
+      'ログと DB を調べて、メモが消えたわけを言えますか？',
       { label: 'DB が止まっていた', run: () => void choose('DB が止まっていた') },
       { label: 'Cさんが消した', run: () => void choose('Cさんが消した') },
       { label: ANSWER, run: () => void choose(ANSWER) },
@@ -427,19 +451,15 @@ function sceneThreeDays(alive: Alive) {
 const WHO: { label: string; who: Who }[] = [
   { label: 'だれも気づけない', who: { user: false, reader: false } },
   { label: 'Cさんだけ', who: { user: true, reader: false } },
-  { label: '記録を読む人だけ', who: { user: false, reader: true } },
-  { label: 'Cさんと、記録を読む人', who: { user: true, reader: true } },
+  { label: 'ログを読む人だけ', who: { user: false, reader: true } },
+  { label: 'Cさんとログを読む人', who: { user: true, reader: true } },
 ]
 const same = (a: Who, b: Who) => a.user === b.user && a.reader === b.reader
 
 function sceneWho(alive: Alive, program: Stmt[]) {
   const added = program === logOnly ? ['log.error(error)'] : ['log.error(error)', 'show("保存できません")', 'return']
   resetPicture({ program, added, dbUp: false })
-  say(
-    program === logOnly
-      ? `空だった catch の中に、${term('log', '記録')}に書く1行を足しました。DB は、また止まっています。`
-      : 'さらに、Cさんに伝える行と、そこで終える行を足しました。DB は、また止まっています。',
-  )
+  setMission(program === logOnly ? MISSION.logOnly : MISSION.tellBoth)
   const outcome = run(program, false)
   const truth = whoKnows(outcome)
   const answer = WHO.find((w) => same(w.who, truth))!
@@ -447,25 +467,25 @@ function sceneWho(alive: Alive, program: Stmt[]) {
   const why = () =>
     (outcome.screen === '保存しました'
       ? 'Cさんの画面には「保存しました」と出たので、Cさんはメモがあると思っています。'
-      : `Cさんの画面には「${outcome.screen}」と出たので、Cさんは保存できなかったと分かります。`) +
-    (outcome.log.length ? '記録には1件残ったので、あとから調べられます。' : '記録には何も残りませんでした。')
+      : `Cさんの画面に「${outcome.screen}」と出たので、Cさんは保存できなかったと分かります。`) +
+    (outcome.log.length ? 'ログに1件残ったので、あとから調べられます。' : 'ログには何も残りませんでした。')
   const choose = async (picked: Who | null) => {
     setControls()
-    voice.textContent = picked ? '保存しています…' : '答えの動きを見せます…'
+    say(picked ? '保存しています…' : '答えの動きを見せます…')
     if (!(await play(outcome, alive))) return
     markWho(truth)
     if (picked === null || same(picked, truth)) {
-      voice.innerHTML = `${picked ? verdict(true) : `答えは「${answer.label}」です。`}${why()}`
+      say(`${picked ? verdict(true) : `答えは「${answer.label}」です。`}${why()}`)
       setControls({ label: program === logOnly ? '次のコード' : 'まとめ', run: flow.next })
       return
     }
     missed = true
-    voice.innerHTML = `${verdict(false)}${why()}`
+    say(`${verdict(false)}${why()}`)
     offer()
   }
   const offer = () =>
     ask(
-      'DB が止まった日。失敗に気づけるのは、だれですか？',
+      'DB が止まっているとき、失敗に気づけるのはだれですか？',
       ...WHO.map((w) => ({ label: w.label, run: () => void choose(w.who) })),
       ...(missed ? [{ label: '答えを見る', quiet: true, run: () => void choose(null) }] : []),
     )
@@ -475,9 +495,8 @@ function sceneWho(alive: Alive, program: Stmt[]) {
 /* 7. 持ち帰るのは、質問ひとつ */
 function sceneEnding() {
   stage.hidden = true
-  talk.hidden = true
   ending.hidden = false
-  say('catch を見たら、こう聞いてください。')
+  setMission(MISSION.ending)
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
 }
 

@@ -8,7 +8,6 @@ export const NOT_YET: Record<string, string[]> = {
   'name-hides-work': ['W35', 'W37'],
   'order-journey': ['W34', 'W35'],
   'plausible-answer': ['W34', 'W35', 'W37'],
-  'swallowed-error': ['W34', 'W35', 'W37'],
   'thirty-requests': ['W34', 'W35'],
   'what-is-a-server': ['W34', 'W35', 'W37'],
   'why-ref': ['W33', 'W34', 'W35', 'W37'],
