@@ -1,12 +1,9 @@
 // 新しく決めた観点に、まだ合わせていないレッスン。レッスンごとに、合わせていない観点の番号を書く。
 // ここに書いた観点は、そのレッスンでは確認の機械が見ない。直したら、ここから消す。新しいレッスンは足さない
 export const NOT_YET: Record<string, string[]> = {
-  'branch-order': ['W34', 'W35', 'W37'],
-  'define-vs-call': ['W34', 'W35', 'W37'],
   'excel-as-db': ['W33', 'W34', 'W35', 'W37'],
   'follow-one-order': ['W34', 'W35', 'W37'],
   'front-or-back': ['W34', 'W35', 'W37'],
-  'list-and-labels': ['W33', 'W34', 'W35'],
   'name-hides-work': ['W35', 'W37'],
   'order-journey': ['W34', 'W35'],
   'plausible-answer': ['W34', 'W35', 'W37'],
