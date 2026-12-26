@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -50,13 +50,25 @@ addTerms({
   },
 })
 
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下のコードと箱が動かない(W37) */
+const MISSION = {
+  balance: 'プログラムによく出てくる1行です。算数の式として読むと、total がいくつのときに左右が等しくなるでしょうか？',
+  firstLine: `今度はコンピューターと同じように、上から1行ずつ${term('run')}してみます。`,
+  line2: '算数では成り立たなかったあの1行です。実行すると、total の箱はどうなるでしょうか？',
+  line3: '3行目は自分で読んでみましょう。実行したあと、total の箱には何が入るでしょうか？',
+  compare: `スタンプが10個たまったらプレゼントを渡すコードです。比べるときは、= を3つ並べた ${term('strict', '<code>===</code>')} を使います。`,
+  slip: `ある日、だれかが ${term('if')} の中に = を1つだけ書いてしまいました。スタンプ3個の人で実行すると、どうなるでしょうか？`,
+  find: 'ポイント 120 のお客さんが画面を開くと、0 ポイントになっていました。原因の = をコードの中からタップしてください。',
+  ending: 'コードを書けなくても、これは聞けます。',
+}
+steadyText(mission, Object.values(MISSION))
+
 interface Action {
   label: string
   run(): void
   style?: string
 }
 function setControls(...actions: Action[]) {
-  document.querySelectorAll('.panel .ask').forEach((a) => a.remove())
   controls.replaceChildren(
     ...actions.map(({ label, run, style = '' }) => {
       const b = document.createElement('button')
@@ -69,16 +81,12 @@ function setControls(...actions: Action[]) {
   )
 }
 /** 絵とボタンの名前だけでは伝わらない問いを、ボタンのすぐ上に1行で置く */
-function ask(text: string, ...actions: Action[]) {
-  setControls(...actions)
-  const p = document.createElement('p')
-  p.className = 'ask'
-  p.textContent = text
-  controls.before(p)
-}
 const say = (text: string) => {
   closeTerms()
   voice.innerHTML = text
+  // コードが長い場面では、理由の文が下の操作の裏に隠れる。見えるところまで、少しだけ送る(W27)。
+  // 同じ操作の中で、このあとにボタンや「?」が変わって高さが変わるので、描く直前に送る
+  if (text) requestAnimationFrame(() => voice.textContent && voice.scrollIntoView({ block: 'nearest', behavior: scroll() }))
 }
 
 /* ---------- 箱(変数) ---------- */
@@ -294,11 +302,10 @@ function sceneBalance() {
     note.textContent = '算数の = は「左と右が等しい」という意味です。'
   }
   reset()
-  mission.textContent = 'プログラムによく出てくる1行です。まず、算数の式として読んでみます。'
+  mission.textContent = MISSION.balance
   let misses = 0
   const options = () =>
-    ask(
-      'total がいくつなら、左と右が等しくなりますか？',
+    setControls(
       ...[0, 100, 1000].map((n) => ({ label: String(n), run: () => tryNumber(n), style: 'num' })),
       { label: 'どの数でも、等しくならない', run: () => answer(true), style: 'wide' },
       ...(misses ? [{ label: '答えを見る', run: () => answer(false), style: 'quiet' }] : []),
@@ -308,16 +315,14 @@ function sceneBalance() {
     pan('left', String(n))
     pan('right', `${n} + 100`, `= ${n + 100}`)
     scale.classList.add('tilt')
-    note.textContent = `total に ${n} を入れて、確かめました。`
-    say(`${verdict(false)}左は ${n}、右は ${n + 100}。右が 100 大きく、等しくなりません。`)
+    say(`${verdict(false)}total が ${n} だと、右が 100 大きくなって等しくなりません。`)
     options()
   }
   const answer = (right: boolean) => {
     pan('left', 'total', 'どの数でも')
     pan('right', 'total + 100', '100 大きい')
     scale.classList.add('tilt')
-    note.textContent = '右は、いつも 100 大きくなります。'
-    say(`${right ? verdict(true) : '答えは「どの数でも、等しくならない」です。'}算数としては、成り立たない式です。でも、プログラムでは毎日のように書かれます。`)
+    say(`${right ? verdict(true) : '答えは「どの数でも、等しくならない」です。'}算数では成り立たない式ですが、プログラムでは毎日のように書かれます。`)
     setControls({ label: 'コードとして読む', run: () => flow.next() })
   }
   options()
@@ -326,7 +331,7 @@ function sceneBalance() {
 /** 2. 1行目を実行する。箱(変数)と、入れること(代入)を知る */
 function sceneFirstLine(alive: Alive) {
   const m = new Machine(total)
-  mission.innerHTML = `今度は、コンピューターと同じように読みます。上から1行ずつ${term('run')}します。`
+  mission.innerHTML = MISSION.firstLine
   m.point(0)
   setControls({
     label: '1行目を実行する',
@@ -334,7 +339,7 @@ function sceneFirstLine(alive: Alive) {
       setControls()
       if (!(await m.run(0, alive))) return
       say(
-        `total という名前の箱ができて、0 が入りました。名前の付いた箱を${term('variable')}、<code>=</code> で箱に入れることを${term('assign')}といいます。`,
+        `total という名前の箱(${term('variable')})ができて、0 が入りました。<code>=</code> で箱に入れることを${term('assign')}といいます。`,
       )
       setControls({ label: '2行目へ', run: () => flow.next() })
     },
@@ -373,7 +378,7 @@ function predict(
 /** 5. === は、比べるだけ */
 function sceneCompare(alive: Alive) {
   let tried = false
-  mission.innerHTML = `スタンプが10個たまったら、プレゼントを渡すコードです。比べるときは、<code>=</code> を3つ並べた ${term('strict', '<code>===</code>')} を使います。`
+  mission.innerHTML = MISSION.compare
   const runWith = async (n: number) => {
     setControls()
     say('')
@@ -382,8 +387,8 @@ function sceneCompare(alive: Alive) {
     tried = true
     say(
       n === 10
-        ? `10 <code>===</code> 10 は true(はい)なので、プレゼントを渡しました。箱 stamps は 10 のままです。`
-        : `3 <code>===</code> 10 は false(いいえ)。中身を見て比べただけなので、箱 stamps は 3 のままです。`,
+        ? `10 <code>===</code> 10 は true(はい)なので、プレゼントを渡しました。stamps は 10 のままです。`
+        : `3 <code>===</code> 10 は false(いいえ)です。見て比べただけなので、stamps は 3 のままです。`,
     )
     buttons()
   }
@@ -391,7 +396,7 @@ function sceneCompare(alive: Alive) {
     setControls(
       { label: '3個の人で実行', run: () => void runWith(3) },
       { label: '10個の人で実行', run: () => void runWith(10) },
-      ...(tried ? [{ label: '1文字ちがうと？', run: () => flow.next() }] : []),
+      ...(tried ? [{ label: '= が1つだと？', run: () => flow.next() }] : []),
     )
   new Machine(stampCard(3))
   buttons()
@@ -429,7 +434,7 @@ function sceneFind(alive: Alive) {
       { label: '実行して確かめる', run: () => void tryRun() },
       ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void pick(BUG, true) }] : []),
     )
-  mission.textContent = 'ポイント 120 のお客さんが画面を開いたら、0 ポイントになりました。原因の = を、コードの中でタップしてください。'
+  mission.textContent = MISSION.find
   fresh()
   choices()
 
@@ -442,7 +447,7 @@ function sceneFind(alive: Alive) {
     lock(true)
     if (!(await m.runAll(alive))) return
     lock(false)
-    say('0 ポイントになりました。行の横に、それぞれの行のあとの箱の中身が残っています。')
+    say('0 ポイントになりました。行の横に、その行を実行したあとの中身が出ています。')
     choices()
   }
 
@@ -456,7 +461,7 @@ function sceneFind(alive: Alive) {
     if (!(await m.runAll(alive))) return
     if (at === BUG) {
       say(
-        `${reveal ? '答えは、3行目の = でした。' : verdict(true)}比べるはずの if の中で、points に 0 を入れていました。0 は${term('truthy', '「いいえ」として扱う')}ので、文はそのままです。`,
+        `${reveal ? '答えは3行目の = でした。' : verdict(true)}比べるはずの if の中で、points に 0 を入れていました。0 は${term('truthy', '「いいえ」として扱われる')}ので、4行目は飛ばされます。`,
       )
       m.openExplains()
       setControls({ label: '=== に直して実行する', run: () => void fix() })
@@ -468,8 +473,8 @@ function sceneFind(alive: Alive) {
     const what = 'name' in target ? target.name : ''
     say(
       r
-        ? `${verdict(false)}この = は、${what} の箱に入れたい場所で、合っています。points が 0 になったのは、何行目のあと？`
-        : `${verdict(false)}この行は、今回は動いていません(if が「いいえ」)。points が 0 になったのは、もっと上です。`,
+        ? `${verdict(false)}この = は ${what} の箱に入れるためのもので、合っています。points が 0 になったのは何行目のあとでしょうか？`
+        : `${verdict(false)}この行は今回は動いていません(if が「いいえ」でした)。points が 0 になったのはもっと上です。`,
     )
     lock(false)
     choices()
@@ -484,14 +489,14 @@ function sceneFind(alive: Alive) {
     lock(true)
     if (!(await m.runAll(alive))) return
     m.openExplains()
-    say(`<code>===</code> は見て比べるだけなので、points は 120 のまま。1文字で、箱を書きかえるか、見るだけかが変わります。`)
+    say(`<code>===</code> は見て比べるだけなので、points は 120 のままです。1文字の違いで、箱を書きかえるか見るだけかが変わります。`)
     setControls({ label: 'まとめ', run: () => flow.next() })
   }
 }
 
 /** 8. 持ち帰る質問 */
 function sceneEnding() {
-  mission.textContent = 'コードを書けなくても、これは聞けます。'
+  mission.textContent = MISSION.ending
   ending.hidden = false
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
 }
@@ -505,24 +510,24 @@ const flow = createScenes(
         program: total,
         before: 1,
         until: 2,
-        text: '算数では成り立たなかった、あの1行です。実行すると、total の箱はどうなるでしょう？',
+        text: MISSION.line2,
         next: '3行目へ',
         options: [
           { label: '100 になる', right: true, why: '右側を先に計算して(0 + 100)、その答えを左の total に入れ直しました。' },
-          { label: '0 のまま', right: false, why: '= は、等しいかを確かめる印ではありません。右側の答え 100 を、箱に入れました。' },
-          { label: 'エラーで止まる', right: false, why: '算数で成り立たなくても、止まりません。右を計算して、左に入れるだけです。' },
+          { label: '0 のまま', right: false, why: '= は等しいかを確かめる印ではありません。右側の答え 100 を箱に入れました。' },
+          { label: 'エラーで止まる', right: false, why: '算数として成り立たなくても止まりません。右側を計算して左に入れるだけです。' },
         ],
       }),
     (alive) =>
       predict(alive, {
         program: total,
         before: 2,
-        text: '3行目は、自分で読んでみましょう。実行したあと、total の箱には何が入るでしょう？',
+        text: MISSION.line3,
         next: '比べるときは？',
         options: [
-          { label: '250', right: false, why: '右側の total は、今の中身 100 に置きかわります。100 + 250 で、350 が入りました。' },
-          { label: '350', right: true, why: '今の中身 100 に 250 を足して、入れ直しました。行の横に、1行ごとの中身が残っています。' },
-          { label: '100 のまま', right: false, why: '= は入れる命令なので、箱は書きかわります。100 + 250 で、350 が入りました。' },
+          { label: '250', right: false, why: '右側の total は今の中身 100 として計算されます。100 + 250 で 350 が入りました。' },
+          { label: '350', right: true, why: '今の中身 100 に 250 を足して、入れ直しました。' },
+          { label: '100 のまま', right: false, why: '= は入れる命令なので、箱は書きかわります。100 + 250 で 350 が入りました。' },
         ],
       }),
     sceneCompare,
@@ -531,12 +536,12 @@ const flow = createScenes(
         program: stampCard(3, true),
         before: 1,
         look: stampLook,
-        text: `ある日、だれかが ${term('if')} の中に = を1つだけ書いてしまいました。スタンプ3個の人で実行すると？`,
+        text: MISSION.slip,
         next: 'ほかのコードで探す',
         options: [
-          { label: 'プレゼントなし', right: false, why: '比べていません。stamps に 10 を入れてしまい、「はい」へ進んで、プレゼントを渡しました。' },
-          { label: 'プレゼントを渡す', right: true, why: '比べずに、stamps に 10 を入れました。入れた 10 が if の答えになり、「はい」へ。カードも10個です。' },
-          { label: 'エラーで止まる', right: false, why: '書き方の決まりには合っているので、エラーは出ません。10 を入れて、プレゼントまで渡しました。' },
+          { label: 'プレゼントなし', right: false, why: '比べていません。stamps に 10 を入れてしまい、「はい」へ進んでプレゼントを渡しました。' },
+          { label: 'プレゼントを渡す', right: true, why: '比べずに stamps に 10 を入れました。入れた 10 が if の答えになって「はい」へ進み、カードも10個になりました。' },
+          { label: 'エラーで止まる', right: false, why: '書き方としては正しいので、エラーにはなりません。10 を入れて、プレゼントまで渡しました。' },
         ],
       }),
     sceneFind,

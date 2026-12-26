@@ -1,12 +1,11 @@
 /* 色の意味: 青は「箱の中を見る」、だいだいは「箱に入れる」。どの場面でも同じにする */
 :root { --bg: #cfe6f5; --ink: #14283a; --read: #1857b8; --read-bg: #dbe8ff; --write: #b83a08; --write-bg: #ffdcc4; --calc: #fff1a8; --ok: #12784a; --bad: #c4122f; }
-body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
 header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
 header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
-.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; min-height: 3em; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
 .mission code, .voice code, .ending code, .term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .6); }
-.voice code { background: rgb(255 255 255 / .18); }
 
 /* ---- 1. 算数の天びん ---- */
 .balance { margin: .6rem 0 0; padding: .7rem .75rem .6rem; background: #fff; border-radius: 16px; text-align: center; }
@@ -103,15 +102,20 @@ h1 { font-size: 1rem; }
 .ending li { margin-top: .4rem; line-height: 1.6; }
 .ending ul { padding-left: 1.2rem; }
 
-/* ---- 下の操作欄 ---- */
-.panel { position: sticky; bottom: 0; z-index: 5; margin-top: 1rem; padding: .6rem max(.75rem, calc((100% - 28.5rem) / 2)) calc(.75rem + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; }
-.panel .ask { color: #fff; }
-.voice { font-size: .93rem; line-height: 1.5; }
-.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
-.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+/* ---- 答えの理由(変わった箱のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+/* 下に貼りついた操作の高さだけ、余白を取って送る */
+.voice { scroll-margin-bottom: 9rem; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
 .controls .num { flex: 1 1 22%; font: 800 1.05rem/1 ui-monospace, Menlo, monospace; }
 .controls .wide { flex: 3 1 60%; }
-.controls .quiet { flex: 0 1 auto; background: none; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 
 /* 背の低い画面でも、コードと箱が、下の操作欄の上に収まるようにする(W26) */
 @media (max-height: 700px) {
@@ -122,3 +126,4 @@ h1 { font-size: 1rem; }
   .shelf { min-height: 76px; }
   .controls button, .controls a { min-height: 46px; }
 }
+.voice code { background: #eef3f8; }

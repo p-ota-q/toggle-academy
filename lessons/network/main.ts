@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, steadyText } from '../../shared/dom.ts'
 import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -27,6 +27,19 @@ const COLOR: Record<Source, string> = { visitor: 'var(--visitor)', home: 'var(--
 
 const map = $<SVGSVGElement>('#map')
 const mission = $('#mission')
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が上下に動かない(W37) */
+const MISSION = [
+  'お店のサイトを公開しました。でも、お客さんの画面は真っ白です。お客さんの線を、サーバーまで届けてください。',
+  '線がサーバーまで届いて、ページが出ました。',
+  '同じ扉から、攻撃者の線も入ってきます。',
+  '攻撃者も、受付の前まで来ました。何を頼んで、どうなるか見てください。',
+  '扉の前では、お客さんか攻撃者か見分けられません。だから443番は全員に開けて、守るのは受付です。',
+  '家から、DB の中身を直接見たくなりました。緑の線を DB まで届けてください。',
+  '見られました！',
+  '攻撃者も、DB に届きました。',
+  '「この扉は、だれに向けて開いていますか？」',
+  `あなたのために開けた扉ですが、設定は ${term('anyone', '0.0.0.0/0')}(だれでも)でした。攻撃者だけを止めて、自分は DB を見られるようにしてください。`,
+]
 const voice = $('#voice')
 const controls = $('#controls')
 
@@ -306,18 +319,18 @@ const flow = createScenes([
   /* 1. 443 番を開けて、お客さんにページを届ける */
   async (alive) => {
     setup({ 443: 'nobody', 5432: 'nobody', home: false })
-    mission.textContent = 'お店のサイトを公開しました。でも、お客さんの画面は真っ白です。お客さんの線を、サーバーまで届けてください。'
+    mission.textContent = MISSION[0]
     await tap(443)
     rules[443] = 'anyone'
     refresh()
     voice.innerHTML = `443番の${term('port', '扉(ポート)')}を、${term('anyone', '0.0.0.0/0')}に向けて開けました。どの${term('ip', '住所(IP アドレス)')}から来た人でも、この扉を通れます。`
     if (!(await until(() => map.classList.contains('served'), alive))) return
-    mission.textContent = '線がサーバーまで届いて、ページが出ました。'
+    mission.textContent = MISSION[1]
     if (!(await sleep(2200, alive))) return
     sweepAt = sweep.indexOf(443)
     holdAttacker = true
     aimAttacker()
-    mission.textContent = '同じ扉から、攻撃者の線も入ってきます。'
+    mission.textContent = MISSION[2]
     if (!(await sleep(1500, alive))) return
     await choose('攻撃者を入れて、大丈夫？')
     if (alive()) flow.next()
@@ -326,7 +339,7 @@ const flow = createScenes([
   /* 2. 受付で起きていること。入口はだれにでも開いていて、守るのは受付 */
   async (alive) => {
     setup({ 443: 'anyone', 5432: 'nobody', home: false, hold: true })
-    mission.textContent = '攻撃者も、受付の前まで来ました。何を頼んで、どうなるか見てください。'
+    mission.textContent = MISSION[3]
     const talk = $('#talk')
     const ask = $('#ask')
     const answer = $('#answer')
@@ -336,7 +349,7 @@ const flow = createScenes([
       ['攻撃者「ケーキの一覧を見せて」', '受付「どうぞ。公開中の情報です」○', true],
     ]
     const explain = () => {
-      mission.textContent = '扉の前では、お客さんか攻撃者か見分けられません。だから443番は全員に開けて、守るのは受付です。'
+      mission.textContent = MISSION[4]
       voice.textContent = '受付は「何を頼まれたか」を見て断るので、DB まで届きません。ただし受付の作りが甘いと、ここが破られます。'
       setControls([{ label: '次へ', run: flow.next }])
     }
@@ -364,7 +377,7 @@ const flow = createScenes([
   /* 3. 家から DB を見たくて、5432 番を「だれでも」で開けてしまう */
   async (alive) => {
     setup({ 443: 'anyone', 5432: 'nobody', home: true })
-    mission.textContent = '家から、DB の中身を直接見たくなりました。緑の線を DB まで届けてください。'
+    mission.textContent = MISSION[5]
     await tap(5432)
     sweepAt = 0 // 緑の線が届いたのを見せてから、攻撃者が順番にたどり着く
     sweepWait = 0
@@ -372,9 +385,9 @@ const flow = createScenes([
     refresh()
     voice.innerHTML = `5432番は、DB と直接話すための扉です。これも ${term('anyone', '0.0.0.0/0')} で開けました。`
     if (!(await until(() => homeRay.arrived, alive))) return
-    mission.textContent = '見られました！'
+    mission.textContent = MISSION[6]
     if (!(await until(attackerIsAtDb, alive))) return
-    mission.textContent = '攻撃者も、DB に届きました。'
+    mission.textContent = MISSION[7]
     voice.textContent = '扉を端からたたいていたら、開いていただけ。DB の前には受付がいないので、当たるまで何度でも試せます。'
     if (!(await sleep(2600, alive))) return
     await choose('なぜ通れたの？')
@@ -384,14 +397,14 @@ const flow = createScenes([
   /* 4. だれに向けて開けるかを、自分で選ぶ */
   () => {
     setup({ 443: 'anyone', 5432: 'anyone', home: true })
-    mission.innerHTML = `あなたのために開けた扉ですが、設定は ${term('anyone', '0.0.0.0/0')}(だれでも)でした。攻撃者だけを止めて、自分は DB を見られるようにしてください。`
+    mission.innerHTML = MISSION[9]
     puzzle()
   },
 
   /* 5. まとめ */
   () => {
     setup({ 443: 'anyone', 5432: 'home', home: true })
-    mission.textContent = '「この扉は、だれに向けて開いていますか？」'
+    mission.textContent = MISSION[8]
     voice.innerHTML = `設定画面で ${term('anyone', '0.0.0.0/0')} を見たら、「どの住所からでも」です。扉の先に、受付はいますか。それとも DB ですか。`
     $('#more').hidden = false
     const top = document.createElement('a')
@@ -421,6 +434,7 @@ const RESULT: Record<Rule, { right: boolean; mission: string; voice: () => strin
       `${verdict(false)}今は家から DB を見たいので、閉じると困ります。ただ、見る用事がすんだら、閉じるのがいちばん安全です。お客さんの画面は、内側の線で DB を使うので、閉じても動きます。`,
   },
 }
+steadyText(mission, [...MISSION, ...Object.values(RESULT).map((r) => r.mission)])
 
 function puzzle() {
   let solved = false
