@@ -38,7 +38,7 @@ export interface Feature {
   id: 'color' | 'point' | 'sort' | 'key'
   title: string
   code: string
-  /** 書きかえた人が変えたあとのコード。鍵は書きかえなくても、読まれるだけで困る */
+  /** 書きかえた人が変えたあとのコード。API キーは書きかえなくても、読まれるだけで困る */
   tampered?: string
   explain: string
   harmful: boolean
@@ -50,7 +50,7 @@ export const features: Feature[] = [
     title: 'ボタンの色',
     code: "paint(btn, 'orange')",
     tampered: "paint(btn, 'pink')",
-    explain: '注文ボタンを、オレンジ色にぬります。',
+    explain: '注文ボタンをオレンジ色にぬります。',
     harmful: false,
   },
   {
@@ -58,7 +58,7 @@ export const features: Feature[] = [
     title: 'ポイントを決める',
     code: 'point = total * 0.01',
     tampered: 'point = total * 100',
-    explain: '合計(total)の 1% を、ポイントとして付けます。* はかけ算です。',
+    explain: '合計(total)の 1% をポイントとして付けます。* はかけ算です。',
     harmful: true,
   },
   {
@@ -66,14 +66,14 @@ export const features: Feature[] = [
     title: '並べる順',
     code: 'breads.sort(byNew)',
     tampered: 'breads.sort(byPrice)',
-    explain: 'パン(breads)を、新しい順に並べかえます。',
+    explain: 'パン(breads)を新しい順に並べかえます。',
     harmful: false,
   },
   {
     id: 'key',
-    title: '支払い会社の鍵',
+    title: '支払い会社の API キー',
     code: "payKey = 'xxxx-xxxx'",
-    explain: '支払い会社に「このお店です」と名乗るための、秘密の合い言葉です。持っている人は、このお店として支払い会社を使えます。',
+    explain: '支払い会社に「このお店です」と名乗るための秘密の文字列です。持っている人はだれでも、このお店として支払い会社を使えます。',
     harmful: true,
   },
 ]
