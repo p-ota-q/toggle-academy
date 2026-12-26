@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, steadyText } from '../../shared/dom.ts'
 import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
@@ -22,7 +22,10 @@ const shop = $('#shop')
 const track = $('#track')
 const voice = $('#voice')
 const controls = $('#controls')
+const orders = $('#orders')
 const dots = $('#dots')
+const ordersNote = $('#orders-note')
+const ending = $('#ending')
 const progress = $('#progress')
 const why = $<HTMLDetailsElement>('#why')
 
@@ -39,9 +42,33 @@ why.addEventListener('toggle', () => {
 addTerms({
   db: {
     title: 'DB(データベース)',
-    body: '<p>お店の帳簿のように、アプリのデータをしまっておく場所です。在庫の数もここにあります。たくさんの人が、同時に読んだり書いたりします。</p>',
+    body: '<p>お店の帳簿のように、アプリのデータをしまっておく場所です。在庫の数もここにあります。たくさんの人が同時に読んだり書いたりします。</p>',
   },
 })
+
+/** 問題の場面の、何をするかの文 */
+const puzzleMission = (p: Puzzle) => `<span class="setting">${p.setting}</span>2人目が割り込むと事故になる「すき間」は、どこでしょう。`
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下のお店とコードが動かない(W37) */
+const MISSION = {
+  oneByOne: `ケーキは残り1個で、在庫の数は${term('db', 'DB')}にあります。お客さんを1行ずつ進めて、それぞれの行が何をするかを見てみましょう。`,
+  rush: '発売日に、2人が同時に来ました。好きな順に2人を進めて、1個のケーキが2人に売れてしまう順番を探してください。',
+  rewrite: `「残っていれば1個減らす」を、${term('db', 'DB')}に一度でやってもらう形に書き直しました。今度も事故を起こせるか試してください。`,
+  ending: 'コードを書けなくても、この質問はできます。',
+}
+steadyText(mission, [...Object.values(MISSION), ...puzzles.map(puzzleMission)])
+
+/** 答えの理由や結果を、変わったコードのすぐ下に出す。コードが長い場面では、下の操作の裏に隠れないところまで少しだけ送る(W27) */
+function say(html: string) {
+  voice.innerHTML = html
+  // 同じ操作の中で、このあとにボタンが変わって高さが変わるので、描く直前に送る
+  if (html) requestAnimationFrame(() => voice.textContent && voice.scrollIntoView({ block: 'nearest', behavior: scroll() }))
+}
+
+/** 2人の進み方を全部試した結果と、その一言 */
+function ordersSay(text: string) {
+  ordersNote.textContent = text
+  requestAnimationFrame(() => orders.scrollIntoView({ block: 'nearest', behavior: scroll() }))
+}
 
 let stage: Stage | null = null
 const flow = createScenes(
@@ -49,8 +76,11 @@ const flow = createScenes(
   {
     onEnter: (index) => {
       progress.innerHTML = Array.from({ length: flow.count }, (_, i) => `<i class="${i <= index ? 'on' : ''}"></i>`).join('')
-      dots.hidden = true
+      orders.hidden = true
       why.hidden = true
+      ending.hidden = true
+      shop.hidden = false
+      track.hidden = false
       voice.textContent = ''
       controls.replaceChildren()
       clearAsk()
@@ -79,7 +109,7 @@ function setControls(...actions: Action[]) {
   )
 }
 
-/** 下の操作のすぐ上に、絵とボタンの名前だけでは伝わらないことを1行で書く。絵で伝わることは書かない */
+/** 下の操作のすぐ上に、ボタンだけでは何を選ぶか分からないときの短い問いを置く(40字まで。W34)。絵で伝わることは書かない */
 function act(ask: string, ...actions: Action[]) {
   setControls(...actions)
   const p = document.createElement('p')
@@ -100,7 +130,7 @@ class Stage {
   /** ケーキの店で、在庫を減らしてケーキを手にした人。だれが買えたかは、レシートの順ではなく DB への書き込みで決まる */
   private holder: number | null = null
 
-  constructor(program: Program, options: { prize?: string; onGap?: (gap: number) => void } = {}) {
+  constructor(program: Program, options: { prize?: string; sign?: string; onGap?: (gap: number) => void } = {}) {
     this.program = program
     this.prize = options.prize ?? null
     this.world = createWorld(program, 2)
@@ -131,7 +161,7 @@ class Stage {
     })
     const [name, value] = Object.entries(program.db)[0]
     shop.className = this.prize ? 'shop plain' : 'shop'
-    shop.innerHTML = `<div class="hand a"></div>
+    shop.innerHTML = `${options.sign ? `<p class="sign">${options.sign}</p>` : ''}<div class="hand a"></div>
       <div class="case">${this.prize ? '' : CAKE}<div class="tag">db: ${name} = <b>${value}</b></div></div>
       <div class="hand b"></div>`
     this.place()
@@ -277,7 +307,7 @@ class Stage {
     hand.innerHTML =
       this.holder === who
         ? `${CAKE}<span class="slip">買えました</span>`
-        : '<span class="slip bad">払ったのに<br>ケーキがない</span>'
+        : '<span class="slip bad">払ったのにケーキがない</span>'
   }
 
   /** 何ももらわずに帰った人にも、受け取った答え(「売り切れ」など)を手元に出す。買えた人とそろえて、両方の結果が見えるように */
@@ -308,7 +338,9 @@ class Stage {
 async function showOrders(program: Program, alive: Alive) {
   const results = tryEveryOrder(program)
   dots.replaceChildren()
-  dots.hidden = false
+  ordersNote.textContent = ''
+  orders.hidden = false
+  requestAnimationFrame(() => orders.scrollIntoView({ block: 'nearest', behavior: scroll() }))
   const pace = Math.min(80, 1200 / results.length)
   results.forEach((bad, i) => {
     const dot = document.createElement('i')
@@ -320,7 +352,7 @@ async function showOrders(program: Program, alive: Alive) {
   return { ok, all: results.length, bad: results.filter(Boolean).length }
 }
 
-/** 人を1行進めて、その行がしたことを伝える */
+/** 問題の場面で、人を1行進めて、その行がしたことを伝える。問題では行の下の札を出さないので、ここに書く */
 function stepAndTell(stage: Stage, who: number) {
   voice.textContent = `${NAMES[who]}: ${stage.step(who)}`
 }
@@ -328,13 +360,12 @@ function stepAndTell(stage: Stage, who: number) {
 /* 1. 1人ずつ歩かせて、コードを読む */
 function chapterOneByOne() {
   const stage = new Stage(cakeWithGap)
-  mission.innerHTML = `ケーキは残り1個。在庫の数は${term('db', 'DB')}にあります。お客さんを1行ずつ進めて、それぞれの行が何をするか見てみましょう。`
+  mission.innerHTML = MISSION.oneByOne
   const update = () => {
     const who = stage.world.walkers.findIndex((w) => !w.done)
     if (who < 0) {
       stage.ready([])
-      mission.textContent = 'A さんは買えて、B さんは「売り切れ」。ちゃんと動いています。'
-      voice.textContent = 'テストは合格。お店を開きましょう。'
+      say('A さんは買えて、B さんは「売り切れ」でした。テストは合格なので、お店を開きましょう。')
       setControls({ label: '発売日へ', run: next })
       return
     }
@@ -343,7 +374,8 @@ function chapterOneByOne() {
       label: `${NAMES[who]}を1行進める`,
       style: 'ab'[who],
       run: () => {
-        stepAndTell(stage, who)
+        // 行の下の札に、その行がしたことが出る。同じことを文で繰り返さない(W18)
+        stage.step(who)
         update()
       },
     })
@@ -366,7 +398,7 @@ function freeWalk(stage: Stage, onEnd: () => void) {
         style: 'ab'[who],
         disabled: stage.world.walkers[who].done,
         run: () => {
-          stepAndTell(stage, who)
+          stage.step(who)
           update()
         },
       })),
@@ -382,29 +414,28 @@ function chapterRush(alive: Alive) {
   const start = () => {
     stage.reset()
     controls.replaceChildren()
-    dots.hidden = true
+    orders.hidden = true
     why.hidden = true
-    mission.textContent = '発売日、2人が同時に来ました。2人を好きな順に進めて、1個のケーキが2人に売れてしまう順番を探してください。'
-    voice.textContent = tries >= 2 ? 'ヒント: 2人とも、先に1行目を通してみると…？' : ''
+    mission.textContent = MISSION.rush
+    voice.textContent = tries >= 2 ? 'ヒント: 2人とも先に1行目を通すと、どうなるでしょうか？' : ''
     freeWalk(stage, () => void end())
   }
   const end = async () => {
     tries += 1
     if (!isAccident(stage.world)) {
-      voice.textContent = '今回は、1人だけに売れました。別の順番なら？'
+      say('今回は1人だけに売れました。別の順番ではどうでしょうか？')
       setControls({ label: 'もう一度', run: start })
       return
     }
-    mission.textContent = '1個のケーキが、2人に売れました。'
-    voice.textContent = ''
+    say('1個のケーキが、2人に売れました。')
     if (!(await sleep(1100, alive))) return
     stage.showGap()
-    mission.textContent = 'どの行も間違っていません。危ないのは、見てから書くまでの「すき間」です。'
+    say('どの行も間違っていません。危ないのは、在庫を見てから書くまでの「すき間」です。')
     const { ok, all, bad } = await showOrders(cakeWithGap, alive)
     if (!ok) return
-    voice.textContent = `2人の進み方 ${all}通りのうち、${bad}通りで事故。ふだんは1人ずつ来るので、気づきにくいのです。`
+    ordersSay(`2人の進み方 ${all}通りのうち、${bad}通りで事故になります。ふだんは1人ずつ来るので、なかなか気づけません。`)
     showWhy(rushWhy)
-    setControls({ label: 'すき間を、なくすには？', run: next })
+    setControls({ label: 'すき間をなくすには？', run: next })
   }
   start()
 }
@@ -416,13 +447,13 @@ function chapterRewrite(alive: Alive) {
     stage.reset()
     controls.replaceChildren()
     why.hidden = true
-    dots.hidden = true
-    mission.innerHTML = `「残っていれば1個減らす」を、${term('db', 'DB')}に一度でやってもらう形にしました。2人を好きな順に進めて、今度も事故を起こせるか試してください。`
+    orders.hidden = true
+    mission.innerHTML = MISSION.rewrite
     voice.textContent = ''
     freeWalk(stage, end)
   }
   const end = () => {
-    voice.textContent = `買えたのは ${totalWins(stage.world)}人だけ。ほかの順番なら、起こせるでしょうか？`
+    say(`買えたのは${totalWins(stage.world)}人だけでした。ほかの順番なら、事故を起こせるでしょうか？`)
     setControls(
       { label: 'もう一度', run: start, style: 'quiet' },
       {
@@ -431,8 +462,8 @@ function chapterRewrite(alive: Alive) {
           controls.replaceChildren()
           const { ok, all } = await showOrders(cakeInOneBreath, alive)
           if (!ok) return
-          mission.textContent = '見た瞬間に、もう取っている。だから、あいだに入れません。'
-          voice.textContent = `${all}通り、全部1人だけでした。`
+          say('在庫を見たときには、もう1個取っています。だから、あいだに入れません。')
+          ordersSay(`${all}通り、どれも買えたのは1人だけでした。`)
           showWhy(rewriteWhy)
           setControls({ label: '知らないコードを読んでみる', run: next })
         },
@@ -446,8 +477,8 @@ function chapterRewrite(alive: Alive) {
 function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   let busy = false
   let misses = 0
-  const stage = new Stage(puzzle.program, { prize: puzzle.prize, onGap: (gap) => void pick(gap) })
-  mission.innerHTML = `${puzzle.title}<br><span class="setting">${puzzle.setting}</span><br>2人目が割り込むと事故になる「すき間」は、どこでしょう。`
+  const stage = new Stage(puzzle.program, { prize: puzzle.prize, sign: puzzle.title, onGap: (gap) => void pick(gap) })
+  mission.innerHTML = puzzleMission(puzzle)
   const gapButtons = [...track.querySelectorAll<HTMLButtonElement>('.gap')]
   const dangerous = gapButtons.map((_, gap) => cutInCausesAccident(puzzle.program, gap))
   const firstDanger = dangerous.indexOf(true)
@@ -470,7 +501,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     } else ask()
   }
 
-  /** すき間に、割り込ませた結果を書く。正解・不正解は下の欄に出す(色の意味が混ざらないように) */
+  /** すき間に、割り込ませた結果を書く。正解・不正解は、コードのすぐ下の理由の文に出す(色の意味が混ざらないように) */
   const mark = (gap: number) => {
     gapButtons[gap].classList.add(dangerous[gap] ? 'bad' : 'good')
     $('span', gapButtons[gap]).textContent = dangerous[gap] ? '事故になる' : '無事'
@@ -492,7 +523,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
   function finish(lead: string) {
     dangerous.forEach((_, g) => mark(g))
     stage.showGap()
-    voice.innerHTML = lead + puzzle.why
+    say(lead + puzzle.why)
     showWhy(puzzle.detail)
     setControls({ label: flow.index === flow.count - 2 ? 'まとめ' : '次のコード', run: next })
   }
@@ -503,7 +534,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     if (!(await play(gap))) return
     if (dangerous[gap]) return finish(`${verdict(true)}${puzzle.accident}。`)
     misses += 1
-    voice.innerHTML = `${verdict(false)}ここに割り込まれても、無事でした。${whySafe(puzzle.program, gap)}`
+    say(`${verdict(false)}ここに割り込まれても、無事でした。${whySafe(puzzle.program, gap)}`)
     lock(false)
   }
 
@@ -519,7 +550,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     lock(true)
     if (!(await stage.runHidden(orderWithCutIn(puzzle.program, firstDanger), alive))) return
     misses += 1
-    voice.innerHTML = `${verdict(false)}割り込まれる場所によっては、${puzzle.accident}。`
+    say(`${verdict(false)}ある場所に割り込ませると、${puzzle.accident}。`)
     lock(false)
   }
 
@@ -528,12 +559,12 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     lock(true)
     if (firstDanger < 0) {
       if (!(await play(middle))) return
-      return finish('答えは「どこに割り込まれても大丈夫」でした。')
+      return finish('答えは「どこに割り込まれても大丈夫」です。')
     }
-    voice.textContent = '答えのすき間に、割り込ませます。'
+    voice.textContent = '答えのすき間に、2人目を割り込ませます。'
     if (!(await sleep(700, alive))) return
     if (!(await play(firstDanger))) return
-    finish(`答えは、赤い斜線のところでした。${puzzle.accident}。`)
+    finish('答えは、赤い斜線のところです。')
   }
   ask()
 }
@@ -545,24 +576,16 @@ function whySafe(program: Program, gap: number) {
   for (let i = 0; i < gap && !world.walkers[0].done; i++) advance(program, world, 0)
   if (world.walkers[0].done) return 'A さんが終わったあとなので、2人が順番に並んだのと同じです。'
   if (JSON.stringify(world.db) !== JSON.stringify(program.db))
-    return 'A さんがもう DB を書きかえていたので、B さんは書きかえたあとの DB を読みました。'
-  return 'A さんが、B さんが書いたあとの DB を読み直しました。'
+    return 'A さんがもう DB を書きかえていたので、B さんは書きかえたあとを読みました。'
+  return 'B さんが書いたあとの DB を、A さんが読み直しました。'
 }
 
 /* 7. 持ち帰るのは、質問ひとつ */
 function chapterEnding() {
-  mission.textContent = 'コードを書けなくても、これは聞けます。'
-  shop.replaceChildren()
-  track.className = ''
-  track.innerHTML = `<div class="ending">
-    <q>「確認してから書き込むまでの間に、ほかの人は入れませんか？」</q>
-    <p>最後の1個、1回だけ、先着順。「1つしかないもの」のコードを見たら、思い出してください。</p>
-    <details><summary>もう少し詳しく</summary><ul>
-      <li>この事故は「競合状態(レースコンディション)」と呼ばれます。</li>
-      <li>実際のアプリでは、たくさんの人のアクセスを何台ものサーバーで同時に処理します。だから、この割り込みは本当に起きます。</li>
-      <li>直し方は1つではありません。DB に「残っていれば減らす」を1回で頼む(例: <code>UPDATE cakes SET stock = stock - 1 WHERE stock &gt; 0</code>)、順番待ちをさせる(ロック)、同じものは2回登録できない決まりを DB に置く、などがあります。</li>
-      <li>1行に見えても、その中で「見る」と「書く」が分かれていることがあります。名前だけで安心せず、「一度にやっていますか」と確かめます。</li>
-    </ul></details></div>`
+  mission.textContent = MISSION.ending
+  shop.hidden = true
+  track.hidden = true
+  ending.hidden = false
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
 }
 

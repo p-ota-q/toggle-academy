@@ -1,16 +1,17 @@
 :root { --bg: #ffd95e; --ink: #2b2118; --stone: #fff; --a: #7a3cc2; --b: #0a7566; --danger: #cf0a2c; --ok: #12784a; }
-body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
 header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
-header { display: flex; align-items: center; gap: .75rem; }
-h1 { font-size: 1rem; }
-.progress { margin-left: auto; display: flex; gap: 5px; }
-.progress i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); }
+/* 見出しが「ケー」「キ」のように途中で折れないよう、横の点を小さくする */
+header { display: flex; align-items: center; gap: .5rem; }
+h1 { font-size: .95rem; }
+.progress { margin-left: auto; display: flex; gap: 3px; }
+.progress i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--ink); }
 .progress i.on { background: var(--ink); }
 
-.mission { font-weight: 700; font-size: 1.1rem; line-height: 1.5; min-height: 3em; }
+.mission { font-weight: 700; font-size: 1.1rem; line-height: 1.5; }
 
 /* 左が A さんの手、まん中がお店(db)、右が B さんの手 */
-.shop { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: end; gap: .5rem; margin: .5rem 0 .75rem; }
+.shop { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: end; gap: .5rem; height: 82px; margin: .5rem 0 .75rem; }
 .case { position: relative; height: 82px; background: #fff; border: 2.5px solid var(--ink); border-radius: 14px 14px 4px 4px; display: grid; place-items: center; }
 .case svg { width: 50px; margin-bottom: 18px; }
 .case.empty svg { visibility: hidden; }
@@ -18,7 +19,10 @@ h1 { font-size: 1rem; }
 .tag b { display: inline-block; font-size: 1rem; }
 .tag b.pop { animation: pop .45s; }
 @keyframes pop { 40% { transform: scale(1.9); color: var(--bg); } }
-/* 問題では、ケースの代わりに db の値だけを見せる */
+/* 問題では、ケースの代わりに db の値だけを見せる。上には、問題の名前の看板を出す。
+   お店の高さはケーキのときと同じにして、下のコードが場面ごとに上下しないようにする(W37) */
+.shop.plain { grid-template-rows: 1fr auto; row-gap: .25rem; }
+.shop.plain .sign { grid-column: 1 / -1; align-self: end; margin: 0; text-align: center; font-size: .9rem; font-weight: 800; line-height: 1.4; }
 .shop.plain .case { height: 32px; border-radius: 6px; background: none; border: 0; }
 .shop.plain .tag { inset: 0; border-radius: 6px; line-height: 32px; }
 .shop.plain .hand { height: 32px; align-content: center; }
@@ -31,7 +35,8 @@ h1 { font-size: 1rem; }
 @keyframes arrive { from { transform: translateY(26px); opacity: 0; } }
 
 /* コードの道。人は左右の端を歩く */
-.track { position: relative; padding: 30px 46px 0; }
+/* 下の余白は、最後の行にいる人とメモが、すぐ下の理由の文に重ならないため */
+.track { position: relative; padding: 30px 46px 2rem; }
 .stone { position: relative; z-index: 1; background: var(--stone); border: 2px solid transparent; border-radius: 10px; padding: .4rem .45rem .35rem; box-shadow: 0 2px 0 rgb(43 33 24 / .25); transition: border-color .2s; scroll-margin: 60px 0 190px; }
 .stone + .stone { margin-top: 20px; }
 .stone code { display: block; white-space: pre-wrap; font-size: clamp(.74rem, 3.4vw, .9rem); line-height: 1.5; font-weight: 600; }
@@ -56,7 +61,6 @@ h1 { font-size: 1rem; }
 .walker.can svg { border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 6px currentColor; animation: can 1.4s ease-in-out infinite; }
 @keyframes can { 50% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px currentColor; } }
 .memo { display: block; }
-.panel .ask { color: #fff; }
 .mission .setting { font-weight: 500; }
 .memo { margin: 1px auto 0; background: #fff; border: 1.5px solid currentColor; border-radius: 3px; font: 700 .62rem/1.2 ui-monospace, Menlo, monospace; padding: 1px 0 2px; }
 .memo b { display: block; font-size: 1.05rem; line-height: 1; }
@@ -72,37 +76,56 @@ h1 { font-size: 1rem; }
 .gap::before, .gap::after { content: ""; flex: 1; border-top: 2px dashed rgb(43 33 24 / .45); }
 .gap span { background: var(--ink); color: #fff; border-radius: 99px; padding: .15rem .7rem; }
 .gap.bad span { background: var(--danger); } .gap.good span { background: var(--ok); }
-.track.puzzle { padding-top: 0; }
+.track.puzzle { padding-block: 0; }
 .track.puzzle .stone { margin: 0; }
 .track.puzzle .stone small { display: none; }
 
-.panel { position: sticky; bottom: 0; z-index: 5; background: var(--ink); color: #fff; margin-top: 1rem; padding: .7rem max(.75rem, calc((100% - 28.5rem) / 2)) calc(.8rem + env(safe-area-inset-bottom)); }
-.voice { font-size: .95rem; line-height: 1.5; min-height: 1.5em; }
+/* ---- 答えの理由(変わったコードのすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .9rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
 .voice:empty { display: none; }
-.controls { display: flex; gap: .6rem; margin-top: .5rem; }
-.controls button, .controls a { flex: 1; min-height: 52px; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); font-weight: 700; padding: .4rem .6rem; line-height: 1.35; text-decoration: none; display: grid; place-items: center; text-align: center; }
+/* 下に貼りついた操作の高さだけ、余白を取って送る */
+.voice { scroll-margin-bottom: 11rem; }
+
+/* 2人の進み方を全部試した結果。1つの点が1通り */
+.orders { margin: .6rem 0 0; padding: .5rem .75rem .55rem; border-radius: 12px; background: rgb(255 255 255 / .55); }
+.orders figcaption { margin-top: .35rem; font-size: .9rem; line-height: 1.55; font-weight: 700; }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--ok); animation: arrive .25s backwards; }
+.dots i.bad { background: var(--danger); border-radius: 2px; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1; min-height: 52px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; padding: .4rem; line-height: 1.35; text-decoration: none; display: grid; place-items: center; text-align: center; text-wrap: balance; }
 .controls button.a { background: var(--a); color: #fff; } .controls button.b { background: var(--b); color: #fff; }
 .controls button:disabled { opacity: .3; }
-.controls .quiet { background: none; color: #fff; border: 2px solid #fff; }
-.dots { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: .5rem; }
-.dots i { width: 11px; height: 11px; border-radius: 50%; background: #4fd08c; animation: arrive .25s backwards; }
-.dots i.bad { background: #ff5d73; border-radius: 2px; }
+.controls .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 
-.why { position: relative; z-index: 3; margin: 1.75rem 0 0; background: #fff; border-radius: 14px; padding: 0 1rem .5rem; font-size: .92rem; scroll-margin-bottom: 200px; }
+.why { position: relative; z-index: 3; margin: .75rem 0 0; background: #fff; border-radius: 14px; padding: 0 1rem .5rem; font-size: .92rem; scroll-margin-bottom: 200px; }
 .why summary { font-weight: 700; }
 .why ol { margin: 0; padding-left: 1.3rem; }
 .why li { margin-top: .45rem; line-height: 1.6; }
-.ending { background: #fff; border-radius: 16px; padding: 1.25rem; margin-top: .5rem; }
+.ending { background: #fff; border-radius: 16px; padding: 1.25rem; margin-top: .75rem; }
 .ending q { display: block; font-size: 1.35rem; line-height: 1.5; font-weight: 800; quotes: none; }
 .ending p { margin-top: .75rem; }
 details { margin-top: 1rem; font-size: .88rem; }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
 details li { margin-top: .4rem; }
 
-.controls button.peek { flex: 0 0 auto; padding-inline: .9rem; }
+.controls button.peek { flex: 0 0 auto; padding-inline: .7rem; }
 /* 「どこでも大丈夫」と答えたとき: 道は隠して、お店の結果だけを見せる */
 .track > * { transition: filter .3s, opacity .3s; }
 .track.veiled > .stone, .track.veiled > .gap, .track.veiled > .walker { filter: blur(4px); opacity: .45; }
 /* もうケーキが無いのに、在庫を同じ数で書いた瞬間 */
 .case .clash { position: absolute; top: 6px; left: 50%; translate: -50% 0; padding: 1px 8px; border-radius: 4px; background: var(--danger); color: #fff; font-size: .78rem; font-weight: 800; animation: arrive .4s; }
 .case:has(.clash) .tag b { color: #ff9aa8; }
+
+/* 背の低い画面でも、お店とコードと操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; }
+  .controls button, .controls a { min-height: 46px; }
+}
+
+/* 文の最後の1、2文字だけが次の行に落ちないようにする(「くださ」「い。」のように見えるため) */
+.mission, .voice, .orders figcaption, .why li, .ending p { text-wrap: pretty; }

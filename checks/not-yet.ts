@@ -3,7 +3,6 @@
 export const NOT_YET: Record<string, string[]> = {
   'branch-order': ['W34', 'W35', 'W37'],
   'change-the-number': ['W35'],
-  'coding': ['W33', 'W34', 'W35', 'W37'],
   'define-vs-call': ['W34', 'W35', 'W37'],
   'excel-as-db': ['W33', 'W34', 'W35', 'W37'],
   'follow-one-order': ['W34', 'W35', 'W37'],
