@@ -215,11 +215,21 @@ const missing = (a: Shape, b: Shape) =>
   a.kind === 'fields' && b.kind === 'fields' ? b.fields.map(([k]) => k).filter((k) => !a.fields.some(([x]) => x === k)) : []
 
 /** 今の行が、下の操作欄に隠れないよう、要る分だけスクロールする(W26、W27) */
-function keepInView(target: Element | null = lens.querySelector('.now') ?? lens) {
+function keepInView(target: Element | null = [...lens.querySelectorAll('.now')].pop() ?? lens) {
   if (!target || lens.hidden) return
   const r = target.getBoundingClientRect()
   const limit = panel.getBoundingClientRect().top - 8
   if (r.bottom > limit) scrollBy({ top: Math.min(r.bottom - limit, Math.max(0, r.top - 60)), behavior: calm ? 'auto' : 'smooth' })
+}
+
+/** 場面に入ったとき、見るべき所(el の下のはし)が下に貼りついた操作の上に来るまで送る。前の場面からのスクロールを上書きするので、行き先は絶対の位置で決める(W26) */
+function showOnEnter(el: () => Element | null) {
+  requestAnimationFrame(() => {
+    const target = el()
+    if (!target) return
+    const want = target.getBoundingClientRect().bottom + scrollY - (innerHeight - panel.offsetHeight - 8)
+    if (want > 0) scrollTo({ top: want, behavior: calm ? 'auto' : 'smooth' })
+  })
 }
 
 /* ---------- 操作 ---------- */
@@ -396,7 +406,7 @@ function whichOne(alive: Alive) {
     const pills: Record<number, string> = {}
     for (const [line, body] of [[3, 4], [6, 7], [9, 10]]) {
       const goes = all.map((r) => r.some((l) => l.file === '値段.js' && l.line === body))
-      pills[line] = goes.every(Boolean) ? 'はい' : goes.some(Boolean) ? 'どちらも' : 'いいえ'
+      pills[line] = goes.every(Boolean) ? '入る' : goes.some(Boolean) ? 'どちらも' : '入らない'
     }
     drawLens('値段.js', 1, 13, { visited, pills })
     return a()
@@ -564,6 +574,8 @@ function shapeNow(alive: Alive) {
     answer: '答えは「個数 2・合計 960」でした。',
     nextLabel: '2件目の注文をたどる',
   })
+  // 「この行」が操作の裏に隠れないようにする
+  showOnEnter(() => lens.querySelector('.now'))
 }
 
 /** 5. 2本目は、どこで分かれるか */
@@ -643,6 +655,8 @@ function summary() {
   say(MISSION.summary)
   ending.hidden = false
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
+  // 背の低い画面でも、聞いてみる2つの問いが見えるようにする
+  showOnEnter(() => ending.querySelector('q'))
 }
 
 const flow = createScenes([whereToStart, whichOne, walk, shapeNow, secondRoad, summary], {
