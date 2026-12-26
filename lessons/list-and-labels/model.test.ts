@@ -26,7 +26,7 @@ test('電話の次にメールを入れると、番号で取り出す住所の�
   assert.ok(!delivers(after, byIndex(2)))
 })
 
-test('名札で取り出せば、メールを入れても、ラベルは変わらない', () => {
+test('キーで取り出せば、メールを入れても、ラベルは変わらない', () => {
   assert.deepEqual(printLabel(withEmail(CUSTOMER), byKey), printLabel(CUSTOMER, byKey))
   assert.ok(delivers(withEmail(CUSTOMER), byKey))
 })

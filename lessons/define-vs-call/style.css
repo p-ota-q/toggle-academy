@@ -1,9 +1,10 @@
 :root { --bg: #c8efd9; --ink: #10302a; --paper: #fff; --now: #ffe36e; --go: #0b5cb8; --back: #a63f06; --val: #ffb347; --dim: #4f625b; --ok: #12784a; --bad: #c4122f; }
-body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
 header, main { width: 100%; max-width: 27rem; margin: 0 auto; padding: 0 .75rem; }
 header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
-.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; min-height: 3em; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+.mission code, .voice code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: #eef5f1; }
 
 /* コード。左のすき間は、行きと帰りの矢印の通り道 */
 .code { position: relative; margin-top: .5rem; padding: .35rem .4rem .35rem 24px; border-radius: 14px; background: var(--paper); font-size: clamp(.76rem, 3.6vw, .86rem); }
@@ -24,7 +25,7 @@ details[open] > .row .q { background: var(--ink); color: #fff; }
 .edge { display: flex; gap: .3rem; align-items: center; min-height: 24px; padding-left: .2rem; border-radius: 6px; color: var(--dim); font: 700 .72rem/1 system-ui, sans-serif; }
 .edge::before { content: ""; width: .85rem; text-align: center; color: var(--ink); }
 
-/* 関数のまとまり。しまってあるあいだは点線、動いているあいだは実線で光る */
+/* 関数のまとまり。定義してあるだけのあいだは点線、呼ばれて動いているあいだは実線で光る */
 .block { position: relative; margin: 12px 0 8px; padding: 9px 0 2px; border: 2px dashed #7d938b; border-radius: 10px; transition: border-color .25s, background-color .25s; }
 .block.stored { border-color: var(--ink); }
 .block.running { border-style: solid; border-color: var(--go); background: #e9f2ff; }
@@ -57,13 +58,17 @@ details[open] > .row .q { background: var(--ink); color: #fff; }
 .jumps .back { stroke: var(--back); }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 
-.panel { position: sticky; bottom: 0; z-index: 5; margin-top: 1rem; padding: .6rem max(.75rem, calc((100% - 25.5rem) / 2)) calc(.75rem + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; }
-.voice { font-size: .92rem; line-height: 1.5; }
-.voice .term { color: #fff; }
-.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .45rem; }
-.controls button, .controls a { flex: 1 1 0; min-width: 4rem; min-height: 50px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+/* ---- 答えの理由。動いたコードのすぐ下に、要点だけ(W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: var(--paper); font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: var(--paper); }
+.voice:empty { display: none; }
+
+/* ---- 操作。コードのすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 4rem; min-height: 50px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
 .controls button.code { flex: 1 1 auto; font: 700 .82rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; white-space: nowrap; }
-.controls button.quiet { flex: 1.3 1 0; min-width: 6rem; background: none; color: #fff; border: 2px solid var(--bg); }
+.controls button.quiet { flex: 1.3 1 0; min-width: 6rem; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .controls button:disabled { opacity: .35; cursor: default; }
 
 .ending { margin-top: .5rem; padding: 1.1rem; border-radius: 16px; background: var(--paper); }
@@ -82,6 +87,6 @@ details[open] > .row .q { background: var(--ink); color: #fff; }
   .edge { min-height: 18px; }
   .block { margin: 10px 0 6px; padding-top: 7px; }
   .box { line-height: 1.1; }
-  .voice { font-size: .88rem; }
+  .voice { font-size: .9rem; margin-top: .6rem; padding-block: .4rem; }
   .controls button, .controls a { min-height: 46px; }
 }
