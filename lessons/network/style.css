@@ -37,7 +37,7 @@ main { padding: 0; }
 @keyframes hit { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .bubble rect { fill: var(--attacker); } .bubble text { fill: #fff; }
 
-/* 受付での会話 */
+/* アプリでの会話 */
 .talk rect { fill: #fff; stroke: var(--ink); stroke-width: 2; }
 .talk text { font-size: 11px !important; }
 .talk .ask { fill: var(--attacker) !important; }
