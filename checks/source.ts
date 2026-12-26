@@ -6,7 +6,9 @@ import { checkCode, checkLesson, checkLock, checkPrivacy, checkWorkflow, hasPriv
 
 const docs = ['README.md', ...filesIn('docs').filter((f) => f.endsWith('.md'))]
 // 公開するプログラムと文。フォルダが増えたら足す
-const pages = ['index.html', ...['lessons', 'shared', 'map', 'list'].flatMap(filesIn)].filter((f) => /\.(html|ts|css|svg|json)$/.test(f))
+const pages = ['index.html', ...['lessons', 'shared', 'map', 'list', 'reading'].flatMap(filesIn)].filter((f) => /\.(html|ts|css|svg|json)$/.test(f) && !/^reading\/[^/]+\/index\.html$/.test(f))
+// 読み物の元。公開する文なので、個人や勤務先の情報を同じように確かめる(docs/reading.md)
+const readings = filesIn('reading').filter((f) => f.endsWith('.md'))
 const list = filesIn('docs/lesson-list')
 const listed = new Set(list.flatMap((f) => [...read(f).matchAll(/\*\*置き場所\*\*: `lessons\/([^/`]+)\/`/g)].map((m) => m[1])))
 
@@ -15,10 +17,10 @@ report('レッスンの作り', lessonSlugs().flatMap((slug) => {
   return checkLesson({ slug, files }, listed)
 }))
 report('通信や、危ない書き方がない', pages.filter((f) => f.endsWith('.ts') && !f.endsWith('.d.ts')).flatMap((f) => checkCode(f, read(f))))
-report('本物の宛先や、個人の情報がない', [...pages, ...docs].flatMap((f) => checkPrivacy(f, read(f))))
+report('本物の宛先や、個人の情報がない', [...pages, ...docs, ...readings].flatMap((f) => checkPrivacy(f, read(f))))
 if (process.env.PRIVATE_WORDS)
   // プルリクエストの本文は、ファイルとは別に足す。本文が空のとき(main への push や週1回の確認)に、フォルダを読もうとして止まらないように
-  report('出してはいけない言葉がない', hasPrivateWord([...[...pages, ...docs].map(read), process.env.PR_BODY ?? ''], process.env.PRIVATE_WORDS)
+  report('出してはいけない言葉がない', hasPrivateWord([...[...pages, ...docs, ...readings].map(read), process.env.PR_BODY ?? ''], process.env.PRIVATE_WORDS)
     ? ['見つかりました。公開の記録に残るので、場所と言葉はここに出しません。手元で PRIVATE_WORDS の言葉を探してください'] : [])
 
 const heading = (text: string) => new Set([...text.matchAll(/^#+ (.+)$/gm)].map((m) => m[1].toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-')))

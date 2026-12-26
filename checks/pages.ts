@@ -14,13 +14,16 @@ const only = process.argv.slice(2)
 // CI はプルリクエストごとに撮って残し、node checks/ci-shots.ts <番号> で取り寄せられる。レッスンごとに、撮った順と、何を押したあとかを index.md に書く
 const SHOTS = process.env.SHOTS
 const shotLog = new Map<string, string[]>()
-async function shot(page: Page, file: string, name: string, label: string) {
-  if (!SHOTS || !file.startsWith('lessons/')) return
-  const lesson = file.split('/')[1]
+// レッスンと読み物は、1本ずつ分けて押して、画面を残す。読み物の画面は reading-<フォルダ名> に置く
+const perLesson = (f: string) => /^(lessons|reading)\/[a-z0-9-]+\//.test(f)
+const shotDir = (f: string) => (f.startsWith('reading/') ? `reading-${f.split('/')[1]}` : f.split('/')[1])
+async function shot(page: Page, file: string, name: string, label: string, fullPage = false) {
+  if (!SHOTS || !perLesson(file)) return
+  const lesson = shotDir(file)
   const dir = join(root, SHOTS, lesson)
   mkdirSync(dir, { recursive: true })
   // 何百本分も取り寄せるので、軽い JPEG にする
-  await page.screenshot({ path: join(dir, `${name}.jpg`), type: 'jpeg', quality: 70 })
+  await page.screenshot({ path: join(dir, `${name}.jpg`), type: 'jpeg', quality: 70, fullPage })
   const size = page.viewportSize()
   if (!shotLog.has(lesson)) shotLog.set(lesson, [])
   shotLog.get(lesson)!.push(`- [${name}.jpg](${name}.jpg) ${size?.width}×${size?.height}px: ${label}`)
@@ -29,9 +32,9 @@ const files = new Set(filesIn('dist').map((f) => f.slice(5)))
 // 分けて押すとき(SHARD と SHARDS)は、レッスンを順に配り、レッスン以外のページは0番が受け持つ
 const shards = Number(process.env.SHARDS ?? 1)
 const shard = Number(process.env.SHARD ?? 0)
-const sorted = [...files].filter((f) => f.endsWith('.html')).filter((f) => !only.length || !f.startsWith('lessons/') || only.includes(f.split('/')[1])).sort()
-const lessonFiles = sorted.filter((f) => f.startsWith('lessons/'))
-const targets = sorted.filter((f) => (f.startsWith('lessons/') ? lessonFiles.indexOf(f) % shards === shard : shard === 0))
+const sorted = [...files].filter((f) => f.endsWith('.html')).filter((f) => !only.length || !perLesson(f) || only.includes(f.split('/')[1])).sort()
+const lessonFiles = sorted.filter(perLesson)
+const targets = sorted.filter((f) => (perLesson(f) ? lessonFiles.indexOf(f) % shards === shard : shard === 0))
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' }
 
 // Pages と同じように、/toggle-academy/ の下に置く
@@ -170,6 +173,7 @@ async function checkPage(file: string): Promise<string[]> {
     await page.goto(`${origin}/toggle-academy/${file}`)
     await settle(page)
     await look(page, file, problems)
+    if (file.startsWith('reading/')) await checkReading(page, file, problems)
     if (file.startsWith('lessons/')) {
       await checkScenes(page, file, problems)
       await pressAll(page, file, problems)
@@ -186,6 +190,18 @@ async function checkPage(file: string): Promise<string[]> {
   }
   await context.close()
   return [...new Set(problems)]
+}
+
+/** 読み物: 全体を1枚に撮り、ことばの補足を1つ開いても崩れないかを見る */
+async function checkReading(page: Page, file: string, problems: string[]) {
+  await shot(page, file, 'page', '開いたところ(ページ全体)', true)
+  const term = page.locator('article button.term').first()
+  if (!(await term.count())) return
+  await term.click()
+  if (!(await page.locator('.term-note').count())) problems.push(`${file}: ことばの補足を押しても、説明が開きません`)
+  await look(page, `${file} の、ことばの補足を開いたあと`, problems)
+  await shot(page, file, 'term', `「${(await term.innerText()).slice(0, 20)}」の補足を開いたところ`)
+  await term.click()
 }
 
 async function checkScenes(page: Page, file: string, problems: string[]) {

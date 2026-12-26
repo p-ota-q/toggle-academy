@@ -47,7 +47,16 @@ export function addSettingsMenu(header: Element, onChange?: () => void) {
   menu.className = 'settings-menu'
   menu.id = 'settings-menu'
   menu.hidden = true
-  menu.innerHTML = '<p class="settings-title">設定</p>'
+  // 同じ題材の読み物があれば、文章で読む道も置く。ビルドのときに、レッスンのページへ場所が書かれる(vite.config.ts)
+  const reading = document.querySelector<HTMLMetaElement>('meta[name="toggle-academy:reading"]')?.content
+  if (reading) {
+    const link = document.createElement('a')
+    link.className = 'reading-link'
+    link.href = reading
+    link.innerHTML = '<span>文章で読む</span><small>同じ題材を、文章で読めます</small>'
+    menu.append(link)
+  }
+  menu.insertAdjacentHTML('beforeend', '<p class="settings-title">設定</p>')
   menu.append(calmSwitch(onChange))
   const toggle = (show: boolean) => {
     menu.hidden = !show

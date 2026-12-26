@@ -1,0 +1,32 @@
+/* 読み物のページ。長い文を、スマホで疲れずに読めることだけを考える */
+:root { --ink: #23202b; --sub: #5a5563; --paper: #fbf8f1; --line: #e3dccd; --mark: #ffd400; }
+body { background: var(--paper); color: var(--ink); }
+header { display: flex; align-items: center; gap: .75rem; max-width: 40rem; margin: 0 auto; padding: .25rem 1rem; }
+.kind { margin-left: auto; font-size: .8rem; font-weight: 700; color: var(--sub); }
+main { max-width: 40rem; margin: 0 auto; padding: .5rem 1.15rem 3rem; }
+
+article { font-size: 1.05rem; line-height: 1.9; word-break: auto-phrase; }
+article h1 { margin: .4rem 0 1.2rem; font-size: 1.45rem; line-height: 1.45; text-wrap: balance; }
+article h2 { margin: 2.2rem 0 .7rem; padding-left: .65rem; border-left: 4px solid var(--mark); font-size: 1.18rem; line-height: 1.5; }
+article h3 { margin: 1.6rem 0 .5rem; font-size: 1.05rem; }
+article p, article ul, article ol, article pre, article blockquote { margin: 0 0 1.05rem; }
+article p, article li { text-wrap: pretty; }
+article ul, article ol { padding-left: 1.4rem; }
+article li { margin-bottom: .35rem; }
+article code { padding: 0 .25em; border-radius: 4px; background: #efe8d8; font-size: .92em; overflow-wrap: anywhere; }
+article pre { padding: .8rem .9rem; border-radius: 10px; background: #26232e; color: #f7f3ea; font-size: .9rem; line-height: 1.65; overflow-x: auto; }
+article pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+article blockquote { padding: .8rem 1rem; border-radius: 12px; background: #fff; box-shadow: 0 0 0 2px var(--ink); font-weight: 700; }
+article blockquote p { margin: 0; }
+article strong { background: linear-gradient(transparent 62%, #ffe773 62%); }
+article a { color: inherit; }
+
+/* ことばの補足は、紙の上に白い札で開く */
+article .term-note { box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgb(0 0 0 / .08); }
+
+/* 読み終わったあとの道 */
+.after { display: grid; gap: .6rem; margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.after a { display: grid; place-items: center; min-height: 48px; padding: .55rem 1rem; border-radius: 14px; color: var(--ink); text-align: center; text-decoration: none; font-weight: 700; }
+.to-lesson { gap: .1rem; background: var(--mark); border: 2px solid var(--ink); }
+.to-lesson small { font-size: .78rem; font-weight: 700; }
+.to-map { border: 2px solid var(--line); background: #fff; font-size: .92rem; }
