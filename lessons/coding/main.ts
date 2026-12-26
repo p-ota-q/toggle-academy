@@ -576,7 +576,7 @@ function whySafe(program: Program, gap: number) {
   for (let i = 0; i < gap && !world.walkers[0].done; i++) advance(program, world, 0)
   if (world.walkers[0].done) return 'A さんが終わったあとなので、2人が順番に並んだのと同じです。'
   if (JSON.stringify(world.db) !== JSON.stringify(program.db))
-    return 'A さんがもう DB を書きかえていたので、B さんは書きかえたあとの DB を読みました。'
+    return 'A さんがもう DB を書きかえていたので、B さんは書きかえたあとを読みました。'
   return 'B さんが書いたあとの DB を、A さんが読み直しました。'
 }
 
