@@ -262,6 +262,8 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       const choice = page.locator(CHOICES).nth(k)
       if (!(await choice.count())) break
       const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20) || (await choice.getAttribute('aria-label')) || `${k + 1}番目のボタン`
+      // 押すと、ボタンが作り直されることがある。札の文字は押す前に読んでおく
+      const label = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ')
       const before = await shape(page)
       const beforeMain = await shape(page, 'main')
       await page.evaluate(() => ((globalThis as any).__shift = 0))
@@ -294,7 +296,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         continue
       }
       const wrong = page.locator('.verdict.wrong:visible')
-      if (!right[i] && !(await wrong.count()) && (await page.locator('.verdict:visible').count())) right[i] = { label: (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' '), after: await seen(page) }
+      if (!right[i] && !(await wrong.count()) && (await page.locator('.verdict:visible').count())) right[i] = { label, after: await seen(page) }
       if (await wrong.count()) {
         // W11: 不正解でも、絵の中で何かが起きる
         if ((await shape(page, 'main')) === beforeMain) problems.push(`${where}: 「${name}」は不正解ですが、絵の中が何も変わりません。その答えで何が起きるかを見せます(W11)`)
@@ -330,7 +332,8 @@ const COMMON = new Set(['はい', 'いいえ', '正しい', '間違い', '次へ
 /** 文の中に、答えの札がそのまま出ているか。数字は前後が数字でないときだけ(35 と 350 を取りちがえない) */
 function shows(text: string, label: string) {
   const want = label.replace(/\s+/g, '')
-  if (want.length < 2 || COMMON.has(want)) return false
+  // 「2行目」のような場所だけの札は、別のコードの話にも出るので比べない
+  if (want.length < 2 || COMMON.has(want) || /^[0-9０-９]+(行目|番目|つ目|個目)$/.test(want)) return false
   const esc = want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return new RegExp(`(?<![0-9０-９,])${esc}(?![0-9０-９])`).test(text.replace(/\s+/g, ''))
 }
