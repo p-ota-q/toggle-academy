@@ -40,6 +40,7 @@ Toggle Academy は、その判断に必要な基礎知識を、スマホで「�
 ## 作り方
 
 - 考え方は[方向性](docs/direction.md)、見せ方の理由は[試作3本](docs/prototypes.md)、技術と動かし方は[技術の選定](docs/tech.md)にあります。
+- 文章で読みたい人のための読み物は `reading/` にあり、決まりは[文章で読む(読み物)](docs/reading.md)にあります。
 - これから作る教材の候補は[教材の一覧](docs/lesson-list.md)、それを探すための地図は[レッスンの地図](docs/map.md)、名前から探す索引は[索引と一覧](docs/list.md)にあります。
 - Vite と TypeScript で作り、静的サイトとして GitHub Pages に公開します。
 - 外部との通信やアクセス解析は入れません。

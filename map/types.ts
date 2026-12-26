@@ -23,6 +23,8 @@ export interface Lesson {
   priority: number
   /** もう開けるか(lessons/<slug>/index.html があるか) */
   ready: boolean
+  /** 同じ題材の読み物があるか(reading/<slug>.md があるか) */
+  reading: boolean
   /** 見出し語(terms の添字)。土台から説明することば、中に出てくることば、題材の順に分けてある */
   terms: [main: number[], inside: number[], topic: number[]]
   /** 先に見ると分かりやすいレッスン(lessons の添字) */

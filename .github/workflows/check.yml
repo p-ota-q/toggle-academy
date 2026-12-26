@@ -68,8 +68,9 @@ jobs:
           lessons=""
           if [ -n "$range" ]; then
             files=$(git diff --name-only --no-renames "$range")
-            if [ -n "$files" ] && ! grep -qvE '^(lessons/[^/]+/|docs/|[^/]+\.md$)' <<<"$files"; then
-              lessons=$(sed -nE 's#^lessons/([a-z0-9-]+)/.*#\1#p' <<<"$files" | sort -u | tr '\n' ' ')
+            # 読み物(reading/<フォルダ名>.md)だけの変更も、その読み物と、同じ名前のレッスンだけを押す。ことばの補足(reading/terms.md)は全部に効くので、全部を押す
+            if [ -n "$files" ] && ! grep -qvE '^(lessons/[^/]+/|docs/|[^/]+\.md$|reading/[a-z0-9-]+\.md$)' <<<"$files" && ! grep -qx 'reading/terms.md' <<<"$files"; then
+              lessons=$(sed -nE 's#^(lessons/([a-z0-9-]+)/.*|reading/([a-z0-9-]+)\.md)$#\2\3#p' <<<"$files" | sort -u | tr '\n' ' ')
             fi
           fi
           if [ -n "${lessons// /}" ]; then

@@ -51,6 +51,7 @@ export function parse(root: string): { map: MapData; details: Details[] } {
   const ready = new Set(
     readdirSync(join(root, 'lessons')).filter((name) => existsSync(join(root, 'lessons', name, 'index.html'))),
   )
+  const reading = (slug: string) => existsSync(join(root, 'reading', `${slug}.md`))
   const details: Details[] = []
   const lessons = raws.map((raw): Lesson & { beforeIds: string[]; nearIds: string[] } => {
     const slug = raw.fields['置き場所']?.match(/^`lessons\/([a-z0-9-]+)\/`$/)?.[1]
@@ -59,7 +60,7 @@ export function parse(root: string): { map: MapData; details: Details[] } {
     if (![1, 2, 3].includes(priority)) throw new Error(`${raw.id} の「優先度」が 1〜3 ではありません`)
     details.push({ why: plain(raw.fields['原因と結果'] ?? ''), can: plain(raw.fields['判断できるようになること'] ?? '') })
     return {
-      id: raw.id, slug, title: raw.title, place: raw.place, group: raw.group, priority, ready: ready.has(slug),
+      id: raw.id, slug, title: raw.title, place: raw.place, group: raw.group, priority, ready: ready.has(slug), reading: reading(slug),
       terms: [
         table.indexes(words(raw.fields['土台から説明することば'])),
         table.indexes([...words(raw.fields['見出し語']), ...words(raw.fields['中で短く説明することば'])]),
@@ -74,7 +75,7 @@ export function parse(root: string): { map: MapData; details: Details[] } {
     const place = places.find((p) => p.key === e.place)
     const group = place?.groups.indexOf(e.group) ?? -1
     if (group < 0) throw new Error(`map/extras.ts の ${e.id} の置き場所(${e.place} / ${e.group})が一覧にありません`)
-    lessons.push({ id: e.id, slug: e.slug, title: e.title, place: e.place, group, priority: 1, ready: ready.has(e.slug), terms: [table.indexes(e.words), table.indexes(e.inside), table.indexes(e.topics)], before: [], near: [], beforeIds: [], nearIds: [] })
+    lessons.push({ id: e.id, slug: e.slug, title: e.title, place: e.place, group, priority: 1, ready: ready.has(e.slug), reading: reading(e.slug), terms: [table.indexes(e.words), table.indexes(e.inside), table.indexes(e.topics)], before: [], near: [], beforeIds: [], nearIds: [] })
     details.push({ why: e.why, can: e.can })
   }
 

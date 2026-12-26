@@ -50,6 +50,7 @@ input::placeholder { color: #5a6480; opacity: 1; }
 .actions > * { flex: 1; min-height: 46px; display: grid; place-items: center; border-radius: 12px; font-weight: 700; font-size: .85rem; text-align: center; white-space: nowrap; padding: 0 .6rem; }
 .open { background: #ffd400; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-size: 1rem; }
 .done { border: 2px solid #ccd4e6; background: #fff; }
+a.done { color: var(--ink); text-decoration: none; }
 .done[aria-pressed=true] { background: #0b7a55; border-color: #0b7a55; color: #fff; }
 .soon { background: #eef1f8; color: #4b5677; }
 

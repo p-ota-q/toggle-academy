@@ -466,6 +466,11 @@ function showLesson(index: number) {
       redraw()
     }
     row.append(open, done)
+    if (l.reading) {
+      const text = el('a', 'done', '文章で読む')
+      text.href = `../reading/${l.slug}/index.html`
+      row.append(text)
+    }
   } else row.append(el('p', 'soon', '準備中です'))
   const spot = el('button', 'done', '地図で場所を見る')
   spot.type = 'button'

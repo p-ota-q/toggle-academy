@@ -310,6 +310,11 @@ function showLesson(i: number | undefined) {
   }
   paint()
   actions.append(open, done)
+  if (l.reading) {
+    const text = el('a', 'done', '文章で読む')
+    text.href = `../reading/${l.slug}/index.html`
+    actions.append(text)
+  }
 }
 
 /* ---- 下の欄 ---- */
