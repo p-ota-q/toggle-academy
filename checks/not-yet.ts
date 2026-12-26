@@ -11,7 +11,6 @@ export const NOT_YET: Record<string, string[]> = {
   'front-or-back': ['W34', 'W35', 'W37'],
   'list-and-labels': ['W33', 'W34', 'W35'],
   'name-hides-work': ['W35', 'W37'],
-  'network': ['W34', 'W35'],
   'order-journey': ['W34', 'W35'],
   'plausible-answer': ['W34', 'W35', 'W37'],
   'swallowed-error': ['W34', 'W35', 'W37'],

@@ -23,19 +23,22 @@
     <button type="button" class="door" id="door443" aria-label="443番の扉"></button>
     <button type="button" class="door" id="door5432" aria-label="5432番の扉"></button>
   </div>
-  <details id="more" hidden><summary>もう少し詳しく</summary><ul>
-    <li>だれを通すかの設定は「ファイアウォール」や「セキュリティグループ」と呼ばれます。設定は「どの番号の扉(ポート)を」「どの住所(IP アドレス)から」の2つの組で書きます。</li>
-    <li>受付が断る仕組みは、「だれか」を確かめる認証、「何をしていいか」を決める認可、頼まれた中身のチェックなどです。443番の先のアプリも、作りが甘ければ破られます。</li>
-    <li>扉の前に、怪しい通信をまとめてはじく仕組み(WAF)を置くこともあります。それでも、最後に守るのは受付です。</li>
-    <li>「自分の家だけ」も、家の回線の番号が変わると入れなくなります。仕事では、DB の扉は外に開けず、VPN や中継用のサーバーを通る方法がよく使われます。</li>
-    <li>この絵は簡略化しています。実際に外から届くには、扉のほかに、公開用の住所(IP アドレス)や経路の設定も要ります。5432番は PostgreSQL という DB がふつう使う番号です。</li>
-  </ul></details>
-</main>
-<section class="panel" aria-label="操作">
-  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
   <p class="voice" id="voice" aria-live="polite"></p>
-  <div class="controls" id="controls"></div>
-</section>
+  <details id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>だれを通すかの設定は、「ファイアウォール」や「セキュリティグループ」と呼ばれます。設定は「どの番号の扉(ポート)を」「どの住所(IP アドレス)から」の2つを組にして書きます。</li>
+    <li>受付が断る仕組みには、相手がだれかを確かめる認証、何をしてよいかを決める認可、頼まれた中身のチェックなどがあります。443番の先のアプリも、作りが甘ければ破られます。</li>
+    <li>扉の前に、怪しい通信をまとめてはじく仕組み(WAF)を置くこともあります。それでも、最後に守るのは受付です。</li>
+    <li>5432番の扉を閉じても、お客さんの画面は動きます。サーバーは、内側の線で DB を使っているからです。</li>
+    <li>「自分の家だけ」にしても、家の回線の住所が変わると入れなくなります。仕事では DB の扉を外に開けず、VPN や中継用のサーバーを通る方法がよく使われます。</li>
+    <li>この絵は簡略化しています。実際に外から届くには、扉のほかに、公開用の住所(IP アドレス)や経路の設定も要ります。5432番は、PostgreSQL という DB がふつう使う番号です。</li>
+  </ul></details>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
 <script type="module" src="./main.ts"></script>
 </body>
 </html>
