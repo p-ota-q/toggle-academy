@@ -403,7 +403,7 @@ const flow = createScenes(
       quiz(alive, 3, [
         { label: '1行目', play: play(0, `${verdict(false)}${gone}1行目が見ているのは、ログインしているかどうかだけです。`) },
         { label: '2行目', play: play(1, `${verdict(false)}${gone}2行目は番号だけで注文を探しています。`) },
-        { label: '3行目', play: play(2, `${verdict(false)}${gone}3行目は、取り出した注文をそのまま取り消します。`) },
+        { label: '3行目', play: play(2, `${verdict(false)}${gone}3行目は取り出した注文をそのまま取り消します。`) },
         { label: 'どこにもない', right: true, play: play('none', `${verdict(true)}${why}`) },
         { label: '答えを見る', answer: true, play: play('none', `答えは「どこにもない」です。${why}`) },
       ])
@@ -425,9 +425,9 @@ const flow = createScenes(
       quiz(alive, 3, [
         { label: '1行目', play: play(0, `${verdict(false)}1行目はログインを見ているだけです。止めたのは、ログインしている人の注文だけを探す2行目です。`) },
         { label: '2行目', right: true, play: play(1, `${verdict(true)}2行目は${why}`) },
-        { label: '3行目', play: play(2, `${verdict(false)}3行目は、見つからなかったときに断るだけです。見つからないようにしたのは2行目です。`) },
-        { label: '4行目', play: play(3, `${verdict(false)}4行目までは進みませんでした。2行目で、ログインしている人の注文だけを探しています。`) },
-        { label: 'どこにもない', play: play('none', `${verdict(false)}リクエストは断られました。2行目が、ログインしている人の注文だけを探しているからです。`) },
+        { label: '3行目', play: play(2, `${verdict(false)}3行目は見つからなかったときに断るだけです。見つからないようにしたのは2行目です。`) },
+        { label: '4行目', play: play(3, `${verdict(false)}4行目までは進みませんでした。2行目でログインしている人の注文だけを探しているからです。`) },
+        { label: 'どこにもない', play: play('none', `${verdict(false)}リクエストは断られました。2行目がログインしている人の注文だけを探しているからです。`) },
         { label: '答えを見る', answer: true, play: play(1, `答えは「2行目」です。${why}`) },
       ])
     },

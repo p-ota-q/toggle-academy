@@ -141,7 +141,7 @@ export function serve(handler: Handler, request: Request, before: Order[]): Outc
 
 const LOGIN: Line = {
   code: 'if (!user) return 401',
-  explain: 'user は、リクエストに付いてきたセッションから分かる、ログインしている人です。ログインしていなければ 401 を返して断ります。',
+  explain: 'user はログインしている人です。リクエストに付いてきたセッションから分かります。ログインしていなければ 401 を返して断ります。',
   kind: 'login',
 }
 
