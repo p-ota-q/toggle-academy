@@ -468,7 +468,7 @@ function walk() {
     say(MISSION.walk)
     const ask = document.createElement('p')
     ask.className = 'ask'
-    ask.textContent = 'ここを通ると、運んでいる値の形は変わりますか？'
+    ask.textContent = 'ここを通ると、値の形は変わりますか？'
     setControls(
       { label: '形が変わる', run: () => answer(true) },
       { label: '変わらない', run: () => answer(false) },
