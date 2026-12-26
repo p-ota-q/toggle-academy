@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -12,6 +12,7 @@ const SVG = 'http://www.w3.org/2000/svg'
 const mission = $('#mission')
 const voice = $('#voice')
 const controls = $('#controls')
+const panel = $('.panel')
 const road = $<SVGSVGElement>('#road')
 const log = $('#log')
 const why = $<HTMLDetailsElement>('#why')
@@ -38,7 +39,7 @@ road.innerHTML = `
     <text class="status" id="s1" x="47" y="104"></text><text class="status small" id="s2" x="47" y="124"></text></g>
   <g class="wait" id="wait"><circle cx="35" cy="150" r="3.5"/><circle cx="47" cy="150" r="3.5"/><circle cx="59" cy="150" r="3.5"/></g>
   <g class="env" id="env" visibility="hidden"><rect x="-20" y="-11" width="40" height="22" rx="4"/><text x="0" y="4" id="env-text"></text></g>
-  <g class="veil lifted" id="veil"><rect x="94" y="20" width="266" height="178" rx="10"/><text x="227" y="104">画面からは</text><text x="227" y="126">見えません</text></g>`
+  <g class="veil lifted" id="veil"><rect x="94" y="20" width="266" height="178" rx="10"/><text x="227" y="114">画面からは見えません</text></g>`
 
 const env = $<SVGGElement>('#env')
 const envText = $<SVGTextElement>('#env-text')
@@ -48,29 +49,55 @@ const rows = $<SVGGElement>('#rows')
 addTerms({
   server: {
     title: 'サーバー',
-    body: '<p>頼みを待っていて、届いたら処理をして、返事をするプログラムです(それが動く機械も、こう呼びます)。注文なら、中身を確かめて、DB に書くように頼みます。</p>',
+    body: '<p>頼みが届くのを待ち、届いたら処理をして返事をするプログラムです(それが動く機械もこう呼びます)。注文なら中身を確かめて、DB に書くように頼みます。</p>',
   },
   db: {
     title: 'DB(データベース)',
-    body: '<p>注文などのデータをしまっておく場所です。帳簿のように、書いたものは残ります。画面を閉じても、通信が切れても、消えません。</p>',
+    body: '<p>注文などのデータを保存しておく場所です。書いたものは、画面を閉じても通信が切れても消えずに残ります。</p>',
   },
   net: {
     title: '通信',
-    body: '<p>スマホとサーバーのあいだをつなぐ道(インターネット)です。電波が弱い、地下に入る、サーバーが混んでいる、などで、途中で切れることがあります。</p>',
+    body: '<p>スマホとサーバーのあいだをつなぐ道(インターネット)です。電波が弱い、地下に入った、サーバーが混んでいるといった理由で、途中で切れることがあります。</p>',
   },
   request: {
     title: 'リクエスト',
-    body: '<p>画面からサーバーへ送る「頼み」です。注文なら「ケーキを1個、注文します」という中身が入っています。</p><p>中身は、たとえば <code>POST /orders</code>(注文を新しく作って)と、何を何個かを書いた文字です。</p>',
+    body: '<p>画面からサーバーへ送る頼みです。注文なら「ケーキを1個注文します」という中身が入っています。</p><p>実際の中身は、たとえば <code>POST /orders</code>(注文を新しく作って)という指示と、何を何個かを書いた文字です。</p>',
   },
   response: {
     title: 'レスポンス',
-    body: '<p>サーバーから画面へ戻る「返事」です。「注文できました(注文1)」のように、結果が入っています。画面は、これを受け取って、はじめて結果を出せます。</p>',
+    body: '<p>サーバーから画面へ戻る返事です。「注文できました(注文1)」のような結果が入っています。画面はこれを受け取って、はじめて結果を表示できます。</p>',
   },
   double: {
     title: '二重送信',
-    body: '<p>同じ頼みを、2回送ってしまうことです。注文のように、届くたびに新しく作る頼みでは、2件になります。見分ける仕組みを作っていなければ、サーバーには、2回目が「さっきと同じ注文」だとは分かりません。</p>',
+    body: '<p>同じ頼みを2回送ってしまうことです。注文のように届くたびに新しく作る頼みでは、2件になります。見分ける仕組みがなければ、サーバーには2回目が「さっきと同じ注文」だとは分かりません。</p>',
   },
 })
+
+/** 場面ごとの、上の文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が上下に動かない(W37) */
+const MISSION = {
+  start: `ケーキを1個注文します。注文が${term('server', 'サーバー')}と${term('db', 'DB')}を通り、返事が画面に戻ってくるまでを見てください。`,
+  done: '返事が画面に戻ってきて、はじめて「できました」と表示されました。',
+  cut: `${term('net', '通信')}は途中で切れることがあります。行きと帰りのそれぞれで通信を切って、注文してみてください。`,
+  lostGo: '注文が行きの途中で消えました。画面はまだ返事を待っています。',
+  lostBack: '返事が帰りの途中で消えました。画面はまだ返事を待っています。',
+  failedGo: '注文は行きで消えました。画面は待ちきれずに「失敗しました」と表示しました。',
+  failedBack: '返事は帰りで消えました。画面は待ちきれずに「失敗しました」と表示しました。',
+  both: '画面はどちらも「失敗しました」なのに、DB に残ったものは違います。',
+  quiz: '別の日に注文したら「失敗しました」と表示されました。中で何が起きたかは、画面からは見えません。',
+  inside: '中では注文が DB まで届いていました。消えたのは帰りの返事です。',
+  twice: `DB に同じ注文が2件あります。${term('double', '二重送信')}です。`,
+  kept: '注文は入っていたので、ケーキは用意されます。',
+  checked: '確かめると、注文1 が入っていました。',
+  ending: '画面にエラーが出たら、こう聞いてみましょう。',
+}
+steadyText(mission, Object.values(MISSION))
+
+/** 理由や結果を、変わった絵のすぐ下に出す(W34)。下に貼りついた操作の裏に隠れたときだけ、隠れた分だけ送る(W27) */
+function say(html: string) {
+  closeTerms()
+  voice.innerHTML = html
+  revealAbove(voice, panel)
+}
 
 /* ---- 絵を動かす部品 ---- */
 
@@ -97,10 +124,10 @@ function setPhone(state: Phone) {
   s1.classList.toggle('bad', typeof state === 'object' && state.kind === 'failed')
   const [a, b] =
     state === 'idle' ? ['', '']
-    : state === 'wait' ? ['返事を', '待っています']
+    : state === 'wait' ? ['返事待ち', '']
     : state.kind === 'failed' ? ['失敗しました', '']
     : state.kind === 'ordered' ? ['できました', `(注文${state.id})`]
-    : [`注文${state.ids.join('、')}が`, 'あります']
+    : ['注文履歴', state.ids.map((id) => `注文${id}`).join(' ')]
   s1.textContent = a
   s2.textContent = b
 }
@@ -176,7 +203,7 @@ async function play(cut: Cut, ask: Ask, alive: Alive, onLost?: (lane: 'go' | 'ba
   const result = run(cut, ask, ledger)
   newTrip()
   setPhone('wait')
-  showEnv(ask === 'order' ? '注文' : '見せて', 'req')
+  showEnv(ask === 'order' ? '注文' : '確認', 'req')
   placeEnv(X.screen, GO_Y)
   let kind: 'req' | 'res' = 'req'
   for (const step of result.trip.steps) {
@@ -231,11 +258,12 @@ function setControls(actions: Action[], ask = '') {
       return b
     }),
   )
+  // ボタンが変わると操作の欄の高さも変わるので、理由の文が隠れていないかを見直す
+  revealAbove(voice, panel)
 }
 /** 押したら、前の説明と ○× をすぐ消して、動いているあいだは操作を隠す */
 function busy() {
-  closeTerms()
-  voice.textContent = ''
+  say('')
   controls.replaceChildren()
 }
 
@@ -263,7 +291,7 @@ function setup() {
   $('#ending').hidden = true
   $('#more').hidden = true
   mission.textContent = ''
-  voice.textContent = ''
+  say('')
   controls.replaceChildren()
 }
 
@@ -279,22 +307,22 @@ function failedOnTheWayBack() {
 }
 
 const CUT_WHY = [
-  '行きで切れたとき: 注文はサーバーに届かず、DB には何も書かれません。',
-  '帰りで切れたとき: 注文は DB まで届いて書かれ、そのあと返事だけが消えました。',
-  '画面は、どちらのときも返事を受け取れません。中で何が起きたかを知らないまま、同じ「失敗しました」を出します。',
+  '行きで切れたとき: 注文はサーバーに届かないので、DB には何も書かれません。',
+  '帰りで切れたとき: 注文は DB まで届いて書かれています。消えたのは、そのあとの返事だけです。',
+  'どちらのときも、画面は返事を受け取れません。中で何が起きたかを知らないまま、同じ「失敗しました」を表示します。',
 ]
 const QUIZ_WHY = [
-  '1回目の注文は、DB まで届いて書かれていました。消えたのは、帰りの返事だけです。',
-  '返事が来ないので、画面は「失敗しました」と出しました。',
-  'もう一度押すと、サーバーは新しい注文として、もう1件書きます。見分ける仕組みがなければ、2回目が「さっきと同じ注文」だとは分かりません。',
-  '確かめると、「入っている注文を見せて」という新しい頼みが DB まで行き、返事が戻ってきます。行きで切れていたなら「ありません」と返るので、そのときは注文し直せば大丈夫です。',
+  '1回目の注文は DB まで届いて書かれていました。消えたのは帰りの返事だけです。',
+  '返事が来ないので、画面は「失敗しました」と表示しました。',
+  'もう一度押すと、サーバーは新しい注文としてもう1件書きます。見分ける仕組みがなければ、2回目が「さっきと同じ注文」だとは分かりません。',
+  '確かめるときは、「入っている注文を見せて」という新しい頼みが DB まで行って、返事が戻ってきます。行きで切れていたなら「ありません」と返ってくるので、そのときは注文し直せば大丈夫です。',
 ]
 
 const flow = createScenes([
   /* 1. 注文の行きと帰りを、ゆっくり見る */
   (alive) => {
     setup()
-    mission.innerHTML = `ケーキを1個、注文します。押したあと、注文が${term('server', 'サーバー')}と${term('db', 'DB')}をどう通り、返事がどう戻るかを見てください。`
+    mission.innerHTML = MISSION.start
     $('#buy', road).classList.add('glow')
     setControls([
       {
@@ -303,8 +331,8 @@ const flow = createScenes([
           busy()
           $('#buy', road).classList.remove('glow')
           if (!(await play('none', 'order', alive))) return
-          mission.textContent = '返事が画面まで戻ってきて、はじめて「できました」と出ました。'
-          voice.innerHTML = `行きに運んだのが${term('request', 'リクエスト')}、帰りが${term('response', 'レスポンス')}です。`
+          mission.textContent = MISSION.done
+          say(`行きに運んだものを${term('request', 'リクエスト')}、帰りに運んだものを${term('response', 'レスポンス')}といいます。`)
           setControls([{ label: '途中で切れたら？', run: flow.next }])
         },
       },
@@ -315,15 +343,17 @@ const flow = createScenes([
   (alive) => {
     setup()
     spots(true)
-    mission.innerHTML = `${term('net', '通信')}は、途中で切れることがあります。行きと帰り、それぞれで切って注文してください。`
+    mission.innerHTML = MISSION.cut
     const tried = new Map<Cut, boolean>()
     const show = () => {
       const actions: Action[] = [
         { label: '行きで切る', run: () => void trial('go') },
         { label: '帰りで切る', run: () => void trial('back') },
       ]
-      if (tried.size === 2) actions.push({ label: '「失敗」と出たら、どうする？', run: flow.next, style: 'wide' })
-      setControls(actions, tried.size ? '' : 'どこで切りますか？')
+      if (tried.size === 2) actions.push({ label: '「失敗しました」と出たらどうする？', run: flow.next, style: 'wide' })
+      // 1つ試したあとは、もう1つを試すように、ボタンのすぐ上で短く促す
+      const other = tried.has('go') ? '帰り' : '行き'
+      setControls(actions, tried.size === 0 ? 'どこで切りますか？' : tried.size === 1 ? `次は${other}で切ってみてください。` : '')
     }
     const trial = async (cut: Cut) => {
       busy()
@@ -332,21 +362,20 @@ const flow = createScenes([
       clearTrails()
       road.querySelectorAll('.spot').forEach((s) => s.classList.toggle('active', s.id === `spot-${cut}`))
       // 消えた瞬間には、画面はまだそれを知らない
-      const lost = (lane: 'go' | 'back') =>
-        (mission.textContent = `${lane === 'go' ? '注文' : '返事'}が、${lane === 'go' ? '行き' : '帰り'}の途中で消えました。画面は、まだ返事を待っています。`)
+      const lost = (lane: 'go' | 'back') => (mission.textContent = lane === 'go' ? MISSION.lostGo : MISSION.lostBack)
       if (!(await play(cut, 'order', alive, lost))) return
-      mission.textContent = `${cut === 'go' ? '注文は行き' : '返事は帰り'}で消えました。画面は待ちきれずに「失敗しました」と出しました。`
+      mission.textContent = cut === 'go' ? MISSION.failedGo : MISSION.failedBack
       tried.set(cut, ledger.length > 0)
       log.hidden = false
       log.innerHTML = (['go', 'back'] as const)
         .filter((c) => tried.has(c))
-        .map((c) => `<li><b>${c === 'go' ? '行き' : '帰り'}で切った</b><span>画面「失敗しました」</span><span class="${tried.get(c) ? 'kept' : ''}">DB ${tried.get(c) ? '注文1 が残った' : '何も残らない'}</span></li>`)
+        .map((c) => `<li><b>${c === 'go' ? '行き' : '帰り'}で切った</b><span>画面:「失敗しました」</span><span class="${tried.get(c) ? 'kept' : ''}">DB: ${tried.get(c) ? '注文1 が残った' : '何も残っていない'}</span></li>`)
         .join('')
       if (tried.size === 2) {
-        mission.textContent = '画面は、どちらも「失敗しました」。でも、DB に残ったものは違います。'
-        voice.textContent = '返事が来ないので、画面が自分で「失敗」と出したのです。'
+        mission.textContent = MISSION.both
+        say('どちらも返事が来なかったので、画面が自分で「失敗しました」と表示したのです。')
         showWhy(CUT_WHY)
-      } else voice.textContent = cut === 'go' ? '次は、帰りで切ってみてください。' : '次は、行きで切ってみてください。'
+      }
       show()
     }
     show()
@@ -357,14 +386,14 @@ const flow = createScenes([
     setup()
     failedOnTheWayBack()
     veil(true)
-    mission.textContent = '別の日。注文したら「失敗しました」と出ました。中は、画面からは見えません。'
+    mission.textContent = MISSION.quiz
     let misses = 0
     let solved = false
     const show = (first = false) =>
       setControls(
         [
-          { label: 'もう一度 注文する', run: () => void answer('again') },
-          { label: '注文が入ったか 確かめる', run: () => void answer('check') },
+          { label: 'もう一度注文する', run: () => void answer('again') },
+          { label: '注文が入ったか確かめる', run: () => void answer('check') },
           { label: 'あきらめる', run: () => void answer('giveup') },
           ...(misses && !solved ? [{ label: '答えを見る', run: () => void answer('reveal'), style: 'quiet wide' }] : []),
           ...(solved ? [{ label: 'まとめ', run: flow.next, style: 'wide' }] : []),
@@ -377,27 +406,28 @@ const flow = createScenes([
       failedOnTheWayBack()
       veil(false)
       if (!(await pause(800, 500, alive))) return
-      mission.textContent = '中では、注文が DB まで届いていました。消えたのは、帰りの返事です。'
+      mission.textContent = MISSION.inside
       if (!(await pause(600, 400, alive))) return
       if (kind === 'again') {
         if (!(await play('none', 'order', alive))) return
         misses += 1
-        mission.innerHTML = `DB に、同じ注文が2件あります。${term('double', '二重送信')}です。`
-        voice.innerHTML = `${verdict(false)}1件目が入っていたのに、同じ注文をもう1回送りました。`
+        mission.innerHTML = MISSION.twice
+        say(`${verdict(false)}1件目が入っていたのに、同じ注文をもう一度送ってしまいました。`)
       } else if (kind === 'giveup') {
         renderRows('kept')
         if (!(await pause(500, 300, alive))) return
         misses += 1
-        mission.textContent = '注文は、入っていました。ケーキは用意されます。'
-        voice.innerHTML = `${verdict(false)}画面の「失敗」だけで、注文は無いと決めてしまいました。`
+        mission.textContent = MISSION.kept
+        say(`${verdict(false)}画面の「失敗しました」だけを見て、注文は入っていないと決めてしまいました。`)
       } else {
         if (!(await play('none', 'look', alive))) return
         solved = true
-        mission.textContent = '確かめたら、注文1 が入っていました。'
-        voice.innerHTML =
+        mission.textContent = MISSION.checked
+        say(
           kind === 'check'
-            ? `${verdict(true)}どこまで進んだかを確かめたので、2件になりません。`
-            : '答えは「注文が入ったか確かめる」でした。'
+            ? `${verdict(true)}どこまで進んだかを確かめたので、注文は2件になりません。`
+            : '答えは「注文が入ったか確かめる」でした。',
+        )
         showWhy(QUIZ_WHY)
       }
       show()
@@ -409,7 +439,7 @@ const flow = createScenes([
   () => {
     setup()
     failedOnTheWayBack()
-    mission.textContent = '画面にエラーが出たら、これを聞けます。'
+    mission.textContent = MISSION.ending
     $('#ending').hidden = false
     $('#more').hidden = false
     const top = document.createElement('a')
