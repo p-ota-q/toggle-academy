@@ -14,6 +14,7 @@ article p, article li { text-wrap: pretty; }
 article ul, article ol { padding-left: 1.4rem; }
 article li { margin-bottom: .35rem; }
 article code { padding: 0 .25em; border-radius: 4px; background: #efe8d8; font-size: .92em; overflow-wrap: anywhere; }
+article pre:focus-visible { outline-offset: 2px; }
 article pre { padding: .8rem .9rem; border-radius: 10px; background: #26232e; color: #f7f3ea; font-size: .9rem; line-height: 1.65; overflow-x: auto; }
 article pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; white-space: pre; }
 article blockquote { padding: .8rem 1rem; border-radius: 12px; background: #fff; box-shadow: 0 0 0 2px var(--ink); font-weight: 700; }

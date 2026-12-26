@@ -108,7 +108,7 @@ export function render(slug: string, source: string, glossary: Glossary): Articl
       while (i < lines.length && !lines[i].startsWith('```')) body.push(lines[i++])
       if (i >= lines.length) problems.push(`${where(start)}: コードのかたまりが閉じていません`)
       i += 1
-      out.push(`<pre><code>${escape(body.join('\n'))}</code></pre>`)
+      out.push(`<pre tabindex="0"><code>${escape(body.join('\n'))}</code></pre>`)
       continue
     }
     const heading = line.match(/^(#{2,3}) (.+)$/)
