@@ -317,7 +317,7 @@ const flow = createScenes([
     const REASON = [
       '部品を読み込んだだけです。まだ何も待っていません。',
       '何を返すかを決めただけで、まだ扉で待っていません。',
-      'listen(聞く)で、3000番の扉で待ち始めました。ここからがサーバーです。',
+      'listen(聞く)を実行したところで、3000番の扉で待ち始めました。ここからがサーバーです。',
     ]
     const lines = CODE.map((line, i) => {
       const b = document.createElement('button')
@@ -353,7 +353,7 @@ const flow = createScenes([
     const tried = new Set<string>()
     const RESULT = {
       program: 'PC は動いたままです。扉で待つプログラムがいないので、PC の OS が断りました。',
-      power: 'PC ごと止まったので、中のプログラムも止まりました。断る OS も動いていないので、時間切れになります。',
+      power: 'PC ごと止まり、中のプログラムも止まりました。断る OS も動いていないので、時間切れになります。',
     }
     const show = () =>
       setControls([
