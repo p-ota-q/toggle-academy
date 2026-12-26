@@ -12,7 +12,9 @@ button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 [hidden] { display: none !important; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
-/* 文の改行は画面の幅に任せる。言葉のまとまりで無理に折り返すと、1語だけ次の行に落ちる(W33)。行の頭に句読点が来ないのは line-break: strict */
+/* 文の改行は画面の幅に任せる。言葉のまとまりで無理に折り返す指定(word-break: auto-phrase)は使わない(W33)。
+   最後の行に「い。」だけが残るのは text-wrap: pretty で減らす。行の頭に句読点が来ないのは line-break: strict */
+.mission, .voice { text-wrap: pretty; }
 .back { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; font-size: .9rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
