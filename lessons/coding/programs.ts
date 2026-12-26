@@ -47,7 +47,7 @@ export const cakeInOneBreath: Program = {
       run: (db, memo) => {
         memo.ok = db.stock > 0 ? 1 : 0
         db.stock -= memo.ok
-        return { say: memo.ok ? '残っていたので、その場で1個取った' : 'もう残っていないので、取れなかった' }
+        return { say: memo.ok ? '残っていたので、その場で取った' : 'もう残っていないので、取れなかった' }
       },
     },
     {

@@ -52,7 +52,7 @@ const puzzleMission = (p: Puzzle) => `<span class="setting">${p.setting}</span>2
 const MISSION = {
   oneByOne: `ケーキは残り1個で、在庫の数は${term('db', 'DB')}にあります。お客さんを1行ずつ進めて、それぞれの行が何をするかを見てみましょう。`,
   rush: '発売日に、2人が同時に来ました。好きな順に2人を進めて、1個のケーキが2人に売れてしまう順番を探してください。',
-  rewrite: `「残っていれば1個減らす」を、${term('db', 'DB')}に一度でやってもらう形に書き直しました。好きな順に2人を進めて、今度も事故を起こせるか試してください。`,
+  rewrite: `「残っていれば1個減らす」を、${term('db', 'DB')}に一度でやってもらう形に書き直しました。今度も事故を起こせるか試してください。`,
   ending: 'コードを書けなくても、この質問はできます。',
 }
 steadyText(mission, [...Object.values(MISSION), ...puzzles.map(puzzleMission)])
@@ -564,7 +564,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     voice.textContent = '答えのすき間に、2人目を割り込ませます。'
     if (!(await sleep(700, alive))) return
     if (!(await play(firstDanger))) return
-    finish(`答えは、赤い斜線のところです。${puzzle.accident}。`)
+    finish('答えは、赤い斜線のところです。')
   }
   ask()
 }
