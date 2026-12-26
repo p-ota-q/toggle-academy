@@ -340,7 +340,7 @@ function call(alive: Alive) {
   const why = (e: Event) => {
     if (e.type === 'call') return `呼ぶと 4200 が「合計」の箱に入り、定義しておいた手順が動き始めます。呼ぶときに渡す値を${term('arg', '引数')}と言います。`
     if (e.type === 'test') return `「${e.param}」は ${e.value} なので、${e.atLeast} 以上${e.result ? 'です' : 'ではありません'}。`
-    if (e.type === 'return') return `return で答えの 500 を呼んだ所へ返します。返ってくる答えを${term('ret', '戻り値')}と言います。`
+    if (e.type === 'return') return `return で、答えの 500 を呼んだ所へ返します。返ってくる答えを${term('ret', '戻り値')}と言います。`
     return ''
   }
   const step = async () => {
