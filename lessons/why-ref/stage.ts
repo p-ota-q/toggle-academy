@@ -125,6 +125,8 @@ export class Stage {
     const bell = setup.mode === 'ref'
       ? '<g class="bell" aria-hidden="true"><path d="M78 40q0-8 6-8t6 8v4l2 3h-16l2-3z"/><circle cx="84" cy="49" r="1.8"/></g>' : ''
     this.svg.classList.toggle('react', react)
+    // 前の場面の線や時計が残らないように、絵の状態を始めに戻す(W03、W07)
+    this.svg.classList.remove('tracked', 'waiting', 'ringing', 'calling')
     this.svg.innerHTML = `
       <path class="thread" d="${THREAD}"/>
       <g class="titles">

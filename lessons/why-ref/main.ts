@@ -48,7 +48,7 @@ const MISSION = {
   whatNeeded: `画面を${term('render', '描く')}処理が写したのは 0 でした。画面に今の count が出るには、何が起きればよいでしょう。`,
   refOpen: `count を ${term('ref', 'ref')} の箱に入れました。アプリを開いて、描くときに何が起きるか見てください。`,
   refPress: '「＋1」を押して、何が起きるか見てください。',
-  stateOpen: `${term('react', 'React')} では値を React に預けます(${term('state', 'state')})。アプリを開いてください。`,
+  stateOpen: `${term('react', 'React')} では、値を ${term('state', 'state')} として React に預けます。アプリを開いてください。`,
   statePress: '「＋1」を押して、だれが何をするか見てください。',
   ...Object.fromEntries(quiz.map((q, i) => [`quiz${i}`, `問${i + 1}/3 AI が書いた予約画面です(${q.lead})。予約したことを、だれが画面に知らせますか？`])),
   end: 'コードを書けなくても、これは聞けます。',
