@@ -55,7 +55,13 @@ test('今ある読み物が、全部ページにでき、読める長さに収�
   for (const slug of slugs) {
     const article = render(slug, readFileSync(join(root, 'reading', `${slug}.md`), 'utf8'), glossary)
     // スマホで2〜4分。数えるのはタグを除いた文字
-    const length = article.html.replace(/<[^>]+>/g, '').length
+    let length = 0
+    let inTag = false
+    for (const c of article.html) {
+      if (c === '<') inTag = true
+      else if (c === '>') inTag = false
+      else if (!inTag) length += 1
+    }
     assert.ok(length >= 800 && length <= 4200, `${slug} は ${length} 字です。目安は 1,500〜2,500 字です`)
   }
 })
