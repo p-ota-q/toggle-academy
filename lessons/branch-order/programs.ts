@@ -35,15 +35,15 @@ export const fixes: Fix[] = [
   {
     label: '2つの順番を入れかえる',
     program: { target: '割引', chains: [{ branches: [when(is('ゴールド'), discount('20%')), when(is('会員'), discount('5%')), when(undefined, discount('なし'))] }] },
-    why: 'ゴールドを先に調べるので、Cさんはそこで決まります。Bさんは、次の「会員」で決まります。',
+    why: 'ゴールドを先に調べるので、Cさんはそこで 20% に決まります。Bさんは次の「会員」で 5% に決まります。',
   },
   {
-    label: 'else if を、ただの if にする',
+    label: 'else if をただの if にする',
     program: {
       target: '割引',
       chains: [{ branches: [when(is('会員'), discount('5%'))] }, { branches: [when(is('ゴールド'), discount('20%')), when(undefined, discount('なし'))] }],
     },
-    why: 'Bさんが「なし」になりました。2つ目の if も必ず調べるので、その else が 5% を「なし」で上書きしました。',
+    why: 'Bさんが「なし」になりました。2つ目の if も必ず調べるので、その else が 5% を「なし」で上書きしたからです。',
   },
   {
     label: '2つ目に「&& 会員」を足す',
@@ -51,7 +51,7 @@ export const fixes: Fix[] = [
       target: '割引',
       chains: [{ branches: [when(is('会員'), discount('5%')), when({ kind: 'and', fields: ['ゴールド', '会員'] }, discount('20%')), when(undefined, discount('なし'))] }],
     },
-    why: 'Cさんは、まだ5%です。1つ目の「会員」で決まるので、2つ目の条件をくわしくしても、そこには来ません。',
+    why: 'Cさんはまだ 5% です。1つ目の「会員」で決まるので、2つ目の条件をくわしくしてもそこまで来ません。',
   },
 ]
 
@@ -93,7 +93,7 @@ export const shipping: Puzzle = {
   ],
   intended: [1, 2, 0],
   samples: range(0, 50000, 10).map((合計) => ({ 合計 })),
-  right: '12,000円のFさんも「3,000円以上」に当てはまり、1つ目で決まりました。10,000円以上の人は、みんな3,000円以上でもあるので、送料 = 0 の行には、だれも来ません。',
+  right: '12,000円のFさんも「3,000円以上」に当てはまり、1つ目で決まりました。10,000円以上の人はみんな3,000円以上でもあるので、送料 = 0 の行にはだれも来ません。',
 }
 
 export const ticket: Puzzle = {
@@ -119,7 +119,7 @@ export const ticket: Puzzle = {
   ],
   intended: [0, 1, 2, 3],
   samples: range(0, 120, 1).map((年齢) => ({ 年齢 })),
-  right: '4歳のGさんは「13歳より小さい」にも当てはまりますが、先にある「6歳より小さい」で決まります。狭い条件が先にあるので、どの行にも来る人がいます。',
+  right: '4歳のGさんは「13歳より小さい」にも当てはまりますが、先にある「6歳より小さい」で決まりました。狭い条件が先にあるので、どの行にも来る人がいます。',
 }
 
 const UNITS: Record<string, string> = { 合計: '円', 年齢: '歳' }
