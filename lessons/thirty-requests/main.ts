@@ -379,7 +379,7 @@ const MISSION = {
   count: 'ブラウザは届いた HTML を上から読みます。ページが全部出るまでに、リクエストを何回送るでしょう？',
   ask: 'お客さんから連絡が来ました。作ったあなたは、最初に何を聞きますか？',
   guess: '別のお客さんから届いた画面です。どのリクエストが失敗すると、こうなるでしょう？',
-  added: 'お店の人が、サーバーにケーキを1つ足しました。開いたままのお客さんの画面はどうなりますか？',
+  added: 'お店の人がサーバーにケーキを1つ足しました。開いたままのお客さんの画面はどうなりますか？',
   ending: '画面の一部が欠けていたら',
 }
 steadyText(mission, Object.values(MISSION))
@@ -495,13 +495,13 @@ const flow = createScenes(
       const start = () => {
         setup({ phone: full(FIRST_CAKES, ['style.css']), count: 30, who: 'お客さんの画面' })
         sheet.dataset.mode = 'repro'
-        sheet.innerHTML = '<p class="sheet-title">選んだリクエストを、ここで失敗させます</p><div class="repro" id="repro"><div class="mini"><div class="screen blank"></div></div><p class="repro-say" id="repro-say"></p></div>'
+        sheet.innerHTML = '<p class="sheet-title">選んだリクエストをここで失敗させます</p><div class="repro" id="repro"><div class="mini"><div class="screen blank"></div></div><p class="repro-say" id="repro-say"></p></div>'
       }
       start()
       mission.textContent = MISSION.guess
       let solved = false
       const PICKS = [
-        { name: PAGE.name, label: 'ページ本体(/)', right: false, why: 'ページ本体が届かないと、ほかに何をリクエストすればいいかも分かりません。1回で終わり、ページは出ません。' },
+        { name: PAGE.name, label: 'ページ本体(/)', right: false, why: 'ページ本体が届かないと、ほかに何をリクエストすればいいかも分かりません。リクエストは1回で終わり、ページは出ません。' },
         { name: 'style.css', label: 'style.css(見た目)', right: true, why: '見た目は、style.css の1回で全部届きます。それが失敗すると、色と並びが全部なくなります。' },
         { name: 'cake01.jpg', label: 'cake01.jpg(写真)', right: false, why: '写真のリクエストが失敗しても、欠けるのはその1枚だけです。お客さんの画面では、見た目が全部なくなっています。' },
       ]
