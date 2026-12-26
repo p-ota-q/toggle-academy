@@ -41,9 +41,8 @@ let view: View
 
 const DOOR_X = 226
 const LAMP: Record<Kind, [number, number]> = { laptop: [340, 137], rack: [336, 166], bigrack: [336, 166] }
-/** 絵の中の札。プログラムの今の様子を、そのまま言う(W39) */
-const PROGRAM_TEXT: Record<Program, string> = { none: '', ready: 'まだ待っていません', waiting: '番で待っています', stopped: '止まっています' }
-const programText = (program: Program) => (program === 'waiting' ? `${view.port}${PROGRAM_TEXT.waiting}` : PROGRAM_TEXT[program])
+/** 絵の中の札。プログラムの今の様子を、そのまま言う(W39)。番号は扉の横の札にあるので、画面の枠に収まる長さにする(W19) */
+const PROGRAM_TEXT: Record<Program, string> = { none: '', ready: 'まだ待っていません', waiting: '待っています', stopped: '止まっています' }
 
 /** 待つプログラム。waiting は扉のすぐ内側、ready は扉から離れたところにいる */
 function figure(program: Program) {
@@ -54,7 +53,7 @@ function figure(program: Program) {
     : '<circle cx="-3" cy="-13" r="1.6" fill="#fff"/><circle cx="3" cy="-13" r="1.6" fill="#fff"/>'
   const ring = program === 'waiting' ? '<circle class="listen" r="17" cy="-4"/>' : ''
   return `<g class="program ${program}" transform="translate(${x} 106)">${ring}<circle class="part" cy="-12" r="7"/><rect class="part" x="-9" y="-4" width="18" height="18" rx="6"/>${eyes}</g>
-    <g class="label small"><text x="292" y="70">${programText(program)}</text></g>`
+    <g class="label small"><text x="292" y="70">${PROGRAM_TEXT[program]}</text></g>`
 }
 
 function machineArt() {
@@ -385,9 +384,9 @@ const flow = createScenes([
     mission.innerHTML = MISSION.bought
     let solved = false
     const ANSWERS = [
-      { label: '機械の力が足りない', right: false },
-      { label: '電源が入っていない', right: false },
-      { label: '待つプログラムが動いていない', right: true },
+      { label: '機械の力が足りない', right: false, wide: false },
+      { label: '電源が入っていない', right: false, wide: false },
+      { label: '待つプログラムが動いていない', right: true, wide: true },
     ]
     const REASON = [
       'もっと大きな機械に替えても、扉で待つプログラムがいなければ断られます。',
@@ -398,7 +397,7 @@ const flow = createScenes([
     const show = () =>
       setControls(
         [
-          ...ANSWERS.map((a, i) => ({ label: a.label, run: () => answer(i), pressed: picked === i })),
+          ...ANSWERS.map((a, i) => ({ label: a.label, run: () => answer(i), pressed: picked === i, wide: a.wide })),
           solved ? { label: '次へ', run: flow.next } : { label: '答えを見る', run: () => answer(2, true), quiet: true },
         ],
         'なぜ断られるのでしょう？',
