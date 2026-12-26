@@ -63,9 +63,9 @@ addTerms({
 /** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が動かない(W37) */
 const MISSION = {
   users: `値を1列に並べて持つ形を${term('array', '配列')}と呼び、並んだ順に${term('index', '番号')}が付きます。<code>users[1]</code> はだれでしょうか？`,
-  third: 'お客さん1人分の名前、電話、住所を、この順に配列で持っています。住所の欄は何番から取り出しますか？',
-  arrayLater: '3か月後、メールアドレスも持つことになり、電話の次に入れることにしました。',
-  objectLater: `今度は${term('object', 'オブジェクト')}で持ちます。値の1つ1つに${term('key', 'キー')}が付きます。同じように、電話の次にメールを入れます。`,
+  third: 'お客さん1人分の名前、電話、住所をこの順に配列で持っています。住所の欄は何番から取り出しますか？',
+  arrayLater: '3か月後、メールアドレスも持つことになったので、電話の次に入れます。',
+  objectLater: `今度は${term('object', 'オブジェクト')}で持ちます。値の1つ1つに${term('key', 'キー')}が付きます。前と同じように電話の次にメールを入れます。`,
   print: 'このままラベルを印刷すると、どうなるでしょうか？',
   puzzle: 'どれも＋の場所に値を1つ入れます。表示が変わってしまうのはどれでしょうか？',
   ending: 'コードを書けなくても、これは聞けます。',
@@ -448,7 +448,7 @@ function scenePuzzle(alive: Alive) {
   })
   const answer = CARDS.find(shifts)!
   const reasons: Record<string, string> = {
-    member: '番号で取り出していたので、入れた場所より後ろが1つずつずれて、2番が「3年」になりました。',
+    member: '番号で取り出していたので、入れた場所より後ろが1つずつずれて2番が「3年」になりました。',
     reserve: 'キー date で取り出すので、間に増えても日付のままです。',
     photos: '番号で取り出していますが、入れたのは0番より後ろです。ずれるのは入れた場所より後ろだけです。',
   }
@@ -508,7 +508,7 @@ const valueAfter = (card: Card) => printed(pick(insert(card.items, card.at, card
 /* 6. 持ち帰るのは、質問ひとつ */
 function sceneEnding() {
   mission.innerHTML = MISSION.ending
-  $('#ending-use').innerHTML = `同じ種類のものを並べて、その並び順に意味があるとき(並んだ順や写真の並び)は、${term('array', '配列')}と番号が向いています。名前、電話、住所のように意味の違う値をまとめるときは、${term('object', 'オブジェクト')}にして${term('key', 'キー')}で取り出せば、値が増えてもずれません。`
+  $('#ending-use').innerHTML = `同じ種類のものを並べていて、その順番に意味があるとき(来た順の名簿や写真の並び)は、${term('array', '配列')}と番号が向いています。名前、電話、住所のように意味の違う値をまとめるときは、${term('object', 'オブジェクト')}にして${term('key', 'キー')}で取り出せば、値が増えてもずれません。`
   ending.hidden = false
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
 }
