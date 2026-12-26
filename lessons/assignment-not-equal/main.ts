@@ -257,8 +257,8 @@ class Machine {
   }
 
   /** from 行目から最後まで、コマ送りで実行する */
-  async runAll(alive: Alive, from = 0) {
-    for (let at = from; at < this.program.length; ) {
+  async runAll(alive: Alive, from = 0, until = this.program.length) {
+    for (let at = from; at < until; ) {
       const r = await this.run(at, alive)
       if (!r) return false
       at = r.next
@@ -350,7 +350,7 @@ interface Option {
 /** 実行する前に、どうなるかを選んでから、本当に実行して確かめる */
 function predict(
   alive: Alive,
-  setup: { program: Line[]; before: number; text: string; options: Option[]; next: string; look?: () => Look },
+  setup: { program: Line[]; before: number; until?: number; text: string; options: Option[]; next: string; look?: () => Look },
 ) {
   const m = new Machine(setup.program, setup.look?.())
   for (let at = 0; at < setup.before; at++) m.instant(at)
@@ -359,7 +359,8 @@ function predict(
   const choose = async (o: Option) => {
     setControls()
     say('')
-    if (!(await m.runAll(alive, setup.before))) return
+    // 問うた行までだけ実行する。先の行まで動かすと、次に問う行の答えが見えてしまう(W32)
+    if (!(await m.runAll(alive, setup.before, setup.until))) return
     say(`${verdict(o.right)}${o.why}`)
     const go = { label: setup.next, run: () => flow.next() }
     // 外したときは、同じ場面で選び直せる。答えは、いま実行した動きそのもの
@@ -503,6 +504,7 @@ const flow = createScenes(
       predict(alive, {
         program: total,
         before: 1,
+        until: 2,
         text: '算数では成り立たなかった、あの1行です。実行すると、total の箱はどうなるでしょう？',
         next: '3行目へ',
         options: [
