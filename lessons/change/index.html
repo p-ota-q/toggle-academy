@@ -24,16 +24,18 @@
     <div id="rule"></div>
     <div class="cards" id="cards"></div>
   </section>
+  <!-- 答えの理由や結果は、変わったカードのすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
   <section class="ending" id="ending" hidden>
     <q>「この決まり、ほかの場所にも書いてありますか？」</q>
-    <p>1画面で終わるアプリなら、直接書いても困りません。差が出るのは、同じ決まりを、別の画面でも使い始めたときです。</p>
+    <p>1つの画面で終わるアプリなら、数を直接書いても困りません。差が出るのは、同じ決まりを別の画面でも使い始めたときです。</p>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
   </section>
 </main>
-<section class="panel" aria-label="操作">
-  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
-  <p class="voice" id="voice" aria-live="polite"></p>
-  <div class="controls" id="controls"></div>
-</section>
 <dialog id="sheet" aria-labelledby="sheet-title">
   <h2 id="sheet-title"></h2>
   <div class="code" id="code"></div>
