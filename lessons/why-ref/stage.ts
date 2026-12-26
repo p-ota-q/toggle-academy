@@ -64,6 +64,10 @@ const hold = (ms: number, alive: Alive) =>
   new Promise<boolean>((done) => setTimeout(() => done(alive()), calm ? 30 : ms))
 const between = (from: Point, to: Point, t: number): Point => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t]
 
+const codeHtml = (setup: Setup) => setup.blocks
+  .map((b) => `${b.before ? `<p class="part">${b.before}</p>` : ''}<details class="block"><summary>${b.lines.map(([role, code]) => `<code class="ln" data-role="${role}">${esc(code)}</code>`).join('')}</summary><p>${b.explain}</p></details>`)
+  .join('')
+
 export class Stage {
   /** 計算(model.ts)が進める世界。押した瞬間に、結果まで進む */
   world: World = createWorld('plain', 0)
@@ -87,6 +91,27 @@ export class Stage {
     return found
   }
 
+  /** コードの場所の高さを、出るコードのうちいちばん高いものに合わせる。コードの行数が変わっても、下の絵が上下にずれない(W37) */
+  steadyCode(setups: Setup[]) {
+    const measure = () => {
+      const width = this.code.getBoundingClientRect().width
+      if (!width) return
+      const copy = this.code.cloneNode(false) as HTMLElement
+      copy.removeAttribute('id')
+      copy.setAttribute('aria-hidden', 'true')
+      copy.style.cssText = `position: absolute; visibility: hidden; left: -10000px; top: 0; min-height: 0; width: ${width}px`
+      document.body.append(copy)
+      const tallest = Math.max(...setups.map((setup) => {
+        copy.innerHTML = codeHtml(setup)
+        return copy.getBoundingClientRect().height
+      }))
+      copy.remove()
+      this.code.style.minHeight = `${Math.ceil(tallest)}px`
+    }
+    measure()
+    addEventListener('resize', measure)
+  }
+
   /** 絵とコードを、始めの状態から作り直す */
   build(setup: Setup) {
     this.setup = setup
@@ -95,9 +120,7 @@ export class Stage {
     this.shown = { stored: setup.initial, snapshot: setup.initial, screen: null, draws: 0, tracked: false }
     const react = isReact(setup.mode)
     this.code.hidden = false
-    this.code.innerHTML = setup.blocks
-      .map((b) => `${b.before ? `<p class="part">${b.before}</p>` : ''}<details class="block"><summary>${b.lines.map(([role, code]) => `<code class="ln" data-role="${role}">${esc(code)}</code>`).join('')}</summary><p>${b.explain}</p></details>`)
-      .join('')
+    this.code.innerHTML = codeHtml(setup)
     this.lineEls = [...this.code.querySelectorAll<HTMLElement>('.ln')]
     const bell = setup.mode === 'ref'
       ? '<g class="bell" aria-hidden="true"><path d="M78 40q0-8 6-8t6 8v4l2 3h-16l2-3z"/><circle cx="84" cy="49" r="1.8"/></g>' : ''
@@ -106,7 +129,7 @@ export class Stage {
       <path class="thread" d="${THREAD}"/>
       <g class="titles">
         <text class="title box-title" x="${A[0]}" y="104">${setup.veiled ? '' : BOX_TITLE[setup.mode]}</text>
-        <text class="title" x="${B[0]}" y="104">${react ? `${esc(setup.fn ?? '')}()` : '画面を描く係'}</text>
+        <text class="title" x="${B[0]}" y="104">${react ? `${esc(setup.fn ?? '')}()` : '画面を描く処理'}</text>
         <text class="said" x="117" y="22">読んだ</text>
       </g>
       <g class="box ${setup.mode}" id="box"><rect x="4" y="26" width="88" height="62" rx="10"/>
