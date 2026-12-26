@@ -84,6 +84,8 @@ function setControls(...actions: Action[]) {
 const say = (text: string) => {
   closeTerms()
   voice.innerHTML = text
+  // コードが長い場面では、理由の文が下の操作の裏に隠れる。見えるところまで、少しだけ送る(W27)
+  if (text) voice.scrollIntoView({ block: 'nearest', behavior: scroll() })
 }
 
 /* ---------- 箱(変数) ---------- */

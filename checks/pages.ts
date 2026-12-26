@@ -288,7 +288,7 @@ const contentGap = (page: Page) => page.evaluate(() => {
 /** 画面の中身の目印。動いたかどうかを比べるのに使う */
 const shape = (page: Page, part = 'body') => page.evaluate((part) => document.querySelector(part)?.innerHTML ?? '', part)
 /** 押して確かめる候補。戻る、言葉の補足、ほかのページへのリンクは別に見る */
-const CHOICES = 'main button:visible:enabled:not(.term):not(.term-note-close), #controls button:visible:enabled:not(.term):not(.term-note-close)'
+const CHOICES = 'main button:visible:enabled:not(.term):not(.term-note-close):not(#scene-back), #controls button:visible:enabled:not(.term):not(.term-note-close)'
 
 /** docs/walkthrough.md のうち、機械で押して分かるもの。場面ごとに、ボタンを1つずつ押す */
 async function pressAll(page: Page, file: string, problems: string[]) {
