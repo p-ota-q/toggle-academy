@@ -455,10 +455,11 @@ async function checkShortAndMoving(file: string, problems: string[]) {
   await context.close()
 }
 
-// ブラウザは Playwright が入れたもの。CHROMIUM_PATH があれば、そのブラウザを使う
+// ブラウザは Playwright が入れたもの。CHROMIUM_PATH か CHROME_PATH があれば、そのブラウザを使う。
+// Claude Code のクラウドのセッションには、Chrome for Testing が入っていて、CHROME_PATH にその場所が入っている
 let browser: Browser
 try {
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_PATH || undefined })
 } catch (e) {
   server.close()
   console.error(`この環境では、ブラウザを起動できません(${(e as Error).message.split('\n')[0]})。
