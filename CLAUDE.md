@@ -7,6 +7,7 @@
 - [docs/direction.md](docs/direction.md): 目指すことと、どのレッスンにも守ること
 - [docs/walkthrough.md](docs/walkthrough.md): 押して確かめる観点(W01 から)。レビューの基準そのもの
 - [docs/review.md](docs/review.md): 機械が確かめることと、人が見ることの分担
+- [docs/scale.md](docs/scale.md): 1100本を並行して作るときの回し方。15本で分かったこと
 - [docs/prototypes.md](docs/prototypes.md)、[docs/tech.md](docs/tech.md)、公開済みの3本(`lessons/coding`、`lessons/network`、`lessons/change`)。3本は質と粒度の基準で、見せ方の型ではない
 
 ## 流れ
