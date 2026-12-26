@@ -38,15 +38,28 @@ const MISSION = [
   'DB の中身が見られました！',
   '攻撃者の線も、DB に届いてしまいました。',
   '「この扉は、だれに向けて開いていますか？」',
-  `自分のために開けた扉なのに、設定は ${term('anyone', '0.0.0.0/0')}(だれでも)でした。攻撃者を止めて、自分だけが DB を見られるようにしてください。`,
+  `自分用に開けた扉が ${term('anyone', '0.0.0.0/0')}(だれでも)のままです。攻撃者を止めて、自分だけが DB を見られるようにしてください。`,
 ]
 const voice = $('#voice')
 const controls = $('#controls')
-/** 理由や結果を、変わった絵のすぐ下に出す(W34)。背の低い画面で操作の裏に隠れないよう、見えるところまで少しだけ送る(W27) */
+const panel = $('.panel')
+/** 理由の文が、下に貼りついた操作の裏に隠れているときだけ、隠れている分だけ送る(W27)。
+ *  上の文や絵は、なるべく画面に残す。操作のボタンが変わると操作の欄の高さも変わるので、そのたびに見る */
+let revealing = 0
+const reveal = () => {
+  // 同じ操作の中で何度呼ばれても、描く直前に1回だけ測って送る
+  cancelAnimationFrame(revealing)
+  revealing = requestAnimationFrame(() => {
+    if (!voice.textContent) return
+    const hidden = voice.getBoundingClientRect().bottom - (innerHeight - panel.offsetHeight - 8)
+    if (hidden > 0) scrollBy({ top: hidden, behavior: calm ? 'auto' : 'smooth' })
+  })
+}
+/** 理由や結果を、変わった絵のすぐ下に出す(W34) */
 const say = (html: string) => {
   closeTerms()
   voice.innerHTML = html
-  if (html) requestAnimationFrame(() => voice.textContent && voice.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }))
+  reveal()
 }
 
 const phone = (x: number) => `<g class="phone" transform="translate(${x} 34)">
@@ -66,7 +79,7 @@ const doorText = (port: Port) => {
     <text class="rule name" x="${x - 26}" y="${WALL_BOTTOM + 20}"></text><text class="rule code" x="${x - 26}" y="${WALL_BOTTOM + 35}"></text></g>`
 }
 map.innerHTML = `
-  <rect x="-1000" y="${WALL_BOTTOM}" width="2360" height="600" fill="var(--ground)"/>
+  <rect x="-1000" y="${WALL_BOTTOM}" width="2360" height="${412 - WALL_BOTTOM}" fill="var(--ground)"/>
   <rect x="-1000" y="${WALL_TOP}" width="2360" height="${WALL_BOTTOM - WALL_TOP}" fill="var(--wall)"/>
   ${OTHER_DOORS.map((x) => `<rect x="${x - 8}" y="${WALL_TOP + 6}" width="16" height="28" rx="2" fill="#8a7793"/>`).join('')}
   ${door(443)}${door(5432)}
@@ -273,6 +286,7 @@ function setControls(actions: Action[], ask = '') {
       return b
     }),
   )
+  reveal()
 }
 
 /** 扉を開ける操作を待つ。操作は絵のすぐ下のボタンに置き、開く扉は絵の中で光らせる。扉を直接タップしてもよい */
