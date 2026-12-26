@@ -1,0 +1,28 @@
+# プルリクエストを閉じたら、確認が撮った画面のブランチ(shots/pr-<番号>)を消す。check.yml の keep-shots が置いたもの
+name: 画面の片付け
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  remove:
+    name: 画面のブランチを消す
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q gone && cd gone
+          if git ls-remote --exit-code "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "refs/heads/shots/pr-$NUMBER" >/dev/null; then
+            git push -q "https://x-access-token:${TOKEN}@github.com/${REPO}.git" ":refs/heads/shots/pr-$NUMBER"
+          fi
