@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -15,11 +15,15 @@ const panel = $('.panel')
 addTerms({
   fn: {
     title: '関数',
-    body: '<p>手順に名前を付けて、しまっておくものです。名前のあとに ( ) を付けて呼ぶと、しまってあった手順が動きます。</p><p>同じ手順を、何度でも、別の値を渡して呼べます。</p>',
+    body: '<p>手順に名前を付けて、ひとまとまりにしたものです。定義しておくだけでは動かず、名前のあとに ( ) を付けて呼んだときに、中の手順が動きます。</p><p>同じ関数を、別の値を渡して何度でも呼べます。</p>',
+  },
+  def: {
+    title: '定義',
+    body: '<p>関数の名前と中の手順を書いておくことです。<code>function 送料(合計) { … }</code> の部分が、関数「送料」の定義です。</p><p>定義した所をコードが通っても、中の手順は動きません。名前に ( ) を付けて呼んだときに、はじめて動きます。</p>',
   },
   arg: {
     title: '引数(ひきすう)',
-    body: '<p>呼ぶときに、関数へ渡す値です。<code>送料(4200)</code> の 4200 です。</p><p>関数の中では、( ) に書いた名前の箱(ここでは「合計」)に入って使われます。「合計」は箱の名前で、中身は呼ぶたびに変わります。</p>',
+    body: '<p>呼ぶときに関数へ渡す値です。<code>送料(4200)</code> の 4200 です。</p><p>関数の中では、( ) に書いた名前の箱(ここでは「合計」)に入って使われます。「合計」は箱の名前で、中身は呼ぶたびに変わります。</p>',
   },
   ret: {
     title: '戻り値(もどりち)',
@@ -31,6 +35,17 @@ addTerms({
   },
 })
 
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下のコードが上下にずれない(W37) */
+const MISSION = {
+  written: `買い物の合計から送料を決める手順を、「送料」という名前の${term('fn', '関数')}にしました。このコードを動かすと、どの行が動くでしょうか？`,
+  call: '最後の行で、買い物の合計 4200 を渡して関数「送料」を呼びます。1行ずつ進めて、どこが動くか見てみましょう。',
+  second: `今度は 6000 を渡して、同じ関数を呼びます。「答え」の${term('box', '箱')}には何が入るでしょうか？`,
+  last: `「答え」の${term('box', '箱')}に送料を入れるには、最後にどの1行を足せばよいでしょうか？`,
+  unfamiliar: `初めて見るコードです。${term('fn', '関数')}が2つ定義してあります。「もらえる」の箱にはいくつ入るでしょうか？`,
+  ending: 'コードの中に関数を見つけたら、こう聞いてみてください。',
+}
+steadyText(mission, Object.values(MISSION))
+
 /** 動きを減らしているときは、ほとんど待たずに結果の形にする。✓ と矢印と箱が残るので、順番は動きが無くても読める(W31) */
 const pause = (ms: number, alive: Alive) => sleep(calm ? Math.min(ms, 30) : ms, alive)
 
@@ -40,19 +55,22 @@ class Player {
   events: Event[] = []
   private lines: ReturnType<typeof run>['lines'] = []
   private jumps: { from: number; to: number; kind: 'go' | 'back' }[] = []
+  /** 一度でも呼ばれた関数。札を「まだ動かない」から「実行が終わった」に変える */
+  private called = new Set<string>()
 
   constructor(program: Stmt[], prepared = true) {
     this.program = program
     this.reset(prepared)
   }
 
-  /** 最初の状態に作り直す。prepared のときは、関数をしまったところから始める */
+  /** 最初の状態に作り直す。prepared のときは、関数を定義し終えたところから始める */
   reset(prepared = true, program = this.program) {
     this.program = program
     const result = run(program)
     this.events = result.events
     this.lines = result.lines
     this.jumps = []
+    this.called = new Set()
     let html = '<div class="edge" data-edge="start">はじめ</div>'
     for (let i = 0; i < this.lines.length; i++) {
       const line = this.lines[i]
@@ -104,7 +122,9 @@ class Player {
     block.classList.toggle('running', state === 'running')
     const tag = $('.state', block)
     tag.hidden = false
-    tag.textContent = state === 'stored' ? `「${name}」しまってある` : `「${name}」動いている`
+    // 札は本当の仕組みで言う。定義しただけ、呼ばれて実行中、実行が終わった(W39)
+    if (state === 'running') this.called.add(name)
+    tag.textContent = state === 'running' ? '呼ばれて実行中' : this.called.has(name) ? '実行が終わった' : '定義しただけ。まだ動いていない'
   }
 
   /** 動きのない変化。動きを減らしているときも、これだけで原因と結果が分かるようにする */
@@ -204,14 +224,17 @@ class Player {
     }
   }
 
-  /** 今の行と箱が、下の操作欄に隠れないよう、要る分だけスクロールする(W26、W27) */
+  /** 今の行と箱と理由の文が、下に貼りついた操作の裏に隠れないよう、要る分だけ下へ送る(W26、W27)。
+   *  行き先はページの上からの位置で決める。なめらかに送っている途中で呼び直しても、送りすぎない */
   keepInView() {
-    const items = [...code.querySelectorAll('.now, .box.shown:not(.param)')]
+    const items = [...code.querySelectorAll('.now, .box.shown:not(.param)'), ...(voice.textContent?.trim() ? [voice] : [])]
     if (!items.length) return
-    const top = Math.min(...items.map((e) => e.getBoundingClientRect().top))
-    const bottom = Math.max(...items.map((e) => e.getBoundingClientRect().bottom))
-    const limit = panel.getBoundingClientRect().top - 8
-    if (bottom > limit) scrollBy({ top: Math.min(bottom - limit, Math.max(0, top - 8)), behavior: calm ? 'auto' : 'smooth' })
+    const top = Math.min(...items.map((e) => e.getBoundingClientRect().top)) + scrollY
+    const bottom = Math.max(...items.map((e) => e.getBoundingClientRect().bottom)) + scrollY
+    const view = innerHeight - panel.offsetHeight - 8
+    // 下の端が見えるところまで。ただし、いちばん上のもの(今の行)は画面から出さない
+    const aim = Math.min(bottom - view, top - 8)
+    if (aim > scrollY + 1) scrollTo({ top: aim, behavior: calm ? 'auto' : 'smooth' })
   }
 
   async runAll(alive: Alive, pace = 420) {
@@ -266,10 +289,17 @@ class Player {
 let player: Player | null = null
 addEventListener('resize', () => player?.drawJumps())
 
-const say = (m: string, v = '') => {
+const setMission = (key: keyof typeof MISSION) => {
   closeTerms()
-  mission.innerHTML = m
-  voice.innerHTML = v
+  mission.innerHTML = MISSION[key]
+}
+/** 理由や結果。動いたコードのすぐ下に、要点の1文(多くても2文)だけを出す(W34)。
+ *  コードが長い場面では、下に貼りついた操作の裏に隠れることがあるので、隠れた分だけ送る(W27) */
+const tell = (text: string) => {
+  closeTerms()
+  voice.innerHTML = text
+  // ボタンが変わると下の操作の高さも変わるので、描く直前に測る
+  if (text) requestAnimationFrame(() => (player ? player.keepInView() : revealAbove(voice, panel)))
 }
 
 interface Action { label: string; run(): void; style?: string; disabled?: boolean }
@@ -287,16 +317,16 @@ function setControls(...actions: Action[]) {
   )
 }
 
-/* 1. 書いただけ。動かしても、中の手順は動かない */
+/* 1. 定義しただけ。動かしても、中の手順は動かない */
 function written(alive: Alive) {
   player = new Player(onlyWritten, false)
-  say(`合計の金額から送料を決める手順を、${term('fn', '関数')}にしました。名前は「送料」です。動かして、どの行が動くか見てみましょう。`)
+  setMission('written')
   setControls({
     label: 'このコードを動かす',
     run: async () => {
       setControls()
       if (!(await player!.runAll(alive, 600))) return
-      say(`書いただけでは、中の手順は動きません。${term('fn', '関数')}は、手順に名前を付けて、しまっておくものです。`)
+      tell(`関数は${term('def', '定義')}しただけでは動かないので、中の行は1つも動きませんでした。`)
       setControls({ label: '呼んでみる', run: next })
     },
   })
@@ -305,16 +335,16 @@ function written(alive: Alive) {
 /* 2. 呼ぶ。1行ずつ進めて、行きと帰りを見る */
 function call(alive: Alive) {
   const p = (player = new Player(callWith(4200)))
-  say(`最後の行で、${term('fn', '関数')}「送料」に、買い物の合計 4200 を渡して呼びます。1行ずつ進めて、どこが動くか見ます。`)
-  let at = 1 // 0 番目(関数をしまう)は、もう済んでいる
-  const tell = (e: Event) => {
-    if (e.type === 'call') return `呼ぶと、4200 が「合計」の箱に入り、しまってあった手順が動き始めます。呼ぶときに渡す値を、${term('arg', '引数')}と言います。`
-    if (e.type === 'test') return `「${e.param}」は ${e.value}。${e.atLeast} 以上${e.result ? 'です' : 'ではありません'}。`
-    if (e.type === 'return') return `return で、答えの 500 を、呼んだ所へ返します。返ってくる答えを、${term('ret', '戻り値')}と言います。`
+  setMission('call')
+  let at = 1 // 0 番目(関数を用意する)は、もう済んでいる
+  const why = (e: Event) => {
+    if (e.type === 'call') return `呼ぶと 4200 が「合計」の箱に入り、定義しておいた手順が動き始めます。呼ぶときに渡す値を${term('arg', '引数')}と言います。`
+    if (e.type === 'test') return `「${e.param}」は ${e.value} なので、${e.atLeast} 以上${e.result ? 'です' : 'ではありません'}。`
+    if (e.type === 'return') return `return で、答えの 500 を呼んだ所へ返します。返ってくる答えを${term('ret', '戻り値')}と言います。`
     return ''
   }
   const step = async () => {
-    voice.innerHTML = ''
+    tell('')
     setControls({ label: '1行進める', run: () => {}, disabled: true })
     const e = p.events[at++]
     if (!(await p.play(e, alive))) return
@@ -322,22 +352,20 @@ function call(alive: Alive) {
     if (e.type === 'set') {
       if (!(await pause(500, alive))) return
       await p.play(p.events[at++], alive)
-      p.keepInView()
-      say('「送料(4200)」と呼んだ所に、答えの 500 が戻ってきて、「答え」の箱に入りました。')
+      tell('「送料(4200)」と呼んだ所に答えの 500 が戻り、「答え」の箱に入りました。')
       setControls({ label: '金額を変えて呼ぶ', run: next })
       return
     }
-    voice.innerHTML = tell(e)
+    tell(why(e))
     setControls({ label: '1行進める', run: () => void step() })
-    p.keepInView()
   }
   setControls({ label: '1行進める', run: () => void step() })
 }
 
 /** 答えを選ぶと、そのコードを最後まで動かして、箱に入ったものを見せる。外したら、もう一度選べる */
-function quiz(alive: Alive, o: { program: Stmt[]; mission: string; choices: Choice[]; answer: string; nextLabel: string }) {
+function quiz(alive: Alive, o: { program: Stmt[]; mission: keyof typeof MISSION; choices: Choice[]; answer: string; nextLabel: string }) {
   const p = (player = new Player(o.program))
-  say(o.mission)
+  setMission(o.mission)
   let missed = false
   const right = o.choices.find((c) => c.right)!
   const ask = () =>
@@ -347,24 +375,22 @@ function quiz(alive: Alive, o: { program: Stmt[]; mission: string; choices: Choi
     )
   const play = async (c: Choice) => {
     // 前の答えの ○× は、次の答えを押した瞬間に消す(W13)
-    voice.innerHTML = ''
+    tell('')
     setControls()
     p.reset(true, c.program)
     if (!(await pause(300, alive))) return false
     return p.runAll(alive)
   }
   const done = (lead: string) => {
-    voice.innerHTML = lead
+    tell(lead)
     setControls({ label: o.nextLabel, run: next })
-    p.keepInView()
   }
   async function pick(c: Choice) {
     if (!(await play(c))) return
     if (c.right) return done(`${verdict(true)}${c.why}`)
     missed = true
-    voice.innerHTML = `${verdict(false)}${c.why}`
+    tell(`${verdict(false)}${c.why}`)
     ask()
-    p.keepInView()
   }
   async function reveal() {
     if (!(await play(right))) return
@@ -380,7 +406,7 @@ const flow = createScenes(
     (alive) =>
       quiz(alive, {
         program: secondChoices[0].program,
-        mission: `同じ手順を、今度は 6000 を渡して呼びます。「答え」の${term('box', '箱')}には、何が入りますか？`,
+        mission: 'second',
         choices: secondChoices,
         answer: '答えは 0 でした。',
         nextLabel: '受け取り方を変える',
@@ -388,15 +414,15 @@ const flow = createScenes(
     (alive) =>
       quiz(alive, {
         program: blank,
-        mission: `「答え」の${term('box', '箱')}に、送料を入れたい。最後に足す1行は、どれですか？`,
+        mission: 'last',
         choices: lastChoices,
-        answer: '答えは「答え = 送料(4200)」でした。',
+        answer: '答えは <code>答え = 送料(4200)</code> でした。',
         nextLabel: '初めて見るコードを読む',
       }),
     (alive) =>
       quiz(alive, {
         program: unfamiliar,
-        mission: `初めて見るコードです。${term('fn', '関数')}が2つあります。「もらえる」の箱には、いくつ入りますか？`,
+        mission: 'unfamiliar',
         choices: unfamiliarChoices,
         answer: '答えは 42 でした。',
         nextLabel: 'まとめ',
@@ -406,7 +432,7 @@ const flow = createScenes(
       player = null
       code.replaceChildren()
       code.hidden = true
-      say('関数を見つけたら、こう聞いてみてください。')
+      setMission('ending')
       ending.hidden = false
       controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
     },
