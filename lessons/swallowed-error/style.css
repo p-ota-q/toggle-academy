@@ -5,8 +5,8 @@ header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
 .mission { font-weight: 700; font-size: 1.02rem; line-height: 1.5; }
 
-/* AI や Cさんのひとこと。上の文の場所の中に置く */
-.talk { display: block; position: relative; margin: .4rem 0 0; font-weight: 500; padding: .35rem .7rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); font-size: .9rem; line-height: 1.45; }
+/* AI や Cさんのひとこと。絵のすぐ下に置く */
+.talk { position: relative; margin: .6rem 0 0; padding: .35rem .7rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); font-size: .9rem; line-height: 1.45; }
 .talk b { display: inline-block; margin-right: .5em; padding: 0 .45em; border-radius: 6px; background: var(--ink); color: #fff; font-size: .8rem; }
 
 /* 左がサーバーのコード、右が、Cさんの画面と DB と記録 */
@@ -92,8 +92,9 @@ details { font-size: .88rem; }
 /* 背の低い画面でも、コードと3つの箱が、下の操作欄の上に収まるようにする(W26) */
 @media (max-height: 700px) {
   .mission { font-size: .95rem; min-height: 0; }
-  .line { min-height: 26px; }
+  .line { min-height: 24px; padding-block: .05rem; }
+  .line code { line-height: 1.35; }
   .explain summary { width: 24px; height: 24px; }
   .box { min-height: 0; }
-  .controls button, .controls a { min-height: 46px; }
+  .controls button, .controls a { min-height: 44px; }
 }

@@ -5,6 +5,7 @@ import { verdict } from '../../shared/verdict.ts'
 import { ERROR_SCREEN, lines, logOnly, plain, run, swallowed, tellBoth, whoKnows, type Outcome, type Stmt, type Who } from './model.ts'
 
 const mission = $('#mission')
+const talk = $('#talk')
 const stage = $('#stage')
 const code = $('#code')
 const base = $('#base')
@@ -85,6 +86,7 @@ function resetPicture(o: { program: Stmt[]; added?: string[]; dbUp: boolean }) {
   drawCode(o.program, o.added)
   stage.hidden = false
   ending.hidden = true
+  talk.hidden = true
   base.classList.remove('hit')
   phone.className = 'box phone'
   memo.textContent = MEMO
@@ -279,23 +281,23 @@ function ask(text: string, ...actions: Action[]) {
   controls.before(p)
 }
 
-/** 場面ごとの、何をするかの文と、AI や Cさんのひとこと。全部を先に渡して、文の場所の高さをそろえる。
- *  行数が変わっても、下のコードと箱が動かない(W37) */
-const talkOf = (who: string, text: string) => `<span class="talk"><b>${who}</b>${text}</span>`
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下のコードと箱が動かない(W37) */
 const MISSION = {
-  save: `メモのアプリで「保存」を押すと、${term('server', 'サーバー')}でこの2行が動いて、メモを${term('db', 'DB')}に保存します。保存を押して、1行ずつ何が起きるか見てみましょう。`,
+  save: `メモのアプリで「保存」を押すと、${term('server', 'サーバー')}でこの2行が動いて、メモを${term('db', 'DB')}に保存します。1行ずつ何が起きるか見てみましょう。`,
   stopped: 'ある日、DB が止まりました。同じコードのまま、Cさんがメモを保存します。',
-  swallowed:
-    `AI がエラーの画面を出さないようにコードを直しました。色の付いた行が、足した ${term('trycatch', 'try と catch')} です。` +
-    talkOf('AI', 'エラーの画面が出ないようにしました。'),
-  threeDays:
-    `AI が直してから3日たちました。${term('log', 'ログ')}に残ったエラーは0件で、安定しているように見えます。そこへ Cさんから連絡が来ました。` +
-    talkOf('Cさん', '「保存しました」と出たのに、メモがありません。'),
+  swallowed: `AI がエラーの画面を出さないようにコードを直しました。色の付いた行が、足した ${term('trycatch', 'try と catch')} です。`,
+  threeDays: `AI が直してから3日たちました。${term('log', 'ログ')}に残ったエラーは0件で、安定しているように見えます。そこへ Cさんから連絡が来ました。`,
   logOnly: `空だった catch の中に、${term('log', 'ログ')}に書く1行を足しました。DB はまた止まっています。`,
   tellBoth: 'さらに、Cさんに伝える行と、そこで処理を終える行を足しました。DB はまた止まっています。',
   ending: 'catch を見つけたら、こう聞いてください。',
 }
 steadyText(mission, Object.values(MISSION))
+
+/** AI や Cさんのひとことを、絵のすぐ下に出す */
+function speak(who: string, text: string) {
+  talk.hidden = false
+  talk.innerHTML = `<b>${who}</b>${text}`
+}
 
 function setMission(m: string) {
   closeTerms()
@@ -358,6 +360,7 @@ function sceneStopped(alive: Alive) {
 function sceneSwallowed(alive: Alive) {
   resetPicture({ program: swallowed, added: ['try {', '} catch (error) {', '}'], dbUp: false })
   setMission(MISSION.swallowed)
+  speak('AI', 'エラーの画面が出ないようにしました。')
   let missed = false
   const outcome = run(swallowed, false)
   const reason = '例外は catch で受け止められ、中が空なので何もせずに消えました。'
@@ -382,7 +385,7 @@ function sceneSwallowed(alive: Alive) {
   }
   const offer = () =>
     ask(
-      'DB が止まっているとき、Cさんの画面には何が出ますか？',
+      'DB が止まった日、Cさんの画面には何が出ますか？',
       { label: 'エラーが起きました', run: () => void choose(ERROR_SCREEN) },
       { label: '保存しました', run: () => void choose('保存しました') },
       { label: '何も出ない', run: () => void choose('何も出ない') },
@@ -403,6 +406,7 @@ function sceneThreeDays(alive: Alive) {
     shelf.append(chip)
   }
   setMission(MISSION.threeDays)
+  speak('Cさん', '「保存しました」と出たのに、メモがありません。')
   let missed = false
   const ANSWER = 'ログからは分からない'
   const choose = async (picked: string | null) => {
@@ -438,7 +442,7 @@ function sceneThreeDays(alive: Alive) {
   }
   const offer = () =>
     ask(
-      'ログと DB を調べて、メモが消えたわけを言えますか？',
+      'Cさんのメモが消えたわけを調べて言えますか？',
       { label: 'DB が止まっていた', run: () => void choose('DB が止まっていた') },
       { label: 'Cさんが消した', run: () => void choose('Cさんが消した') },
       { label: ANSWER, run: () => void choose(ANSWER) },
@@ -485,7 +489,7 @@ function sceneWho(alive: Alive, program: Stmt[]) {
   }
   const offer = () =>
     ask(
-      'DB が止まっているとき、失敗に気づけるのはだれですか？',
+      '失敗に気づけるのは、だれですか？',
       ...WHO.map((w) => ({ label: w.label, run: () => void choose(w.who) })),
       ...(missed ? [{ label: '答えを見る', quiet: true, run: () => void choose(null) }] : []),
     )
@@ -495,6 +499,7 @@ function sceneWho(alive: Alive, program: Stmt[]) {
 /* 7. 持ち帰るのは、質問ひとつ */
 function sceneEnding() {
   stage.hidden = true
+  talk.hidden = true
   ending.hidden = false
   setMission(MISSION.ending)
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'

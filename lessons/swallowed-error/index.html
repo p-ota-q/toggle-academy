@@ -17,8 +17,7 @@
   <h1>「保存しました」のあとで</h1>
 </header>
 <main>
-  <!-- 上の文と、AI や Cさんのひとこと。高さをそろえて、下の絵が上下に動かないようにする(W37) -->
-  <div class="mission" id="mission" aria-live="polite"></div>
+  <p class="mission" id="mission" aria-live="polite"></p>
   <section class="stage" id="stage" aria-label="アプリのようす">
     <div class="server">
       <p class="base" id="base">フレームワーク</p>
@@ -44,6 +43,8 @@
     </div>
     <span class="token" id="token" aria-hidden="true"></span>
   </section>
+  <!-- AI や Cさんのひとこと。絵の下に置くので、出る場面と出ない場面で絵が上下しない(W37) -->
+  <p class="talk" id="talk" hidden></p>
   <!-- 答えの理由や結果は、絵のすぐ下に要点だけを出す(W34)。絵の下に置くので、文が増えても絵は動かない(W37) -->
   <p class="voice" id="voice" aria-live="polite"></p>
   <section class="ending" id="ending" hidden>
