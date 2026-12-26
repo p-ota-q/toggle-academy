@@ -1,14 +1,6 @@
 // 新しく決めた観点に、まだ合わせていないレッスン。レッスンごとに、合わせていない観点の番号を書く。
 // ここに書いた観点は、そのレッスンでは確認の機械が見ない。直したら、ここから消す。新しいレッスンは足さない
-export const NOT_YET: Record<string, string[]> = {
-  'change-the-number': ['W35'],
-  'follow-one-order': ['W34', 'W35', 'W37'],
-  'name-hides-work': ['W35', 'W37'],
-  'plausible-answer': ['W34', 'W35', 'W37'],
-  'thirty-requests': ['W34', 'W35'],
-  'what-is-a-server': ['W34', 'W35', 'W37'],
-  'why-ref': ['W33', 'W34', 'W35', 'W37'],
-}
+export const NOT_YET: Record<string, string[]> = {}
 
 /** そのレッスンで、まだ合わせていない観点か */
 export const pending = (slug: string, id: string) => NOT_YET[slug]?.includes(id) ?? false
