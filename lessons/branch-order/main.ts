@@ -25,7 +25,7 @@ addTerms({
   },
   gold: {
     title: 'ゴールド会員',
-    body: '<p>このお店では、会員のうちたくさん買った人がゴールド会員になります。だからゴールド会員は、みんな会員でもあります。</p>' +
+    body: '<p>このお店では、会員のうちたくさん買った人がゴールド会員になります。だからゴールド会員はみんな会員でもあります。</p>' +
       '<svg viewBox="0 0 220 120" role="img" aria-label="会員の丸の中に、ゴールド会員の丸がある図"><ellipse cx="110" cy="60" rx="104" ry="55" fill="#fff4d6" stroke="#3a2a12" stroke-width="2"/><text x="52" y="64" font-size="15" font-weight="700" fill="#3a2a12">会員</text><circle cx="148" cy="60" r="38" fill="#f2c14e" stroke="#3a2a12" stroke-width="2"/><text x="148" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#3a2a12">ゴールド</text><text x="148" y="75" font-size="13" font-weight="700" text-anchor="middle" fill="#3a2a12">会員</text></svg>' +
       '<p>ゴールド会員のCさんは、「会員」も「ゴールド」も はい です。ゴールドなのに会員でない人はいません。</p>',
   },
@@ -413,7 +413,7 @@ function predict(alive: Alive) {
     why: [
       'ゴールド会員は会員でもあるので、Cさんの「会員」は はい です。',
       '上から順に調べるので、1つ目の <code>if (会員)</code> に当てはまり、5% の行へ進みました。',
-      '行き先が決まると、その並びの残り(else if から下)は調べずに、最後の } の下へ進みます。',
+      '行き先が決まると、その並びの残り(else if から下)は調べずに最後の } の下へ進みます。',
       'どの行も書き方は正しいので、エラーは出ません。コンピューターは書かれた順に調べただけです。',
     ],
     nextLabel: 'ほかの人なら？',
@@ -468,7 +468,7 @@ function fix(alive: Alive) {
       '「会員」はゴールド会員も含む広い条件です。広い条件が先にあると、その下の狭い条件(ゴールド)にはだれも来ません。',
       '狭い条件を先に置けば、狭い条件に当てはまる人はそこで決まり、残りの人だけが次へ進みます。',
       'if を2つに分けると、2つ目の if は1つ目で決まった人も調べます。その else はゴールドでない人みんなに当てはまるので、5% に決まったBさんも「なし」で上書きされます。',
-      '&amp;&amp;(かつ)で2つ目の条件をくわしくしても、1つ目で決まった人は2つ目まで来ないので、結果は変わりません。',
+      '&amp;&amp;(かつ)で2つ目の条件をくわしくしても、1つ目で決まった人は2つ目まで来ないので結果は変わりません。',
     ],
     nextLabel: '初めて見るコードで探す',
   })
@@ -531,7 +531,7 @@ function search(puzzle: Puzzle, alive: Alive, nextLabel: string) {
     if (k === null) return
     if (dead.includes(line)) return finish(verdict(true))
     board.note(line, '来た', 'came')
-    miss(`${who(k)}が、この行に来ました。`)
+    miss(`${who(k)}がこの行に来ました。`)
   }
   async function none() {
     if (busy) return

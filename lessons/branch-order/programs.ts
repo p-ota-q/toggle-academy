@@ -51,7 +51,7 @@ export const fixes: Fix[] = [
       target: '割引',
       chains: [{ branches: [when(is('会員'), discount('5%')), when({ kind: 'and', fields: ['ゴールド', '会員'] }, discount('20%')), when(undefined, discount('なし'))] }],
     },
-    why: 'Cさんはまだ 5% です。1つ目の「会員」で決まるので、2つ目の条件をくわしくしても、そこまで来ません。',
+    why: 'Cさんはまだ 5% です。1つ目の「会員」で決まるので、2つ目の条件をくわしくしてもそこまで来ません。',
   },
 ]
 
