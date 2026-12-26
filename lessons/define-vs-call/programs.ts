@@ -37,7 +37,7 @@ const secondAnswer = run(second).vars['答え']
 export const secondChoices: Choice[] = [
   { label: '6000', why: '渡した 6000 は「合計」の箱に入って、比べるのに使われただけです。返ってくるのは return の答えです。' },
   { label: '500', why: '6000 は 5000 以上なので return 0 で返りました。return で手順は終わるので、下の return 500 は動いていません。' },
-  { label: '0', why: '6000 は 5000 以上なので、return 0 で 0 が返り、手順はそこで終わりました。' },
+  { label: '0', why: '6000 は 5000 以上なので return 0 で 0 が返り、手順はそこで終わりました。' },
 ].map((c) => ({ ...c, program: second, right: Number(c.label) === secondAnswer }))
 
 /** 4. 最後に足す1行。受け取らない、呼ばない、受け取る */
