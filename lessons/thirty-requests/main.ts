@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, type Alive } from '../../shared/scenes.ts'
 import { verdict } from '../../shared/verdict.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
@@ -15,7 +15,10 @@ const phoneName = $('#phone-name')
 const counter = $('#count')
 const wire = $('#wire')
 const sheet = $('#sheet')
-const note = $('#note')
+const extra = $<HTMLDetailsElement>('#extra')
+const extraQ = $('#extra-q')
+const extraBody = $('#extra-body')
+const panel = $('#panel')
 const stage = $('#stage')
 const ending = $('#ending')
 const more = $<HTMLDetailsElement>('#more')
@@ -27,59 +30,59 @@ const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 addTerms({
   browser: {
     title: 'ブラウザ',
-    body: '<p>Chrome や Safari のように、Web のページを見るためのアプリです。サーバーに頼みを送り、届いたものを組み立てて、画面に出します。</p>',
+    body: '<p>Chrome や Safari のような、Web のページを見るためのアプリです。サーバーにリクエストを送り、届いたものを組み立てて画面に出します。</p>',
   },
   server: {
     title: 'サーバー',
-    body: '<p>頼みを待って、返事をするプログラムや機械です。ここでは、ケーキ屋のページや写真をしまっていて、頼まれたものを1つずつ返します。</p>',
+    body: '<p>リクエストを待ち、レスポンスを返すプログラムや機械です。ここではケーキ屋のページや写真を持っていて、頼まれたものを1つずつ返します。</p>',
   },
   request: {
-    title: 'リクエスト(頼み)',
-    body: '<p>ブラウザからサーバーへの「これをください」という知らせです。何がほしいかを、名前(/ や style.css など)で書きます。/ は、ページ本体のことです。</p>',
+    title: 'リクエスト',
+    body: '<p>ブラウザからサーバーに送る「これをください」という頼みです。ほしいものを / や style.css のような名前で書きます。/ はページ本体のことです。</p>',
   },
   response: {
-    title: 'レスポンス(返事)',
-    body: '<p>サーバーからブラウザへの答えです。うまくいったかを表す番号(200 など)と、頼まれた中身が入っています。1つの頼みに、返事は1つです。</p>',
+    title: 'レスポンス',
+    body: '<p>サーバーからブラウザへの返事です。うまくいったかどうかを表すステータスコード(200 など)と、頼まれた中身が入っています。1つのリクエストに、レスポンスは1つです。</p>',
   },
   http: {
     title: 'HTTP',
-    body: '<p>ブラウザとサーバーが話すときの決まりです。頼むのは、いつもブラウザ。サーバーは、届いた頼みに1つずつ返事をします。アドレスの最初の https も、この決まりです(s は、中身を暗号にして送る形)。</p>',
+    body: '<p>ブラウザとサーバーがやりとりするときの決まりです。リクエストを送るのはいつもブラウザで、サーバーは届いたリクエストに1つずつレスポンスを返します。アドレスの最初の https も、この決まりの名前です(s は中身を暗号にして送る形という意味です)。</p>',
   },
   html: {
     title: 'HTML',
-    body: '<p>ページの文字と、その並びを書いたものです。「ここに、この写真」「見た目は、このファイル」のように、ほかに要るものの<strong>名前</strong>も書いてあります。<strong>写真そのものは、HTML の中に入っていません。</strong></p>',
+    body: '<p>ページの文字と、その並びを書いたものです。「ここにこの写真」「見た目はこのファイル」のように、ほかに要るものの<strong>名前</strong>も書いてあります。<strong>写真そのものは HTML の中に入っていません。</strong></p>',
   },
   status: {
-    title: '結果の番号',
-    body: '<p>返事の最初に付く番号です。200 は「どうぞ」、404 は「頼まれたものが、サーバーに見つかりません」という意味です。</p>',
+    title: 'ステータスコード',
+    body: '<p>レスポンスの最初に付く、結果を表す番号です。200 は「成功」、404 は「頼まれたものがサーバーに見つからない」という意味です。</p>',
   },
   devtools: {
     title: '開発者ツール',
-    body: '<p>ブラウザに入っている、作る人のための道具です。PC のブラウザで開いて「ネットワーク(Network)」を選ぶと、ページを開いたときの頼みが、1行ずつ並びます。</p>',
+    body: '<p>ブラウザに入っている、作る人のための道具です。PC のブラウザで開いて「ネットワーク(Network)」を選ぶと、ページを開いたときのリクエストが1行ずつ並びます。</p>',
   },
   'line-h1': {
     title: escape('<h1>ケーキのお店</h1>'),
-    body: '<p>見出しの文字です。文字は HTML の中に入っているので、新しく頼まなくても出せます。</p>',
+    body: '<p>見出しの文字です。文字は HTML の中に入っているので、新しくリクエストしなくても出せます。</p>',
   },
   'line-link': {
     title: escape('<link href="style.css">'),
-    body: '<p>「見た目は style.css に書いてあります」という行です。ブラウザはこれを読んで、style.css を頼みます。色、大きさ、並び方は、このファイルで決まります(CSS)。</p>',
+    body: '<p>「見た目は style.css に書いてあります」という行です。ブラウザはこれを読んで style.css をリクエストします。色や大きさ、並び方は、このファイル(CSS)で決まります。</p>',
   },
   'line-script': {
     title: escape('<script src="shop.js">'),
-    body: '<p>「動きは shop.js に書いてあります」という行です。ボタンを押したときの動きなどが入った、JavaScript のファイルを頼みます。</p>',
+    body: '<p>「動きは shop.js に書いてあります」という行です。ボタンを押したときの動きなどを書いた JavaScript のファイルをリクエストします。</p>',
   },
   'line-logo': {
     title: escape('<img src="logo.png">'),
-    body: '<p>「ここに logo.png の絵」という行です。HTML にあるのは絵の名前だけで、絵は別に頼みます。</p>',
+    body: '<p>「ここに logo.png の絵」という行です。HTML にあるのは絵の名前だけで、絵そのものは別にリクエストします。</p>',
   },
   'line-cake': {
     title: escape('<img src="cake01.jpg">'),
-    body: '<p>ケーキの写真の行です。同じ形の行が、cake25.jpg まで続きます。1行ごとに、1回頼みます。</p>',
+    body: '<p>ケーキの写真の行です。同じ形の行が cake25.jpg まで続き、1行ごとに1回リクエストします。</p>',
   },
   'line-map': {
     title: escape('<img src="map.png">'),
-    body: '<p>お店の地図の絵です。これも、1回頼みます。</p>',
+    body: '<p>お店の地図の絵です。これも1回リクエストします。</p>',
   },
 })
 
@@ -89,7 +92,7 @@ addTerms({
 function pageHtml(v: View) {
   if (v.mode === 'blank') return ''
   if (v.mode === 'wait') return '<span class="dots">…</span>'
-  if (v.mode === 'notfound') return '<p class="nf"><b>404</b><br>見つかりません</p>'
+  if (v.mode === 'notfound') return '<p class="nf"><b>404</b>見つかりません</p>'
   const img = (name: string, kind: string, color = '') => `<span class="img ${kind} ${v.images[name]}"${color ? ` style="--c:${color}"` : ''}></span>`
   const cakes = linked(v.count).filter((r) => r.name.startsWith('cake'))
   return `<div class="top">${img('logo.png', 'logo')}<b class="shop">ケーキのお店</b></div>
@@ -105,7 +108,7 @@ function describe(v: View) {
   const cakes = linked(v.count).filter((r) => r.name.startsWith('cake'))
   const shown = cakes.filter((c) => v.images[c.name] === 'ok')
   const broken = cakes.filter((c) => v.images[c.name] === 'broken').map((c) => c.label)
-  return `ケーキ屋のページ。${v.styled ? '色と並びがあります' : '色も並びもなく、文字と絵が詰まって並んでいます'}。ケーキの写真は ${cakes.length} 枚中 ${shown.length} 枚が出ています${broken.length ? `。出ていない写真: ${broken.join('、')}` : ''}`
+  return `ケーキ屋のページです。${v.styled ? '色と並びがあります' : '色も並びもなく、文字と絵が詰めて並んでいます'}。ケーキの写真は ${cakes.length} 枚中 ${shown.length} 枚出ています${broken.length ? `。出ていない写真は${broken.join('、')}です` : ''}`
 }
 
 function paint(box: HTMLElement, v: View) {
@@ -133,7 +136,7 @@ const LINES: Line[] = [
 function drawPaper() {
   const rows = LINES.map((l, i) => {
     const line = `<div class="line term-host" data-line="${i}">${term(l.key, escape(l.code))}<span class="mark"></span></div>`
-    return l.key === 'line-cake' ? `${line}<div class="line etc">⋮ cake25.jpg まで、同じ行があと24行</div>` : line
+    return l.key === 'line-cake' ? `${line}<div class="line etc">⋮ cake25.jpg まで同じ形の行があと24行</div>` : line
   })
   sheet.dataset.mode = 'paper'
   sheet.innerHTML = `<p class="sheet-title">届いた ${term('html', 'HTML')}</p><div class="paper">${rows.join('')}</div>`
@@ -169,7 +172,7 @@ const rowHtml = (r: Request, n: number) =>
 
 function drawLog(done: Request[], top = '') {
   sheet.dataset.mode = 'log'
-  sheet.innerHTML = `${top}<p class="sheet-title">頼みの記録 <span class="small">${term('status', '結果の番号')}</span></p><ol class="log">${done.map((r, i) => rowHtml(r, i + 1)).join('')}</ol>`
+  sheet.innerHTML = `${top}<p class="sheet-title">リクエストの記録 <span class="small">${term('status', 'ステータスコード')}</span></p><ol class="log">${done.map((r, i) => rowHtml(r, i + 1)).join('')}</ol>`
 }
 /** 届いた返事を、頼んだ順に並べる。番号は、何回目の頼みか(返事が届いた順ではない) */
 function fillLog(done: Request[], order: Map<string, number>) {
@@ -323,9 +326,18 @@ const next = (): Choice => ({ label: '次へ', run: flow.next })
 /** 「答えを見る」で出したときは、○ 正解 ではなく「答え」の札を付ける */
 const mark = (right: boolean, shown: boolean) => (shown ? '<b class="answer-tag">答え</b>' : verdict(right))
 
+/** 理由や結果は、変わった絵のすぐ下に出す。下に貼りついた操作の裏に隠れたら、見えるところまで送る */
 const say = (text: string) => {
   closeTerms()
   voice.innerHTML = text
+  revealAbove(voice, panel)
+}
+/** 理由のあとに、読みたい人だけが開く補足 */
+const aside = (body: string, question = 'もう少し詳しく') => {
+  extraQ.textContent = question
+  extraBody.innerHTML = body
+  extra.open = false
+  extra.hidden = false
 }
 
 /** 場面の始めの状態。戻ったときも、ここから作り直す */
@@ -342,7 +354,9 @@ function setup(o: { phone: View; who?: string; count?: number; layout?: 'stage' 
   sheet.replaceChildren()
   sheet.dataset.mode = ''
   sheet.scrollTop = 0
-  note.innerHTML = ''
+  extra.hidden = true
+  extra.open = false
+  extraBody.innerHTML = ''
   mission.innerHTML = ''
   voice.innerHTML = ''
   setChoices([])
@@ -359,12 +373,23 @@ const full = (cakes = FIRST_CAKES, missing: string[] = []) => viewOf(plan(cakes,
 
 /* ---- 場面 ---- */
 
+/** 上の文。高さを、いちばん長い文に合わせておく(絵が上下に跳ばない。W37) */
+const MISSION = {
+  open: `スマホの${term('browser', 'ブラウザ')}で、ケーキ屋のページを開きます。`,
+  count: 'ブラウザは届いた HTML を上から読みます。ページが全部出るまでに、リクエストを何回送るでしょう？',
+  ask: 'お客さんから連絡が来ました。作ったあなたは、最初に何を聞きますか？',
+  guess: '別のお客さんから届いた画面です。どのリクエストが失敗すると、こうなるでしょう？',
+  added: 'お店の人がサーバーにケーキを1つ足しました。開いたままのお客さんの画面はどうなりますか？',
+  ending: '画面の一部が欠けていたら',
+}
+steadyText(mission, Object.values(MISSION))
+
 const flow = createScenes(
   [
     /* 1. 1回頼んで、1回返る */
     async (alive) => {
       setup({ phone: blank() })
-      mission.innerHTML = `スマホの${term('browser', 'ブラウザ')}で、ケーキ屋のページを開きます。`
+      mission.innerHTML = MISSION.open
       phone.classList.add('glow')
       await once('ページを開く')
       phone.classList.remove('glow')
@@ -373,8 +398,8 @@ const flow = createScenes(
       address.textContent = 'cake.example'
       if (!(await load(plan().slice(0, 1), { live, phone: () => drawPhone(waiting()) }))) return
       drawPaper()
-      mission.innerHTML = `1回頼んで、返事が1つ届きました。中身は ${term('html', 'HTML')} です。`
-      note.innerHTML = `ブラウザが送る頼みを${term('request', 'リクエスト')}、${term('server', 'サーバー')}が返す返事を${term('response', 'レスポンス')}と呼びます。1回頼むと、1回返る。この決まりを${term('http', 'HTTP')}と言います。`
+      say(`ブラウザが${term('request', 'リクエスト')}を1回送り、${term('server', 'サーバー')}から${term('response', 'レスポンス')}が1つ届きました。中身は ${term('html', 'HTML')} です。`)
+      aside(`リクエストを1回送ると、レスポンスが1回返ります。このやりとりの決まりを ${term('http', 'HTTP')} と言います。`)
       setChoices([next()])
     },
 
@@ -385,12 +410,12 @@ const flow = createScenes(
         drawPaper()
       }
       start()
-      mission.innerHTML = 'ブラウザは、届いた HTML を上から読みます。ページが全部出るまでに、全部で何回頼むでしょう？'
+      mission.textContent = MISSION.count
       let solved = false
       const RESULT: Record<number, [boolean, string]> = {
-        1: [false, 'HTML の1回だけだと、出るのは文字だけ。見た目も写真も、別に頼むものです。'],
-        3: [false, '見た目は出ても、写真は1枚も来ません。写真は1枚ごとに、別の頼みです。'],
-        30: [true, 'HTML に書いてあるものを、1つずつ頼みました。1ページで30回です。'],
+        1: [false, 'HTML の1回だけでは、出るのは文字だけです。見た目も写真も、別にリクエストするものです。'],
+        3: [false, '見た目は出ますが、写真は1枚も届きません。写真は1枚ごとに別のリクエストです。'],
+        30: [true, 'HTML に書いてあるものを1つずつリクエストして、1ページで30回になりました。'],
       }
       const answer = async (n: number, label: string, shown = false) => {
         const live = fresh(alive)
@@ -398,14 +423,14 @@ const flow = createScenes(
         counter.textContent = '1'
         drawPhone(waiting())
         markPaper(plan().slice(0, 1))
-        note.innerHTML = ''
+        extra.hidden = true
         press(label)
-        say('ブラウザが、HTML を上から読んでいます。')
+        say('ブラウザが HTML を上から読んでいます。')
         if (!(await load(plan(FIRST_CAKES, new Set(), n), { live, start: plan().slice(0, 1), paper: true }))) return
         const [right, why] = RESULT[n]
         solved ||= right
         say(`${mark(right, shown)}${why}`)
-        if (right) note.textContent = '1つにまとめて送ればいいのに、と思うかもしれません。写真や見た目は、ほかのページでも使い回せるように、別のファイルになっています。ブラウザはいくつも同時に頼むので、30回でも、ふつうはすぐに終わります。'
+        if (right) aside('写真や見た目のファイルは、ほかのページでも使い回せるように別のファイルになっています。ブラウザはいくつも同時にリクエストを送るので、30回でもふつうはすぐに終わります。', '1つにまとめて送らないのはなぜ？')
         show()
       }
       const show = () =>
@@ -423,40 +448,40 @@ const flow = createScenes(
       const BROKEN = 'cake03.jpg'
       const start = () => {
         setup({ phone: full(FIRST_CAKES, [BROKEN]), count: 30 })
-        drawTalk(bubble('guest', 'モンブランの写真だけ、出ません'))
+        drawTalk(bubble('guest', 'モンブランの写真だけ出ません'))
       }
       start()
-      mission.textContent = 'お客さんから連絡が来ました。作ったあなたは、最初に何を聞きますか？'
+      mission.textContent = MISSION.ask
       let solved = false
       const answer = async (i: number, label: string, shown = false) => {
         start()
         const live = fresh(alive)
-        mission.textContent = 'お客さんから連絡が来ました。作ったあなたは、最初に何を聞きますか？'
+        mission.textContent = MISSION.ask
         show()
         press(label)
         if (i === 0) {
           say('サーバーの様子を見ています。')
           if (!(await pause(calm ? 250 : 600, live))) return
-          drawTalk(bubble('guest', 'モンブランの写真だけ、出ません'), bubble('server', '動いています'))
-          say(`${verdict(false)}サーバーは動いていました。止まっていたら、文字も、ほかの写真も出ません。`)
+          drawTalk(bubble('guest', 'モンブランの写真だけ出ません'), bubble('server', '動いています'))
+          say(`${verdict(false)}サーバーは動いていました。止まっていたら、文字もほかの写真も出ません。`)
         } else if (i === 1) {
-          say('お客さんが、ページを開き直しています。')
+          say('お客さんがページを開き直しています。')
           counter.textContent = '0'
           drawPhone(blank())
           if (!(await load(plan(FIRST_CAKES, new Set([BROKEN])), { live, quick: true }))) return
-          drawTalk(bubble('guest', 'モンブランの写真だけ、出ません'), bubble('guest', '開き直しても、出ません'))
-          say(`${verdict(false)}開き直しても、同じところが欠けます。失敗している頼みは、毎回同じです。`)
+          drawTalk(bubble('guest', 'モンブランの写真だけ出ません'), bubble('guest', '開き直しても出ません'))
+          say(`${verdict(false)}開き直しても同じところが欠けます。失敗するリクエストは毎回同じです。`)
         } else {
           drawLog(plan(FIRST_CAKES, new Set([BROKEN])))
           pointRow(BROKEN)
           screen.querySelectorAll('.img.broken').forEach((t) => t.classList.add('hit'))
           solved = true
-          say(`${mark(true, shown)}30回のうち、7回目の cake03.jpg だけ、返事が 404(見つかりません)でした。ほかは 200 です。`)
-          note.innerHTML = `この記録は、ブラウザの${term('devtools', '開発者ツール')}で見られます。404 は「頼まれたものが、サーバーに見つからない」という返事です。写真の置き忘れや、名前の打ち間違いで起きます。`
+          say(`${mark(true, shown)}30回のうち、7回目の cake03.jpg だけレスポンスが 404(見つかりません)でした。ほかは 200 です。`)
+          aside(`この記録は、ブラウザの${term('devtools', '開発者ツール')}で見られます。404 は写真の置き忘れや、名前の打ち間違いで起きます。`)
           show()
         }
       }
-      const QUESTIONS = ['サーバーが止まっていませんか？', 'もう一度、開いてみてください', 'どの頼みが、失敗しましたか？']
+      const QUESTIONS = ['サーバーが止まっていませんか？', 'もう一度開いてみてください', 'どのリクエストが失敗しましたか？']
       const show = () =>
         setChoices([
           ...QUESTIONS.map((q, i) => ({ label: q, run: () => void answer(i, q), pick: true })),
@@ -470,30 +495,29 @@ const flow = createScenes(
       const start = () => {
         setup({ phone: full(FIRST_CAKES, ['style.css']), count: 30, who: 'お客さんの画面' })
         sheet.dataset.mode = 'repro'
-        sheet.innerHTML = '<p class="sheet-title">選んだ頼みを、ここで失敗させます</p><div class="repro" id="repro"><div class="mini"><div class="screen blank"></div></div><p class="repro-say" id="repro-say"></p></div>'
+        sheet.innerHTML = '<p class="sheet-title">選んだリクエストをここで失敗させます</p><div class="repro" id="repro"><div class="mini"><div class="screen blank"></div></div><p class="repro-say" id="repro-say"></p></div>'
       }
       start()
-      const MISSION = '別のお客さんから届いた画面です。どの頼みが失敗すると、こうなるでしょう？'
-      mission.textContent = MISSION
+      mission.textContent = MISSION.guess
       let solved = false
       const PICKS = [
-        { name: PAGE.name, label: 'ページ本体(/)', right: false, why: 'ページ本体が届かないと、何を頼めばいいかも分かりません。頼みは1回で終わり、何も出ません。' },
+        { name: PAGE.name, label: 'ページ本体(/)', right: false, why: 'ページ本体が届かないと、ほかに何をリクエストすればいいかも分かりません。リクエストは1回で終わり、ページは出ません。' },
         { name: 'style.css', label: 'style.css(見た目)', right: true, why: '見た目は、style.css の1回で全部届きます。それが失敗すると、色と並びが全部なくなります。' },
-        { name: 'cake01.jpg', label: 'cake01.jpg(写真)', right: false, why: '写真の頼みが失敗しても、欠けるのはその1枚だけです。お客さんの画面は、見た目が全部ありません。' },
+        { name: 'cake01.jpg', label: 'cake01.jpg(写真)', right: false, why: '写真のリクエストが失敗しても、欠けるのはその1枚だけです。お客さんの画面では、見た目が全部なくなっています。' },
       ]
       const answer = async (i: number, shown = false) => {
         const p = PICKS[i]
         start()
         const live = fresh(alive)
-        mission.textContent = MISSION
+        mission.textContent = MISSION.guess
         show()
         press(p.label)
-        say(`${p.name === PAGE.name ? 'ページ本体' : p.name} を失敗させて、開いてみます。`)
+        say(`${p.name === PAGE.name ? 'ページ本体' : p.name} を失敗させて開いてみます。`)
         const mini = $('#repro .screen', sheet)
         counter.textContent = '0'
         const reqs = plan(FIRST_CAKES, new Set([p.name]))
         if (!(await load(reqs, { live, quick: true, phone: (v) => paint(mini, v) }))) return
-        $('#repro-say', sheet).innerHTML = `<b>${p.name === PAGE.name ? '/' : p.name}</b> が 404 だと、こうなります`
+        $('#repro-say', sheet).innerHTML = `<b>${p.name === PAGE.name ? '/' : p.name}</b> が 404 だとこうなります`
         solved ||= p.right
         say(`${mark(p.right, shown)}${p.why}`)
         show()
@@ -504,7 +528,6 @@ const flow = createScenes(
             ...PICKS.map((p, i) => ({ label: p.label, run: () => void answer(i), pick: true })),
             solved ? next() : { label: '答えを見る', run: () => void answer(1, true), quiet: true },
           ],
-          '失敗した頼みは？',
         )
       show()
     },
@@ -514,37 +537,36 @@ const flow = createScenes(
       const NEW = FIRST_CAKES + 1
       const start = () => {
         setup({ phone: full(), count: 30 })
-        drawLog(plan(), bubble('shop', `サーバーに、${NEW}個目のケーキ(りんごのタルト)を足しました`))
+        drawLog(plan(), bubble('shop', `サーバーに${NEW}個目のケーキ(りんごのタルト)を足しました`))
       }
       start()
-      const MISSION = 'お店の人が、サーバーにケーキを1つ足しました。開いたままのお客さんの画面は、どうなりますか？'
-      mission.textContent = MISSION
+      mission.textContent = MISSION.added
       let solved = false
       const answer = async (i: number, label: string, shown = false) => {
         start()
         const live = fresh(alive)
-        mission.textContent = MISSION
+        mission.textContent = MISSION.added
         show()
         press(label)
         if (i === 0) {
-          say('そのまま、しばらく待ちます。')
+          say('そのまましばらく待ちます。')
           if (!(await pause(calm ? 250 : 900, live))) return
           sheet.insertAdjacentHTML('afterbegin', '<p class="later">5分後</p>')
-          say(`${verdict(false)}5分たっても、画面も記録も、そのままです。サーバーは、頼まれていないものを、自分からは送りません。`)
-          note.textContent = 'チャットのように、新しいものが向こうから届くアプリもあります。あれは、ブラウザが先に頼んで、つながりを開いたままにしておく、別の仕組みです。'
+          say(`${verdict(false)}5分たっても、画面も記録もそのままです。サーバーは、リクエストされていないものを自分からは送りません。`)
+          aside('チャットのように、新しいものが向こうから届くアプリもあります。あれは、ブラウザが先にリクエストを送ってつながりを開いたままにしておく、別の仕組みです。')
         } else {
-          say('お客さんが、ページを開き直しています。')
+          say('お客さんがページを開き直しています。')
           counter.textContent = '0'
           drawPhone(blank())
-          drawLog([], bubble('shop', `サーバーに、${NEW}個目のケーキ(りんごのタルト)を足しました`))
+          drawLog([], bubble('shop', `サーバーに${NEW}個目のケーキ(りんごのタルト)を足しました`))
           if (!(await load(plan(NEW), { live, cakes: NEW, log: true }))) return
           pointRow(cakeName(NEW - 1))
           solved = true
-          say(`${mark(true, shown)}開き直すと、新しい頼みに、新しい HTML が返ります。${NEW}個目の写真も頼んで、今度は31回です。`)
+          say(`${mark(true, shown)}開き直すと、新しいリクエストに新しい HTML が返ります。${NEW}個目の写真もリクエストして、今度は31回です。`)
           show()
         }
       }
-      const CHOICES = ['すぐに、画面に増える', '開き直すまで、変わらない']
+      const CHOICES = ['すぐに画面に増える', '開き直すまで変わらない']
       const show = () =>
         setChoices([
           ...CHOICES.map((c, i) => ({ label: c, run: () => void answer(i, c), pick: true })),
@@ -556,13 +578,13 @@ const flow = createScenes(
     /* 6. まとめ */
     () => {
       setup({ phone: blank(), layout: 'ending' })
-      mission.textContent = '画面の一部が、欠けていたら'
-      ending.innerHTML = `<q>「どの頼みが、失敗しましたか？」</q>
-        <p>1ページは、1回ではなく、何十回もの頼みと返事でできています。欠けたところには、失敗した頼みがあります。</p>
+      mission.textContent = MISSION.ending
+      ending.innerHTML = `<q>「どのリクエストが失敗しましたか？」</q>
+        <p>1ページは1回ではなく、何十回ものリクエストとレスポンスでできています。欠けたところには、失敗したリクエストがあります。</p>
         <ul>
-          <li>頼むのは、いつもブラウザです。1回頼んで、1回返る(${term('http', 'HTTP')})。</li>
-          <li>届いた HTML に書いてあるものを、続けて1つずつ頼みます。</li>
-          <li>頼みの記録は、ブラウザの${term('devtools', '開発者ツール')}の「ネットワーク」で見られます。</li>
+          <li>リクエストを送るのは、いつもブラウザです。1回送ると、レスポンスが1回返ります(${term('http', 'HTTP')})。</li>
+          <li>届いた HTML に書いてあるものを、続けて1つずつリクエストします。</li>
+          <li>リクエストの記録は、ブラウザの${term('devtools', '開発者ツール')}の「ネットワーク」で見られます。</li>
         </ul>`
       const top = document.createElement('a')
       top.href = '../../index.html'
