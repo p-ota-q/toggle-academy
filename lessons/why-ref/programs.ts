@@ -1,8 +1,8 @@
 // 画面に出すコード。まとまりごとに、タップすると意味が開く(W15)。動きは model.ts が計算する
 import type { Setup } from './stage.ts'
 
-const HANDLER = (name: string) => `画面の「${name}」を押すと動く関数です。ボタンとこの関数をつなぐ行は、短くするために省いています。`
-const COMPONENT = '画面の部品(コンポーネント)を作る関数です。React は、描くたびに、この関数を最初の行から呼びます。'
+const HANDLER = (name: string) => `画面の「${name}」を押すと動く関数です。ボタンとこの関数をつなぐ行は、短くするため省いています。`
+const COMPONENT = '画面の部品(コンポーネント)を作る関数です。React は描くたびに、この関数を最初の行から呼びます。'
 
 /** 場面1と2: Vue で、ふつうの変数を使う */
 export const vuePlain: Setup = {
@@ -11,11 +11,11 @@ export const vuePlain: Setup = {
     { lines: [['decl', 'let count = 0']], explain: 'count という変数を作り、0 を入れます。ふつうの JavaScript の変数です。' },
     {
       lines: [['handler', 'function ふやす() {'], ['body', '  count = count + 1'], ['end', '}']],
-      explain: `${HANDLER('＋1')}count に 1 を足して、入れ直します。プログラムの中の count は、本当に増えます。画面については、何もしていません。`,
+      explain: `${HANDLER('＋1')}count に 1 を足して入れ直します。プログラムの中の count は本当に増えます。画面には何もしていません。`,
     },
     {
       before: '画面の形(テンプレート)', lines: [['view', '<p>{{ count }}</p>']],
-      explain: '<code>{{ }}</code> は「ここに値を入れる」という Vue の書き方です。画面を描くときに count を読んで、その数を出します。読むのは、描くときだけです。',
+      explain: '<code>{{ }}</code> は「ここに値を入れる」という Vue の書き方です。画面を描くときに count を読んで、その数を出します。読むのは描くときだけです。',
     },
   ],
 }
@@ -27,11 +27,11 @@ export const vueRef: Setup = {
     { lines: [['decl', 'const count = ref(0)']], explain: '0 を ref の箱に入れて、その箱を count と名づけます。count は数ではなく、数の入った箱です。' },
     {
       lines: [['handler', 'function ふやす() {'], ['body', '  count.value = count.value + 1'], ['end', '}']],
-      explain: `${HANDLER('＋1')}箱の中身(<code>.value</code>)を読んで、1 を足して書き戻します。描き直しを頼む行はありません。<code>.value</code> に書くと、Vue が気づきます。`,
+      explain: `${HANDLER('＋1')}箱の中身(<code>.value</code>)を読み、1 を足して書き戻します。描き直しを頼む行はありません。<code>.value</code> に書くと Vue が気づきます。`,
     },
     {
       before: '画面の形(テンプレート)', lines: [['view', '<p>{{ count }}</p>']],
-      explain: '描くときに、箱の中身を読みます。テンプレートの中では <code>.value</code> を書かなくても、Vue が中身を出します。このとき「この係が読んだ」と記録されます。',
+      explain: '描くときに箱の中身を読みます。テンプレートの中では <code>.value</code> を書かなくても Vue が中身を出します。このとき、この描く処理が読んだことを ref が記録します。',
     },
   ],
 }
@@ -46,7 +46,7 @@ export const reactState: Setup = {
     },
     {
       lines: [['handler', '  function ふやす() {'], ['body', '    setCount(count + 1)'], ['end', '  }']],
-      explain: `${HANDLER('＋1')}「次は count + 1 で描いて」と React に頼みます。この回の count は、書きかわりません。`,
+      explain: `${HANDLER('＋1')}「次は count + 1 で描いて」と React に頼みます。この回の count は書きかわりません。`,
     },
     {
       lines: [['view', '  return <p>{count}</p>'], ['end', '}']],
@@ -65,7 +65,7 @@ export const quiz: { lead: string; setup: Setup }[] = [
       mode: 'local', initial: 10, name: 'seats', app: '残りの席', button: '予約する', fn: '予約画面',
       blocks: [
         { lines: [['fn', 'function 予約画面() {'], ['decl', '  let seats = 10']], explain: `${COMPONENT}関数の中で変数 seats を作り、10 を入れます。` },
-        { lines: [['handler', '  function 予約する() {'], ['body', '    seats = seats - 1'], ['end', '  }']], explain: `${SEAT_HANDLER}seats から 1 を引いて、入れ直します。` },
+        { lines: [['handler', '  function 予約する() {'], ['body', '    seats = seats - 1'], ['end', '  }']], explain: `${SEAT_HANDLER}seats から 1 を引いて入れ直します。` },
         { lines: [['view', '  return <p>{seats}</p>'], ['end', '}']], explain: '画面の形を返します。<code>{seats}</code> には、このとき seats に入っている値が入ります。' },
       ],
     },
@@ -76,8 +76,8 @@ export const quiz: { lead: string; setup: Setup }[] = [
       mode: 'ref', initial: 10, name: 'seats', app: '残りの席', button: '予約する',
       blocks: [
         { lines: [['decl', 'const seats = ref(10)']], explain: '10 を箱に入れて、その箱を seats と名づけます。' },
-        { lines: [['handler', 'function 予約する() {'], ['body', '  seats.value = seats.value - 1'], ['end', '}']], explain: `${SEAT_HANDLER}箱の中身(<code>.value</code>)から 1 を引いて、書き戻します。` },
-        { before: '画面の形(テンプレート)', lines: [['view', '<p>{{ seats }}</p>']], explain: '描くときに、seats の中身を読んで出します。' },
+        { lines: [['handler', 'function 予約する() {'], ['body', '  seats.value = seats.value - 1'], ['end', '}']], explain: `${SEAT_HANDLER}箱の中身(<code>.value</code>)から 1 を引いて書き戻します。` },
+        { before: '画面の形(テンプレート)', lines: [['view', '<p>{{ seats }}</p>']], explain: '描くときに seats の中身を読んで出します。' },
       ],
     },
   },
@@ -87,7 +87,7 @@ export const quiz: { lead: string; setup: Setup }[] = [
       mode: 'state', initial: 10, name: 'seats', app: '残りの席', button: '予約する', fn: '予約画面', setter: 'setSeats',
       blocks: [
         { lines: [['fn', 'function 予約画面() {'], ['decl', '  const [seats, setSeats] = useState(10)']], explain: `${COMPONENT}<code>useState(10)</code> で 10 を用意します。返ってくるのは、この回の値 <code>seats</code> と、関数 <code>setSeats</code> の2つです。` },
-        { lines: [['handler', '  function 予約する() {'], ['body', '    setSeats(seats - 1)'], ['end', '  }']], explain: `${SEAT_HANDLER}setSeats に、seats - 1 を渡します。` },
+        { lines: [['handler', '  function 予約する() {'], ['body', '    setSeats(seats - 1)'], ['end', '  }']], explain: `${SEAT_HANDLER}setSeats に seats - 1 を渡します。` },
         { lines: [['view', '  return <p>{seats}</p>'], ['end', '}']], explain: '画面の形を返します。<code>{seats}</code> には、この回に受け取った値が入ります。' },
       ],
     },

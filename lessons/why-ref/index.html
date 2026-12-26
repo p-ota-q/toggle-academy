@@ -25,30 +25,32 @@
       <button type="button" class="tap" id="tap" disabled aria-label="画面のボタン"></button>
     </div>
   </div>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34)。絵の下なので、文が増えても絵は動かない(W37) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
   <section class="summary" id="summary" hidden>
     <q>「この値が変わったことを、画面はどうやって知りますか？」</q>
     <ul>
-      <li><b>ふつうの変数</b>: だれも知らせません。増えても、画面は描いたときのままです。</li>
-      <li><b>Vue の ref</b>: 描くときに読んだ係を覚えていて、<code>.value</code> に書かれたら知らせます。</li>
+      <li><b>ふつうの変数</b>: だれも知らせません。値が増えても、画面は描いたときのままです。</li>
+      <li><b>Vue の ref</b>: 自分を読んだ描く処理を覚えていて、<code>.value</code> に書かれたらそこへ知らせます。</li>
       <li><b>React の state</b>: set の関数で頼むと、React が関数をもう一度呼んで描き直します。</li>
     </ul>
-    <p>画面が変わらないとき、値が増えていないとは限りません。「だれが、画面に知らせているか」を探してください。</p>
+    <p>画面が変わらなくても、値が増えていないとは限りません。だれが画面に知らせているのかを探してください。</p>
   </section>
   <details class="more" id="more" hidden><summary>もう少し詳しく</summary><ul>
-    <li>ふつうの変数の読み書きは、JavaScript では外から見張れません。Vue の ref は、<code>.value</code> を読むところ(getter)で「だれが読んだか」を記録し、書くところ(setter)で知らせます。<code>reactive()</code> で作るオブジェクトも、同じように見張られます。</li>
-    <li>絵の「画面を描く係」は、Vue では部品(コンポーネント)の描く処理です。描き直すのは部品ごとで、前の形と比べて、違う所だけを実際の画面で書きかえます。React も、違う所だけを書きかえます。</li>
-    <li>Vue は、書かれてすぐではなく、少しまとめてから描き直します(<code>nextTick</code>)。何回書いても、1つの部品は1回だけ描き直されます。</li>
-    <li>React の set の関数は、その回の値を書きかえません。「次に描くときの値」を頼むだけです。続けて3回 <code>setCount(count + 1)</code> と書いても、1 しか増えません。</li>
-    <li>React で、預けたオブジェクトの中身を直接書きかえても、React は気づきません。値を変えるときは、いつも set の関数で頼みます。</li>
-    <li>Vue には、むりやり描き直させる <code>$forceUpdate</code> もありますが、ふつうは使いません。場面2の「もう一度描く」は、仕組みを見るためのものです。</li>
-    <li>絵では、ボタンと関数をつなぐ行(Vue の <code>@click</code>、React の <code>onClick</code>)と、<code>ref</code> や <code>useState</code> を読み込む行を省いています。</li>
+    <li>JavaScript では、ふつうの変数の読み書きを外から見張れません。Vue の ref は、<code>.value</code> を読むところ(getter)で「だれが読んだか」を記録し、書くところ(setter)で知らせます。<code>reactive()</code> で作るオブジェクトも同じように見張られます。</li>
+    <li>絵の「画面を描く処理」は、Vue では部品(コンポーネント)ごとの描く処理(render 関数)です。描き直しは部品ごとに行い、前の形と比べて違う所だけを実際の画面で書きかえます。React も違う所だけを書きかえます。</li>
+    <li>Vue は書かれてすぐではなく、少しまとめてから描き直します(<code>nextTick</code>)。続けて何回書いても、1つの部品が描き直されるのは1回です。</li>
+    <li>React の set の関数は、その回の値を書きかえません。次に描くときの値を頼むだけです。続けて3回 <code>setCount(count + 1)</code> と書いても 1 しか増えません。</li>
+    <li>React に預けたオブジェクトの中身を直接書きかえても、React は気づきません。値を変えるときは、いつも set の関数で頼みます。</li>
+    <li>Vue には描き直しを強制する <code>$forceUpdate</code> もありますが、ふつうは使いません。場面2の「画面をもう一度描く」は、仕組みを見るためのものです。</li>
+    <li>絵のコードでは、ボタンと関数をつなぐ行(Vue の <code>@click</code>、React の <code>onClick</code>)と、<code>ref</code> や <code>useState</code> を読み込む行を省いています。</li>
   </ul></details>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
 </main>
-<section class="panel" aria-label="操作">
-  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
-  <p class="voice" id="voice" aria-live="polite"></p>
-  <div class="controls" id="controls"></div>
-</section>
 <script type="module" src="./main.ts"></script>
 </body>
 </html>
