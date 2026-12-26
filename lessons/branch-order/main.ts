@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -17,31 +17,58 @@ const panel = $('.panel')
 addTerms({
   if: {
     title: 'if(条件分岐)',
-    body: '<p><code>if (条件) { … }</code> は「条件に当てはまるなら、{ } の中を動かす」という書き方です。当てはまらなければ、{ } の中は飛ばします。</p><p>当てはまるかどうかで道が分かれるので、条件分岐と言います。</p>',
+    body: '<p><code>if (条件) { … }</code> は「条件に当てはまるなら、{ } の中を動かす」という書き方です。当てはまらなければ { } の中を飛ばします。</p><p>当てはまるかどうかで道が分かれるので、条件分岐といいます。</p>',
   },
   else: {
     title: 'else(そうでなければ)',
-    body: '<p>すぐ上の if に当てはまらなかったときだけ、else の { } の中を動かします。</p><p><code>else if (条件)</code> は「そうでなければ、次はこれを調べる」です。上で当てはまった人は、ここまで来ません。</p>',
+    body: '<p>すぐ上の if に当てはまらなかったときだけ、else の { } の中を動かします。</p><p><code>else if (条件)</code> は「そうでなければ、次はこれを調べる」という意味です。上の条件に当てはまった人は、ここまで来ません。</p>',
   },
   gold: {
     title: 'ゴールド会員',
-    body: '<p>このお店では、会員のうち、たくさん買った人がゴールド会員になります。だから、ゴールド会員は、会員でもあります。</p>' +
+    body: '<p>このお店では、会員のうちたくさん買った人がゴールド会員になります。だからゴールド会員は、みんな会員でもあります。</p>' +
       '<svg viewBox="0 0 220 120" role="img" aria-label="会員の丸の中に、ゴールド会員の丸がある図"><ellipse cx="110" cy="60" rx="104" ry="55" fill="#fff4d6" stroke="#3a2a12" stroke-width="2"/><text x="52" y="64" font-size="15" font-weight="700" fill="#3a2a12">会員</text><circle cx="148" cy="60" r="38" fill="#f2c14e" stroke="#3a2a12" stroke-width="2"/><text x="148" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#3a2a12">ゴールド</text><text x="148" y="75" font-size="13" font-weight="700" text-anchor="middle" fill="#3a2a12">会員</text></svg>' +
-      '<p>ゴールド会員のCさんは、「会員」も「ゴールド」も はい です。ゴールドなのに会員でない人は、いません。</p>',
+      '<p>ゴールド会員のCさんは、「会員」も「ゴールド」も はい です。ゴールドなのに会員でない人はいません。</p>',
   },
   and: {
     title: '&&(かつ)',
-    body: '<p>「かつ」です。<code>ゴールド &amp;&amp; 会員</code> は、「ゴールド」と「会員」の両方が はい のときだけ、当てはまります。</p>',
+    body: '<p>「かつ」です。<code>ゴールド &amp;&amp; 会員</code> は、「ゴールド」と「会員」の両方が はい のときだけ当てはまります。</p>',
   },
   cmp: {
     title: '&gt;= と &lt;',
-    body: '<p><code>合計 &gt;= 3000</code> は「合計が3000以上」です。3000ちょうども当てはまります。</p><p><code>年齢 &lt; 6</code> は「年齢が6より小さい(6未満)」です。6は当てはまりません。</p><p>コードの中の数には、カンマを付けません。</p>',
+    body: '<p><code>合計 &gt;= 3000</code> は「合計が3000以上」です。3000ちょうども当てはまります。</p><p><code>年齢 &lt; 6</code> は「年齢が6より小さい(6未満)」です。6は当てはまりません。</p><p>コードの中の数にはカンマを付けません。</p>',
   },
 })
 
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の札とコードが動かない(W37) */
+const searchMission = (p: Puzzle) =>
+  `<span class="rule">お店の決まり: ${p.rule}。${term('cmp', escape(p.hint.sym))} は「${p.hint.reads}」です。</span>だれもたどり着かない行はありますか？`
+const MISSION = {
+  first: `レジで割引を決めるコードです。${term('if', 'if')} は、( ) の中が はい の人だけをすぐ下の行へ進めます。AさんとBさんで実行してみましょう。`,
+  predict: `会員は5%引き、${term('gold', 'ゴールド会員')}は20%引きという決まりを、そのとおりに書きました。ゴールド会員のCさんは何%引きになるでしょうか？`,
+  reach: '20%引きの行にたどり着く人はいますか？ 3人とも実行して確かめてください。',
+  fix: `Cさんも20%引きになる直し方はどれでしょうか？ 選んだ直し方のコードを3人で実行します。${term('and', '&amp;&amp;')} は「かつ」です。`,
+  closing: 'if が並んでいたら、こう聞いてみてください。',
+}
+
 /** 動きを減らしているときは、ほとんど待たずに結果の形にする。行の色と札が残るので、順番は動きが無くても読める(W31) */
 const pause = (ms: number, alive: Alive) => sleep(calm ? Math.min(ms, 30) : ms, alive)
-const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+function escape(text: string) {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+}
+
+/** 手元の札。value には、結果の欄に最初から入れておく値を渡せる(高さを測るため) */
+function cardsHtml(who: Person[], target: string, judge: boolean, value = '') {
+  const fields = [...new Set(who.flatMap((p) => Object.keys(p.fields)))]
+  return who
+    .map(
+      (p, k) =>
+        `<div class="card" data-k="${k}"><b class="who"><i aria-hidden="true">${p.letter}</i>${p.name}</b>` +
+        fields.map((f) => `<span class="f" data-field="${f}">${f}<b>${show(f, p.fields[f])}</b></span>`).join('') +
+        (judge ? `<span class="f expect">決まりでは<b>${p.expect}</b></span>` : '') +
+        `<span class="result"><small>${target}</small><span class="v">${value}</span></span></div>`,
+    )
+    .join('')
+}
 
 interface BoardOptions {
   /** 本文の行をタップして選べるようにする */
@@ -88,16 +115,7 @@ class Board {
       b.onclick = () => options.pick?.(Number(b.dataset.line))
     })
     code.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => this.placeToken()))
-    const fields = [...new Set(who.flatMap((p) => Object.keys(p.fields)))]
-    people.innerHTML = who
-      .map(
-        (p, k) =>
-          `<div class="card" data-k="${k}"><b class="who"><i aria-hidden="true">${p.letter}</i>${p.name}</b>` +
-          fields.map((f) => `<span class="f" data-field="${f}">${f}<b>${show(f, p.fields[f])}</b></span>`).join('') +
-          (this.judge ? `<span class="f expect">決まり<b>${p.expect}</b></span>` : '') +
-          `<span class="result"><small>${program.target}</small><span class="v"></span></span></div>`,
-      )
-      .join('')
+    people.innerHTML = cardsHtml(who, program.target, this.judge)
     this.cards = [...people.querySelectorAll<HTMLElement>('.card')]
     this.reset()
   }
@@ -210,7 +228,7 @@ class Board {
           if (this.lines[i].kind !== 'body') {
             const tag = document.createElement('span')
             tag.className = 'pill skipped'
-            tag.textContent = '見ない'
+            tag.textContent = '調べない'
             $('.state', this.rows[i]).replaceChildren(tag)
           }
         }
@@ -251,10 +269,24 @@ class Board {
   }
 }
 
-const say = (m: string, v = '') => {
+steadyText(mission, [...Object.values(MISSION), searchMission(shipping), searchMission(ticket)])
+// 札の項目の数は場面で変わる(会員だけ、会員とゴールド、決まり付き)。いちばん背の高い札の高さを取っておき、下のコードを動かさない(W37)
+steadyText(people, [
+  cardsHtml(shoppers, written.target, true, '<s>5%</s><b>なし</b>'),
+  cardsHtml(shipping.people, shipping.program.target, false, '<b>600円</b>'),
+  cardsHtml(ticket.people, ticket.program.target, false, '<b>1,000円</b>'),
+])
+
+/** 何をするかの文。場面の中では変えない */
+const setMission = (html: string) => {
   closeTerms()
-  mission.innerHTML = m
-  voice.innerHTML = v
+  mission.innerHTML = html
+}
+/** 答えの理由や結果を、コードのすぐ下に要点だけ出す。下の操作の裏に隠れていたら、隠れている分だけ送る(W27、W34) */
+const say = (html: string) => {
+  closeTerms()
+  voice.innerHTML = html
+  if (html) revealAbove(voice, panel)
 }
 
 interface Action { label: string; run(): void; style?: string }
@@ -271,7 +303,7 @@ function setControls(...actions: Action[]) {
     }),
   )
 }
-/** 下の操作のすぐ上に、ボタンの名前だけでは伝わらないことを1行で書く */
+/** 操作のすぐ上に、ボタンの名前だけでは何を選ぶか分からないときの短い問いを書く(40字まで。W34) */
 function act(ask: string, ...actions: Action[]) {
   setControls(...actions)
   const p = document.createElement('p')
@@ -293,25 +325,27 @@ function first(alive: Alive) {
     { ...A, fields: { 会員: false } },
     { ...B, fields: { 会員: true } },
   ])
-  say(`レジで割引を決めるコードです。${term('if', 'if')} は「〜なら」。( ) の中が はい の人だけ、すぐ下の行に進みます。2人を通してみましょう。`)
+  setMission(MISSION.first)
   const sent = new Set<number>()
   const ask = () =>
     setControls(
-      ...[A, B].map((p, k) => ({ label: `${p.name}を通す`, style: sent.has(k) ? 'quiet' : '', run: () => void go(k) })),
+      ...[A, B].map((p, k) => ({ label: `${p.name}で実行`, style: sent.has(k) ? 'quiet' : '', run: () => void go(k) })),
       ...(sent.size === 2 ? [{ label: '決まりを1つ増やす', run: next }] : []),
     )
   const go = async (k: number) => {
     setControls()
-    voice.textContent = ''
+    say('')
     if (!(await board.run(k, alive))) return
     sent.add(k)
     const told =
       k === 0
-        ? 'Aさんの「会員」は いいえ。5% の行を飛ばして、else の行へ進みました。'
-        : 'Bさんの「会員」は はい。すぐ下の 5% の行へ進み、else の行は見ませんでした。'
-    if (sent.size === 2)
-      say(`はい なら下の行へ、いいえ なら ${term('else', 'else')} へ。当てはまるかどうかで道が分かれるので、${term('if', '条件分岐')}と言います。`, told)
-    else voice.textContent = told
+        ? 'Aさんは「会員」が いいえ なので、5% の行を飛ばして else の行へ進みました。'
+        : 'Bさんは「会員」が はい なので、すぐ下の 5% の行へ進み、else の行は調べませんでした。'
+    say(
+      sent.size === 2
+        ? `${told}はい なら下の行へ、いいえ なら ${term('else', 'else')} へと道が分かれるので、これを${term('if', '条件分岐')}といいます。`
+        : told,
+    )
     ask()
   }
   ask()
@@ -340,7 +374,7 @@ function quiz<T>(o: {
     if (busy) return
     busy = true
     // 前の答えの ○× は、次の答えを押した瞬間に消す(W13)
-    voice.innerHTML = ''
+    say('')
     why.hidden = true
     setControls()
     const right = await o.play(c)
@@ -348,12 +382,12 @@ function quiz<T>(o: {
     if (right === undefined) return
     showWhy(o.why)
     if (right || reveal) {
-      voice.innerHTML = `${reveal ? o.answerLead : verdict(true)}${o.reason(c, true)}`
+      say(`${reveal ? o.answerLead : verdict(true)}${o.reason(c, true)}`)
       setControls({ label: o.nextLabel, run: next })
       return
     }
     missed = true
-    voice.innerHTML = `${verdict(false)}${o.reason(c, false)}`
+    say(`${verdict(false)}${o.reason(c, false)}`)
     ask()
   }
   ask()
@@ -363,24 +397,24 @@ function quiz<T>(o: {
 function predict(alive: Alive) {
   const board = new Board(written, [C])
   const actual = trace(written, C.fields).value
-  say(`決まりが増えました。会員は5%引き、${term('gold', 'ゴールド会員')}は20%引き。そのとおりに書いたコードです。ゴールド会員のCさんは、何%引きになりますか？`)
+  setMission(MISSION.predict)
   quiz({
     choices: ['20%', '5%', '25%'],
     label: (c) => `${c}引き`,
     play: async (c) => ((await board.run(0, alive)) ? c === actual : undefined),
     reason: (c, right) =>
       right
-        ? 'Cさんは会員でもあるので、1つ目の「会員」で当てはまり、そこで決まりました。20% の行は見ていません。エラーも出ません。'
+        ? 'Cさんは会員でもあるので、1つ目の「会員」に当てはまって 5% に決まりました。20% の行は調べず、エラーも出ません。'
         : c === '20%'
-          ? 'Cさんは、会員でもあります。上から順に調べて、1つ目の「会員」で当てはまったので、そこで決まりました。20% の行は見ていません。'
-          : '入るのは、最初に当てはまった1か所だけです。Cさんは1つ目で決まり、そのあとの行は見ていません。',
+          ? 'Cさんは会員でもあるので、上から順に調べると1つ目の「会員」に当てはまり、そこで 5% に決まります。20% の行は調べません。'
+          : '動くのは、最初に当てはまった1か所だけです。Cさんは1つ目の「会員」で 5% に決まり、そのあとの行は調べていません。',
     answer: actual ?? '5%',
     answerLead: `答えは ${actual}引きでした。`,
     why: [
-      'Cさんの「会員」は はい です。ゴールド会員も、会員だからです。',
-      '上から順に調べるので、1つ目の <code>if (会員)</code> で当てはまり、5% の行へ進みました。',
-      '行き先が決まると、その並びの残り(else if から下)は見ずに、最後の } の下へ抜けます。',
-      'どの行も書き方は正しいので、エラーは出ません。コンピューターは、書かれた順に調べただけです。',
+      'ゴールド会員は会員でもあるので、Cさんの「会員」は はい です。',
+      '上から順に調べるので、1つ目の <code>if (会員)</code> に当てはまり、5% の行へ進みました。',
+      '行き先が決まると、その並びの残り(else if から下)は調べずに、最後の } の下へ進みます。',
+      'どの行も書き方は正しいので、エラーは出ません。コンピューターは書かれた順に調べただけです。',
     ],
     nextLabel: 'ほかの人なら？',
   })
@@ -390,25 +424,22 @@ function predict(alive: Alive) {
 function reach(alive: Alive) {
   const board = new Board(written, shoppers, { count: true })
   const twenty = board.bodyLines()[1]
-  say('20%引きの行に、たどり着く人はいますか？ 3人とも通して、確かめてください。')
+  setMission(MISSION.reach)
   const sent = new Set<number>()
   const ask = () =>
     setControls(
-      ...shoppers.map((p, k) => ({ label: `${p.name}を通す`, style: sent.has(k) ? 'quiet' : '', run: () => void go(k) })),
+      ...shoppers.map((p, k) => ({ label: `${p.name}で実行`, style: sent.has(k) ? 'quiet' : '', run: () => void go(k) })),
       ...(sent.size === shoppers.length ? [{ label: '直し方を選ぶ', run: next }] : []),
     )
   const go = async (k: number) => {
     setControls()
-    voice.textContent = ''
+    say('')
     if (!(await board.run(k, alive))) return
     board.showCards()
     sent.add(k)
     if (sent.size === shoppers.length && deadLines(written, shoppers.map((p) => p.fields)).includes(twenty)) {
       board.note(twenty, 'だれも来ない', 'dead')
-      say(
-        '20%引きの行には、だれも来ません。',
-        'Aさんは「ゴールド」を調べる所まで来ますが、ゴールドではありません。BさんとCさんは、1つ目の「会員」で決まります。',
-      )
+      say('20%引きの行には、だれも来ませんでした。Aさんはゴールドではなく、BさんとCさんは1つ目の「会員」で決まるからです。')
     }
     ask()
   }
@@ -418,7 +449,7 @@ function reach(alive: Alive) {
 /* 4. 直し方を選ぶ。直したコードに3人を通して、決まりどおりかを見る */
 function fix(alive: Alive) {
   let board = new Board(written, shoppers, { judge: true })
-  say(`Cさんも20%引きになる直し方は、どれですか？ 選ぶと、直したコードに3人を通します。${term('and', '&amp;&amp;')} は「かつ」です。`)
+  setMission(MISSION.fix)
   const fits = (p: Program) => shoppers.every((s) => trace(p, s.fields).value === s.expect)
   quiz({
     choices: fixes,
@@ -434,10 +465,10 @@ function fix(alive: Alive) {
     answerLead: `答えは「${fixes.find((f) => fits(f.program))!.label}」でした。`,
     why: [
       '上から順に調べて、最初に当てはまった所で決まります。',
-      '「会員」は、ゴールド会員も含む広い条件です。広い条件が先にあると、その下の狭い条件(ゴールド)には、だれも来ません。',
+      '「会員」はゴールド会員も含む広い条件です。広い条件が先にあると、その下の狭い条件(ゴールド)にはだれも来ません。',
       '狭い条件を先に置けば、狭い条件に当てはまる人はそこで決まり、残りの人だけが次へ進みます。',
-      'if を2つに分けると、2つ目の if は、1つ目で決まった人も調べます。その else は「ゴールドでない人」みんなに当てはまるので、5% になったBさんも「なし」で上書きされます。',
-      '&amp;&amp;(かつ)で2つ目の条件をくわしくしても、1つ目で決まった人は2つ目に来ないので、変わりません。',
+      'if を2つに分けると、2つ目の if は1つ目で決まった人も調べます。その else はゴールドでない人みんなに当てはまるので、5% に決まったBさんも「なし」で上書きされます。',
+      '&amp;&amp;(かつ)で2つ目の条件をくわしくしても、1つ目で決まった人は2つ目まで来ないので、結果は変わりません。',
     ],
     nextLabel: '初めて見るコードで探す',
   })
@@ -451,17 +482,17 @@ function search(puzzle: Puzzle, alive: Alive, nextLabel: string) {
   const board = new Board(puzzle.program, puzzle.people, { pick: (line) => void pick(line) })
   const bodies = board.bodyLines()
   const person = (line: number) => puzzle.intended[bodies.indexOf(line)]
-  say(`<span class="rule">決まり: ${puzzle.rule}。${term('cmp', escape(puzzle.hint.sym))} は「${puzzle.hint.reads}」です。</span>だれもたどり着かない行は、ありますか？`)
+  setMission(searchMission(puzzle))
 
   const ask = () =>
     act(
-      '行は、コードの中をタップして選びます。',
-      { label: 'どの行にも、だれか来る', run: () => void none() },
+      'あると思ったら、その行をコードの中でタップします。',
+      { label: 'どの行にもだれか来る', run: () => void none() },
       ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void reveal() }] : []),
     )
   const start = () => {
     busy = true
-    voice.innerHTML = ''
+    say('')
     why.hidden = true
     setControls()
     board.lockPicks(true)
@@ -469,14 +500,14 @@ function search(puzzle: Puzzle, alive: Alive, nextLabel: string) {
   }
   const miss = (text: string) => {
     misses += 1
-    voice.innerHTML = `${verdict(false)}${text}`
+    say(`${verdict(false)}${text}`)
     busy = false
     board.lockPicks(false)
     ask()
   }
   const finish = (lead: string) => {
     dead.forEach((line) => board.note(line, 'だれも来ない', 'dead'))
-    voice.innerHTML = lead + puzzle.right
+    say(lead + puzzle.right)
     setControls({ label: nextLabel, run: next })
   }
   /** その行のつもりで書いた人を通して、本当はどこへ行くかを見せる */
@@ -499,8 +530,8 @@ function search(puzzle: Puzzle, alive: Alive, nextLabel: string) {
     const k = await runFor(line)
     if (k === null) return
     if (dead.includes(line)) return finish(verdict(true))
-    board.note(line, '来る', 'came')
-    miss(`${who(k)}が、ここに来ました。`)
+    board.note(line, '来た', 'came')
+    miss(`${who(k)}が、この行に来ました。`)
   }
   async function none() {
     if (busy) return
@@ -512,14 +543,14 @@ function search(puzzle: Puzzle, alive: Alive, nextLabel: string) {
     const k = await runFor(dead[0])
     if (k === null) return
     const landed = trace(puzzle.program, puzzle.people[k].fields).entered[0]
-    miss(`${who(k)}は、<code>${escape(board.lines[landed].plain.trim())}</code> の行に来ました。<code>${escape(board.lines[dead[0]].plain.trim())}</code> のつもりで書いた人です。`)
+    miss(`${who(k)}は <code>${escape(board.lines[landed].plain.trim())}</code> の行に来ました。<code>${escape(board.lines[dead[0]].plain.trim())}</code> は、この人のために書いたはずの行です。`)
   }
   async function reveal() {
     if (busy) return
     start()
     if (!dead.length) {
       if (!(await runAll())) return
-      return finish('答えは「どの行にも、だれか来る」でした。')
+      return finish('答えは「どの行にもだれか来る」でした。')
     }
     if ((await runFor(dead[0])) === null) return
     finish(`答えは <code>${escape(board.lines[dead[0]].plain.trim())}</code> の行でした。`)
@@ -533,7 +564,7 @@ function closing() {
   people.replaceChildren()
   code.hidden = true
   people.hidden = true
-  say('if が並んでいたら、こう聞いてみてください。')
+  setMission(MISSION.closing)
   ending.hidden = false
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
 }
@@ -551,7 +582,7 @@ const flow = createScenes(
   {
     onEnter: () => {
       closeTerms()
-      voice.textContent = ''
+      say('')
       setControls()
       why.hidden = true
       ending.hidden = true
