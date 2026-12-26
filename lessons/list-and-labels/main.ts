@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -13,6 +13,7 @@ const why = $<HTMLDetailsElement>('#why')
 const ending = $('#ending')
 const voice = $('#voice')
 const controls = $('#controls')
+const panel = $('.panel')
 
 /** 1コマの長さ。動きを減らしているときは短くする(待ち時間を長くしない。W31) */
 const beat = (ms: number) => (calm ? Math.min(ms, 80) : ms)
@@ -21,26 +22,30 @@ const scroll = (): ScrollBehavior => (calm ? 'auto' : 'smooth')
 addTerms({
   array: {
     title: '配列',
-    body: '<p>値を1列に並べて、まとめて持つ形です。並んだ順に、0、1、2…と番号が付きます。コードでは <code>[ ]</code> で囲んで書きます。</p><p>取り出すときは、<code>users[1]</code> のように、名前のあとに番号を書きます。</p>',
+    body: '<p>値を1列に並べてまとめて持つ形です。並んだ順に 0、1、2… と番号が付きます。コードでは <code>[ ]</code> で囲んで書きます。</p><p>取り出すときは <code>users[1]</code> のように、名前のあとに <code>[ ]</code> で番号を書きます。</p>',
   },
   index: {
     title: '番号(インデックス、添字)',
-    body: '<p>配列の中の場所を表す番号です。先頭が0です。「先頭から何個進むか」と考えると、数えまちがえにくくなります。</p><p>1から数えると、1つずれます。</p>',
+    body: '<p>配列の中の場所を表す番号で、先頭は0です。「先頭から何個進むか」と考えると数えまちがえにくくなります。</p><p>1から数えると1つずれます。</p>',
   },
   object: {
     title: 'オブジェクト',
-    body: '<p>値の1つ1つに名札(名前)を付けて、まとめて持つ形です。コードでは <code>{ }</code> で囲み、<code>名札: 値</code> と書きます。</p><p>取り出すときは、<code>user.address</code> のように、名前のあとに「.」と名札を書きます。番号は使いません。</p>',
+    body: '<p>値の1つ1つにキー(名前)を付けて、まとめて持つ形です。コードでは <code>{ }</code> で囲み、<code>キー: 値</code> と書きます。</p><p>取り出すときは <code>user.address</code> のように、名前のあとに「.」とキーを書きます。番号は使いません。</p>',
+  },
+  key: {
+    title: 'キー',
+    body: '<p>オブジェクトの中で、値の1つ1つに付ける名前です。プロパティ名とも呼びます。<code>user.address</code> なら <code>address</code> がキーです。</p><p>キーで取り出すときは、その値が何番目にあるかを見ません。</p>',
   },
   undefined: {
     title: 'undefined',
-    body: '<p>「何も入っていない」ことを表す値です。配列に無い番号を取り出すと、エラーにはならず、これが出てきます。</p><p>止まらないので、画面や紙に、そのまま「undefined」と出てしまうことがあります。</p>',
+    body: '<p>「値が決まっていない」ことを表す値です。配列に無い番号を取り出すと、エラーにはならずにこれが返ってきます。</p><p>処理が止まらないので、画面や紙にそのまま「undefined」と出てしまうことがあります。</p>',
   },
   ...Object.fromEntries(
     [0, 1, 2, 3].map((i) => [
       `arr-${i}`,
       {
         title: `user[${i}]`,
-        body: `<p><code>user</code> の${i}番(先頭から${i}個進んだ、${i + 1}つ目)を取り出して、この欄に印刷します。</p><p>${i}番に何が入っているかは、コードには書いてありません。データを作った人が決めた順番で決まります。${i + 1}つ目が無ければ、<code>undefined</code> が出てきます。</p>`,
+        body: `<p><code>user</code> の${i}番(先頭から${i}個進んだ${i + 1}つ目)を取り出して、この欄に印刷します。</p><p>${i}番に何が入っているかはコードに書いてありません。データを作るときに決めた順番で決まります。${i + 1}つ目が無ければ <code>undefined</code> が返ってきます。</p>`,
       },
     ]),
   ),
@@ -49,11 +54,23 @@ addTerms({
       `obj-${f.key}`,
       {
         title: `user.${f.key}`,
-        body: `<p><code>user</code> から <code>${f.key}</code> という名札の付いた値を探して、この欄に印刷します。</p><p>何番目にあるかは見ません。名札が同じなら、場所が変わっても同じ値が出てきます。</p>`,
+        body: `<p><code>user</code> から、キーが <code>${f.key}</code> の値を探してこの欄に印刷します。</p><p>何番目にあるかは見ません。キーが同じなら、並びが変わっても同じ値が出てきます。</p>`,
       },
     ]),
   ),
 })
+
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が動かない(W37) */
+const MISSION = {
+  users: `値を1列に並べて持つ形を${term('array', '配列')}と呼び、並んだ順に${term('index', '番号')}が付きます。<code>users[1]</code> はだれでしょうか？`,
+  third: 'お客さん1人分の名前、電話、住所を、この順に配列で持っています。住所の欄は何番から取り出しますか？',
+  arrayLater: '3か月後、メールアドレスも持つことになり、電話の次に入れることにしました。',
+  objectLater: `今度は${term('object', 'オブジェクト')}で持ちます。値の1つ1つに${term('key', 'キー')}が付きます。同じように、電話の次にメールを入れます。`,
+  print: 'このままラベルを印刷すると、どうなるでしょうか？',
+  puzzle: 'どれも＋の場所に値を1つ入れます。表示が変わってしまうのはどれでしょうか？',
+  ending: 'コードを書けなくても、これは聞けます。',
+}
+steadyText(mission, Object.values(MISSION))
 
 interface Action {
   label: string
@@ -72,9 +89,11 @@ function setControls(...actions: Action[]) {
     }),
   )
 }
+/** 答えの理由を、変わった絵のすぐ下に出す。下に貼りついた操作の裏に隠れたら、隠れた分だけ送る(W27、W34) */
 const say = (html: string) => {
   closeTerms()
   voice.innerHTML = html
+  if (html) revealAbove(voice, panel)
 }
 function showWhy(items: string[]) {
   $('ol', why).innerHTML = items.map((i) => `<li>${i}</li>`).join('')
@@ -94,12 +113,12 @@ function runner(alive: Alive) {
   }
 }
 
-/* ---------- 並べた値(配列)と、名札の付いた値(オブジェクト) ---------- */
+/* ---------- 並べた値(配列)と、キーの付いた値(オブジェクト) ---------- */
 
 const FIELD_LABEL = Object.fromEntries(FIELDS.map((f) => [f.key, f.label])) as Record<FieldKey, string>
 
-/** 値を縦に並べた絵。配列は、左の番号が場所に固定されている。オブジェクトは、値に名札が付いている。
- *  ラベルの欄の「印」は、配列では番号の場所に、オブジェクトでは値の名札に付く */
+/** 値を縦に並べた絵。配列は、左の番号が場所に固定されている。オブジェクトは、値にキーが付いている。
+ *  ラベルの欄の「印」は、配列では番号の場所に、オブジェクトでは値のキーに付く */
 class Shelf {
   readonly el: HTMLElement
   private rows: HTMLElement
@@ -139,7 +158,7 @@ class Shelf {
   row(key: string) {
     return this.rows.querySelector<HTMLElement>(`.item[data-key="${key}"]`)
   }
-  /** ラベルの欄が、どこから取り出すかの印。配列は番号の場所に置き、オブジェクトは値の名札に付ける */
+  /** ラベルの欄が、どこから取り出すかの印。配列は番号の場所に置き、オブジェクトは値のキーに付ける */
   pin(field: FieldKey, at?: number) {
     this.rows.querySelector(`.pin.f-${field}`)?.remove()
     const pin = document.createElement('span')
@@ -233,11 +252,11 @@ const flow = createScenes([sceneUsers, sceneThird, sceneArrayLater, sceneObjectL
 })
 const next = () => flow.next()
 
-/* 1. 並べて、番号で取り出す。users[1] は、だれか */
+/* 1. 並べて、番号で取り出す。users[1] はだれか */
 function sceneUsers(alive: Alive) {
   const start = runner(alive)
   let misses = 0
-  mission.innerHTML = `値を1列に並べて持つ形を、${term('array', '配列')}と呼びます。並んだ順に${term('index', '番号')}が付きます。<code>users[1]</code> は、だれでしょう。`
+  mission.innerHTML = MISSION.users
   const shelf = new Shelf('array', 'users', USERS.map((value) => ({ key: value, value })), USERS.length, (i) => void answer(i))
   const finger = document.createElement('span')
   finger.className = 'finger'
@@ -266,16 +285,16 @@ function sceneUsers(alive: Alive) {
     if (!(await sleep(beat(500), live))) return
     rows[1].classList.add('hit')
     if (picked === 1) {
-      say(`${verdict(true)}番号は、先頭から何個進むかです。<code>users[1]</code> は、1個進んだ2人目です。`)
+      say(`${verdict(true)}番号は先頭から何個進むかを表します。<code>users[1]</code> は1個進んだ2人目です。`)
     } else if (picked === null) {
-      say('答えは、けんさんです。番号は0から数えるので、1は2人目です。')
+      say('答えはけんさんです。番号は0から数えるので、1番は2人目です。')
     } else {
       misses += 1
-      say(`${verdict(false)}出てきたのは、けんさんです。0から数えるので、${USERS[picked]}さんは <code>users[${picked}]</code> です。`)
+      say(`${verdict(false)}出てきたのはけんさんでした。番号は0から数えるので、${USERS[picked]}さんは <code>users[${picked}]</code> です。`)
       return ask()
     }
     rows.forEach((r) => (r.disabled = true))
-    setControls({ label: '1人分のデータを、配列で持つと？', run: next })
+    setControls({ label: '1人分のデータを配列で持つと？', run: next })
   }
   ask()
 }
@@ -290,7 +309,7 @@ function labelStage(shelf: Shelf, label: Label) {
 function sceneThird(alive: Alive) {
   const start = runner(alive)
   let misses = 0
-  mission.innerHTML = 'お客さん1人の名前、電話、住所を、この順に配列で持っています。住所の欄は、何番から取り出しますか。'
+  mission.innerHTML = MISSION.third
   const shelf = new Shelf('array', 'user', CUSTOMER, 4)
   shelf.pin('name', 0)
   shelf.pin('tel', 1)
@@ -312,10 +331,10 @@ function sceneThird(alive: Alive) {
     if (!(await label.print(shelf.items, byIndex(index), live))) return
     if (index === 3) {
       misses += 1
-      say(`${verdict(false)}3番は4つ目です。4つ目は無いので、${term('undefined')} が印刷されました。止まらずに印刷されます。`)
+      say(`${verdict(false)}3番は4つ目です。4つ目は無いので ${term('undefined')} が返り、エラーにならずにそのまま印刷されました。`)
       return ask()
     }
-    say(`${reveal ? '答えは2番です。' : verdict(true)}0から数えるので、3番目は2番です。`)
+    say(`${reveal ? '答えは2番です。' : verdict(true)}番号は0から数えるので、3つ目は2番です。`)
     setControls({ label: '3か月後へ', run: next })
   }
   ask()
@@ -331,29 +350,26 @@ function laterScene(kind: 'array' | 'object', alive: Alive) {
   const label = new Label()
   refs.forEach((ref, i) => label.code(i, ref))
   labelStage(shelf, label)
-  mission.innerHTML =
-    kind === 'array'
-      ? '3か月後。メールアドレスも持つことになり、電話の次に入れることにしました。'
-      : `今度は、値の1つ1つに名札を付けた形(${term('object', 'オブジェクト')})で持ちます。同じく、電話の次にメールを入れます。`
+  mission.innerHTML = kind === 'array' ? MISSION.arrayLater : MISSION.objectLater
 
   const works = delivers(withEmail(CUSTOMER), refs)
   /** 3つの予想。どれを選んでも、本当に印刷して見せる */
   const guesses = [
     { id: 'same', label: '今までどおり届く', right: works },
-    { id: 'mail', label: '住所の欄がメールになる', right: !works },
+    { id: 'mail', label: '住所の欄にメールが入る', right: !works },
     { id: 'stop', label: 'エラーで止まる', right: false },
   ]
   const reasons: Record<string, string> =
     kind === 'array'
       ? {
-          right: '住所の欄は、今も2番を取り出します。2番の中身が、メールに入れかわりました。',
-          same: '住所の欄は、今も2番を取り出します。2番には、メールが入りました。',
-          stop: '止まりません。2番にも値があるので、そのまま印刷され、荷物が出ていきます。',
+          right: '住所の欄は今も2番を取り出します。その2番の中身がメールに入れかわりました。',
+          same: '住所の欄は今も2番を取り出しますが、2番にはメールが入りました。',
+          stop: '止まりません。2番にも値があるので、そのまま印刷されて荷物が出ていきます。',
         }
       : {
-          right: '住所の欄は、address という名札で探します。場所が変わっても、名札は値に付いたままです。',
-          mail: 'メールの名札は email です。住所の欄が探すのは address なので、取り出されません。',
-          stop: '名札が1つ増えただけです。今までの名札は、どれも残っています。',
+          right: '住所の欄は address というキーで探します。並びが変わっても、キーは値に付いたままです。',
+          mail: 'メールのキーは email です。住所の欄が探すのは address なので、メールは取り出されません。',
+          stop: 'キーが1つ増えただけで、今までのキーはどれも残っています。',
         }
   const ask = () =>
     setControls(
@@ -368,10 +384,10 @@ function laterScene(kind: 'array' | 'object', alive: Alive) {
     const right = guesses.find((g) => g.id === id)!.right
     if (kind === 'array')
       showWhy([
-        'コードが覚えているのは「2番」という場所だけです。2番が住所だとは、知りません。',
-        'メールを2番に入れたので、住所から後ろが、1つずつ下へずれました。',
-        'それでも、2番には値があるので、エラーにはならず、そのまま印刷されます。',
-        '最後に入れればずれませんが、1つ消した日や、順番を入れかえた日には、後ろが全部ずれます。',
+        'コードに書いてあるのは「2番」という場所だけで、2番が住所だということは知りません。',
+        'メールを2番に入れたので、住所から後ろが1つずつ下へずれました。',
+        'それでも2番には値があるので、エラーにならずにそのまま印刷されます。',
+        '最後に入れればずれませんが、1つ消した日や順番を入れかえた日には、後ろが全部ずれます。',
       ])
     if (!right) {
       misses += 1
@@ -379,14 +395,14 @@ function laterScene(kind: 'array' | 'object', alive: Alive) {
       return ask()
     }
     say(`${reveal ? `答えは「${guesses.find((g) => g.right)!.label}」でした。` : verdict(true)}${reasons.right}`)
-    setControls({ label: kind === 'array' ? '名札を付けていたら？' : '初めて見るコードで', run: next })
+    setControls({ label: kind === 'array' ? 'キーを付けて持っていたら？' : '初めて見るコードで試す', run: next })
   }
 
   setControls({
-    label: '電話の次に、メールを入れる',
+    label: '電話の次にメールを入れる',
     run: () => {
       shelf.insert(EMAIL_AT, EMAIL)
-      mission.textContent = 'ラベルを印刷すると、どうなるでしょう。'
+      mission.innerHTML = MISSION.print
       ask()
     },
   })
@@ -402,7 +418,7 @@ function sceneObjectLater(alive: Alive) {
 function scenePuzzle(alive: Alive) {
   const start = runner(alive)
   let misses = 0
-  mission.textContent = 'どれも、＋の場所に値を1つ入れます。表示が変わってしまうのは、どれでしょう。'
+  mission.innerHTML = MISSION.puzzle
   const box = document.createElement('div')
   box.className = 'cards'
   stage.append(box)
@@ -432,9 +448,9 @@ function scenePuzzle(alive: Alive) {
   })
   const answer = CARDS.find(shifts)!
   const reasons: Record<string, string> = {
-    member: '番号で取り出していました。入れた場所より後ろが1つずつずれて、2番が「3年」になりました。',
-    reserve: '名札 date で取り出すので、間に増えても、日付のままです。',
-    photos: '番号ですが、入れたのは0番より後ろです。ずれるのは、入れた場所より後ろだけです。',
+    member: '番号で取り出していたので、入れた場所より後ろが1つずつずれて、2番が「3年」になりました。',
+    reserve: 'キー date で取り出すので、間に増えても日付のままです。',
+    photos: '番号で取り出していますが、入れたのは0番より後ろです。ずれるのは入れた場所より後ろだけです。',
   }
   const ask = () => setControls(...(misses ? [{ label: '答えを見る', style: 'quiet wide', run: () => void choose(answer, true) }] : []))
 
@@ -470,9 +486,9 @@ function scenePuzzle(alive: Alive) {
     const { changed } = result(card)
     b.scrollIntoView({ block: 'nearest', behavior: scroll() })
     showWhy([
-      '部活の名簿は、番号2で取り出していました。「りく」を1番に入れたので、1番から後ろが1つずつ後ろへずれ、2番は「3年」になりました。',
-      '予約の確認は、名札 date で取り出すので、どこに入っても日付のままです。',
-      'アルバムの表紙は番号0ですが、入れたのは2番です。ずれるのは入れた場所より後ろだけなので、0番は海のままです。先頭に入れた日には、表紙が変わります。',
+      '部活の名簿は2番で取り出していました。「りく」を1番に入れたので1番から後ろが1つずつずれ、2番は「3年」になりました。',
+      '予約の確認はキー date で取り出すので、どこに入っても日付のままです。',
+      'アルバムの表紙は0番で取り出しますが、入れたのは2番です。ずれるのは入れた場所より後ろだけなので、0番は海のままです。先頭に入れた日には表紙が変わります。',
     ])
     if (!changed) {
       misses += 1
@@ -481,7 +497,7 @@ function scenePuzzle(alive: Alive) {
     }
     // 答えが分かったら、残りのカードにも入れて、変わらないことを見せる
     CARDS.forEach((c) => result(c))
-    say(`${reveal ? '答えは、部活の名簿でした。' : verdict(true)}${reasons[card.id]}`)
+    say(`${reveal ? '答えは部活の名簿でした。' : verdict(true)}${reasons[card.id]}`)
     setControls({ label: 'まとめ', run: next })
   }
   ask()
@@ -491,8 +507,8 @@ const valueAfter = (card: Card) => printed(pick(insert(card.items, card.at, card
 
 /* 6. 持ち帰るのは、質問ひとつ */
 function sceneEnding() {
-  mission.textContent = 'コードを書けなくても、これは聞けます。'
-  $('#ending-use').innerHTML = `同じ種類のものを並べて、並び順に意味があるとき(並んだ順、写真の並び)は、${term('array', '配列')}と番号が向いています。名前、電話、住所のように、意味の違う値をまとめるときは、${term('object', 'オブジェクト')}にして名札で取り出すと、増えてもずれません。`
+  mission.innerHTML = MISSION.ending
+  $('#ending-use').innerHTML = `同じ種類のものを並べて、その並び順に意味があるとき(並んだ順や写真の並び)は、${term('array', '配列')}と番号が向いています。名前、電話、住所のように意味の違う値をまとめるときは、${term('object', 'オブジェクト')}にして${term('key', 'キー')}で取り出せば、値が増えてもずれません。`
   ending.hidden = false
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
 }
