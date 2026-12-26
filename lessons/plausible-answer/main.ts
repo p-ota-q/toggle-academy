@@ -63,9 +63,8 @@ let msgs: HTMLElement[] = []
 /** 数字や英字のまとまりは、途中で折り返さない(W19) */
 const keep = (text: string) => text.replace(/[A-Za-z0-9.-]+/g, (m) => `<span class="nw">${m}</span>`)
 
-function setChat(list: Msg[]) {
-  chat.hidden = false
-  msgs = list.map((m) => {
+const buildMsgs = (list: Msg[]) =>
+  list.map((m) => {
     const box = el('div', `msg ${m.who}${m.past ? ' past' : ''}${m.later ? ' later' : ''}`)
     const who = el('span', 'who', m.who === 'ai' ? 'AI' : 'あなた')
     const bubble = el('p', 'bubble')
@@ -74,7 +73,21 @@ function setChat(list: Msg[]) {
     if (m.slot) box.append(el('span', 'tag slot', '札'))
     return box
   })
+function setChat(list: Msg[]) {
+  chat.hidden = false
+  msgs = buildMsgs(list)
   chat.replaceChildren(...msgs)
+}
+/** 次の場面のやりとりが入る高さを、先に取っておく。場面が変わっても、下の棒が上下に動かない(W37) */
+function reserveChat(list: Msg[]) {
+  const copy = chat.cloneNode(false) as HTMLElement
+  copy.removeAttribute('id')
+  copy.setAttribute('aria-hidden', 'true')
+  copy.style.cssText = `position: absolute; visibility: hidden; left: -10000px; top: 0; width: ${chat.getBoundingClientRect().width}px`
+  copy.append(...buildMsgs(list))
+  document.body.append(copy)
+  chat.style.minHeight = `${Math.ceil(copy.getBoundingClientRect().height)}px`
+  copy.remove()
 }
 const piecesOf = (m: number) => [...msgs[m].querySelectorAll<HTMLElement>('.piece')]
 /** 吹き出しを出す。i を付けると、その言葉まで出す */
@@ -106,6 +119,8 @@ const fujiPast = (): Msg[] => [
   { who: 'ai', pieces: FUJI.map((s) => s.candidates[s.pick].text), past: true },
 ]
 const pieces = (steps: Step[]) => steps.map((s) => s.candidates[s.pick].text)
+/** 場面2、3のやりとり。場面3では、答えたあとに札が付く場所も取っておく(場面2も同じ高さにする) */
+const clockChat = (later: boolean): Msg[] => [...fujiPast(), { who: 'you', pieces: [CLOCK_Q] }, { who: 'ai', pieces: pieces(CLOCK), later, slot: true }]
 
 /* ---- AI の中: 次に来そうな言葉の棒 ---- */
 
@@ -183,6 +198,7 @@ function setup() {
   controls.replaceChildren()
   chat.replaceChildren()
   chat.hidden = true
+  chat.style.minHeight = ''
   stage.replaceChildren()
   stage.hidden = true
   why.hidden = true
@@ -239,6 +255,7 @@ const flow = createScenes([
       { who: 'you', pieces: [FUJI_Q] },
       { who: 'ai', pieces: pieces(FUJI), later: true },
     ])
+    reserveChat(clockChat(true))
     setStage()
     stepThrough(FUJI, 1, alive, () => {
       say(`答えは、棒の長い言葉を1つずつ選んでつないだものでした。こうした AI を ${term('llm', 'LLM')} と呼びます。`)
@@ -250,7 +267,7 @@ const flow = createScenes([
   (alive) => {
     setup()
     setMission(MISSION.clock)
-    setChat([...fujiPast(), { who: 'you', pieces: [CLOCK_Q] }, { who: 'ai', pieces: pieces(CLOCK), later: true }])
+    setChat(clockChat(true))
     setStage()
     stepThrough(CLOCK, 3, alive, () => {
       say('年の棒はどれも同じくらいの長さでした。それでも富士山のときと同じように言い切っています。')
@@ -262,7 +279,7 @@ const flow = createScenes([
   (alive) => {
     let solved = false
     const start = (side = '') => {
-      setChat([...fujiPast(), { who: 'you', pieces: [CLOCK_Q] }, { who: 'ai', pieces: pieces(CLOCK), slot: true }])
+      setChat(clockChat(false))
       setStage(side)
       drawBars(CLOCK[0], { picked: CLOCK[0].pick, caption: '「1931年」を選んだときの棒' })
     }
