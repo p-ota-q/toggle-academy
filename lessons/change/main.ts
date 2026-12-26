@@ -39,18 +39,18 @@ addTerms({
   },
   place: {
     title: '決まりを1か所に置く',
-    body: '<p>「5,000円以上で送料無料」という決まりを定数や関数として1か所に書き、ほかの画面はそれを呼び出して使う書き方です。決まりが変わったら、その1か所を直すだけで、使っている画面すべてに届きます。</p>',
+    body: '<p>「5,000円以上で送料無料」という決まりを定数や関数として1か所に書き、ほかの画面からはそれを使うだけにする書き方です。決まりが変わっても、その1か所を直せば、使っている画面がすべて変わります。</p>',
   },
 })
 
 /** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下のカードが上下にずれない(W37) */
 const MISSION = {
-  day1: 'カートの画面に「5,000円以上で送料無料」と直接書きました。きちんと動いています。裏側のコードを見てみましょう。',
+  day1: 'カートの画面に「5,000円以上で送料無料」と直接書きました。きちんと動いています。この画面のコードを見てみましょう。',
   month1: 'ほかの画面にも送料を出したくなりました。カートの書き方をまねて、すぐに作れました。',
   month2: '注文メールにも送料を出し、マイページも作りました。アプリは順調に育っています。',
-  fixDirect: `${term('spec')}が来ました。送料無料の条件が「4,000円以上」に変わります。カードを開いて、送料の数を直してください。`,
+  fixDirect: `${term('spec')}が来ました。送料無料の条件が「4,000円以上」に変わります。カードを開いて、送料無料になる金額を直してください。`,
   publish: '公開しました。4,200円の買い物をしたお客さんが、画面を順に見ていきます。',
-  again: `1日目にもどりました。今度は送料の決まりを、画面の${term('place', '外の1か所')}に置きます。`,
+  again: `1日目にもどりました。今度は送料の決まりを、画面とは別の${term('place', '1か所')}にまとめます。`,
   grow: '決まりを1か所に置いたまま、画面が増えていきます。',
   fixShared: `${term('spec')}が来ました。送料無料の条件が「4,000円以上」に変わります。どこを直せばよいでしょうか？`,
   ending: 'どちらの書き方でも、書いた日には同じように動きました。',
@@ -89,7 +89,7 @@ const pressAfterLooking = (label: string, s: Screen, run: () => void) => {
   button.disabled = true
   const look = document.createElement('button')
   look.type = 'button'
-  look.textContent = `${s.name}の裏側を見る`
+  look.textContent = 'コードを見る'
   look.onclick = () => openCode(s.id, s.name, split ? s.shared : s.direct)
   controls.prepend(look)
   cardOf(s).classList.add('nudge')
@@ -99,7 +99,7 @@ const pressAfterLooking = (label: string, s: Screen, run: () => void) => {
     look.remove()
     button.disabled = false
     cardOf(s).classList.remove('nudge')
-    tell('裏側には、5000 という数がそのまま書かれていました。')
+    tell('コードには 5000 という数がそのまま書かれていました。')
   }
 }
 
@@ -140,7 +140,7 @@ function draw(s: Screen) {
 function openCode(id: string, name: string, lines: Line[]) {
   opened.add(id)
   lastOpened = id
-  $('#sheet-title').textContent = `${name}の裏側`
+  $('#sheet-title').textContent = `${name}のコード`
   const hint = $('#hint')
   hint.textContent = editable ? '直す行をタップしてください。関係のない画面なら、そのまま閉じてかまいません。' : ''
   $('#code').replaceChildren(
@@ -158,7 +158,7 @@ function openCode(id: string, name: string, lines: Line[]) {
         if (!line.edit) {
           row.classList.remove('no')
           requestAnimationFrame(() => row.classList.add('no'))
-          hint.textContent = 'この行には、変える数が書かれていません。'
+          hint.textContent = 'この行には直す数が書かれていません。'
           return
         }
         if (changed.has(id)) changed.delete(id)
@@ -297,7 +297,7 @@ const flow = createScenes(
       editable = true
       setMission('fixDirect')
       // 1枚も開かずに公開されないよう、最初のカードを開くまでは押せない
-      setControl('直し終わった。公開する', () => void finish())
+      setControl('直し終えて公開する', () => void finish())
       const button = $<HTMLButtonElement>('button', controls)
       button.disabled = true
       onClose = () => {
@@ -311,12 +311,12 @@ const flow = createScenes(
         xray()
         // カードの右下に出た数(xray)で、どこに何と書いてあったかは見える。文は、その意味だけを言う
         const wrong = missed > 0 || brokeOther
-        if (missed && brokeOther) tell(`${verdict(false)}直しもれが${missed}か所あり、送料と関係のない会員ランクの 5000 まで変えていました。`)
-        else if (missed) tell(`${verdict(false)}直しもれが${missed}か所ありました。同じ決まりが、5つの画面に散らばっていました。`)
-        else if (brokeOther) tell(`${verdict(false)}会員ランクの 5000 は、送料とは関係のない数でした。`)
-        else tell(`${verdict(true)}全部直せました。でも${looked}つの画面を開いて探したので、次の変更でもまた同じ探し物になります。`)
+        if (missed && brokeOther) tell(`${verdict(false)}直しもれが${missed}か所あり、送料とは関係のない会員ランクの 5000 まで変えていました。`)
+        else if (missed) tell(`${verdict(false)}直しもれが${missed}か所ありました。同じ決まりが5つの画面に散らばって書かれていました。`)
+        else if (brokeOther) tell(`${verdict(false)}会員ランクの 5000 は送料とは関係のない数でした。`)
+        else tell(`${verdict(true)}全部直せました。ただ、${looked}つの画面を開いて探したので、次の仕様変更でもまた全部の画面を探すことになります。`)
         // 外したときは、同じ3か月後でもう一度探せる。先へ進む道も残す
-        setControl('1日目にもどって、やり直す', flow.next, wrong ? { label: 'もう一度探す', run: () => flow.go(3) } : undefined)
+        setControl('1日目にもどってやり直す', flow.next, wrong ? { label: 'もう一度探す', run: () => flow.go(3) } : undefined)
       }
     },
     /* もう一度1日目。決まりを外に出す */
@@ -324,13 +324,13 @@ const flow = createScenes(
       split = false
       rebuild(0)
       setMission('again')
-      setControl('決まりを外に出す', async () => {
+      setControl('決まりを1か所にまとめる', async () => {
         split = true
         setControl()
         makeRule()
         if (!(await sleep(700, alive))) return
         drawThreads()
-        tell('カートは、決まりを聞きに行くだけになりました。裏側にはもう 5000 と書かれていません。')
+        tell('カートは送料の決まりを呼び出すだけになりました。カートのコードには、もう 5000 と書かれていません。')
         setControl('3か月進める', flow.next)
       })
     },
@@ -348,11 +348,11 @@ const flow = createScenes(
       editable = true
       setMission('fixShared')
       const mypage = screens.find((s) => s.id === 'mypage')!
-      // 外したあとは、答えを見る道を出す。決まりの裏側を開いて、直す行を示す
+      // 外したあとは、答えを見る道を出す。決まりのコードを開いて、直す行を示す
       const offerAnswer = () =>
         setControl('答えを見る', () => {
           openCode('rule', '送料の決まり', ruleCode)
-          $('#hint').textContent = '送料の決まりは、ここ1か所だけです。数の行をタップして直してください。'
+          $('#hint').textContent = '送料の決まりはここ1か所だけです。5000 の行をタップして直してください。'
         })
       const done = await new Promise<boolean>((resolve) => {
         whenClosed = () => {
@@ -373,13 +373,13 @@ const flow = createScenes(
               changed.delete('mypage')
               draw(mypage)
               cardOf(mypage).classList.remove('wrong')
-              tell(`${verdict(false)}会員ランクの数は元に戻しました。送料の決まりは、どこにあるでしょうか？`)
+              tell(`${verdict(false)}会員ランクの数は元に戻しました。送料の決まりはどこにあるでしょうか？`)
             })
             offerAnswer()
           } else if (lastOpened === 'rule') {
-            tell('数の行をタップすると、直せます。')
+            tell('5000 の行をタップすると直せます。')
           } else if (opened.size) {
-            tell('その画面の裏側には、送料の数が書かれていません。送料の決まりは、どこにあるでしょうか？')
+            tell('その画面のコードには、送料無料になる金額が書かれていません。送料の決まりはどこにあるでしょうか？')
             offerAnswer()
           }
         }
@@ -396,7 +396,7 @@ const flow = createScenes(
       if (!(await sleep(700, alive))) return
       if (!(await publish(alive))) return
       if (ruleButton) ruleButton.disabled = true
-      tell(`${verdict(true)}直したのは1か所なのに、5つの画面がいっしょに変わりました。違いは、1日目に決まりをどこへ置いたかだけです。`)
+      tell(`${verdict(true)}直したのは1か所なのに、5つの画面がいっしょに変わりました。違いは1日目に決まりをどこへ置いたかだけです。`)
       setControl('まとめ', flow.next)
     },
     /* まとめ */
