@@ -22,7 +22,7 @@ const scroll = (): ScrollBehavior => (calm ? 'auto' : 'smooth')
 addTerms({
   run: {
     title: '実行',
-    body: '<p>コンピューターが、書かれた命令を行うことです。ふつうは、上の行から1行ずつ順番に行います。</p>',
+    body: '<p>コンピューターが書かれた命令を行うことです。ふつうは上の行から1行ずつ順番に行います。</p>',
   },
   variable: {
     title: '変数',
@@ -30,15 +30,15 @@ addTerms({
   },
   assign: {
     title: '代入',
-    body: '<p><code>=</code> の右側を計算して、その答えを左の名前の箱に入れることです。算数の「等しい」とは、別の意味です。</p><p>比べたいときは、別の印 <code>===</code> を使います。</p>',
+    body: '<p><code>=</code> の右側を計算して、その答えを左の名前の箱に入れることです。算数の「等しい」とは別の意味です。</p><p>比べたいときは別の印 <code>===</code> を使います。</p>',
   },
   let: {
     title: 'let',
-    body: '<p>新しい箱(変数)を作る合図です。作るのは最初の1回だけで、入れ直すときは <code>let</code> を付けません。</p>',
+    body: '<p>新しい箱(変数)を作るときに書くキーワードです。作るのは最初の1回だけで、入れ直すときは <code>let</code> を付けません。</p>',
   },
   strict: {
     title: '===',
-    body: '<p>左と右が等しいかを比べて、等しければ <code>true</code>(はい)、違えば <code>false</code>(いいえ)を答えます。箱の中身は見るだけで、変えません。</p><p><code>=</code> が2つの <code>==</code> もありますが、比べる前に型(数か文字か)をそろえようとするので、思わぬ答えになることがあります。JavaScript では、ふつう <code>===</code> を使います。</p>',
+    body: '<p>左と右が等しいかを比べて、等しければ <code>true</code>(はい)、違えば <code>false</code>(いいえ)を答えます。箱の中身は見るだけで変えません。</p><p><code>=</code> が2つの <code>==</code> もありますが、比べる前に型(数か文字か)をそろえようとするので、思わぬ答えになることがあります。JavaScript ではふつう <code>===</code> を使います。</p>',
   },
   if: {
     title: 'if',
@@ -46,7 +46,7 @@ addTerms({
   },
   truthy: {
     title: '「はい」として扱う',
-    body: '<p>if の <code>( )</code> に <code>true</code> や <code>false</code> 以外が来ても、止まりません。<code>0</code> や空の文字 <code>""</code> などは「いいえ」、それ以外の数や文字は「はい」として扱います。</p>',
+    body: '<p>if の <code>( )</code> に <code>true</code> や <code>false</code> 以外が来てもエラーにはなりません。<code>0</code> や空の文字 <code>""</code> などは「いいえ」、それ以外の数や文字は「はい」として扱います。</p>',
   },
 })
 
@@ -80,7 +80,7 @@ function setControls(...actions: Action[]) {
     }),
   )
 }
-/** 絵とボタンの名前だけでは伝わらない問いを、ボタンのすぐ上に1行で置く */
+/** 答えの理由や結果を、変わった絵や箱のすぐ下に要点だけ出す(W34) */
 const say = (text: string) => {
   closeTerms()
   voice.innerHTML = text
@@ -131,7 +131,7 @@ function stampLook(): Look {
   const draw = (n: number | null, gift: boolean) => {
     const dots = Array.from({ length: 10 }, (_, i) => `<i class="${n !== null && i < n ? 'on' : ''}"></i>`).join('')
     view.innerHTML = `<p class="view-title">お客さんのカード</p><span class="dots" role="img" aria-label="スタンプ ${n ?? 0}個">${dots}</span>
-      <p class="gift ${gift ? 'got' : ''}">${gift ? `${GIFT}プレゼント` : 'プレゼント なし'}</p>`
+      <p class="gift ${gift ? 'got' : ''}">${gift ? `${GIFT}プレゼント` : 'プレゼントなし'}</p>`
   }
   let n: number | null = null
   let gift = false
@@ -299,7 +299,7 @@ function sceneBalance() {
     scale.classList.remove('tilt')
     pan('left', 'total')
     pan('right', 'total + 100')
-    note.textContent = '算数の = は「左と右が等しい」という意味です。'
+    note.textContent = '算数の = は「等しい」という意味です。'
   }
   reset()
   mission.textContent = MISSION.balance
@@ -307,7 +307,7 @@ function sceneBalance() {
   const options = () =>
     setControls(
       ...[0, 100, 1000].map((n) => ({ label: String(n), run: () => tryNumber(n), style: 'num' })),
-      { label: 'どの数でも、等しくならない', run: () => answer(true), style: 'wide' },
+      { label: 'どの数でも等しくならない', run: () => answer(true), style: 'wide' },
       ...(misses ? [{ label: '答えを見る', run: () => answer(false), style: 'quiet' }] : []),
     )
   const tryNumber = (n: number) => {
@@ -322,7 +322,7 @@ function sceneBalance() {
     pan('left', 'total', 'どの数でも')
     pan('right', 'total + 100', '100 大きい')
     scale.classList.add('tilt')
-    say(`${right ? verdict(true) : '答えは「どの数でも、等しくならない」です。'}算数では成り立たない式ですが、プログラムでは毎日のように書かれます。`)
+    say(`${right ? verdict(true) : '答えは「どの数でも等しくならない」です。'}算数では成り立たない式ですが、プログラムでは毎日のように書かれます。`)
     setControls({ label: 'コードとして読む', run: () => flow.next() })
   }
   options()
@@ -388,7 +388,7 @@ function sceneCompare(alive: Alive) {
     say(
       n === 10
         ? `10 <code>===</code> 10 は true(はい)なので、プレゼントを渡しました。stamps は 10 のままです。`
-        : `3 <code>===</code> 10 は false(いいえ)です。見て比べただけなので、stamps は 3 のままです。`,
+        : `3 <code>===</code> 10 は false(いいえ)です。中身を見て比べただけなので、stamps は 3 のままです。`,
     )
     buttons()
   }
@@ -447,7 +447,7 @@ function sceneFind(alive: Alive) {
     lock(true)
     if (!(await m.runAll(alive))) return
     lock(false)
-    say('0 ポイントになりました。行の横に、その行を実行したあとの中身が出ています。')
+    say('0 ポイントになりました。行の横には、その行を実行したあとの箱の中身が出ています。')
     choices()
   }
 
@@ -474,7 +474,7 @@ function sceneFind(alive: Alive) {
     say(
       r
         ? `${verdict(false)}この = は ${what} の箱に入れるためのもので、合っています。points が 0 になったのは何行目のあとでしょうか？`
-        : `${verdict(false)}この行は今回は動いていません(if が「いいえ」でした)。points が 0 になったのはもっと上です。`,
+        : `${verdict(false)}この行は今回は実行されていません(if が「いいえ」でした)。points が 0 になったのはもっと上の行です。`,
     )
     lock(false)
     choices()
@@ -489,7 +489,7 @@ function sceneFind(alive: Alive) {
     lock(true)
     if (!(await m.runAll(alive))) return
     m.openExplains()
-    say(`<code>===</code> は見て比べるだけなので、points は 120 のままです。1文字の違いで、箱を書きかえるか見るだけかが変わります。`)
+    say(`<code>===</code> は中身を見て比べるだけなので、points は 120 のままです。= が1つか3つかで、箱を書きかえるか見るだけかが変わります。`)
     setControls({ label: 'まとめ', run: () => flow.next() })
   }
 }
@@ -526,7 +526,7 @@ const flow = createScenes(
         next: '比べるときは？',
         options: [
           { label: '250', right: false, why: '右側の total は今の中身 100 として計算されます。100 + 250 で 350 が入りました。' },
-          { label: '350', right: true, why: '今の中身 100 に 250 を足して、入れ直しました。' },
+          { label: '350', right: true, why: '今の中身 100 に 250 を足して入れ直しました。' },
           { label: '100 のまま', right: false, why: '= は入れる命令なので、箱は書きかわります。100 + 250 で 350 が入りました。' },
         ],
       }),
@@ -539,9 +539,9 @@ const flow = createScenes(
         text: MISSION.slip,
         next: 'ほかのコードで探す',
         options: [
-          { label: 'プレゼントなし', right: false, why: '比べていません。stamps に 10 を入れてしまい、「はい」へ進んでプレゼントを渡しました。' },
+          { label: 'プレゼントなし', right: false, why: '= が1つなので比べていません。stamps に 10 を入れてしまい、「はい」へ進んでプレゼントを渡しました。' },
           { label: 'プレゼントを渡す', right: true, why: '比べずに stamps に 10 を入れました。入れた 10 が if の答えになって「はい」へ進み、カードも10個になりました。' },
-          { label: 'エラーで止まる', right: false, why: '書き方としては正しいので、エラーにはなりません。10 を入れて、プレゼントまで渡しました。' },
+          { label: 'エラーで止まる', right: false, why: '書き方としては正しいので、エラーにはなりません。10 を入れてプレゼントまで渡しました。' },
         ],
       }),
     sceneFind,
