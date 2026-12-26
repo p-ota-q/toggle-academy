@@ -33,32 +33,32 @@ export const getTotalLines: Line[] = [
     code: 'let 合計 = カート.商品の合計',
     depth: 1,
     effect: 'read',
-    explain: 'カートの商品の合計(5,000円)を読んで、「合計」という箱に入れます。この箱は、getTotal の中だけで使うものです。',
+    explain: 'カートの商品の合計(5,000円)を読んで、「合計」という箱に入れます。この箱は getTotal の中だけで使うものです。',
   },
   {
     code: 'if (クーポン.未使用) {',
     depth: 1,
     effect: 'test',
-    explain: 'クーポンがまだ使われていないかを、確かめます。はいのときだけ、{ } の中の2行が動きます。見るだけで、何も変えません。',
+    explain: 'クーポンがまだ使われていないかを確かめます。「はい」のときだけ { } の中の2行が動きます。見るだけで何も変えません。',
   },
   {
     code: '合計 = 合計 - 500',
     depth: 2,
     effect: 'local',
-    explain: '箱「合計」の中身から 500 を引いて、入れ直します。変わるのは、この関数の中の箱だけです。',
+    explain: '箱「合計」の中身から 500 を引いて入れ直します。変わるのはこの関数の中の箱だけです。',
   },
   {
     code: 'クーポン.使用済みにする()',
     depth: 2,
     effect: 'write',
-    explain: 'クーポンに「使用済みにする」を頼む行です。( ) が付いているので、これも関数を呼んでいます。',
+    explain: 'クーポンの「使用済みにする」を呼ぶ行です。( ) が付いているので、これも関数の呼び出しです。',
   },
   { code: '}', depth: 1 },
   {
     code: 'return 合計',
     depth: 1,
     effect: 'return',
-    explain: '箱「合計」の中身を、答えとして、呼んだ所へ返します。',
+    explain: '箱「合計」の中身を答えとして、呼んだ所へ返します。',
   },
   { code: '}', depth: 0 },
 ]
@@ -140,7 +140,7 @@ export const callerLines: CallerLine[] = (['cart', 'confirm'] as const).flatMap(
     screen,
     code: '表示(合計)',
     kind: 'show' as const,
-    explain: '箱「合計」の中身を、画面に出します。表示 も関数です。この例の 表示 は、中を確かめてあり、画面に出すだけです。',
+    explain: '箱「合計」の中身を画面に出します。表示 も関数です。この例の 表示 は中を確かめてあり、画面に出すだけだと分かっています。',
   },
 ])
 
@@ -205,7 +205,7 @@ export const checkShippingLines: Line[] = [
     code: 'return 送料(届け先)',
     depth: 1,
     effect: 'return',
-    explain: '届け先までの送料を、答えとして返します。',
+    explain: '届け先までの送料を答えとして返します。',
   },
   { code: '}', depth: 0 },
 ]

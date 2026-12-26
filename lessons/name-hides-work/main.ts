@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -9,46 +9,56 @@ import {
 
 const mission = $('#mission')
 const stage = $('#stage')
-const result = $('#result')
+const voice = $('#voice')
+const panel = $('.panel')
 const controls = $('#controls')
 const ending = $('#ending')
 
 addTerms({
   db: {
     title: 'お店の記録(DB)',
-    body: '<p>アプリのデータをしまっておく場所です。クーポンを使ったかどうかも、ここに残ります。関数が終わっても、画面を閉じても消えません。</p>',
+    body: '<p>アプリのデータを保存しておく場所(データベース)です。クーポンを使ったかどうかも、ここに残ります。関数が終わっても、画面を閉じても消えません。</p>',
   },
   fn: {
     title: '関数',
-    body: '<p>手順に名前を付けて、しまっておくものです。名前に ( ) を付けて書くと、しまってあった手順が動きます。</p>',
+    body: '<p>いくつかの行に名前を付けて、ひとまとまりにしたものです。定義しただけでは、中の行は動きません。名前に ( ) を付けて書いた行を通ったとき(呼んだとき)に、中の行が上から動きます。</p>',
   },
   call: {
     title: '呼ぶ',
-    body: '<p>関数の名前に ( ) を付けて書いた行を通ると、その関数の中の行が、上から動きます。これを「呼ぶ」と言います。</p><p>呼ぶたびに、中の行は全部、もう一度動きます。1回目に動いた行も、2回目にまた動きます。</p>',
+    body: '<p>関数の名前に ( ) を付けて書いた行を通ると、その関数の中の行が上から動きます。これを「呼ぶ」と言います。</p><p>呼ぶたびに、中の行は全部もう一度動きます。1回目に動いた行も、2回目にまた動きます。</p>',
   },
   local: {
     title: '関数の中の箱',
-    body: '<p><code>let</code> で作った箱(変数)は、その関数の中だけのものです。関数が終わると消えます。中身を変えても、関数の外の記録は変わりません。</p>',
+    body: '<p><code>let</code> で作った箱(変数)は、その関数の中だけで使えます。関数が終わると消えます。中身を変えても、関数の外の記録は変わりません。</p>',
   },
   side: {
     title: '副作用',
-    body: '<p>関数が、答えを返す以外にすることです。外の記録を書きかえる、メールを送る、などです。</p><p>薬の副作用とちがい、悪いものとは限りません。注文を送るなど、書きかえることが仕事の関数もあります。困るのは、名前や呼んだ所の1行から、それが見えないときです。</p>',
+    body: '<p>関数が答えを返す以外にすることです。外の記録を書きかえる、メールを送るなどです。</p><p>薬の副作用とちがって、悪いものとは限りません。注文を送るなど、書きかえることが仕事の関数もあります。困るのは、名前や呼んだ所の1行からそれが見えないときです。</p>',
   },
   cqs: {
     title: 'コマンドクエリ分離',
-    body: '<p>答えを返すだけの関数(クエリ)と、何かを書きかえる関数(コマンド)を、分けて作る考え方です。答えを返すだけの関数は、どこで何回呼んでも、記録を変えません。</p>',
+    body: '<p>答えを返すだけの関数(クエリ)と、何かを書きかえる関数(コマンド)を分けて作る考え方です。答えを返すだけの関数は、どこで何回呼んでも記録を変えません。</p>',
   },
   review: {
     title: 'レビュー',
-    body: '<p>書かれたコードを、別の人が読んで確かめることです。AI が書いたコードも、人がレビューします。</p>',
+    body: '<p>書かれたコードを、別の人が読んで確かめることです。AI が書いたコードも人がレビューします。</p>',
   },
 })
+
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵とコードが動かない(W37) */
+const MISSION = {
+  shopping: '500円引きのクーポンを1枚持っています。カートを見てから、注文の確認へ進みます。',
+  callers: `どちらの画面も、裏で${term('fn', '関数')} getTotal を${term('call', '呼んで')}います。1行ずつ動かして、${term('db', 'お店の記録')}が変わる所を見てください。`,
+  inside: `getTotal の中です。${term('db', 'お店の記録')}を書きかえているのはどの行でしょうか。行をタップして答えてください。`,
+  move: 'getTotal から書きかえの行を外して、答えを返すだけにしました。外した行は、どこに置けばよいでしょうか。',
+  review: `AI が書いた「送料を見る」画面のコードの${term('review', 'レビュー')}を頼まれました。まず何を聞きますか。`,
+  summary: `${term('fn', '関数')}を見つけたら、名前だけで安心せずにこう聞いてください。`,
+}
+steadyText(mission, Object.values(MISSION))
 
 /** 動きを減らしているときは、待たずに結果の形にする。ふつうより遅くしない(W31) */
 const pause = (ms: number, alive: Alive) => sleep(calm ? Math.min(ms, 40) : ms, alive)
 const scroll = (): ScrollBehavior => (calm ? 'auto' : 'smooth')
-/** 結果の文を、見える所まで(最小限だけ)動かす */
-const showResult = () => result.scrollIntoView({ block: 'nearest', behavior: scroll() })
 
 interface Action { label: string; run(): void; style?: string }
 function setControls(...actions: Action[]) {
@@ -63,11 +73,12 @@ function setControls(...actions: Action[]) {
     }),
   )
 }
-const say = (text: string) => {
-  mission.innerHTML = text
-}
-const tell = (html: string) => {
-  result.innerHTML = html ? `<p>${html}</p>` : ''
+/** 理由の文の中の金額。数と「円」のあいだで行が折れないようにする */
+const amount = (text: string) => `<span class="amount">${text}</span>`
+/** 答えの理由や結果を、変わった絵やコードのすぐ下に出す。下の操作の裏に隠れたら、隠れた分だけ送る(W27、W34) */
+const say = (html: string) => {
+  voice.innerHTML = html
+  revealAbove(voice, panel)
 }
 
 /* ---- お店の記録(DB)。関数の外にあり、書きかわると色が変わる ---- */
@@ -139,7 +150,7 @@ function phoneHtml(screen: Screen | 'home', total = 0) {
 }
 
 function shopping(alive: Alive) {
-  say('500円引きのクーポンを1枚持っています。カートを見てから、注文の確認へ進みます。')
+  mission.textContent = MISSION.shopping
   stage.innerHTML = phoneHtml('home')
   const opened: Screen[] = []
   const open = async (screen: Screen) => {
@@ -153,7 +164,7 @@ function shopping(alive: Alive) {
     if (!(await pause(400, alive))) return
     say(
       screen === 'confirm'
-        ? 'まだ何も買っていないのに、クーポンが使用済みになっていました。'
+        ? 'まだ何も買っていないのに、クーポンが使用済みになっています。'
         : 'カートにもどっても、値引きは消えたままです。',
     )
     setControls(
@@ -169,7 +180,7 @@ function shopping(alive: Alive) {
 const WHERE: Record<Screen, string> = { cart: 'カートの画面を開いたとき', confirm: '注文の確認の画面を開いたとき' }
 
 function callers() {
-  say(`2つの画面の裏のコードです。どちらも、${term('fn', '関数')} getTotal を${term('call', '呼んで')}います。1行ずつ動かして、${term('db', 'お店の記録')}がどこで変わるか見てください。`)
+  mission.innerHTML = MISSION.callers
   let html = recordHtml('お店の記録', [{ key: 'coupon', label: 'クーポン 500円引き', value: '未使用' }]) + '<div class="code">'
   callerLines.forEach((l, i) => {
     if (i === 0 || callerLines[i - 1].screen !== l.screen) html += `<p class="where">${WHERE[l.screen]}</p>`
@@ -189,18 +200,18 @@ function callers() {
       setRecord('coupon', '使用済み')
       out(line, `答え ${yen(r.total)}・記録を書きかえた`, 'wrote')
     } else out(line, `答え ${yen(r.total)}`)
-    tell(
+    say(
       at === 0
         ? '名前は「合計を取ってくる」なのに、記録が書きかわりました。'
         : at === 2
-          ? `同じ getTotal なのに、答えが ${yen(r.total)} です。1回目に呼んだとき、クーポンが使用済みになったからです。`
-          : '',
+          ? `同じ getTotal なのに、答えが ${amount(yen(r.total))} です。1回目に呼んだときにクーポンが使用済みになったからです。`
+          : at === callerLines.length - 1
+            ? '記録を書きかえたのは、getTotal を呼んだ行でした。呼ぶ側の行だけを読むと、計算をしているようにしか見えません。'
+            : '',
     )
-    if (result.textContent) showResult()
     at += 1
     if (at < callerLines.length) return setControls({ label: '次の1行を動かす', run: step })
     line.classList.replace('now', 'ran')
-    say('記録を書きかえたのは、getTotal を呼んだ行でした。呼ぶ側の行だけを読むと、計算にしか見えません。')
     setControls({ label: 'getTotal の中を開ける', run: next })
   }
   setControls({ label: '1行目を動かす', run: step })
@@ -209,11 +220,11 @@ function callers() {
 /* ---- 場面3: getTotal の中で、書きかえている行を探す ---- */
 
 const PICK_WHY: Record<Effect, string> = {
-  read: `この行は、カートの金額を読んで、${term('local', '関数の中の箱')}「合計」に入れるだけです。お店の記録は変わりません。`,
-  test: 'クーポンが未使用かを、確かめるだけです。見ても、記録は変わりません。',
-  local: `変わったのは、${term('local', '関数の中の箱')}「合計」だけです。この箱は getTotal が終わると消え、お店の記録には残りません。`,
-  write: `この行が、関数の外にあるお店の記録を書きかえています。答えを返す以外に、外の物を変えることを${term('side', '副作用')}と言います。getTotal という名前からは、この行は見えません。`,
-  return: 'return は、答えを返すだけです。記録が書きかわったのは、その前の行を通ったときでした。',
+  read: `この行はカートの金額を読んで${term('local', '関数の中の箱')}「合計」に入れるだけです。お店の記録は変わりません。`,
+  test: 'クーポンが未使用かどうかを確かめるだけです。見ても記録は変わりません。',
+  local: `変わったのは${term('local', '関数の中の箱')}「合計」だけです。この箱は getTotal が終わると消えるので、お店の記録には残りません。`,
+  write: `この行が、関数の外にあるお店の記録を書きかえています。このように、答えを返す以外に外の物を変えることを${term('side', '副作用')}と言います。`,
+  return: 'return は答えを返すだけです。記録が書きかわったのは、その前の行を通ったときでした。',
 }
 
 /** 関数の行を、上から upTo まで動かして見せる。動かした結果は model.ts の計算 */
@@ -235,7 +246,7 @@ async function playGetTotal(upTo: number, alive: Alive, token: () => boolean) {
 }
 
 function inside(alive: Alive) {
-  say(`getTotal の中です。${term('db', 'お店の記録')}を書きかえているのは、どの行でしょう。行をタップして答えてください。`)
+  mission.innerHTML = MISSION.inside
   stage.innerHTML =
     recordHtml('お店の記録', [{ key: 'coupon', label: 'クーポン 500円引き', value: '未使用' }]) +
     `<div class="code">${getTotalLines.map((l, i) => lineHtml(l.code, { i, depth: l.depth, explain: l.explain, pick: Boolean(l.effect) })).join('')}</div>`
@@ -247,7 +258,7 @@ function inside(alive: Alive) {
   async function play(i: number, reveal = false) {
     const my = ++run
     // 前の答えの ○× は、次の答えを押した瞬間に消す(W13)
-    tell('')
+    say('')
     clearLines()
     setRecord('coupon', '未使用', '')
     lineAt(i).classList.add('picked')
@@ -255,14 +266,13 @@ function inside(alive: Alive) {
     const effect = getTotalLines[i].effect!
     if (effect !== 'write' && !stage.querySelector('.out.wrote')) out(lineAt(i), `${$('.out', lineAt(i)).textContent ?? ''}・記録はそのまま`)
     const right = effect === 'write'
-    if (reveal) tell(`答えは「クーポン.使用済みにする()」の行です。${PICK_WHY.write}`)
-    else tell(`${verdict(right)}${PICK_WHY[effect]}`)
-    if (right || reveal) setControls({ label: 'この行を、どこへ移す？', run: next })
+    if (reveal) say(`答えは「クーポン.使用済みにする()」の行です。この行のように、答えを返す以外に外の記録を変えることを${term('side', '副作用')}と言います。`)
+    else say(`${verdict(right)}${PICK_WHY[effect]}`)
+    if (right || reveal) setControls({ label: 'この行の置き場所を考える', run: next })
     else {
       missed = true
       ask()
     }
-    showResult()
   }
   stage.querySelectorAll<HTMLElement>('.line.pickable').forEach((line) => {
     $('.pick', line).onclick = () => void play(Number(line.dataset.i))
@@ -278,19 +288,19 @@ const PLACE_TITLE: Record<Place, string> = {
   order: '「注文する」を押したとき',
 }
 const PLACE_CODE: Record<Place, [string, string]> = {
-  cart: ['表示(getTotal(カート))', 'getTotal を呼んで、返ってきた金額を、そのまま画面に出します。'],
-  confirm: ['表示(getTotal(カート))', 'getTotal を呼んで、返ってきた金額を、そのまま画面に出します。'],
-  order: ['注文を送る(getTotal(カート))', 'getTotal を呼んで、返ってきた金額で、注文を送ります。'],
+  cart: ['表示(getTotal(カート))', 'getTotal を呼んで、返ってきた金額をそのまま画面に出します。'],
+  confirm: ['表示(getTotal(カート))', 'getTotal を呼んで、返ってきた金額をそのまま画面に出します。'],
+  order: ['注文を送る(getTotal(カート))', 'getTotal を呼んで、返ってきた金額で注文を送ります。'],
 }
 const PLACE_WHY: Record<Place, string> = {
-  cart: 'カートは、見るだけの画面です。開いただけで使用済みになり、確認と注文では値引きが消えました。カートを見て、買わずにやめた人のクーポンも消えます。',
-  confirm: '確認の画面も、見るだけの画面です。注文の前に使用済みになり、5,000円で注文されました。確認だけして、買わずにやめた人のクーポンも消えます。',
-  order: `注文するときに、1回だけ書きかえます。getTotal は答えを返すだけになったので、どの画面で何回呼んでも 4,500円 のままです。答えを返す関数と書きかえる関数を分けることを、${term('cqs', 'コマンドクエリ分離')}と言います。`,
+  cart: 'カートを開いて見ただけで使用済みになり、確認と注文では値引きが消えました。カートを見て買わずにやめた人のクーポンも消えてしまいます。',
+  confirm: `注文の確認を開いて見ただけで使用済みになり、${amount('5,000円')}で注文されました。確認だけして買わずにやめた人のクーポンも消えてしまいます。`,
+  order: `書きかえは注文のときの1回だけなので、getTotal はどこで何回呼んでも ${amount('4,500円')}を返します。答えを返す関数と書きかえる関数を分けることを${term('cqs', 'コマンドクエリ分離')}と言います。`,
 }
 const MOVED = 'クーポン.使用済みにする()'
 
 function move(alive: Alive) {
-  say('getTotal から書きかえの行を外し、答えを返すだけにしました。外した行は、どこに置けばいいでしょう。置くと、お客さんがカート、確認、注文と進みます。')
+  mission.textContent = MISSION.move
   const pure = ['function getTotal(カート) {', '  let 合計 = カート.商品の合計', '  if (クーポン.未使用) {', '    合計 = 合計 - 500', '  }', '  return 合計', '}'].join('\n')
   stage.innerHTML =
     recordHtml('お店の記録', [
@@ -304,15 +314,15 @@ function move(alive: Alive) {
   let missed = false
   let run = 0
   const choices = () => [
-    { label: 'カートを開いたとき', run: () => void put('cart') },
-    { label: '確認を開いたとき', run: () => void put('confirm') },
-    { label: '「注文する」のとき', run: () => void put('order') },
+    { label: 'カートに置く', style: 'place', run: () => void put('cart') },
+    { label: '確認に置く', style: 'place', run: () => void put('confirm') },
+    { label: '注文に置く', style: 'place', run: () => void put('order') },
   ]
   const ask = () => setControls(...choices(), ...(missed ? [{ label: '答えを見る', style: 'quiet', run: () => void put('order', true) }] : []))
 
   async function put(place: Place, reveal = false) {
     const my = ++run
-    tell('')
+    say('')
     setControls()
     clearLines()
     stage.querySelectorAll('.block').forEach((b) => b.classList.remove('running'))
@@ -344,13 +354,12 @@ function move(alive: Alive) {
     if (!(await pause(300, alive)) || my !== run) return
     stage.querySelectorAll('.block').forEach((b) => b.classList.remove('running'))
     const right = place === 'order'
-    tell(reveal ? `答えは「「注文する」を押したとき」です。${PLACE_WHY.order}` : `${verdict(right)}${PLACE_WHY[place]}`)
+    say(reveal ? `答えは「注文する」を押したときです。書きかえは注文のときの1回だけなので、getTotal はどこで何回呼んでも ${amount('4,500円')}を返します。` : `${verdict(right)}${PLACE_WHY[place]}`)
     if (right) setControls({ label: '初めて見るコードで試す', run: next })
     else {
       missed = true
       ask()
     }
-    showResult()
   }
   ask()
 }
@@ -358,13 +367,13 @@ function move(alive: Alive) {
 /* ---- 場面5: 初めて見るコードで、まず何を聞くか ---- */
 
 const ASK_WHY: Record<Question['id'], string> = {
-  trust: '名前だけでは分かりません。中で、いつもの届け先を書きかえていました。贈り物の送料を見ただけで、次の注文から実家に届きます。',
-  ask: 'この質問で、中の書きかえが見つかりました。届け先を書きかえるのは「いつもの届け先にする」ボタンを押したときだけにして、checkShipping は送料を返すだけにします。',
-  rename: '名前をそろえても、中の書きかえは残ります。この画面を開くたびに、いつもの届け先が実家に変わります。',
+  trust: '名前からは分かりませんが、中でいつもの届け先を書きかえていました。贈り物の送料を見ただけで、次の注文から実家に届いてしまいます。',
+  ask: 'この質問で中の書きかえが見つかりました。書きかえは「いつもの届け先にする」ボタンを押したときに移し、checkShipping は送料を返すだけにします。',
+  rename: '「表示」の名前を変えても、checkShipping の中の書きかえは残ります。この画面で実家を選ぶたびに、いつもの届け先が実家に変わります。',
 }
 
 function review(alive: Alive) {
-  say(`${term('review', 'レビュー')}を頼まれました。AI が書いた「送料を見る」画面のコードです。実家に送るといくらかを調べます。まず、何を聞きますか。`)
+  mission.innerHTML = MISSION.review
   const inner = (lines: Line[]) => lines.map((l, i) => lineHtml(l.code, { i: 10 + i, depth: l.depth, explain: l.explain })).join('')
   stage.innerHTML =
     recordHtml('会員の記録', [{ key: 'usual', label: 'いつもの届け先', value: HOME }]) +
@@ -372,7 +381,7 @@ function review(alive: Alive) {
       i: 0,
       depth: 1,
       explain: 'checkShipping を呼んで、返ってきた送料を「送料」という箱に入れます。check は「確かめる」、shipping は「送ること」という意味の英語です。',
-    })}${lineHtml('表示(送料)', { i: 1, depth: 1, explain: '箱「送料」の中身を、画面に出します。' })}<div class="lid"><p class="closed">checkShipping の中(まだ開けていません)</p><div class="opened" hidden>${inner(checkShippingLines)}</div></div></div>`
+    })}${lineHtml('表示(送料)', { i: 1, depth: 1, explain: '箱「送料」の中身を画面に出します。' })}<div class="lid"><p class="closed">checkShipping の中のコード(まだ見ていません)</p><div class="opened" hidden>${inner(checkShippingLines)}</div></div></div>`
   let missed = false
   let run = 0
   const write = 10 + checkShippingLines.findIndex((l) => l.effect === 'write')
@@ -385,7 +394,7 @@ function review(alive: Alive) {
 
   async function pick(q: Question, reveal = false) {
     const my = ++run
-    tell('')
+    say('')
     setControls()
     clearLines()
     setRecord('usual', HOME, '')
@@ -426,13 +435,12 @@ function review(alive: Alive) {
       s()
     }
     lineAt(1).classList.replace('now', 'ran')
-    tell(reveal ? `答えは「${q.label}」です。${ASK_WHY.ask}` : `${verdict(q.right)}${ASK_WHY[q.id]}`)
-    if (q.right) setControls({ label: 'まとめ', run: next })
+    say(reveal ? `答えは「${q.label}」です。この質問をすると、中の書きかえが見つかります。` : `${verdict(q.right)}${ASK_WHY[q.id]}`)
+    if (q.right) setControls({ label: 'まとめを見る', run: next })
     else {
       missed = true
       ask()
     }
-    showResult()
   }
   ask()
 }
@@ -440,7 +448,7 @@ function review(alive: Alive) {
 /* ---- まとめ ---- */
 
 function summary() {
-  say(`名前だけで安心せず、${term('fn', '関数')}を見つけたら、こう聞いてください。答えを返す以外にすることを${term('side', '副作用')}と言います。`)
+  mission.innerHTML = MISSION.summary
   ending.hidden = false
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
 }
@@ -448,7 +456,7 @@ function summary() {
 const flow = createScenes([shopping, callers, inside, move, review, summary], {
   onEnter: () => {
     closeTerms()
-    tell('')
+    say('')
     stage.replaceChildren()
     controls.replaceChildren()
     ending.hidden = true
