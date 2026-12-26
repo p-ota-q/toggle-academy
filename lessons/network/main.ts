@@ -29,15 +29,15 @@ const map = $<SVGSVGElement>('#map')
 const mission = $('#mission')
 /** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が上下に動かない(W37) */
 const MISSION = [
-  'お店のサイトを公開したのに、お客さんの画面は真っ白のままです。お客さんの線をサーバーまで届けてください。',
-  'お客さんの線がサーバーまで届き、ページが表示されました。',
-  '同じ扉から、攻撃者の線も入ってきました。',
-  '攻撃者も受付の前まで来ました。何を頼んで、どうなるかを見てみましょう。',
-  '扉の前では、お客さんか攻撃者かを見分けられません。だから 443番はだれにでも開けておき、守りは受付に任せます。',
-  '自分の家から、DB の中身を直接見たくなりました。緑の線を DB まで届けてください。',
+  'お店のサイトを公開したのに、お客さんの画面は真っ白のままです。お客さんからの通信をサーバーまで届けてください。',
+  'お客さんからの通信がサーバーまで届き、ページが表示されました。',
+  '同じ扉から攻撃者の通信も入ってきました。',
+  '攻撃者もアプリの前まで来ました。何を頼んでどうなるかを見てみましょう。',
+  '扉では、お客さんと攻撃者を見分けられません。だから 443番はだれにでも開けておき、守りはアプリに任せます。',
+  '自分の家から DB の中身を直接見たくなりました。家からの通信(緑の線)を DB まで届けてください。',
   'DB の中身が見られました！',
-  '攻撃者の線も、DB に届いてしまいました。',
-  '「この扉は、だれに向けて開いていますか？」',
+  '攻撃者の通信も DB に届いてしまいました。',
+  '「この扉はだれに向けて開いていますか？」',
   `自分用に開けた扉が ${term('anyone', '0.0.0.0/0')}(だれでも)のままです。攻撃者を止めて、自分だけが DB を見られるようにしてください。`,
 ]
 const voice = $('#voice')
@@ -91,10 +91,10 @@ map.innerHTML = `
   <g transform="translate(300 34)"><path d="M-25 0 0-22 25 0h-6v22h-38V0z" fill="var(--home)"/><rect x="-6" y="6" width="12" height="16" fill="#fff"/></g><text x="300" y="72">自分の家</text>
   <text x="112" y="402">サーバー</text><text x="272" y="402">DB</text>
   <g transform="translate(112 0)"><rect x="-38" y="${SERVER_TOP}" width="76" height="92" rx="8" fill="var(--ink)"/>
-    <rect x="-38" y="${SERVER_TOP}" width="76" height="26" rx="8" fill="#ffb300"/><text x="0" y="${SERVER_TOP + 18}">受付</text>
+    <rect x="-38" y="${SERVER_TOP}" width="76" height="26" rx="8" fill="#ffb300"/><text x="0" y="${SERVER_TOP + 18}">アプリ</text>
     <g fill="#8fa0c9"><rect x="-26" y="${SERVER_TOP + 40}" width="52" height="7" rx="3"/><rect x="-26" y="${SERVER_TOP + 54}" width="52" height="7" rx="3"/><rect x="-26" y="${SERVER_TOP + 68}" width="52" height="7" rx="3"/></g></g>
   <g class="db" id="db" stroke="var(--ink)" stroke-width="3" fill="#fff"><path d="M236 ${DB_TOP + 12}v68a36 12 0 0 0 72 0v-68"/><ellipse cx="272" cy="${DB_TOP + 12}" rx="36" ry="12"/><path d="M236 ${DB_TOP + 34}a36 12 0 0 0 72 0M236 ${DB_TOP + 57}a36 12 0 0 0 72 0" fill="none"/></g>
-  <g class="talk" id="talk" visibility="hidden"><rect x="8" y="234" width="208" height="50" rx="10"/>
+  <g class="talk" id="talk" visibility="hidden"><rect x="2" y="234" width="220" height="50" rx="10"/>
     <text class="ask" x="112" y="254" id="ask"></text><text class="answer" x="112" y="274" id="answer"></text></g>
   <g class="bubble" id="bubble" visibility="hidden"><rect x="196" y="246" width="152" height="26" rx="13"/><text x="272" y="263" id="tries"></text></g>`
 
@@ -172,7 +172,7 @@ const sweep: (number | Port)[] = [18, 42, 66, 443, 158, 181, 204, 227, 5432, 318
 let sweepAt = 0
 let sweepWait = 0
 let tries = 0
-/** 受付の場面では、攻撃者を 443 番に止めておく */
+/** アプリの場面では、攻撃者を 443 番に止めておく */
 let holdAttacker = false
 const ATTACKER: Point = [182, 80]
 const isPort = (d: number): d is Port => d === 443 || d === 5432
@@ -235,7 +235,7 @@ const PORT_PICTURE = `<svg viewBox="0 0 300 150" role="img" aria-label="住所�
   <rect x="70" y="6" width="226" height="24" rx="8" fill="#1c2140"/>
   <text x="183" y="23" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">住所(IP アドレス) 203.0.113.10</text>
   <g font-size="12" font-weight="700" text-anchor="middle">
-    <rect x="82" y="40" width="42" height="28" rx="4" fill="#bfe0ff" stroke="#1c2140" stroke-width="2"/><text x="103" y="59">443</text><text x="225" y="59">Web の受付</text>
+    <rect x="82" y="40" width="42" height="28" rx="4" fill="#bfe0ff" stroke="#1c2140" stroke-width="2"/><text x="103" y="59">443</text><text x="225" y="59">Web アプリ</text>
     <rect x="82" y="76" width="42" height="28" rx="4" fill="#8a7793"/><text x="103" y="95" fill="#fff">5432</text><text x="225" y="95">DB</text>
     <rect x="82" y="112" width="42" height="26" rx="4" fill="#8a7793"/><text x="103" y="130" fill="#fff">22</text><text x="225" y="130">管理用の入口</text>
   </g>
@@ -248,7 +248,7 @@ const PORT_PICTURE = `<svg viewBox="0 0 300 150" role="img" aria-label="住所�
 addTerms({
   port: {
     title: 'ポート(扉の番号)',
-    body: `${PORT_PICTURE}<p>1台のサーバーの中では、いくつものプログラムが動いています。届く通信には「何番あて」かが書いてあり、その番号の扉で待つプログラムが受け取ります。443番は Web ページ、5432番は PostgreSQL という DB がふつう使う番号です。</p>`,
+    body: `${PORT_PICTURE}<p>1台のサーバーの中では、いくつものプログラムが動いています。届く通信には「何番あて」かが書いてあり、その番号の扉で待っているプログラムが受け取ります。443番は Web ページ、5432番は PostgreSQL という DB がふつう使う番号です。</p>`,
   },
   ip: {
     title: 'IP アドレス(住所)',
@@ -256,7 +256,11 @@ addTerms({
   },
   anyone: {
     title: '0.0.0.0/0',
-    body: '<p>「<strong>すべての住所</strong>」という意味です。<strong>すべての扉(ポート)ではありません。</strong>どの扉を開けるかは、443 のように番号で別に決めます。だから「443番を 0.0.0.0/0 に開ける」は、「443番の扉だけを、世界中のだれにでも開ける」という意味です。</p><p>/ のあとの数字は、住所の範囲の広さです。/0 はすべて、/32 は「この1つの住所だけ」。新しい形式の住所(IPv6)では ::/0 が同じ「すべて」です。</p>',
+    body: '<p>「<strong>すべての住所</strong>」という意味です。<strong>すべての扉(ポート)ではありません。</strong>どの扉を開けるかは、443 のように番号で別に決めます。だから「443番を 0.0.0.0/0 に開ける」は、「443番の扉だけを、世界中のだれにでも開ける」という意味です。</p><p>/ のあとの数字は、住所の範囲の広さです。/0 はすべての住所、/32 は「この1つの住所だけ」を表します。新しい形式の住所(IPv6)では ::/0 が同じ「すべて」です。</p>',
+  },
+  scan: {
+    title: 'ポートスキャン',
+    body: '<p>開いている扉(ポート)を探すために、番号を端から順に試すことです。インターネットにつながったサーバーには、こうした通信が機械から休みなく届きます。</p>',
   },
   one: {
     title: '/32',
@@ -343,7 +347,7 @@ const flow = createScenes([
     await tap(443)
     rules[443] = 'anyone'
     refresh()
-    say(`443番の${term('port', '扉(ポート)')}を ${term('anyone', '0.0.0.0/0')} に向けて開けました。どの${term('ip', '住所(IP アドレス)')}から来た人も、この扉を通れます。`)
+    say(`443番の${term('port', '扉(ポート)')}を ${term('anyone', '0.0.0.0/0')} に向けて開けました。どの${term('ip', '住所(IP アドレス)')}から来た通信も、この扉を通れます。`)
     if (!(await until(() => map.classList.contains('served'), alive))) return
     mission.textContent = MISSION[1]
     if (!(await sleep(2200, alive))) return
@@ -356,7 +360,7 @@ const flow = createScenes([
     if (alive()) flow.next()
   },
 
-  /* 2. 受付で起きていること。入口はだれにでも開いていて、守るのは受付 */
+  /* 2. アプリで起きていること。入口はだれにでも開いていて、守るのはアプリ */
   async (alive) => {
     setup({ 443: 'anyone', 5432: 'nobody', home: false, hold: true })
     mission.textContent = MISSION[3]
@@ -364,13 +368,13 @@ const flow = createScenes([
     const ask = $('#ask')
     const answer = $('#answer')
     const lines: [string, string, boolean][] = [
-      ['攻撃者「全員のパスワードを見せて」', '受付「その窓口はありません」✕', false],
-      ['攻撃者「ほかの人の注文を見せて」', '受付「ログインした本人の分だけ」✕', false],
-      ['攻撃者「ケーキの一覧を見せて」', '受付「どうぞ。公開中の情報です」○', true],
+      ['攻撃者「全員のパスワードを見せて」', 'アプリ「その機能はありません」✕', false],
+      ['攻撃者「ほかの人の注文を見せて」', 'アプリ「ログインした本人の分だけ」✕', false],
+      ['攻撃者「ケーキの一覧を見せて」', 'アプリ「どうぞ。公開中の情報です」○', true],
     ]
     const explain = () => {
       mission.textContent = MISSION[4]
-      say('受付は何を頼まれたかを見て断るので、攻撃者は DB まで届きません。ただし受付の作りが甘いと、ここが破られます。')
+      say('アプリは頼まれた中身を見て断るので、攻撃者は DB まで届きません。ただしアプリの作りが甘いと、ここが破られます。')
       setControls([{ label: '次へ', run: flow.next }])
     }
     if (talkSeen) explain() // 戻ってきたときは、もう一度ひと回り待たせない
@@ -384,7 +388,7 @@ const flow = createScenes([
         if (!(await sleep(1300, alive))) return
         answer.textContent = a
         talk.classList.add(ok ? 'ok' : 'no')
-        map.classList.toggle('allowed', ok) // 受付が通したものだけ、攻撃者の色の線が DB まで伸びる
+        map.classList.toggle('allowed', ok) // アプリが通したものだけ、攻撃者の色の線が DB まで伸びる
         if (!(await sleep(1900, alive))) return
       }
       if (!talkSeen) {
@@ -403,12 +407,12 @@ const flow = createScenes([
     sweepWait = 0
     rules[5432] = 'anyone'
     refresh()
-    say(`5432番は、DB と直接やりとりするための扉です。これも ${term('anyone', '0.0.0.0/0')} に向けて開けました。`)
+    say(`5432番は DB と直接やりとりするための扉です。これも ${term('anyone', '0.0.0.0/0')} に向けて開けました。`)
     if (!(await until(() => homeRay.arrived, alive))) return
     mission.textContent = MISSION[6]
     if (!(await until(attackerIsAtDb, alive))) return
     mission.textContent = MISSION[7]
-    say('攻撃者は扉を端から順にたたいていて、開いていたので入れただけです。DB の前には受付がいないので、パスワードが当たるまで何度でも試せます。')
+    say(`攻撃者は扉を端から順に試していて(${term('scan', 'ポートスキャン')})、開いていたので入れただけです。DB に直接つながるとアプリの確認を通らないので、パスワードが当たるまで何度でも試せます。`)
     if (!(await sleep(2600, alive))) return
     await choose('なぜ通れたの？')
     if (alive()) flow.next()
@@ -425,7 +429,7 @@ const flow = createScenes([
   () => {
     setup({ 443: 'anyone', 5432: 'home', home: true })
     mission.textContent = MISSION[8]
-    say(`設定画面で ${term('anyone', '0.0.0.0/0')} を見たら、「どの住所からでも」という意味です。その扉の先にいるのは受付ですか、それとも DB ですか。`)
+    say(`設定画面の ${term('anyone', '0.0.0.0/0')} は「どの住所からでも」という意味です。その扉の先にあるのはアプリですか、それとも DB ですか。`)
     $('#more').hidden = false
     const top = document.createElement('a')
     top.href = '../../index.html'
@@ -443,14 +447,14 @@ const RESULT: Record<Rule, { right: boolean; mission: string; voice: () => strin
   },
   home: {
     right: true,
-    mission: '自分の線だけが通りました。',
+    mission: '自分の家からの通信だけが通りました。',
     voice: () =>
-      `${verdict(true)}${term('one', '/32')} は「この1つの住所だけ」という意味です。同じ扉でも、どの住所に向けて開けるかで、届く線が変わります。`,
+      `${verdict(true)}${term('one', '/32')} は「この1つの住所だけ」という意味です。同じ扉でも、どの住所に向けて開けるかで通れる通信が変わります。`,
   },
   nobody: {
     right: false,
     mission: '攻撃者は止まりましたが、自分も入れなくなりました。',
-    voice: () => `${verdict(false)}今は家から DB を見たいので、閉じると困ります。見る用事がすんだら閉じるのが、いちばん安全です。`,
+    voice: () => `${verdict(false)}今は家から DB を見たいので、閉じると困ります。見る用事がすんだら閉じるのがいちばん安全です。`,
   },
 }
 steadyText(mission, [...MISSION, ...Object.values(RESULT).map((r) => r.mission)])
@@ -475,7 +479,7 @@ function puzzle() {
         $('[aria-pressed=true]', controls).focus({ preventScroll: true })
       },
     }))
-    setControls([...choices, ...(solved ? [{ label: 'まとめ', run: flow.next }] : [])], '5432番の扉を、だれに向けて開けますか？')
+    setControls([...choices, ...(solved ? [{ label: 'まとめ', run: flow.next }] : [])], '5432番の扉をだれに向けて開けますか？')
   }
   show()
 }
