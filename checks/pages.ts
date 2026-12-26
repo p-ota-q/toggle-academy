@@ -240,10 +240,14 @@ const CHOICES = 'main button:visible:enabled:not(.term):not(.term-note-close), #
 async function pressAll(page: Page, file: string, problems: string[]) {
   const { count = 0 } = await scene(page)
   let pressed = 0
+  // W32: 場面に入ったときの文と、正解を押したあとの文。次の場面の正解が、前の場面の答えのあとに先に見えていないかを比べる
+  const entered: string[] = []
+  const right: ({ label: string; after: string } | undefined)[] = []
   for (let i = 0; i < count; i++) {
     const where = `${file} の場面${i + 1}`
     await scene(page, i)
     await settle(page)
+    entered[i] = await seen(page)
     // W14: 言葉の補足は、押すと開く
     const term = page.locator('.term:visible').first()
     if (await term.count()) {
@@ -258,6 +262,8 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       const choice = page.locator(CHOICES).nth(k)
       if (!(await choice.count())) break
       const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20) || (await choice.getAttribute('aria-label')) || `${k + 1}番目のボタン`
+      // 押すと、ボタンが作り直されることがある。札の文字は押す前に読んでおく
+      const label = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ')
       const before = await shape(page)
       const beforeMain = await shape(page, 'main')
       await page.evaluate(() => ((globalThis as any).__shift = 0))
@@ -290,6 +296,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         continue
       }
       const wrong = page.locator('.verdict.wrong:visible')
+      if (!right[i] && !(await wrong.count()) && (await page.locator('.verdict:visible').count())) right[i] = { label, after: await seen(page) }
       if (await wrong.count()) {
         // W11: 不正解でも、絵の中で何かが起きる
         if ((await shape(page, 'main')) === beforeMain) problems.push(`${where}: 「${name}」は不正解ですが、絵の中が何も変わりません。その答えで何が起きるかを見せます(W11)`)
@@ -309,7 +316,26 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       pressed += await pressNext(page, file, i, k, name, problems)
     }
   }
+  for (let i = 1; i < count; i++) {
+    const now = right[i]
+    const prev = right[i - 1]
+    if (now && prev && shows(prev.after, now.label) && !shows(entered[i - 1], now.label))
+      problems.push(`${file} の場面${i}: 正解を押したあとに、次の場面${i + 1}の答え「${now.label}」が先に見えています。問う前に答えを見せません(W32)`)
+  }
   console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した`)
+}
+
+/** 画面で読める文(本文と、○× の理由) */
+const seen = (page: Page) => page.evaluate(() => ['main', '#voice'].map((s) => document.querySelector<HTMLElement>(s)?.innerText ?? '').join('\n'))
+/** はい・いいえのように、どこにでも出る短い答えは比べない */
+const COMMON = new Set(['はい', 'いいえ', '正しい', '間違い', '次へ', 'OK'])
+/** 文の中に、答えの札がそのまま出ているか。数字は前後が数字でないときだけ(35 と 350 を取りちがえない) */
+function shows(text: string, label: string) {
+  const want = label.replace(/\s+/g, '')
+  // 「2行目」のような場所だけの札は、別のコードの話にも出るので比べない
+  if (want.length < 2 || COMMON.has(want) || /^[0-9０-９]+(行目|番目|つ目|個目)$/.test(want)) return false
+  const esc = want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`(?<![0-9０-９,])${esc}(?![0-9０-９])`).test(text.replace(/\s+/g, ''))
 }
 
 const FRESH = CHOICES.split(', ').map((s) => `${s}:not([data-pressed-before])`).join(', ')
