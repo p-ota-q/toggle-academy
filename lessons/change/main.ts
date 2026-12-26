@@ -50,7 +50,7 @@ const MISSION = {
   month2: '注文メールにも送料を出し、マイページも作りました。アプリは順調に育っています。',
   fixDirect: `${term('spec')}が来ました。送料無料の条件が「4,000円以上」に変わります。カードを開いて、送料の数を直してください。`,
   publish: '公開しました。4,200円の買い物をしたお客さんが、画面を順に見ていきます。',
-  again: `1日目にもどりました。今度は送料の決まりを、画面の中ではなく${term('place', '外の1か所')}に置きます。`,
+  again: `1日目にもどりました。今度は送料の決まりを、画面の${term('place', '外の1か所')}に置きます。`,
   grow: '決まりを1か所に置いたまま、画面が増えていきます。',
   fixShared: `${term('spec')}が来ました。送料無料の条件が「4,000円以上」に変わります。どこを直せばよいでしょうか？`,
   ending: 'どちらの書き方でも、書いた日には同じように動きました。',
@@ -403,8 +403,9 @@ const flow = createScenes(
     () => {
       setMission('ending')
       ending.hidden = false
-      ending.scrollIntoView({ block: 'nearest', behavior: scroll() })
       controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
+      // 下の操作が描かれて高さが決まってから、まとめが操作の裏に隠れないところまで送る
+      requestAnimationFrame(() => ending.scrollIntoView({ block: 'nearest', behavior: scroll() }))
     },
   ],
   {
