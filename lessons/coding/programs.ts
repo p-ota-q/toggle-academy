@@ -6,7 +6,7 @@ export const cakeWithGap: Program = {
   steps: [
     {
       code: ['const stock = await db.get()'],
-      explain: 'DB(お店の帳簿)から在庫の数を読んで、stock という名前のメモに書き写します。await は「返事が来るまで待つ」という意味です。',
+      explain: 'DB(お店の帳簿)から在庫の数を読み、stock という名前のメモに書き写します。await は「返事が来るまで待つ」という意味です。',
       run: (db, memo) => {
         memo.stock = db.stock
         return { say: `ケースを見て「${db.stock}個」とメモした` }
@@ -14,11 +14,11 @@ export const cakeWithGap: Program = {
     },
     {
       code: ['if (stock === 0)', '  return "売り切れ"'],
-      explain: 'メモの数が 0 なら、「売り切れ」と返して、ここで終わります。=== は「同じかどうか」を比べる記号です。',
+      explain: 'メモの数が 0 なら「売り切れ」と返して、ここで終わります。=== は、同じかどうかを比べる記号です。',
       run: (_, memo) =>
         memo.stock === 0
           ? { say: 'メモは0個。「売り切れ」で帰る', end: true }
-          : { say: `メモは${memo.stock}個。まだある、と先へ進む` },
+          : { say: `メモは${memo.stock}個。まだあるので先へ進む` },
     },
     {
       code: ['await db.set(stock - 1)'],
@@ -26,13 +26,13 @@ export const cakeWithGap: Program = {
       writes: true,
       run: (db, memo) => {
         db.stock = memo.stock - 1
-        return { say: `メモの ${memo.stock} から1引いて、残りを「${db.stock}個」と書いた` }
+        return { say: `メモの ${memo.stock} から1を引いて、在庫を「${db.stock}個」と書いた` }
       },
     },
     {
       code: ['return "買えました"'],
       explain: '「買えました」と返して終わります。',
-      run: () => ({ say: '「買えました」。レシートをもらった', win: true, end: true }),
+      run: () => ({ say: '「買えました」とレシートをもらった', win: true, end: true }),
     },
   ],
 }
@@ -43,7 +43,7 @@ export const cakeInOneBreath: Program = {
   steps: [
     {
       code: ['const ok = await db.takeOne()'],
-      explain: 'DB に「残っていれば1個減らして」と頼みます。DB は、確かめると減らすを、ほかの人を待たせて一度にやり、取れたかどうか(ok)を返します。',
+      explain: 'DB に「残っていれば1個減らして」と頼みます。DB は、確かめることと減らすことを、ほかの人を待たせて一度に行い、取れたかどうかを ok として返します。',
       run: (db, memo) => {
         memo.ok = db.stock > 0 ? 1 : 0
         db.stock -= memo.ok
@@ -52,14 +52,14 @@ export const cakeInOneBreath: Program = {
     },
     {
       code: ['if (!ok)', '  return "売り切れ"'],
-      explain: '! は「〜でない」という意味です。取れていなければ、「売り切れ」で終わります。',
+      explain: '! は「〜でない」という意味です。取れていなければ「売り切れ」と返して終わります。',
       run: (_, memo) =>
-        memo.ok ? { say: '取れている。先へ進む' } : { say: '「売り切れ」で帰る', end: true },
+        memo.ok ? { say: '取れたので先へ進む' } : { say: '「売り切れ」で帰る', end: true },
     },
     {
       code: ['return "買えました"'],
       explain: '「買えました」と返して終わります。',
-      run: () => ({ say: '「買えました」。レシートをもらった', win: true, end: true }),
+      run: () => ({ say: '「買えました」とレシートをもらった', win: true, end: true }),
     },
   ],
 }
@@ -81,7 +81,7 @@ export interface Puzzle {
 export const rushWhy = [
   'A さんも B さんも、1行目で「1個」とメモします。',
   '2人とも、自分のメモを見て if を通ります。',
-  '2人とも、メモの 1 から1を引いて「0個」と書きます。DB は 0 のままなので、だれも事故に気づきません。',
+  '2人とも、メモの 1 から1を引いて「0個」と書きます。2人目が書いても DB は 0 のままなので、だれも事故に気づきません。',
   'どの行も、1人で通れば正しく動きます。危ないのは、読んでから書くまでのあいだに、ほかの人が同じ数を読めることです。',
 ]
 
@@ -89,7 +89,7 @@ export const rushWhy = [
 export const rewriteWhy = [
   'takeOne は、DB の中で「残っているか見る」と「1個減らす」を、ほかの人を待たせて一度にやります。',
   '2人目は、1人目が減らし終わった後の数(0)を見るので、取れません。',
-  'メモに書き写した数で判断しないので、メモが古くなる、ということが起きません。',
+  'メモに書き写した数で判断しないので、メモが古くなることもありません。',
 ]
 
 export const puzzles: Puzzle[] = [
@@ -103,8 +103,8 @@ export const puzzles: Puzzle[] = [
     ],
     setting: 'あわてた人が、ボタンを2回押しました。',
     prize: '割引',
-    accident: '1回だけのはずが、2回割引された',
-    why: '「使ったか」を見てから「使用済み」と書くまで、ずっとすき間でした。',
+    accident: '1回だけのはずの割引が2回されました',
+    why: '「使ったか」を見てから「使用済み」と書くまでが、ずっとすき間でした。',
     program: {
       db: { used: 0 },
       steps: [
@@ -121,7 +121,7 @@ export const puzzles: Puzzle[] = [
           explain: 'メモが「使用済み」なら、ここで断ります。',
           run: (_, memo) => (memo.used ? { say: '使用済みなので帰る', end: true } : { say: '先へ進む' }),
         },
-        { code: ['await giveDiscount()'], explain: '割引をします。', run: () => ({ say: '割引した', win: true }) },
+        { code: ['await giveDiscount()'], explain: '割引します。', run: () => ({ say: '割引した', win: true }) },
         {
           code: ['await db.markUsed()'],
           explain: 'DB に「使用済み」と書き込みます。',
@@ -138,19 +138,19 @@ export const puzzles: Puzzle[] = [
     detail: [
       'addIfNew は、DB の中で「いるか確かめる」と「登録する」を一度にやります。同じ人を2回は登録できない決まりを、DB に置くのがふつうです。',
       '2人目は、1人目が登録し終わった後を見るので、必ず「登録済み」になります。',
-      'プレゼントは、登録できた(ok)人にだけ送るので、1個だけです。',
+      'プレゼントは登録できた(ok)人にだけ送るので、届くのは1個だけです。',
       '名前が addIfNew でも、中で「見る」と「書く」を別々にやっていたら危険です。名前だけで安心せず、中身を確かめます。',
     ],
     setting: '同じ人が、スマホと PC から同時に申し込みました。',
     prize: 'プレゼント',
-    accident: 'プレゼントが2個届いた',
-    why: '「いなければ登録」を、DB が一度にやっています。プレゼントは、登録できた1人だけに届きます。',
+    accident: 'プレゼントが2個届きました',
+    why: '「いなければ登録」を DB が一度にやるので、プレゼントは登録できた1人だけに届きます。',
     program: {
       db: { member: 0 },
       steps: [
         {
           code: ['const ok = await db.addIfNew()'],
-          explain: 'DB に「まだいなければ登録して」と頼みます。DB は、確かめると登録を一度にやり、登録できたか(ok)を返します。',
+          explain: 'DB に「まだいなければ登録して」と頼みます。DB は、確かめることと登録することを一度に行い、登録できたかどうかを ok として返します。',
           run: (db, memo) => {
             memo.ok = db.member ? 0 : 1
             db.member = 1
@@ -169,15 +169,15 @@ export const puzzles: Puzzle[] = [
   {
     title: 'AI「確認を2回にして、安全にしました」',
     detail: [
-      '2回目に「1」と読んでから、書き込むまでのあいだが、すき間のまま残っています。',
+      '2回目に「1」と読んでから書き込むまでのあいだが、すき間のまま残っています。',
       'そこで B さんが2回とも「1」と読むと、2人とも予約できてしまいます。',
       '確認を何回増やしても、「最後に読んでから書くまで」のすき間は消えません。',
       '直すなら、ケーキと同じく「残っていれば減らす」を DB に一度で頼みます。',
     ],
     setting: '最後の1席を、2人が同時に予約しました。',
     prize: '予約できた',
-    accident: '1つの席を、2人が予約できた',
-    why: '確認を増やしても、最後の確認と書き込みのあいだに、すき間が残っていました。',
+    accident: '1つの席を2人が予約できました',
+    why: '確認を増やしても、最後の確認から書き込むまでのすき間は残ります。',
     program: {
       db: { seat: 1 },
       steps: [
@@ -191,12 +191,12 @@ export const puzzles: Puzzle[] = [
         },
         {
           code: ['if (seat === 0) return "満席"'],
-          explain: 'メモが 0 なら、満席で断ります。',
+          explain: 'メモが 0 なら「満席」と断ります。',
           run: (_, memo) => (memo.seat ? { say: '先へ進む' } : { say: '満席なので帰る', end: true }),
         },
         {
           code: ['const again = await db.get()'],
-          explain: '念のため、もう一度読んで、別のメモ(again)に書き写します。',
+          explain: '念のためもう一度読んで、別のメモ(again)に書き写します。',
           run: (db, memo) => {
             memo.again = db.seat
             return { say: `もう一度見て「${db.seat}」とメモ` }
@@ -204,7 +204,7 @@ export const puzzles: Puzzle[] = [
         },
         {
           code: ['if (again === 0) return "満席"'],
-          explain: 'もう一度、0 かどうかを確かめます。',
+          explain: 'もう一度、0 かどうか確かめます。',
           run: (_, memo) => (memo.again ? { say: '先へ進む' } : { say: '満席なので帰る', end: true }),
         },
         {

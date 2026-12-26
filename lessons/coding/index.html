@@ -21,14 +21,29 @@
   <p class="mission" id="mission" aria-live="polite"></p>
   <section class="shop" id="shop" aria-label="お店のようす"></section>
   <section class="track" id="track" aria-label="コード"></section>
-  <details class="why" id="why" hidden><summary>なぜ、こうなったの？</summary><ol></ol></details>
-</main>
-<section class="panel" aria-label="操作">
-  <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
-  <div class="dots" id="dots" hidden></div>
+  <!-- 答えの理由や結果は、変わった絵やコードのすぐ下に、要点だけを出す(W34)。絵の下に置くので、文が増えても絵は動かない(W37) -->
   <p class="voice" id="voice" aria-live="polite"></p>
-  <div class="controls" id="controls"></div>
-</section>
+  <figure class="orders" id="orders" hidden>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <figcaption id="orders-note"></figcaption>
+  </figure>
+  <details class="why" id="why" hidden><summary>なぜ、こうなったの？</summary><ol></ol></details>
+  <section class="ending" id="ending" hidden>
+    <q>「確認してから書き込むまでの間に、ほかの人は入れませんか？」</q>
+    <p>「最後の1個」「1回だけ」「先着順」のように、1つしかないものを扱うコードを見たら、この質問を思い出してください。</p>
+    <details><summary>もう少し詳しく</summary><ul>
+      <li>この事故は「競合状態(レースコンディション)」と呼ばれます。</li>
+      <li>実際のアプリでは、たくさんの人のアクセスを何台ものサーバーで同時に処理します。だから、この割り込みは本当に起きます。</li>
+      <li>直し方は1つではありません。DB に「残っていれば減らす」を1回で頼む(例: <code>UPDATE cakes SET stock = stock - 1 WHERE stock &gt; 0</code>)、順番待ちをさせる(ロック)、同じものは2回登録できない決まりを DB に置く、などがあります。</li>
+      <li>1行に見えても、その中で「見る」と「書く」が分かれていることがあります。名前だけで安心せず、「一度にやっていますか」と確かめます。</li>
+    </ul></details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
 <script type="module" src="./main.ts"></script>
 </body>
 </html>
