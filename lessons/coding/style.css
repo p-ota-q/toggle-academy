@@ -96,8 +96,8 @@ h1 { font-size: .95rem; }
 
 /* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
 .panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
-.controls { display: flex; gap: .6rem; margin-top: .2rem; }
-.controls button, .controls a { flex: 1; min-height: 52px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; padding: .4rem .6rem; line-height: 1.35; text-decoration: none; display: grid; place-items: center; text-align: center; text-wrap: balance; }
+.controls { display: flex; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1; min-height: 52px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; padding: .4rem; line-height: 1.35; text-decoration: none; display: grid; place-items: center; text-align: center; text-wrap: balance; }
 .controls button.a { background: var(--a); color: #fff; } .controls button.b { background: var(--b); color: #fff; }
 .controls button:disabled { opacity: .3; }
 .controls .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
@@ -113,7 +113,7 @@ details { margin-top: 1rem; font-size: .88rem; }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
 details li { margin-top: .4rem; }
 
-.controls button.peek { flex: 0 0 auto; padding-inline: .9rem; }
+.controls button.peek { flex: 0 0 auto; padding-inline: .7rem; }
 /* 「どこでも大丈夫」と答えたとき: 道は隠して、お店の結果だけを見せる */
 .track > * { transition: filter .3s, opacity .3s; }
 .track.veiled > .stone, .track.veiled > .gap, .track.veiled > .walker { filter: blur(4px); opacity: .45; }
@@ -126,3 +126,6 @@ details li { margin-top: .4rem; }
   .mission { font-size: 1rem; }
   .controls button, .controls a { min-height: 46px; }
 }
+
+/* 文の最後の1、2文字だけが次の行に落ちないようにする(「くださ」「い。」のように見えるため) */
+.mission, .voice, .orders figcaption, .why li, .ending p { text-wrap: pretty; }

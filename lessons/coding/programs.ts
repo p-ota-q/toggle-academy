@@ -190,7 +190,7 @@ export const puzzles: Puzzle[] = [
           },
         },
         {
-          code: ['if (seat === 0) return "満席"'],
+          code: ['if (seat === 0)', '  return "満席"'],
           explain: 'メモが 0 なら「満席」と断ります。',
           run: (_, memo) => (memo.seat ? { say: '先へ進む' } : { say: '満席なので帰る', end: true }),
         },
@@ -203,7 +203,7 @@ export const puzzles: Puzzle[] = [
           },
         },
         {
-          code: ['if (again === 0) return "満席"'],
+          code: ['if (again === 0)', '  return "満席"'],
           explain: 'もう一度、0 かどうか確かめます。',
           run: (_, memo) => (memo.again ? { say: '先へ進む' } : { say: '満席なので帰る', end: true }),
         },
