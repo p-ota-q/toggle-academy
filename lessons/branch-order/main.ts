@@ -486,7 +486,7 @@ function search(puzzle: Puzzle, alive: Alive, nextLabel: string) {
 
   const ask = () =>
     act(
-      'あると思ったら、その行をコードの中でタップします。',
+      'あれば、その行をコードの中でタップします。',
       { label: 'どの行にもだれか来る', run: () => void none() },
       ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void reveal() }] : []),
     )
