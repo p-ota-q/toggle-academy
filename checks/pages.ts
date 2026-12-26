@@ -19,10 +19,11 @@ async function shot(page: Page, file: string, name: string, label: string) {
   const lesson = file.split('/')[1]
   const dir = join(root, SHOTS, lesson)
   mkdirSync(dir, { recursive: true })
-  await page.screenshot({ path: join(dir, `${name}.png`) })
+  // 何百本分も取り寄せるので、軽い JPEG にする
+  await page.screenshot({ path: join(dir, `${name}.jpg`), type: 'jpeg', quality: 70 })
   const size = page.viewportSize()
   if (!shotLog.has(lesson)) shotLog.set(lesson, [])
-  shotLog.get(lesson)!.push(`- [${name}.png](${name}.png) ${size?.width}×${size?.height}px: ${label}`)
+  shotLog.get(lesson)!.push(`- [${name}.jpg](${name}.jpg) ${size?.width}×${size?.height}px: ${label}`)
 }
 const files = new Set(filesIn('dist').map((f) => f.slice(5)))
 // 分けて押すとき(SHARD と SHARDS)は、レッスンを順に配り、レッスン以外のページは0番が受け持つ

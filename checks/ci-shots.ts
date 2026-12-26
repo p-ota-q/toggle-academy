@@ -27,21 +27,25 @@ if (run.status !== 'completed') {
   console.error(`確認がまだ終わっていません(${run.status})。終わってから、もう一度動かしてください: ${run.html_url}`)
   process.exit(2)
 }
-const artifacts = api(`repos/${repo}/actions/runs/${run.id}/artifacts?per_page=100`).artifacts.filter((a: any) => a.name.startsWith('shots-') && !a.expired)
-if (!artifacts.length) {
-  console.error(`確認(${run.html_url})に、画面が残っていません。レッスンを押していないか、14日たって消えた可能性があります`)
+// 画面は、確認が置いたブランチ shots/pr-<番号> にある(Actions の保管場所は、セッションのネットワークから届かないことがあるため)
+const branch = `shots/pr-${number}`
+const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+try {
+  git('fetch', '-q', 'origin', `+refs/heads/${branch}:refs/remotes/origin/${branch}`)
+} catch {
+  console.error(`画面のブランチ ${branch} が見つかりません。レッスンを押していないか、プルリクエストが閉じて消えた可能性があります: ${run.html_url}`)
   process.exit(2)
 }
+const message = git('log', '-1', '--format=%s', `origin/${branch}`).trim()
+if (!message.endsWith(sha)) console.error(`注意: ${branch} は最新のコミット(${sha.slice(0, 7)})の画面ではありません(${message})。確認の終わりを待ってから、もう一度動かしてください`)
 
 const out = join(root, 'shots-ci')
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
-for (const a of artifacts) {
-  const zip = join(tmpdir(), `${a.name}-${a.id}.zip`)
-  writeFileSync(zip, execFileSync('gh', ['api', `repos/${repo}/actions/artifacts/${a.id}/zip`], { maxBuffer: 1024 * 1024 * 1024 }))
-  execFileSync('unzip', ['-o', '-q', zip, '-d', out])
-  rmSync(zip)
-}
+const tar = join(tmpdir(), `shots-${number}.tar`)
+writeFileSync(tar, execFileSync('git', ['archive', '--format=tar', `origin/${branch}`], { cwd: root, maxBuffer: 1024 * 1024 * 1024 }))
+execFileSync('tar', ['-xf', tar, '-C', out])
+rmSync(tar)
 const lessons = readdirSync(out).filter((d) => existsSync(join(out, d, 'index.md'))).sort()
 console.log(`#${number}(${sha.slice(0, 7)})の確認で撮った画面を、shots-ci/ に取り寄せました: ${run.html_url}`)
-for (const l of lessons) console.log(`  shots-ci/${l}/index.md(${readdirSync(join(out, l)).filter((f) => f.endsWith('.png')).length}枚)`)
+for (const l of lessons) console.log(`  shots-ci/${l}/index.md(${readdirSync(join(out, l)).filter((f) => f.endsWith('.jpg')).length}枚)`)
