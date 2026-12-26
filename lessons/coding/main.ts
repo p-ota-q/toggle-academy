@@ -487,7 +487,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
 
   const ask = () =>
     act(
-      'コードの中の「ここに2人目」をタップして、すき間を選びます。',
+      '「ここに2人目」をタップして、すき間を選びます。',
       { label: 'どこに割り込まれても大丈夫', run: () => void sayItIsSafe() },
       ...(misses ? [{ label: '答えを見る', style: 'quiet peek', run: () => void reveal() }] : []),
     )
