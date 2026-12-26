@@ -9,7 +9,7 @@ export const cakeWithGap: Program = {
       explain: 'DB(お店の帳簿)から在庫の数を読み、stock という名前のメモに書き写します。await は「返事が来るまで待つ」という意味です。',
       run: (db, memo) => {
         memo.stock = db.stock
-        return { say: `ケースを見て「${db.stock}個」とメモした` }
+        return { say: `DB を読んで「${db.stock}個」とメモした` }
       },
     },
     {
@@ -22,17 +22,17 @@ export const cakeWithGap: Program = {
     },
     {
       code: ['await db.set(stock - 1)'],
-      explain: 'DB の在庫を、「メモの数 − 1」に書きかえます。',
+      explain: 'DB の在庫を「メモの数 − 1」に書きかえます。',
       writes: true,
       run: (db, memo) => {
         db.stock = memo.stock - 1
-        return { say: `メモの ${memo.stock} から1を引いて、在庫を「${db.stock}個」と書いた` }
+        return { say: `メモの ${memo.stock} から1を引いて、DB の在庫を「${db.stock}個」に書きかえた` }
       },
     },
     {
       code: ['return "買えました"'],
       explain: '「買えました」と返して終わります。',
-      run: () => ({ say: '「買えました」とレシートをもらった', win: true, end: true }),
+      run: () => ({ say: '「買えました」を返して終わった', win: true, end: true }),
     },
   ],
 }
@@ -43,11 +43,11 @@ export const cakeInOneBreath: Program = {
   steps: [
     {
       code: ['const ok = await db.takeOne()'],
-      explain: 'DB に「残っていれば1個減らして」と頼みます。DB は、確かめることと減らすことを、ほかの人を待たせて一度に行い、取れたかどうかを ok として返します。',
+      explain: 'DB に「残っていれば1個減らして」と頼みます。DB はほかの人を待たせて、確かめることと減らすことを一度に行います。取れたかどうかは ok として返ってきます。',
       run: (db, memo) => {
         memo.ok = db.stock > 0 ? 1 : 0
         db.stock -= memo.ok
-        return { say: memo.ok ? '残っていたので、その場で取った' : 'もう残っていないので、取れなかった' }
+        return { say: memo.ok ? '残っていたので、その場で1個取った' : 'もう残っていないので、取れなかった' }
       },
     },
     {
@@ -59,7 +59,7 @@ export const cakeInOneBreath: Program = {
     {
       code: ['return "買えました"'],
       explain: '「買えました」と返して終わります。',
-      run: () => ({ say: '「買えました」とレシートをもらった', win: true, end: true }),
+      run: () => ({ say: '「買えました」を返して終わった', win: true, end: true }),
     },
   ],
 }
@@ -80,15 +80,15 @@ export interface Puzzle {
 /** 2人に売れた理由 */
 export const rushWhy = [
   'A さんも B さんも、1行目で「1個」とメモします。',
-  '2人とも、自分のメモを見て if を通ります。',
-  '2人とも、メモの 1 から1を引いて「0個」と書きます。2人目が書いても DB は 0 のままなので、だれも事故に気づきません。',
-  'どの行も、1人で通れば正しく動きます。危ないのは、読んでから書くまでのあいだに、ほかの人が同じ数を読めることです。',
+  '2人とも自分のメモを見て if を通ります。',
+  '2人ともメモの 1 から1を引いて、DB に「0個」と書きます。2人目が書いても DB は 0 のままなので、だれも事故に気づきません。',
+  'どの行も、1人で通れば正しく動きます。危ないのは、読んでから書くまでのあいだにほかの人が同じ数を読めることです。',
 ]
 
 /** 一度にやると事故にならない理由 */
 export const rewriteWhy = [
-  'takeOne は、DB の中で「残っているか見る」と「1個減らす」を、ほかの人を待たせて一度にやります。',
-  '2人目は、1人目が減らし終わった後の数(0)を見るので、取れません。',
+  'takeOne は、ほかの人を待たせて「残っているか見る」と「1個減らす」を DB の中で一度にやります。',
+  '2人目は1人目が減らし終わったあとの数(0)を見るので、取れません。',
   'メモに書き写した数で判断しないので、メモが古くなることもありません。',
 ]
 
@@ -98,13 +98,13 @@ export const puzzles: Puzzle[] = [
     detail: [
       'A さんが「まだ使っていない」と読んでから「使用済み」と書くのは、3行あとです。',
       'そのあいだに2回目のタップ(B さん)が読むと、B さんも「まだ使っていない」とメモします。',
-      '2人とも if を通るので、割引が2回されます。',
-      '直すなら、DB に「まだなら使用済みにして」と一度に頼み、できた人だけに割引します。',
+      '2人とも if を通るので、割引が2回行われます。',
+      '直すなら、「まだなら使用済みにして」と DB に一度で頼み、使用済みにできた人だけに割引します。',
     ],
-    setting: 'あわてた人が、ボタンを2回押しました。',
+    setting: 'あわてた人がボタンを2回押しました。',
     prize: '割引',
-    accident: '1回だけのはずの割引が2回されました',
-    why: '「使ったか」を見てから「使用済み」と書くまでが、ずっとすき間でした。',
+    accident: '1回だけのはずの割引が2回行われました',
+    why: '「使ったか」を読んでから「使用済み」と書き込むまでのあいだは、どこもすき間でした。',
     program: {
       db: { used: 0 },
       steps: [
@@ -127,7 +127,7 @@ export const puzzles: Puzzle[] = [
           explain: 'DB に「使用済み」と書き込みます。',
           run: (db) => {
             db.used = 1
-            return { say: '「使用済み」と書いた', end: true }
+            return { say: 'DB に「使用済み」と書いた', end: true }
           },
         },
       ],
@@ -136,12 +136,12 @@ export const puzzles: Puzzle[] = [
   {
     title: '入会プレゼント',
     detail: [
-      'addIfNew は、DB の中で「いるか確かめる」と「登録する」を一度にやります。同じ人を2回は登録できない決まりを、DB に置くのがふつうです。',
-      '2人目は、1人目が登録し終わった後を見るので、必ず「登録済み」になります。',
+      'addIfNew は「いるか確かめる」と「登録する」を DB の中で一度にやります。同じ人を2回登録できない決まりを DB に置くのが、ふつうのやり方です。',
+      '2人目は1人目が登録し終わったあとを見るので、必ず「登録済み」になります。',
       'プレゼントは登録できた(ok)人にだけ送るので、届くのは1個だけです。',
       '名前が addIfNew でも、中で「見る」と「書く」を別々にやっていたら危険です。名前だけで安心せず、中身を確かめます。',
     ],
-    setting: '同じ人が、スマホと PC から同時に申し込みました。',
+    setting: '同じ人がスマホと PC から同時に申し込みました。',
     prize: 'プレゼント',
     accident: 'プレゼントが2個届きました',
     why: '「いなければ登録」を DB が一度にやるので、プレゼントは登録できた1人だけに届きます。',
@@ -150,7 +150,7 @@ export const puzzles: Puzzle[] = [
       steps: [
         {
           code: ['const ok = await db.addIfNew()'],
-          explain: 'DB に「まだいなければ登録して」と頼みます。DB は、確かめることと登録することを一度に行い、登録できたかどうかを ok として返します。',
+          explain: 'DB に「まだいなければ登録して」と頼みます。DB は確かめることと登録することを一度に行い、登録できたかどうかを ok として返します。',
           run: (db, memo) => {
             memo.ok = db.member ? 0 : 1
             db.member = 1
@@ -159,7 +159,7 @@ export const puzzles: Puzzle[] = [
         },
         {
           code: ['if (!ok)', '  return "登録済みです"'],
-          explain: '登録できなかった(もういた)なら、ここで断ります。',
+          explain: 'もう登録されていて登録できなかったなら、ここで断ります。',
           run: (_, memo) => (memo.ok ? { say: '先へ進む' } : { say: '登録済みなので帰る', end: true }),
         },
         { code: ['await sendGift()'], explain: 'プレゼントを送ります。', run: () => ({ say: 'プレゼントを送った', win: true, end: true }) },
@@ -171,10 +171,10 @@ export const puzzles: Puzzle[] = [
     detail: [
       '2回目に「1」と読んでから書き込むまでのあいだが、すき間のまま残っています。',
       'そこで B さんが2回とも「1」と読むと、2人とも予約できてしまいます。',
-      '確認を何回増やしても、「最後に読んでから書くまで」のすき間は消えません。',
+      '確認を何回増やしても、最後に読んでから書くまでのすき間は消えません。',
       '直すなら、ケーキと同じく「残っていれば減らす」を DB に一度で頼みます。',
     ],
-    setting: '最後の1席を、2人が同時に予約しました。',
+    setting: '最後の1席を2人が同時に予約しました。',
     prize: '予約できた',
     accident: '1つの席を2人が予約できました',
     why: '確認を増やしても、最後の確認から書き込むまでのすき間は残ります。',
@@ -199,7 +199,7 @@ export const puzzles: Puzzle[] = [
           explain: '念のためもう一度読んで、別のメモ(again)に書き写します。',
           run: (db, memo) => {
             memo.again = db.seat
-            return { say: `もう一度見て「${db.seat}」とメモ` }
+            return { say: `もう一度読んで「${db.seat}」とメモ` }
           },
         },
         {
@@ -209,10 +209,10 @@ export const puzzles: Puzzle[] = [
         },
         {
           code: ['await db.set(again - 1)'],
-          explain: 'DB の席の数を、「メモ again の数 − 1」に書きかえます。',
+          explain: 'DB の席の数を「メモ again の数 − 1」に書きかえます。',
           run: (db, memo) => {
             db.seat = memo.again - 1
-            return { say: '席を1つ減らして書いた', win: true, end: true }
+            return { say: 'メモ again から1を引いて、DB に書いた', win: true, end: true }
           },
         },
       ],

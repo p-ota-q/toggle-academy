@@ -42,17 +42,17 @@ why.addEventListener('toggle', () => {
 addTerms({
   db: {
     title: 'DB(データベース)',
-    body: '<p>お店の帳簿のように、アプリのデータをしまっておく場所です。在庫の数もここにあります。たくさんの人が同時に読んだり書いたりします。</p>',
+    body: '<p>アプリのデータを保存しておく場所です。お店の帳簿のようなもので、在庫の数もここにあります。たくさんの人が同時に読み書きします。</p>',
   },
 })
 
 /** 問題の場面の、何をするかの文 */
-const puzzleMission = (p: Puzzle) => `<span class="setting">${p.setting}</span>2人目が割り込むと事故になる「すき間」は、どこでしょう。`
+const puzzleMission = (p: Puzzle) => `<span class="setting">${p.setting}</span>2人目に割り込まれると事故になる「すき間」はどこでしょう。`
 /** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下のお店とコードが動かない(W37) */
 const MISSION = {
   oneByOne: `ケーキは残り1個で、在庫の数は${term('db', 'DB')}にあります。お客さんを1行ずつ進めて、それぞれの行が何をするかを見てみましょう。`,
-  rush: '発売日に、2人が同時に来ました。好きな順に2人を進めて、1個のケーキが2人に売れてしまう順番を探してください。',
-  rewrite: `「残っていれば1個減らす」を、${term('db', 'DB')}に一度でやってもらう形に書き直しました。今度も事故を起こせるか試してください。`,
+  rush: '発売日に2人が同時に来ました。好きな順に2人を進めて、1個のケーキが2人に売れてしまう順番を探してください。',
+  rewrite: `コードを書き直して、「残っていれば1個減らす」を${term('db', 'DB')}に一度で頼むようにしました。今度も事故を起こせるか試してください。`,
   ending: 'コードを書けなくても、この質問はできます。',
 }
 steadyText(mission, [...Object.values(MISSION), ...puzzles.map(puzzleMission)])
@@ -427,10 +427,10 @@ function chapterRush(alive: Alive) {
       setControls({ label: 'もう一度', run: start })
       return
     }
-    say('1個のケーキが、2人に売れました。')
+    say('1個のケーキが2人に売れました。')
     if (!(await sleep(1100, alive))) return
     stage.showGap()
-    say('どの行も間違っていません。危ないのは、在庫を見てから書くまでの「すき間」です。')
+    say('どの行も間違っていません。危ないのは、在庫を読んでから書きかえるまでの「すき間」です。')
     const { ok, all, bad } = await showOrders(cakeWithGap, alive)
     if (!ok) return
     ordersSay(`2人の進み方 ${all}通りのうち、${bad}通りで事故になります。ふだんは1人ずつ来るので、なかなか気づけません。`)
@@ -453,7 +453,7 @@ function chapterRewrite(alive: Alive) {
     freeWalk(stage, end)
   }
   const end = () => {
-    say(`買えたのは${totalWins(stage.world)}人だけでした。ほかの順番なら、事故を起こせるでしょうか？`)
+    say(`買えたのは${totalWins(stage.world)}人だけでした。ほかの順番なら事故を起こせるでしょうか？`)
     setControls(
       { label: 'もう一度', run: start, style: 'quiet' },
       {
@@ -462,8 +462,8 @@ function chapterRewrite(alive: Alive) {
           controls.replaceChildren()
           const { ok, all } = await showOrders(cakeInOneBreath, alive)
           if (!ok) return
-          say('在庫を見たときには、もう1個取っています。だから、あいだに入れません。')
-          ordersSay(`${all}通り、どれも買えたのは1人だけでした。`)
+          say('在庫を確かめることと減らすことを、DB が一度にやります。だから、2人目が割り込むすき間がありません。')
+          ordersSay(`${all}通りのどれでも、買えたのは1人だけでした。`)
           showWhy(rewriteWhy)
           setControls({ label: '知らないコードを読んでみる', run: next })
         },
@@ -487,7 +487,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
 
   const ask = () =>
     act(
-      'すき間は、コードの中の「ここに2人目」をタップして答えます。',
+      '「ここに2人目」をタップして、すき間を選びます。',
       { label: 'どこに割り込まれても大丈夫', run: () => void sayItIsSafe() },
       ...(misses ? [{ label: '答えを見る', style: 'quiet peek', run: () => void reveal() }] : []),
     )
@@ -534,7 +534,7 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
     if (!(await play(gap))) return
     if (dangerous[gap]) return finish(`${verdict(true)}${puzzle.accident}。`)
     misses += 1
-    say(`${verdict(false)}ここに割り込まれても、無事でした。${whySafe(puzzle.program, gap)}`)
+    say(`${verdict(false)}ここに割り込まれても無事でした。${whySafe(puzzle.program, gap)}`)
     lock(false)
   }
 
@@ -561,10 +561,10 @@ function chapterPuzzle(puzzle: Puzzle, alive: Alive) {
       if (!(await play(middle))) return
       return finish('答えは「どこに割り込まれても大丈夫」です。')
     }
-    voice.textContent = '答えのすき間に、2人目を割り込ませます。'
+    voice.textContent = '答えのすき間に2人目を割り込ませます。'
     if (!(await sleep(700, alive))) return
     if (!(await play(firstDanger))) return
-    finish('答えは、赤い斜線のところです。')
+    finish('答えは赤い斜線のところです。')
   }
   ask()
 }
@@ -576,8 +576,8 @@ function whySafe(program: Program, gap: number) {
   for (let i = 0; i < gap && !world.walkers[0].done; i++) advance(program, world, 0)
   if (world.walkers[0].done) return 'A さんが終わったあとなので、2人が順番に並んだのと同じです。'
   if (JSON.stringify(world.db) !== JSON.stringify(program.db))
-    return 'A さんがもう DB を書きかえていたので、B さんは書きかえたあとを読みました。'
-  return 'B さんが書いたあとの DB を、A さんが読み直しました。'
+    return 'A さんがもう DB を書きかえていたので、B さんは書きかえたあとの数を読みました。'
+  return 'A さんは、B さんが書きかえたあとの DB を読み直しました。'
 }
 
 /* 7. 持ち帰るのは、質問ひとつ */
