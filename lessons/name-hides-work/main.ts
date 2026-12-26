@@ -33,7 +33,7 @@ addTerms({
   },
   side: {
     title: '副作用',
-    body: '<p>関数が、答えを返す以外にすることです。外の記録を書きかえる、メールを送る、などです。</p><p>薬の副作用とちがって、悪いものとは限りません。注文を送るなど、書きかえることが仕事の関数もあります。困るのは、名前や呼んだ所の1行からそれが見えないときです。</p>',
+    body: '<p>関数が答えを返す以外にすることです。外の記録を書きかえる、メールを送るなどです。</p><p>薬の副作用とちがって、悪いものとは限りません。注文を送るなど、書きかえることが仕事の関数もあります。困るのは、名前や呼んだ所の1行からそれが見えないときです。</p>',
   },
   cqs: {
     title: 'コマンドクエリ分離',
@@ -73,6 +73,8 @@ function setControls(...actions: Action[]) {
     }),
   )
 }
+/** 理由の文の中の金額。数と「円」のあいだで行が折れないようにする */
+const amount = (text: string) => `<span class="amount">${text}</span>`
 /** 答えの理由や結果を、変わった絵やコードのすぐ下に出す。下の操作の裏に隠れたら、隠れた分だけ送る(W27、W34) */
 const say = (html: string) => {
   voice.innerHTML = html
@@ -202,7 +204,7 @@ function callers() {
       at === 0
         ? '名前は「合計を取ってくる」なのに、記録が書きかわりました。'
         : at === 2
-          ? `同じ getTotal なのに、答えが ${yen(r.total)} です。1回目に呼んだときに、クーポンが使用済みになったからです。`
+          ? `同じ getTotal なのに、答えが ${amount(yen(r.total))} です。1回目に呼んだときにクーポンが使用済みになったからです。`
           : at === callerLines.length - 1
             ? '記録を書きかえたのは、getTotal を呼んだ行でした。呼ぶ側の行だけを読むと、計算をしているようにしか見えません。'
             : '',
@@ -218,7 +220,7 @@ function callers() {
 /* ---- 場面3: getTotal の中で、書きかえている行を探す ---- */
 
 const PICK_WHY: Record<Effect, string> = {
-  read: `この行は、カートの金額を読んで${term('local', '関数の中の箱')}「合計」に入れるだけです。お店の記録は変わりません。`,
+  read: `この行はカートの金額を読んで${term('local', '関数の中の箱')}「合計」に入れるだけです。お店の記録は変わりません。`,
   test: 'クーポンが未使用かどうかを確かめるだけです。見ても記録は変わりません。',
   local: `変わったのは${term('local', '関数の中の箱')}「合計」だけです。この箱は getTotal が終わると消えるので、お店の記録には残りません。`,
   write: `この行が、関数の外にあるお店の記録を書きかえています。このように、答えを返す以外に外の物を変えることを${term('side', '副作用')}と言います。`,
@@ -291,9 +293,9 @@ const PLACE_CODE: Record<Place, [string, string]> = {
   order: ['注文を送る(getTotal(カート))', 'getTotal を呼んで、返ってきた金額で注文を送ります。'],
 }
 const PLACE_WHY: Record<Place, string> = {
-  cart: '見るだけのカートを開いただけで使用済みになり、確認と注文では値引きが消えました。カートを見ただけで買わずにやめた人のクーポンも消えてしまいます。',
-  confirm: '見るだけの確認の画面で使用済みになり、5,000円で注文されました。確認だけして買わずにやめた人のクーポンも消えてしまいます。',
-  order: `書きかえは注文のときの1回だけなので、getTotal はどこで何回呼んでも 4,500円を返します。答えを返す関数と書きかえる関数を分けることを${term('cqs', 'コマンドクエリ分離')}と言います。`,
+  cart: 'カートを開いて見ただけで使用済みになり、確認と注文では値引きが消えました。カートを見て買わずにやめた人のクーポンも消えてしまいます。',
+  confirm: `注文の確認を開いて見ただけで使用済みになり、${amount('5,000円')}で注文されました。確認だけして買わずにやめた人のクーポンも消えてしまいます。`,
+  order: `書きかえは注文のときの1回だけなので、getTotal はどこで何回呼んでも ${amount('4,500円')}を返します。答えを返す関数と書きかえる関数を分けることを${term('cqs', 'コマンドクエリ分離')}と言います。`,
 }
 const MOVED = 'クーポン.使用済みにする()'
 
@@ -312,9 +314,9 @@ function move(alive: Alive) {
   let missed = false
   let run = 0
   const choices = () => [
-    { label: 'カートを開いたとき', run: () => void put('cart') },
-    { label: '確認を開いたとき', run: () => void put('confirm') },
-    { label: '「注文する」のとき', run: () => void put('order') },
+    { label: 'カートに置く', style: 'place', run: () => void put('cart') },
+    { label: '確認に置く', style: 'place', run: () => void put('confirm') },
+    { label: '注文に置く', style: 'place', run: () => void put('order') },
   ]
   const ask = () => setControls(...choices(), ...(missed ? [{ label: '答えを見る', style: 'quiet', run: () => void put('order', true) }] : []))
 
@@ -352,7 +354,7 @@ function move(alive: Alive) {
     if (!(await pause(300, alive)) || my !== run) return
     stage.querySelectorAll('.block').forEach((b) => b.classList.remove('running'))
     const right = place === 'order'
-    say(reveal ? '答えは「「注文する」を押したとき」です。書きかえは注文のときの1回だけなので、getTotal はどこで何回呼んでも 4,500円を返します。' : `${verdict(right)}${PLACE_WHY[place]}`)
+    say(reveal ? `答えは「注文する」を押したときです。書きかえは注文のときの1回だけなので、getTotal はどこで何回呼んでも ${amount('4,500円')}を返します。` : `${verdict(right)}${PLACE_WHY[place]}`)
     if (right) setControls({ label: '初めて見るコードで試す', run: next })
     else {
       missed = true
@@ -366,7 +368,7 @@ function move(alive: Alive) {
 
 const ASK_WHY: Record<Question['id'], string> = {
   trust: '名前からは分かりませんが、中でいつもの届け先を書きかえていました。贈り物の送料を見ただけで、次の注文から実家に届いてしまいます。',
-  ask: 'この質問で、中の書きかえが見つかりました。書きかえは「いつもの届け先にする」ボタンを押したときに移し、checkShipping は送料を返すだけにします。',
+  ask: 'この質問で中の書きかえが見つかりました。書きかえは「いつもの届け先にする」ボタンを押したときに移し、checkShipping は送料を返すだけにします。',
   rename: '「表示」の名前を変えても、checkShipping の中の書きかえは残ります。この画面で実家を選ぶたびに、いつもの届け先が実家に変わります。',
 }
 
