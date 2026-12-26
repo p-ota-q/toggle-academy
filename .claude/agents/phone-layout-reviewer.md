@@ -6,7 +6,7 @@ tools: Read, Glob, Grep, Bash
 
 渡されるもの: レッスンのフォルダ名。
 
-`shots/<フォルダ名>/` に、幅 360px・高さ 640px の場面ごとの画面と、ボタンを押したあとの画面があります。なければ `npm run build && npm run shots -- <フォルダ名>` で作ってください。背の低い画面(高さ 550px 前後)と動きは、画面だけでは分からないので、レッスンの CSS(animation、transition、@keyframes)と、JavaScript で動かすところも読みます。
+`shots/<フォルダ名>/` か `shots-ci/<フォルダ名>/` に、幅 360px・高さ 640px の場面ごとの画面と、ボタンを押したあとの画面、高さ 548px の場面ごとの画面(`short-scene-`)があります。撮った順と、何を押したあとかは `index.md` にあります。どちらもなければ `npm run build && npm run shots -- <フォルダ名>` で作ってください。手元でブラウザが起動できなければ、プルリクエストの番号を聞いて `node checks/ci-shots.ts <番号>` で取り寄せてください。動きは画面だけでは分からないので、レッスンの CSS(animation、transition、@keyframes)と、JavaScript で動かすところも読みます。
 
 画面を1枚ずつ見て、docs/walkthrough.md の次の項目を確かめます。
 - W17 次に起きることを先回りして見せていないか。光っているのは、今のボタンで動くものだけか

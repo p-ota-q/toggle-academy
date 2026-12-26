@@ -108,10 +108,65 @@ jobs:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ needs.plan.outputs.count }}
           LESSONS: ${{ needs.plan.outputs.lessons }}
+          # プルリクエストでは、押した画面を残す。ブラウザを起動できないセッションも、取り寄せて目で見られるように
+          SHOTS: ${{ github.event_name == 'pull_request' && 'shots' || '' }}
         run: |
           # LESSONS はフォルダ名(英小文字、数字、-)だけを、空白で区切ったもの
           read -ra lessons <<<"$LESSONS"
           node checks/pages.ts "${lessons[@]}"
+      # 確認が止まっても、そこまでの画面は残す。取り寄せ方: node checks/ci-shots.ts <プルリクエストの番号>
+      - name: 押した画面を残す
+        id: shots
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && hashFiles('shots/**/*.jpg') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shots-${{ matrix.shard }}
+          path: shots/
+          retention-days: 14
+      - name: 画面の場所を、実行の要約に書く
+        if: ${{ !cancelled() && steps.shots.outputs.artifact-url != '' }}
+        env:
+          URL: ${{ steps.shots.outputs.artifact-url }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          {
+            echo "### 押した画面(${SHARD}番)"
+            for f in shots/*/index.md; do echo "- $(basename "$(dirname "$f")"): $(grep -c '\.jpg' "$f")枚"; done
+            echo ""
+            echo "[画面をまとめて取り出す]($URL)(GitHub にサインインして開きます)"
+          } >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+  # 画面を、このリポジトリのブランチ shots/pr-<番号> に置く。Actions の保管場所は、セッションのネットワークから届かないことがあるため。
+  # プルリクエストのコードは動かさず、撮った画像を置くだけ。プルリクエストを閉じると、shots.yml が消す
+  keep-shots:
+    name: 押した画面を、取り寄せられる場所に置く
+    needs: pages
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: shots-*
+          merge-multiple: true
+          path: shots
+      - env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -d shots ] || [ -z "$(ls -A shots)" ]; then echo "撮った画面はありません"; exit 0; fi
+          cd shots
+          git init -q -b "shots/pr-$NUMBER"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "#$NUMBER の画面 $HEAD_SHA"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/shots/pr-$NUMBER"
+          echo "画面をブランチ shots/pr-$NUMBER に置きました。取り寄せ: node checks/ci-shots.ts $NUMBER" >> "$GITHUB_STEP_SUMMARY"
 
   security:
     name: 部品と秘密の情報
