@@ -65,6 +65,8 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
           SHARD: ${{ matrix.shard }}
           SHARDS: 8
+          # プルリクエストでは、押した画面を残す。ブラウザを起動できないセッションも、取り寄せて目で見られるように
+          SHOTS: ${{ github.event_name == 'pull_request' && 'shots' || '' }}
         run: |
           # レッスンだけの変更なら、そのレッスンだけ。共通の部品などを変えたら全部
           lessons=()
@@ -77,6 +79,28 @@ jobs:
           # 決まったレッスンだけを押すときは、0番だけが押す
           if [ "${#lessons[@]}" -gt 0 ] && [ "$SHARD" != 0 ]; then echo "0番で押します"; exit 0; fi
           if [ "${#lessons[@]}" -gt 0 ]; then SHARDS=1 SHARD=0 node checks/pages.ts "${lessons[@]}"; else node checks/pages.ts; fi
+      # 確認が止まっても、そこまでの画面は残す。取り寄せ方: node checks/ci-shots.ts <プルリクエストの番号>
+      - name: 押した画面を残す
+        id: shots
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && hashFiles('shots/**/*.png') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shots-${{ matrix.shard }}
+          path: shots/
+          retention-days: 14
+      - name: 画面の場所を、実行の要約に書く
+        if: ${{ !cancelled() && steps.shots.outputs.artifact-url != '' }}
+        env:
+          URL: ${{ steps.shots.outputs.artifact-url }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          {
+            echo "### 押した画面(${SHARD}番)"
+            for f in shots/*/index.md; do echo "- $(basename "$(dirname "$f")"): $(grep -c '\.png' "$f")枚"; done
+            echo ""
+            echo "[画面をまとめて取り出す]($URL)(GitHub にサインインして開きます)"
+          } >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
 
   security:
     name: 部品と秘密の情報

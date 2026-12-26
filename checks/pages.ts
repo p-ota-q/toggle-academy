@@ -4,20 +4,25 @@ import { createServer } from 'node:http'
 import { availableParallelism } from 'node:os'
 import { createRequire } from 'node:module'
 import { extname, join } from 'node:path'
-import { readFileSync } from 'node:fs'
-import { chromium, type Page } from 'playwright'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { chromium, type Browser, type Page } from 'playwright'
 import { filesIn, report, root } from './files.ts'
-import { mkdirSync } from 'node:fs'
 
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
 const only = process.argv.slice(2)
-// SHOTS=フォルダ のとき、場面ごとと、押したあとの画面を残す(npm run shots)。レビュー役が見るため
+// SHOTS=フォルダ のとき、場面ごとと、押したあとの画面を残す(npm run shots)。レビュー役と、ブラウザを起動できないセッションが見るため。
+// CI はプルリクエストごとに撮って残し、node checks/ci-shots.ts <番号> で取り寄せられる。レッスンごとに、撮った順と、何を押したあとかを index.md に書く
 const SHOTS = process.env.SHOTS
-async function shot(page: Page, file: string, name: string) {
+const shotLog = new Map<string, string[]>()
+async function shot(page: Page, file: string, name: string, label: string) {
   if (!SHOTS || !file.startsWith('lessons/')) return
-  const dir = join(root, SHOTS, file.split('/')[1])
+  const lesson = file.split('/')[1]
+  const dir = join(root, SHOTS, lesson)
   mkdirSync(dir, { recursive: true })
   await page.screenshot({ path: join(dir, `${name}.png`) })
+  const size = page.viewportSize()
+  if (!shotLog.has(lesson)) shotLog.set(lesson, [])
+  shotLog.get(lesson)!.push(`- [${name}.png](${name}.png) ${size?.width}×${size?.height}px: ${label}`)
 }
 const files = new Set(filesIn('dist').map((f) => f.slice(5)))
 // 分けて押すとき(SHARD と SHARDS)は、レッスンを順に配り、レッスン以外のページは0番が受け持つ
@@ -199,7 +204,7 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
     if (shift >= 0.25) problems.push(`${where}: 場面に入ったときに、並びが大きくずれます(${shift.toFixed(2)})。画面が跳んだように見えます(W27)`)
     // W29: 動きを減らしているときは、くり返しの動きが止まる
     for (const l of await loops(page)) problems.push(`${where}: 動きを減らしているのに、くり返しの動き(${l.name || '名前なし'})が止まりません(W29)`)
-    await shot(page, file, `scene-${i + 1}`)
+    await shot(page, file, `scene-${i + 1}`, `場面${i + 1}に入ったところ(動きを減らす)`)
     if (!now.trim()) problems.push(`${where}: 何をする場面かの文も、操作もありません`)
     await look(page, where, problems)
     // 基準2: 主な操作は親指の届く下に、押しやすい大きさで
@@ -270,7 +275,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       calmTimes.set(`${file}#${i}:${k}`, (await settleTimed(page, true)).ms + 300)
       const shifted = await page.evaluate(() => (globalThis as any).__shift as number)
       if (shifted >= 0.25) problems.push(`${where}: 「${name}」を押したあと、並びが大きくずれます(${shifted.toFixed(2)})。画面が跳んだように見えます(W27)`)
-      await shot(page, file, `scene-${i + 1}-press-${k + 1}`)
+      await shot(page, file, `scene-${i + 1}-press-${k + 1}`, `場面${i + 1}で「${name}」を押したあと`)
       const { index } = await scene(page)
       if (index !== i) continue // 次の場面へ進むボタン
       // W21: ダイアログは画面のまん中に開く
@@ -354,7 +359,7 @@ async function pressNext(page: Page, file: string, i: number, k: number, first: 
       continue
     }
     await settleTimed(page, true)
-    await shot(page, file, `scene-${i + 1}-press-${k + 1}-then-${j + 1}`)
+    await shot(page, file, `scene-${i + 1}-press-${k + 1}-then-${j + 1}`, `場面${i + 1}で「${first}」のあと、「${fresh[j].slice(0, 20)}」を押したあと`)
     if ((await scene(page)).index !== i) continue
     if (await page.locator('dialog[open]').count()) {
       await page.keyboard.press('Escape')
@@ -413,6 +418,7 @@ async function checkShortAndMoving(file: string, problems: string[]) {
       }
       await scene(page, i)
       await settle(page)
+      await shot(page, file, `short-scene-${i + 1}`, `場面${i + 1}に入ったところ(背の低い画面、ふつうの動き)`)
       // W26: 操作の欄が、画面の半分以上をふさがない。ボタンが隠れない
       const panel = await page.evaluate(() => {
         let box = document.querySelector<HTMLElement>('#controls')
@@ -449,7 +455,17 @@ async function checkShortAndMoving(file: string, problems: string[]) {
   await context.close()
 }
 
-const browser = await chromium.launch()
+// ブラウザは Playwright が入れたもの。CHROMIUM_PATH があれば、そのブラウザを使う
+let browser: Browser
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
+} catch (e) {
+  server.close()
+  console.error(`この環境では、ブラウザを起動できません(${(e as Error).message.split('\n')[0]})。
+クラウドのセッションでは、Playwright のブラウザのダウンロードが止められていることがあります。
+そのときは、プルリクエストを出して CI を待ち、node checks/ci-shots.ts <プルリクエストの番号> で、CI が撮った画面を取り寄せて見てください(CLAUDE.md の「自分で押して、画面を見る」)`)
+  process.exit(1)
+}
 const queue = [...targets]
 const problems: string[] = []
 await Promise.all(Array.from({ length: Math.min(4, availableParallelism(), queue.length) }, async () => {
@@ -461,4 +477,5 @@ await Promise.all(Array.from({ length: Math.min(4, availableParallelism(), queue
 }))
 await browser.close()
 server.close()
+for (const [lesson, lines] of shotLog) writeFileSync(join(root, SHOTS!, lesson, 'index.md'), `# ${lesson} の画面(撮った順)\n\n${lines.join('\n')}\n`)
 report(`ブラウザで開いて確かめる(${targets.length}ページ)`, problems)
