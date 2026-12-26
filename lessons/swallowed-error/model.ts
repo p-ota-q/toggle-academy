@@ -46,10 +46,10 @@ export const ERROR_SCREEN = 'エラーが起きました'
 export const LOG_LINE = '保存に失敗: DB が止まっている'
 
 const EXPLAIN: Record<string, string> = {
-  save: 'メモを DB にしまいます。DB が止まっていると、ここで「失敗の知らせ」が投げられます。',
-  log: '受け止めた知らせの中身を、記録に書きます。使う人には見えません。作った人や、調べる人が、あとから読めます。',
-  return: 'ここで終わります。下の行には進みません。',
-  try: 'ここから「} catch」の行までの中で失敗したら、catch へ飛ぶ、という印です。',
+  save: 'メモを DB に保存します。DB が止まっていると、ここで例外が投げられます。',
+  log: '受け止めた例外の中身をログに書きます。ログは使う人には見えませんが、作った人や調べる人があとから読めます。',
+  return: 'ここで処理を終えます。下の行には進みません。',
+  try: 'ここから「} catch」の行までの間で例外が投げられたら、catch へ飛びます。',
 }
 
 /** コードを、画面に出す行の並びにする */
@@ -66,8 +66,8 @@ export function lines(program: Stmt[]): Line[] {
           stmt: s,
           part: 'catch',
           explain:
-            'try の中で投げられた失敗の知らせを、ここで受け止めます。知らせは error という名前で受け取り、この下から「}」までの行を動かします。そのあと、「}」の次の行へ進みます。' +
-            (s.handler.length ? '' : '今は、中に行がありません。'),
+            'try の中で投げられた例外をここで受け止めます。例外は error という名前で受け取り、この下から「}」までの行を動かしてから、「}」の次の行へ進みます。' +
+            (s.handler.length ? '' : '今は中に何も書いてありません。'),
         })
         walk(s.handler, depth + 1)
         out.push({ text: '}', depth, stmt: s, part: 'close' })
@@ -79,7 +79,7 @@ export function lines(program: Stmt[]): Line[] {
           stmt: s,
           explain: failing
             ? `使う人の画面に「${s.text}」と出して、保存できなかったことを伝えます。`
-            : '使う人の画面に「保存しました」と出します。この行は、DB に入ったかどうかを見ていません。ここまで進んできたら、出します。',
+            : '使う人の画面に「保存しました」と出します。この行は DB に入ったかどうかを見ずに、ここまで進んできたら出します。',
         })
       } else {
         const text = s.op === 'save' ? 'db.save(memo)' : s.op === 'log' ? 'log.error(error)' : 'return'
