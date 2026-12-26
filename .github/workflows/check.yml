@@ -38,15 +38,58 @@ jobs:
           PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
           PR_BODY: ${{ github.event.pull_request.body }}
 
+  # どこまで押すかを先に決める。レッスンだけの変更なら、そのレッスンだけを1つのジョブで押す。
+  # 共通の部品などを変えたら全部を8つに分けて押す。何もしないジョブを立てて、同時に動かせるジョブの枠を使わないため
+  plan:
+    name: 押す範囲
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      count: ${{ steps.plan.outputs.count }}
+      lessons: ${{ steps.plan.outputs.lessons }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: plan
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          # main に入ったとき(pages.yml から呼ばれたとき)は、入る前のコミットと比べる
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: |
+          range=""
+          if [ -n "$BASE_REF" ]; then
+            range="origin/$BASE_REF...HEAD"
+          elif [ -n "$BEFORE" ] && ! grep -qE '^0+$' <<<"$BEFORE" && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            range="$BEFORE..HEAD"
+          fi
+          lessons=""
+          if [ -n "$range" ]; then
+            files=$(git diff --name-only --no-renames "$range")
+            if [ -n "$files" ] && ! grep -qvE '^(lessons/[^/]+/|docs/|[^/]+\.md$)' <<<"$files"; then
+              lessons=$(sed -nE 's#^lessons/([a-z0-9-]+)/.*#\1#p' <<<"$files" | sort -u | tr '\n' ' ')
+            fi
+          fi
+          if [ -n "${lessons// /}" ]; then
+            echo "押すレッスン: $lessons"
+            { echo "shards=[0]"; echo "count=1"; echo "lessons=$lessons"; } >> "$GITHUB_OUTPUT"
+          else
+            echo "全部を押します"
+            { echo "shards=[0,1,2,3,4,5,6,7]"; echo "count=8"; echo "lessons="; } >> "$GITHUB_OUTPUT"
+          fi
+
   pages:
     # レッスンが増えても時間内に終わるように、全部を押すときは8つに分けて同時に押す
     name: できあがったページ (${{ matrix.shard }})
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,23 +105,15 @@ jobs:
       - run: npx playwright install --with-deps --only-shell chromium
       - name: ブラウザで開いて確かめる
         env:
-          BASE_REF: ${{ github.base_ref }}
           SHARD: ${{ matrix.shard }}
-          SHARDS: 8
+          SHARDS: ${{ needs.plan.outputs.count }}
+          LESSONS: ${{ needs.plan.outputs.lessons }}
           # プルリクエストでは、押した画面を残す。ブラウザを起動できないセッションも、取り寄せて目で見られるように
           SHOTS: ${{ github.event_name == 'pull_request' && 'shots' || '' }}
         run: |
-          # レッスンだけの変更なら、そのレッスンだけ。共通の部品などを変えたら全部
-          lessons=()
-          if [ -n "$BASE_REF" ]; then
-            files=$(git diff --name-only --no-renames "origin/$BASE_REF...HEAD")
-            if [ -n "$files" ] && ! grep -qvE '^(lessons/[^/]+/|docs/|[^/]+\.md$)' <<<"$files"; then
-              mapfile -t lessons < <(sed -nE 's#^lessons/([^/]+)/.*#\1#p' <<<"$files" | sort -u)
-            fi
-          fi
-          # 決まったレッスンだけを押すときは、0番だけが押す
-          if [ "${#lessons[@]}" -gt 0 ] && [ "$SHARD" != 0 ]; then echo "0番で押します"; exit 0; fi
-          if [ "${#lessons[@]}" -gt 0 ]; then SHARDS=1 SHARD=0 node checks/pages.ts "${lessons[@]}"; else node checks/pages.ts; fi
+          # LESSONS はフォルダ名(英小文字、数字、-)だけを、空白で区切ったもの
+          read -ra lessons <<<"$LESSONS"
+          node checks/pages.ts "${lessons[@]}"
       # 確認が止まっても、そこまでの画面は残す。取り寄せ方: node checks/ci-shots.ts <プルリクエストの番号>
       - name: 押した画面を残す
         id: shots
@@ -158,7 +193,7 @@ jobs:
   all:
     name: 全部の確認
     if: always()
-    needs: [source, pages, security]
+    needs: [source, plan, pages, security]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
