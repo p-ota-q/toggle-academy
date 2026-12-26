@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { verdict } from '../../shared/verdict.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
@@ -15,6 +15,7 @@ const codeCard = $('#code')
 const ending = $('#ending')
 const more = $<HTMLDetailsElement>('#more')
 const sceneBox = $('#scene')
+const panel = $('#panel')
 
 /* ---- 絵 ---- */
 
@@ -40,7 +41,8 @@ let view: View
 
 const DOOR_X = 226
 const LAMP: Record<Kind, [number, number]> = { laptop: [340, 137], rack: [336, 166], bigrack: [336, 166] }
-const PROGRAM_TEXT: Record<Program, string> = { none: '', ready: 'まだ扉にいません', waiting: '扉で待っています', stopped: '止まっています' }
+/** 絵の中の札。プログラムの今の様子を、そのまま言う(W39)。番号は扉の横の札にあるので、画面の枠に収まる長さにする(W19) */
+const PROGRAM_TEXT: Record<Program, string> = { none: '', ready: 'まだ待っていません', waiting: '待っています', stopped: '止まっています' }
 
 /** 待つプログラム。waiting は扉のすぐ内側、ready は扉から離れたところにいる */
 function figure(program: Program) {
@@ -100,11 +102,17 @@ function draw() {
   ].join('')
   art.innerHTML = machineArt() + phoneArt() + notes + (view.glow ? `<g class="glow">${GLOW[view.glow]()}</g>` : '')
   const { machine } = view
+  const INSIDE: Record<Program, string> = {
+    none: '待つプログラムは動いていません',
+    ready: '待つプログラムは、返事の仕方を決めただけで、まだ待っていません',
+    waiting: `待つプログラムが${view.port}番で待っています。サーバーの札が付いています`,
+    stopped: '待つプログラムは止まっています',
+  }
   const inside = view.cover
     ? '中は見えません'
     : !machine.power
       ? '電源が切れています'
-      : `電源が入っています。${PROGRAM_TEXT[machine.program] ? `待つプログラムは${PROGRAM_TEXT[machine.program]}` : '待つプログラムは動いていません'}${machine.program === 'waiting' ? '。サーバーの札が付いています' : ''}`
+      : `電源が入っています。${INSIDE[machine.program]}`
   const screen: Record<Screen, string> = { blank: '何も出ていません', page: 'ページが出ています', wait: '返事を待っています', fail: '「つながりません」と出ています' }
   picture.setAttribute('aria-label', `左は${view.phoneName}。画面には${screen[view.phone]}。右は${view.machineName}。${inside}。`)
 }
@@ -160,29 +168,42 @@ async function request(alive: Alive): Promise<Outcome | undefined> {
 addTerms({
   request: {
     title: '頼みと返事',
-    body: '<p>スマホのブラウザが「このページをください」と送るのが、頼み(リクエスト)。待っていたプログラムが送り返すのが、返事(レスポンス)です。</p>',
+    body: '<p>スマホのブラウザが「このページをください」と送るのが頼み(リクエスト)で、待っていたプログラムが送り返すのが返事(レスポンス)です。</p>',
   },
   port: {
     title: 'ポート(扉の番号)',
-    body: '<p>1台の機械には、番号の付いた扉がたくさんあります。頼みは「何番の扉あて」と決めて届きます。どの番号で待つかは、待つプログラムの側で決めます。手元で試すときは3000番、Web のお店は443番がよく使われます。</p>',
+    body: '<p>1台の機械には、番号の付いた扉がたくさんあります。頼みは「何番の扉あて」と決めて届きます。どの番号で待つかは、待つプログラムの側で決めます。手元で試すときは3000番、Web のお店では443番がよく使われます。</p>',
   },
   os: {
     title: 'OS',
-    body: '<p>機械の土台になるプログラムです。届いた頼みを、番号ごとに、その扉で待っているプログラムへ渡します。だれも待っていなければ、OS がその場で断ります。電源が切れていると、OS も動いていないので、断る人もいません。</p>',
+    body: '<p>機械の土台になるプログラムです。届いた頼みを、番号ごとにその扉で待っているプログラムへ渡します。だれも待っていなければ、OS がその場で断ります。電源が切れていると OS も動いていないので、断るものもありません。</p>',
   },
   client: {
     title: 'クライアント',
-    body: '<p>頼む側のことです。ここでは、友だちのスマホのブラウザ。サーバーが、別のサーバーに頼むこともあります。そのときは、頼んだほうがクライアントです。どちらも、機械ではなく役目の名前です。</p>',
+    body: '<p>頼む側のことです。ここでは友だちのスマホのブラウザです。サーバーが別のサーバーに頼むこともあり、そのときは頼んだほうがクライアントです。どちらも、機械ではなく役目の名前です。</p>',
   },
   wait: {
     title: '待つプログラム',
-    body: '<p>決まった番号の扉で、頼みが来るのを待ち続け、来たら返事をするプログラムです。ふつうは画面がないので、動いていても目に見えません。Web のページを返すものは「Web サーバー」とも呼ばれます。</p>',
+    body: '<p>決まった番号の扉で頼みが来るのを待ち続け、来たら返事をするプログラムです。ふつうは画面がないので、動いていても目には見えません。Web のページを返すものは「Web サーバー」とも呼ばれます。</p>',
   },
   server: {
     title: 'サーバー',
-    body: '<p>頼みを待って、答える役目のことです。その役目のプログラムも、それを動かしている機械も、サーバーと呼ばれます。機械の大きさや値段では決まりません。</p>',
+    body: '<p>頼みを待って答える役目のことです。その役目のプログラムも、それを動かしている機械も、サーバーと呼ばれます。機械の大きさや値段では決まりません。</p>',
   },
 })
+
+/** 場面ごとに、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が動かない(W37) */
+const MISSION = {
+  ask: `同じ Wi-Fi にいる友だちが、スマホからあなたの PC にページを${term('request', '頼みます')}。`,
+  again: 'もう一度、友だちのスマホから頼んでみます。',
+  code: 'さっき動かしたプログラムです。どの行まで動かすと、PC はサーバーになるでしょうか？',
+  stop: '友だちに返事をしなくなる止め方が2つあります。両方ためして、スマホの画面をくらべてください。',
+  same: 'スマホの画面は、どちらも「つながりません」です。外からは同じに見えます。',
+  bought: '「サーバー」として売られている大きな機械を買って、電源も入れました。それなのに、頼むと断られます。',
+  down: 'お店のサイトが開きません。仲間から「サーバーが落ちた」と連絡が来ました。',
+  ending: '「サーバーが落ちた」と聞いたら、こう聞いてみましょう。',
+}
+steadyText(mission, Object.values(MISSION))
 
 /* ---- 操作 ---- */
 
@@ -193,7 +214,7 @@ interface Action {
   wide?: boolean
   pressed?: boolean
 }
-/** 主な操作は、親指の届く下に置く。ask は、ボタンのすぐ上に置く問い */
+/** 主な操作は、絵のすぐ下に続けて置く。ask は、ボタンだけでは何を選ぶか分からないときに、ボタンのすぐ上に置く短い問い */
 function setControls(actions: Action[], ask = '') {
   controls.replaceChildren(
     ...(ask ? [Object.assign(document.createElement('p'), { className: 'ask', textContent: ask })] : []),
@@ -208,6 +229,7 @@ function setControls(actions: Action[], ask = '') {
       return b
     }),
   )
+  revealAbove(voice, panel)
 }
 const press = (label: string) => new Promise<void>((done) => setControls([{ label, run: done }]))
 
@@ -225,11 +247,11 @@ async function busy<T>(run: () => Promise<T>) {
 /** 「答えを見る」で出すときは、○ 正解 ではなく「答え」の札を付ける */
 const mark = (right: boolean, shown: boolean) => (shown ? '<b class="answer-tag">答え</b>' : verdict(right))
 
-/** 文を書きかえる。言葉の補足を開いていたら閉じる */
-function say(top: string, bottom = '') {
+/** 理由や結果を、変わった絵やコードのすぐ下に出す(W34)。下に貼りついた操作の裏に隠れたら、隠れた分だけ送る(W27) */
+function say(html: string) {
   closeTerms()
-  mission.innerHTML = top
-  voice.innerHTML = bottom
+  voice.innerHTML = html
+  revealAbove(voice, panel)
 }
 
 /** 場面の始めの状態。戻ったときも、ここから作り直す */
@@ -268,13 +290,10 @@ const flow = createScenes([
   /* 1. 自分の PC でも、待つプログラムを動かせばサーバーになる */
   async (alive) => {
     setup({ glow: 'phone' })
-    say(`同じ Wi-Fi にいる友だちが、スマホから、あなたの PC にページを${term('request', '頼みます')}。`)
+    mission.innerHTML = MISSION.ask
     await press('スマホから頼む')
     if (!alive() || !(await busy(() => request(alive)))) return
-    say(
-      'PC は動いているのに、断られました。',
-      `${term('port', '3000番の扉')}で待つプログラムがいないので、PC の${term('os', 'OS')}が、すぐに断りました。`,
-    )
+    say(`PC は動いているのに断られました。${term('port', '3000番の扉')}で待つプログラムがいないので、PC の${term('os', 'OS')}がすぐに断ったのです。`)
     view.glow = 'door'
     draw()
     await press('PC で、待つプログラムを動かす')
@@ -282,25 +301,23 @@ const flow = createScenes([
     view.machine.program = 'waiting'
     view.glow = 'phone'
     draw()
-    say('もう一度、友だちのスマホから頼んでみます。', `${term('wait', '待つプログラム')}には、ふつう画面がありません。目には見えないまま、待っています。`)
+    mission.innerHTML = MISSION.again
+    say(`${term('wait', '待つプログラム')}には、ふつう画面がありません。目に見えないまま待っています。`)
     await press('もう一度、スマホから頼む')
     if (!alive() || !(await busy(() => request(alive)))) return
-    say(
-      'PC は同じまま。動いているプログラムが1つ増えただけで、返事が届きました。',
-      `頼む側を${term('client', 'クライアント')}、待って答える側を${term('server', 'サーバー')}と呼びます。`,
-    )
+    say(`PC は同じままでも、待つプログラムが動けば返事が届きます。頼む側を${term('client', 'クライアント')}、待って答える側を${term('server', 'サーバー')}と呼びます。`)
     setControls([{ label: '次へ', run: flow.next }])
   },
 
   /* 2. プログラムの中身。どの行で、サーバーになるか */
   (alive) => {
     setup({}, 'code')
-    say('さっき動かしたプログラムです。どの行まで動かすと、PC はサーバーになりますか？')
+    mission.innerHTML = MISSION.code
     let solved = false
     const REASON = [
-      '部品を読み込んだだけです。まだ、何も待っていません。',
-      '何を返すかを決めただけで、まだ扉の前にいません。',
-      'listen(聞く)で、3000番の扉で待ち始めました。ここからサーバーです。',
+      '部品を読み込んだだけです。まだ何も待っていません。',
+      '何を返すかを決めただけで、まだ扉で待っていません。',
+      'listen(聞く)を実行したところで、3000番の扉で待ち始めました。ここからがサーバーです。',
     ]
     const lines = CODE.map((line, i) => {
       const b = document.createElement('button')
@@ -315,7 +332,6 @@ const flow = createScenes([
     const offer = () =>
       setControls(solved ? [{ label: '次へ', run: flow.next }] : [{ label: '答えを見る', run: () => choose(2, true), quiet: true }])
     const choose = async (i: number, shown = false) => {
-      say('')
       lines.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)))
       setup({ machine: { power: true, program: CODE[i].after } }, 'code')
       codeCard.replaceChildren(...lines)
@@ -333,11 +349,11 @@ const flow = createScenes([
   /* 3. 止め方は2つ。外からは同じに見える */
   (alive) => {
     setup({ machine: { power: true, program: 'waiting' }, phone: 'page' })
-    say('友だちに返事をしなくなる止め方が、2つあります。両方ためして、スマホの画面をくらべてください。')
+    mission.innerHTML = MISSION.stop
     const tried = new Set<string>()
     const RESULT = {
-      program: 'PC は動いたまま。扉で待つプログラムがいないので、PC が断りました。',
-      power: 'PC ごと止まり、中のプログラムも止まりました。断る人もいないので、時間切れです。',
+      program: 'PC は動いたままです。扉で待つプログラムがいないので、PC の OS が断りました。',
+      power: 'PC ごと止まり、中のプログラムも止まりました。断る OS も動いていないので、時間切れになります。',
     }
     const show = () =>
       setControls([
@@ -348,12 +364,13 @@ const flow = createScenes([
     const stop = async (how: 'program' | 'power') => {
       setup({ machine: { power: true, program: 'waiting' }, phone: 'page' })
       show()
-      say('')
       view.machine = how === 'program' ? { power: true, program: 'none' } : powerOff(view.machine)
       draw()
       if (!(await busy(() => request(alive)))) return
       tried.add(how)
-      say(RESULT[how], tried.size === 2 ? 'スマホの画面は、どちらも「つながりません」。外からは、同じに見えます。' : '')
+      // 両方ためしたら、上の文で、2つを比べた結果を言う
+      mission.innerHTML = tried.size === 2 ? MISSION.same : MISSION.stop
+      say(RESULT[how])
       show()
     }
     show()
@@ -364,31 +381,30 @@ const flow = createScenes([
     const start = (): Partial<View> => ({ kind: 'rack', port: 443, phoneName: 'お客さんのスマホ', machineName: 'サーバー用の機械' })
     // 頼む操作は場面1で済ませたので、断られたところから始める。答えのボタンは、場面に入ったときから出しておく
     setup({ ...start(), refused: true, phone: 'fail' })
-    say('「サーバー」として売られている大きな機械を買い、電源も入れました。でも、頼むと断られます。')
+    mission.innerHTML = MISSION.bought
     let solved = false
     const ANSWERS = [
-      { label: '機械の力が足りない', right: false },
-      { label: '電源が入っていない', right: false },
-      { label: '待つプログラムがいない', right: true },
+      { label: '機械の力が足りない', right: false, wide: false },
+      { label: '電源が入っていない', right: false, wide: false },
+      { label: '待つプログラムが動いていない', right: true, wide: true },
     ]
     const REASON = [
-      'もっと大きな機械に替えても、扉で待つプログラムがいなければ、断られます。',
-      'ランプは付いていて、電源は入っていました。入れ直しても、だれも待っていません。',
-      '待つプログラムを動かしたら、返事が来ました。この機械も、ここからサーバーです。',
+      'もっと大きな機械に替えても、扉で待つプログラムがいなければ断られます。',
+      'ランプが付いていたので、電源は入っていました。入れ直しても、待つプログラムは動いていません。',
+      '待つプログラムを動かしたら、返事が来ました。この機械も、ここからがサーバーです。',
     ]
     let picked = -1
     const show = () =>
       setControls(
         [
-          ...ANSWERS.map((a, i) => ({ label: a.label, run: () => answer(i), pressed: picked === i })),
+          ...ANSWERS.map((a, i) => ({ label: a.label, run: () => answer(i), pressed: picked === i, wide: a.wide })),
           solved ? { label: '次へ', run: flow.next } : { label: '答えを見る', run: () => answer(2, true), quiet: true },
         ],
-        'なぜ、返事がないのでしょう？',
+        'なぜ断られるのでしょう？',
       )
     const answer = async (i: number, shown = false) => {
       picked = i
       setup({ ...start(), refused: true, phone: 'fail' })
-      say('')
       show()
       const ok = await busy(async () => {
         if (i === 0) {
@@ -426,35 +442,34 @@ const flow = createScenes([
       machineName: 'お店の機械',
     })
     setup(start())
-    say('お店のサイトが開きません。仲間から「サーバーが落ちた」と連絡が来ました。')
+    mission.innerHTML = MISSION.down
     let picked = -1
     const show = () =>
       setControls(
         [
           { label: '機械を買い替えますか？', run: () => answer(0), pressed: picked === 0 },
           { label: 'しばらく待ちますか？', run: () => answer(1), pressed: picked === 1 },
-          { label: '機械とプログラムの、どちらが止まりましたか？', run: () => answer(2), pressed: picked === 2, wide: true },
+          { label: '機械とプログラムのどちらが止まりましたか？', run: () => answer(2), pressed: picked === 2, wide: true },
           { label: '答えを見る', run: () => answer(2, true), quiet: true },
         ],
-        '最初に、何を聞きますか？',
+        '最初に何を聞きますか？',
       )
     const answer = async (i: number, shown = false) => {
       picked = i
       setup(start())
-      say('')
       show()
       if (i === 2) {
         // 中を見ると、機械は動いていて、プログラムが止まっていた
         view.cover = false
         draw()
-        say(`${mark(true, shown)}機械は動いていて、止まっていたのはプログラムでした。`, '止まったものによって、直し方が変わります。')
+        say(`${mark(true, shown)}機械は動いていて、止まっていたのはプログラムでした。何が止まったかによって、直し方が変わります。`)
         await press('プログラムを動かし直す')
         if (!alive()) return
         say('')
         view.machine.program = 'waiting'
         draw()
         if (!(await busy(() => request(alive)))) return
-        say('返事が戻りました。機械には、何もしていません。')
+        say('返事が戻りました。機械には何もしていません。')
         setControls([{ label: '次へ', run: flow.next }])
         return
       }
@@ -471,8 +486,8 @@ const flow = createScenes([
       if (!ok) return
       say(
         i === 0
-          ? `${verdict(false)}新しい機械にも、待つプログラムはまだいません。前の機械も、止まっていませんでした。`
-          : `${verdict(false)}動かし直す人や仕組みがなければ、止まったプログラムは、止まったままです。`,
+          ? `${verdict(false)}新しい機械では、待つプログラムがまだ動いていません。前の機械も、止まってはいませんでした。`
+          : `${verdict(false)}動かし直す人や仕組みがなければ、止まったプログラムは止まったままです。`,
       )
       show()
     }
@@ -482,12 +497,12 @@ const flow = createScenes([
   /* 6. まとめ */
   () => {
     setup({}, 'ending')
-    say('「サーバーが落ちた」と聞いたら')
+    mission.innerHTML = MISSION.ending
     ending.innerHTML = `<q>「機械が止まったのですか、待っているプログラムが止まったのですか？」</q>
-      <p>${term('server', 'サーバー')}は、機械の大きさや値段の名前ではなく、頼みを待って答える役目の名前です。</p>
+      <p>${term('server', 'サーバー')}は、機械の大きさや値段で決まる名前ではなく、頼みを待って答える役目の名前です。</p>
       <ul>
         <li><b>機械が止まった</b>: 中のプログラムも全部止まります。電源や機械を直してから、プログラムも動かします。</li>
-        <li><b>プログラムが止まった</b>: 機械は動いたままです。プログラムを動かし直し、なぜ止まったかを調べます。</li>
+        <li><b>プログラムが止まった</b>: 機械は動いたままです。プログラムを動かし直して、なぜ止まったかを調べます。</li>
       </ul>`
     const top = document.createElement('a')
     top.href = '../../index.html'
