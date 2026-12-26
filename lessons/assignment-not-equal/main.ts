@@ -299,7 +299,7 @@ function sceneBalance() {
     scale.classList.remove('tilt')
     pan('left', 'total')
     pan('right', 'total + 100')
-    note.textContent = '算数の = は「左と右が等しい」という意味です。'
+    note.textContent = '算数の = は「等しい」という意味です。'
   }
   reset()
   mission.textContent = MISSION.balance
