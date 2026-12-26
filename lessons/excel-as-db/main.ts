@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -11,6 +11,7 @@ const mission = $('#mission')
 const room = $('#room')
 const voice = $('#voice')
 const controls = $('#controls')
+const panel = $('.panel')
 const ending = $('#ending')
 const why = $<HTMLDetailsElement>('#why')
 const more = $<HTMLDetailsElement>('#more')
@@ -18,33 +19,50 @@ const more = $<HTMLDetailsElement>('#more')
 addTerms({
   shared: {
     title: 'みんなの置き場所(共有フォルダ)',
-    body: '<p>何人かで同じファイルを使うための置き場所です。事務所の中の機械にあるフォルダや、インターネットの保存サービスのフォルダなどがあります。</p>',
+    body: '<p>何人かで同じファイルを使うための置き場所です。事務所のファイルサーバーにあるフォルダや、インターネットの保存サービスのフォルダなどがあります。</p>',
   },
   copy: {
     title: '写し',
-    body: '<p>ファイルを開くと、中身がその PC に読みこまれます。書いている間に変わるのは、PC の中の写しだけです。置き場所のファイルは、保存するまで前のままです。</p>',
+    body: '<p>ファイルを開くと、中身がその PC のメモリに読みこまれます。書いている間に変わるのは PC の中の写しだけで、置き場所のファイルは保存するまで前のままです。</p>',
   },
   save: {
     title: '上書き保存',
-    body: '<p>PC の写しで、置き場所のファイルを丸ごと置きかえることです。置きかえる前のファイルにあって、写しに無いものは、残りません。</p>',
+    body: '<p>PC の写しで、置き場所のファイルを丸ごと置きかえることです。置きかえる前のファイルにあって写しに無いものは、残りません。</p>',
   },
   db: {
     title: 'DB(データベース)',
-    body: '<p>データをしまっておき、「この1件を足して」「人数が4人以上の予約を見せて」のような頼みを受ける、専用のプログラムです。予約や会員や注文など、アプリのデータの多くは DB にあります。</p><p>表計算のファイルと違って、ファイルを丸ごと渡したり受け取ったりはしません。頼まれた分だけを読み書きします。</p>',
+    body: '<p>データをしまっておき、「この1件を足して」「人数が4人以上の予約を見せて」のような頼みを受ける専用のプログラムです。予約や会員や注文など、アプリのデータの多くは DB にあります。</p><p>表計算のファイルと違って、ファイルを丸ごと渡したり受け取ったりはしません。頼まれた分だけを読み書きします。</p>',
   },
   schema: {
     title: 'スキーマ',
-    body: '<p>DB の表に、どんな列があり、それぞれに何を入れてよいかの決まりです。ここでは「人数は 1〜20 の数字」。決まりに合わない書きこみは、DB が断ります。</p>',
+    body: '<p>DB の表にどんな列があり、それぞれに何を入れてよいかを決めたものです。ここでは「人数は 1〜20 の数字」と決めてあります。決まりに合わない書きこみは、DB が断ります。</p>',
   },
   sum: {
     title: '合計の式(SUM)',
-    body: '<p>表計算で、選んだマスの数を足す式です。マスに文字が入っていると、そのマスは飛ばして足します。エラーは出ません。</p>',
+    body: '<p>表計算で、選んだマスの数を足す式です。文字が入ったマスは飛ばして足し、エラーは出ません。</p>',
   },
   coedit: {
     title: '同時に書ける表計算サービス',
     body: '<p>インターネット上の1つのファイルを、何人かが同時に開いて書けるサービスです。ファイルを丸ごと置きかえる使い方ではないので、ここで見た消え方は起きにくくなります。</p>',
   },
 })
+
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の表が上下にずれない(W37) */
+const MISSION = {
+  one: `料理教室の予約表です。ファイルにして${term('shared', 'みんなの置き場所')}に置いてあります。Aさんが電話で予約を受けました。`,
+  two: '電話が2本続けて鳴りました。AさんとBさんがそれぞれファイルを開き、1件ずつ書きました。',
+  leftOpen: 'Bさんは朝9時にファイルを開き、昼まで閉じませんでした。その間にAさんが2件書いて保存しました。',
+  toDb: `予約表を${term('db', 'DB')}に移しました。DB はデータをしまっておき、頼まれた1件ずつを書きこむ専用のプログラムです。`,
+  loose: `教室では${term('sum', '人数の合計')}を見て材料を用意します。Bさんは、川野さんの人数に「3名くらい」と書きました。`,
+  schema: `DB の表には${term('schema', 'スキーマ')}という決まりがあります。Bさんが、同じ「3名くらい」を DB に送ります。`,
+  boundary: '3つの教室が、予約表を表計算のファイルで使っています。',
+  closing: '表計算か DB かで迷ったら、この2つを聞いてみてください。',
+}
+steadyText(mission, Object.values(MISSION))
+const setMission = (key: keyof typeof MISSION) => {
+  closeTerms()
+  mission.innerHTML = MISSION[key]
+}
 
 /* ---- 絵 ---- */
 
@@ -78,7 +96,7 @@ function cardHtml(card: Card, glow: boolean) {
     const hidden = card.rows.length - shown.length
     return `<div class="card db${g}"><p class="card-title"><i class="can" aria-hidden="true"></i>予約の表<b>${card.rows.length}件</b></p>${card.schema ? '' : HEAD}${hidden ? `<div class="row skip">ほか ${hidden}件</div>` : ''}${shown.map((r) => rowHtml(r, fresh.has(r.name))).join('')}${card.total ? `<div class="row total"><span>合計</span><span class="num">${sum(card.rows)}</span></div>` : ''}${card.schema ? `<p class="rule">決まり: 人数は${COUNT_RULE.min}〜${COUNT_RULE.max}の数字</p>` : ''}</div>`
   }
-  return `<div class="card form${g}"><p class="card-title">予約の画面</p>${HEAD}${rowHtml(card.row, false, ' send')}${card.refused ? '<p class="refused">入れられません<br>人数は数字で</p>' : card.sent ? '<p class="sent">送りました</p>' : '<p class="pending">送る1件</p>'}</div>`
+  return `<div class="card form${g}"><p class="card-title">予約の画面</p>${HEAD}${rowHtml(card.row, false, ' send')}${card.refused ? '<p class="refused"><span>入れられません</span><span>人数が数字ではありません</span></p>' : card.sent ? '<p class="sent">送りました</p>' : '<p class="pending">送る1件</p>'}</div>`
 }
 
 function draw() {
@@ -86,7 +104,7 @@ function draw() {
   room.innerHTML = (['a', 'mid', 'b'] as Place[])
     .map((p) => {
       const s = spots[p]
-      return `<div class="spot ${p}" role="group" aria-label="${s.label}"><p class="who">${s.label}</p><div class="slot">${s.card ? cardHtml(s.card, Boolean(s.glow)) : '<p class="empty">閉じています</p>'}</div><p class="status${s.tone ? ` tone-${s.tone}` : ''}">${s.status ?? ''}</p></div>`
+      return `<div class="spot ${p}" role="group" aria-label="${s.label}"><p class="who">${s.label}</p><div class="slot">${s.card ? cardHtml(s.card, Boolean(s.glow)) : '<p class="empty">開いていません</p>'}</div><p class="status${s.tone ? ` tone-${s.tone}` : ''}">${s.status ?? ''}</p></div>`
     })
     .join('')
 }
@@ -121,6 +139,7 @@ async function fly(from: HTMLElement | null, to: HTMLElement | null, alive: Aliv
 
 interface Action { label: string; run: () => void; style?: string }
 function setControls(...actions: Action[]) {
+  panel.querySelectorAll('.ask').forEach((a) => a.remove())
   controls.replaceChildren(
     ...actions.map(({ label, run, style = '' }) => {
       const b = document.createElement('button')
@@ -132,12 +151,23 @@ function setControls(...actions: Action[]) {
     }),
   )
 }
+/** ボタンだけでは何を選ぶか分からないときの短い問い(40字まで)を、ボタンのすぐ上に置く(W34) */
+function act(ask: string, ...actions: Action[]) {
+  setControls(...actions)
+  const p = document.createElement('p')
+  p.className = 'ask'
+  p.textContent = ask
+  controls.before(p)
+}
 /** 動いているあいだは、ボタンを押せなくする。並びは変えない(画面が跳ばないように) */
 const hold = () => controls.querySelectorAll('button').forEach((b) => (b.disabled = true))
 
-function say(top: string) {
+/** 結果や答えの理由。変わった表のすぐ下に、要点の1文(多くても2文)だけを出す(W34)。
+ *  背の低い画面で下の操作の裏に隠れたときは、隠れた分だけ送る。上の文と表は、なるべく画面に残す */
+function say(text: string) {
   closeTerms()
-  mission.innerHTML = top
+  voice.innerHTML = text
+  if (text) revealAbove(voice, panel)
 }
 
 /** 結果のあとに、「なぜ、こうなったの？」を開けるようにする */
@@ -154,18 +184,19 @@ function quiz(
 ) {
   let misses = 0
   const show = () =>
-    setControls(
+    act(
+      q.ask,
       ...q.choices.map((c) => ({ label: c.label, run: () => void pick(c) })),
       ...(misses ? [{ label: '答えを見る', style: 'quiet peek', run: () => void pick(q.choices.find((c) => c.right)!, true) }] : []),
     )
   const pick = async (c: Choice, shown = false) => {
     // 前の答えの ○× は、次の答えを押した瞬間に消す
-    voice.textContent = ''
+    say('')
     why.hidden = true
     hold()
     q.reset()
     if (!(await q.play(c))) return
-    voice.innerHTML = `${shown ? '<b class="answer-tag">答え</b>' : verdict(c.right)}${shown ? `「${c.label}」。` : ''}${c.reason}`
+    say(`${shown ? '<b class="answer-tag">答え</b>' : verdict(c.right)}${shown ? `「${c.label}」。` : ''}${c.reason}`)
     if (c.right || shown) {
       showWhy(q.why)
       q.done()
@@ -174,7 +205,6 @@ function quiz(
     misses += 1
     show()
   }
-  voice.textContent = q.ask
   show()
 }
 
@@ -183,7 +213,7 @@ const flow = createScenes([oneByOne, twoOpen, leftOpenQuiz, toDb, looseQuiz, sch
     closeTerms()
     document.querySelectorAll('.flying').forEach((g) => g.remove())
     voice.textContent = ''
-    controls.replaceChildren()
+    setControls()
     why.hidden = true
     more.hidden = true
     ending.hidden = true
@@ -201,7 +231,7 @@ async function oneByOne(alive: Alive) {
     b: { label: 'Bさんの PC' },
   }
   draw()
-  say(`料理教室の予約表です。ファイルにして、${term('shared', 'みんなの置き場所')}に置いてあります。Aさんが、電話で予約を受けました。`)
+  setMission('one')
   const step = (label: string) => new Promise<void>((done) => setControls({ label, style: 'a', run: () => done() }))
   await step('ファイルを開く')
   if (!alive()) return
@@ -210,21 +240,21 @@ async function oneByOne(alive: Alive) {
   spots.mid.glow = false
   spots.a = { label: 'Aさんの PC', card: { kind: 'sheet', title: '写し', rows: BASE }, status: '開いています', glow: true }
   draw()
-  say(`開くと、ファイルの中身が、Aさんの PC に読みこまれます。これが${term('copy', '写し')}です。`)
+  say(`開くと、ファイルの中身が Aさんの PC に読みこまれます。これが${term('copy', '写し')}です。`)
   await step('青木さんの予約を書く')
   if (!alive()) return
   spots.a.card = { kind: 'sheet', title: '写し', rows: [...BASE, A_ROW], fresh: [A_ROW.name] }
   draw()
-  say('書いたのは、Aさんの PC の写しです。置き場所のファイルは、まだ前のままです。')
+  say('書いたのは Aさんの PC の写しです。置き場所のファイルはまだ前のままです。')
   await step('上書き保存する')
   if (!alive()) return
   hold()
   if (!(await fly(cardOf('a'), cardOf('mid'), alive))) return
   const saved = saveFile(BASE, [...BASE, A_ROW])
   spots.a = { label: 'Aさんの PC', card: { kind: 'sheet', title: '写し', rows: [...BASE, A_ROW] }, status: '保存しました', tone: 'a' }
-  spots.mid = { label: SHELF, card: { kind: 'sheet', title: '予約表', rows: saved.next, by: 'a', fresh: [A_ROW.name] }, status: 'Aさんの写しで置きかえ', tone: 'a' }
+  spots.mid = { label: SHELF, card: { kind: 'sheet', title: '予約表', rows: saved.next, by: 'a', fresh: [A_ROW.name] }, status: 'Aさんの写しで上書き', tone: 'a' }
   draw()
-  say(`${term('save', '上書き保存')}は、写しで、置き場所のファイルを丸ごと置きかえます。1人で使うなら、これで困りません。`)
+  say(`${term('save', '上書き保存')}すると、置き場所のファイルが写しで丸ごと置きかわります。1人で使うなら、これで困りません。`)
   setControls({ label: '2人で使う日へ', run: next })
 }
 
@@ -242,13 +272,13 @@ function twoOpen(alive: Alive) {
       b: { label: 'Bさんの PC', card: { kind: 'sheet', title: '写し', rows: [...BASE, B_ROW] }, status: '開いて書きました', glow: true },
     }
     draw()
-    say('電話が2本、続けて鳴りました。AさんとBさんが、それぞれファイルを開き、1件ずつ書きました。')
-    voice.textContent = tries ? '今度は、さっきと逆の順に保存します。' : '2人とも、上書き保存します。好きな順に押してください。'
+    setMission('two')
+    say('')
+    const ask = tries ? '今度は、さっきと逆の順に保存してください。' : '2人とも上書き保存します。好きな順に押してください。'
     const buttons = () =>
-      setControls(...(['a', 'b'] as Who[]).filter((w) => !order.includes(w)).map((w) => ({ label: `${NAME[w]}が保存`, style: w, run: () => void save(w) })))
+      act(ask, ...(['a', 'b'] as Who[]).filter((w) => !order.includes(w)).map((w) => ({ label: `${NAME[w]}が保存`, style: w, run: () => void save(w) })))
     const save = async (who: Who) => {
       hold()
-      voice.textContent = ''
       if (!(await fly(cardOf(who), cardOf('mid'), alive))) return
       const copy = (spots[who].card as SheetCard).rows
       const result = saveFile(shelf, copy)
@@ -256,20 +286,22 @@ function twoOpen(alive: Alive) {
       shelf = result.next
       lost = [...lost.filter((r) => !shelf.some((s) => s.name === r.name)), ...result.lost]
       spots[who] = { ...spots[who], status: '保存しました', tone: who, glow: false }
-      spots.mid = { label: SHELF, card: { kind: 'sheet', title: '予約表', rows: shelf, lost, by: who, fresh: copy.filter((r) => r.by).map((r) => r.name) }, status: `${NAME[who]}の写しで置きかえ`, tone: who }
+      spots.mid = { label: SHELF, card: { kind: 'sheet', title: '予約表', rows: shelf, lost, by: who, fresh: copy.filter((r) => r.by).map((r) => r.name) }, status: `${NAME[who]}の写しで上書き`, tone: who }
       draw()
       if (order.length < 2) return buttons()
       tries += 1
       const [first, last] = order
-      say(`2人とも「保存しました」。でも、置き場所の表から、${first === 'a' ? A_ROW.name : B_ROW.name}さんの予約が消えました。`)
-      voice.textContent = tries > 1 ? `順番を変えても、消えるのは、先に保存した人の1件です。` : ''
+      const gone = first === 'a' ? A_ROW.name : B_ROW.name
+      say(tries > 1
+        ? `今度は${gone}さんの予約が消えました。順番を変えても、消えるのは先に保存した人の1件です。`
+        : `2人とも「保存しました」と出たのに、置き場所の表から${gone}さんの予約が消えました。`)
       showWhy([
-        '2人とも、同じ2件の表を開きました。それぞれの PC に、写しが1つずつできました。',
-        `${NAME.a}の写しには${A_ROW.name}さん、${NAME.b}の写しには${B_ROW.name}さん。相手の1件は、自分の写しには入っていません。`,
-        `上書き保存は、写しで丸ごと置きかえます。後から保存した${NAME[last]}の写しに、${NAME[first]}の1件はありません。`,
-        'どちらの画面にも、エラーは出ません。消えたことに気づくのは、予約したはずのお客さんが来た日です。',
+        '2人とも同じ2件の表を開いたので、それぞれの PC に写しが1つずつできました。',
+        `${NAME.a}の写しには${A_ROW.name}さんの予約が、${NAME.b}の写しには${B_ROW.name}さんの予約が足されています。相手の1件は、自分の写しに入っていません。`,
+        `上書き保存は、写しでファイルを丸ごと置きかえます。後から保存した${NAME[last]}の写しには、${NAME[first]}が書いた1件がありません。`,
+        'どちらの画面にもエラーは出ません。消えたことに気づくのは、予約したはずのお客さんが来た日です。',
       ])
-      setControls({ label: '逆の順で試す', style: 'quiet', run: start }, { label: '開いたままだったら？', run: next })
+      setControls({ label: '逆の順で試す', style: 'quiet', run: start }, { label: 'ファイルを開いたままだったら？', run: next })
     }
     buttons()
   }
@@ -282,34 +314,34 @@ function leftOpenQuiz(alive: Alive) {
   const reset = () => {
     spots = {
       a: { label: 'Aさんの PC', status: '10時に保存しました', tone: 'a' },
-      mid: { label: SHELF, card: { kind: 'sheet', title: '予約表', rows: before, by: 'a' }, status: 'Aさんの写しで置きかえ', tone: 'a' },
-      b: { label: 'Bさんの PC', card: { kind: 'sheet', title: '写し', rows: [...BASE, B_ROW], fresh: [] }, status: '朝9時に開いたまま', glow: true },
+      mid: { label: SHELF, card: { kind: 'sheet', title: '予約表', rows: before, by: 'a' }, status: 'Aさんの写しで上書き', tone: 'a' },
+      b: { label: 'Bさんの PC', card: { kind: 'sheet', title: '写し', rows: [...BASE, B_ROW], fresh: [] }, status: '朝9時から開いたまま', glow: true },
     }
     draw()
   }
   reset()
-  say(`Bさんは朝9時にファイルを開き、昼まで閉じませんでした。その間に、Aさんが2件書いて、保存しました。`)
+  setMission('leftOpen')
   const answers = leftOpenAnswers()
   quiz({
-    ask: '昼に、Bさんも1件書いて、上書き保存します。置き場所の表は？',
+    ask: 'Bさんが昼に1件書いて上書き保存すると、置き場所の表はどうなるでしょうか？',
     choices: [
-      { label: '5件とも残る', right: answers.all, reason: 'Bさんの写しは、朝9時のままです。Aさんの2件は、写しに入っていません。' },
-      { label: 'Aさんの2件が消える', right: answers.aLost, reason: '朝9時の写しで、丸ごと置きかわりました。その間に保存された2件が消えます。' },
+      { label: '5件とも残る', right: answers.all, reason: 'Bさんの写しは朝9時のままで、Aさんの2件は入っていません。' },
+      { label: 'Aさんの2件が消える', right: answers.aLost, reason: '朝9時の写しで丸ごと置きかわったので、その間に保存されたAさんの2件が消えました。' },
       { label: 'Bさんの1件が入らない', right: answers.bMissing, reason: '後から保存したBさんの写しが、そのまま入ります。消えたのは、先に保存されたAさんの2件です。' },
     ],
     reset,
     play: async () => {
       if (!(await fly(cardOf('b'), cardOf('mid'), alive))) return false
       spots.b = { ...spots.b, status: '昼に保存しました', tone: 'b', glow: false }
-      spots.mid = { label: SHELF, card: { kind: 'sheet', title: '予約表', rows: after, lost, by: 'b', fresh: [B_ROW.name] }, status: 'Bさんの写しで置きかえ', tone: 'b' }
+      spots.mid = { label: SHELF, card: { kind: 'sheet', title: '予約表', rows: after, lost, by: 'b', fresh: [B_ROW.name] }, status: 'Bさんの写しで上書き', tone: 'b' }
       draw()
       return true
     },
     why: [
       'Bさんの写しは、朝9時に開いたときの2件のままでした。',
-      'Aさんの2件は、10時に置き場所に入りました。でも、Bさんの写しには届きません。',
-      '昼の上書き保存で、置き場所は朝9時の写しに、Bさんの1件を足したものに置きかわりました。',
-      '「同時に」は、同じ秒のことではありません。開いてから保存するまでの間が、ほかの人と重なることです。開いたまま席を離れても、重なります。',
+      'Aさんの2件は10時に置き場所に入りましたが、Bさんの写しには届きません。',
+      '昼の上書き保存で、置き場所は「朝9時の写しに、Bさんの1件を足したもの」に置きかわりました。',
+      '「同時に」は、同じ秒のことではありません。開いてから保存するまでの間が、ほかの人と重なることです。開いたまま席を離れても重なります。',
     ],
     done: () => setControls({ label: 'DB にすると？', run: next }),
   })
@@ -325,13 +357,14 @@ function toDb(alive: Alive) {
     b: { label: 'Bさんの PC', card: { kind: 'form', row: B_ROW }, glow: true },
   }
   draw()
-  say(`予約表を${term('db', 'DB')}に移しました。DB は、データをしまっておき、頼まれた1件ずつを書きこむ、専用のプログラムです。`)
-  voice.textContent = '2人とも、1件ずつ送ります。好きな順に押してください。'
+  setMission('toDb')
   const buttons = () =>
-    setControls(...(['a', 'b'] as Who[]).filter((w) => !order.includes(w)).map((w) => ({ label: `${NAME[w]}が送る`, style: w, run: () => void send(w) })))
+    act(
+      '2人とも1件ずつ送ります。好きな順に押してください。',
+      ...(['a', 'b'] as Who[]).filter((w) => !order.includes(w)).map((w) => ({ label: `${NAME[w]}が送る`, style: w, run: () => void send(w) })),
+    )
   const send = async (who: Who) => {
     hold()
-    voice.textContent = ''
     if (!(await fly(sendRow(who), cardOf('mid'), alive))) return
     order.push(who)
     table = twoInserts(order)
@@ -340,12 +373,12 @@ function toDb(alive: Alive) {
     spots.mid = { label: DB_PLACE, card: { kind: 'db', rows: table, fresh: [row.name] }, status: `${NAME[who]}の1件を足しました`, tone: who }
     draw()
     if (order.length < 2) return buttons()
-    say('どちらの1件も残りました。表を丸ごと置きかえず、届いた1件だけを足すからです。')
+    say('どちらの1件も残りました。DB は表を丸ごと置きかえず、届いた1件だけを足すからです。')
     setControls({ label: '20人が同時に予約したら？', run: () => void rush() })
   }
   const rush = async () => {
     hold()
-    say('お客さん20人のスマホから、同時に予約が届きます。')
+    say(`お客さん${CROWD.length}人のスマホから、同時に予約が届きます。`)
     let now = table
     for (const row of CROWD) {
       if (!calm && !(await sleep(60, alive))) return
@@ -357,7 +390,7 @@ function toDb(alive: Alive) {
     now = crowd(table)
     spots.mid = { label: DB_PLACE, card: { kind: 'db', rows: now, fresh: CROWD.slice(-3).map((r) => r.name) }, status: `${CROWD.length}件とも足しました`, tone: 'ok' }
     draw()
-    say(`${now.length}件になりました。大勢が同時に書いても、1件ずつ受け取って足すので、消えません。`)
+    say(`${now.length}件になりました。大勢が同時に書いても、DB は1件ずつ受け取って足すので消えません。`)
     setControls({ label: '書き方をまちがえたら？', run: next })
   }
   buttons()
@@ -372,16 +405,16 @@ function looseQuiz(alive: Alive) {
       <div class="card sheet glow"><p class="card-title">予約表<b>3件</b></p>${HEAD}${BASE.map((r) => rowHtml(r)).join('')}
       <div class="row by-b editing"><span class="name">${B_LOOSE.name}</span><span class="num">${B_LOOSE.count}<i class="caret" aria-hidden="true"></i></span></div>
       <div class="row total"><span>人数の合計</span><span class="num" id="total">${sum(BASE)}</span></div></div>
-      <p class="status" id="supply">材料は、合計の人数分を用意します</p></div>`
+      <p class="status" id="supply">材料は合計の人数分を用意します</p></div>`
   }
   reset()
-  say(`教室の材料は、${term('sum', '人数の合計')}を見て用意します。Bさんは、川野さんの人数に「3名くらい」と書きました。`)
+  setMission('loose')
   quiz({
-    ask: '書いたマスを確定すると、合計は？',
+    ask: '書いたマスを確定すると、合計はどうなるでしょうか？',
     choices: [
       { label: `${sum([...BASE, B_ROW])} になる`, right: false, reason: '合計の式は、文字の入ったマスを飛ばして足します。「3名くらい」は数に入りません。' },
-      { label: `${total} のまま`, right: true, reason: '「3名くらい」は文字なので、合計から黙って外れます。材料は3人分足りません。' },
-      { label: 'エラーが出る', right: false, reason: 'エラーは出ません。合計の式は、文字のマスを黙って飛ばします。だから、だれも気づきません。' },
+      { label: `${total} のまま`, right: true, reason: '「3名くらい」は文字なので、黙って合計から外れます。材料が3人分足りません。' },
+      { label: 'エラーが出る', right: false, reason: 'エラーは出ません。合計の式は文字のマスを黙って飛ばすので、だれも気づきません。' },
     ],
     reset,
     play: async () => {
@@ -393,18 +426,18 @@ function looseQuiz(alive: Alive) {
       const cell = $('#total', room)
       cell.textContent = String(total)
       cell.classList.add('checked')
-      if (uncounted([...BASE, B_LOOSE]).length) row?.insertAdjacentHTML('beforeend', '<span class="flag">数えていません</span>')
+      if (uncounted([...BASE, B_LOOSE]).length) row?.insertAdjacentHTML('beforeend', '<span class="flag">合計に入っていません</span>')
       const supply = $('#supply', room)
-      supply.textContent = `材料: ${total}人分(本当は${total + 3}人)`
+      supply.textContent = `材料は${total}人分(本当は${total + 3}人)`
       supply.className = 'status tone-bad'
       return true
     },
     why: [
-      '表計算のマスには、数字でも文字でも、何でも入ります。',
-      `合計の式は、数字のマスだけを足します。「3名くらい」は文字なので、飛ばされました。合計は${total}のまま、エラーも出ません。`,
-      'ずれに気づくのは、当日、材料が足りなくなったときです。',
+      '表計算のマスには、数字でも文字でも何でも入ります。',
+      `合計の式が足すのは、数字のマスだけです。「3名くらい」は文字なので飛ばされ、合計は${total}のまま、エラーも出ません。`,
+      'ずれに気づくのは、当日になって材料が足りなくなったときです。',
     ],
-    done: () => setControls({ label: 'DB なら？', run: next }),
+    done: () => setControls({ label: 'DB に送ったら？', run: next }),
   })
 }
 
@@ -419,33 +452,33 @@ function schemaQuiz(alive: Alive) {
     draw()
   }
   reset()
-  say(`DB の表には、${term('schema', 'スキーマ')}という決まりがあります。Bさんが、同じ「3名くらい」を DB に送ります。`)
+  setMission('schema')
   const refused = !insert(BASE, B_LOOSE, true).ok
   quiz({
-    ask: 'DB は、この1件をどうする？',
+    ask: 'DB はこの1件をどうするでしょうか？',
     choices: [
-      { label: 'そのまま入れる', right: !refused, reason: '人数の列は数字だけ、と決めてあります。決まりに合わない1件は、入れません。' },
-      { label: '断る', right: refused, reason: '決まりに合わない1件は、書きこむ前に断られます。Bさんは、その場で気づけます。' },
-      { label: '3 に直して入れる', right: false, reason: 'この DB は、勝手に直しません。断って、送った人に知らせます。直すのは、Bさんです。' },
+      { label: 'そのまま入れる', right: !refused, reason: '人数の列には数字だけを入れる、と決めてあります。決まりに合わない1件は入れません。' },
+      { label: '断る', right: refused, reason: '決まりに合わない1件は、書きこむ前に断られます。Bさんはその場で気づけます。' },
+      { label: '3 に直して入れる', right: false, reason: 'この DB は勝手に直しません。断って送った人に知らせるので、直すのはBさんです。' },
     ],
     reset,
     play: async () => {
       if (!(await fly(sendRow('b'), cardOf('mid'), alive, true))) return false
-      spots.b = { ...spots.b, card: { kind: 'form', row: B_LOOSE, refused: true }, glow: false, status: 'DB からの返事', tone: 'bad' }
-      spots.mid = { ...spots.mid, status: '断りました', tone: 'bad' }
+      spots.b = { ...spots.b, card: { kind: 'form', row: B_LOOSE, refused: true }, glow: false, status: 'DB からのエラー', tone: 'bad' }
+      spots.mid = { ...spots.mid, status: 'エラーを返しました', tone: 'bad' }
       draw()
       return true
     },
     why: [
-      'DB の表を作るときに、「人数は 1〜20 の数字」と決めておきました。これがスキーマです。',
-      '「3名くらい」は数字ではないので、DB は表に書きこまず、送った画面に断りを返しました。',
-      '表計算では、まちがいは黙って入り、合計がずれてから気づきました。DB では、書いたその場で気づけます。',
+      'DB の表を作るときに「人数は 1〜20 の数字」と決めておきました。これがスキーマです。',
+      '「3名くらい」は数字ではないので、DB は表に書きこまず、送った画面にエラーを返しました。',
+      '表計算では、まちがいが黙って入り、合計がずれてから気づきました。DB では、書いたその場で気づけます。',
     ],
-    done: () => setControls({ label: '3 と直して送る', style: 'b', run: () => void fix() }),
+    done: () => setControls({ label: '3 に直して送る', style: 'b', run: () => void fix() }),
   })
   const fix = async () => {
     hold()
-    voice.textContent = ''
+    say('')
     why.hidden = true
     spots.b = { label: 'Bさんの PC', card: { kind: 'form', row: B_ROW }, glow: true }
     draw()
@@ -454,7 +487,7 @@ function schemaQuiz(alive: Alive) {
     spots.b = { label: 'Bさんの PC', card: { kind: 'form', row: B_ROW, sent: true } }
     spots.mid = { label: DB_PLACE, card: { kind: 'db', rows: table, schema: true, total: true, fresh: [B_ROW.name] }, status: 'Bさんの1件を足しました', tone: 'b' }
     draw()
-    say(`直した1件は決まりに合うので、入りました。合計は${sum(table)}人です。`)
+    say(`直した1件は決まりに合うので入りました。合計は${sum(table)}人です。`)
     setControls({ label: '表計算か DB か、見分ける', run: next })
   }
 }
@@ -462,16 +495,16 @@ function schemaQuiz(alive: Alive) {
 /* 7. 境目。表計算で十分なのは、どんなときか */
 function boundary(alive: Alive) {
   const TEXT: Record<Room['id'], [string, string]> = {
-    one: ['ア', '先生が1人で書く。予約は月に20件ほど。'],
-    two: ['イ', '受付の2人が、電話を受けながら、それぞれ開いて書く。'],
-    order: ['ウ', '受付は1人。人数の合計で、材料を注文する。'],
+    one: ['ア', '先生が1人で書きます。予約は月に20件ほどです。'],
+    two: ['イ', '受付の2人が、電話を受けながらそれぞれ開いて書きます。'],
+    order: ['ウ', '受付は1人です。人数の合計を見て材料を注文します。'],
   }
   const reset = () => {
     room.dataset.layout = 'rooms'
     room.innerHTML = ROOMS.map((r) => `<div class="case" id="case-${r.id}" role="group" aria-label="教室${TEXT[r.id][0]}"><p class="case-name">${TEXT[r.id][0]}</p><p class="case-text">${TEXT[r.id][1]}</p><div class="case-show"></div></div>`).join('')
   }
   reset()
-  say('3つの教室が、予約表をファイルで使っています。')
+  setMission('boundary')
   /** 選んだ教室で、ファイルのまま使うと何が起きるかを見せる */
   const act = async (id: Room['id']) => {
     const box = $(`#case-${id} .case-show`, room)
@@ -485,8 +518,8 @@ function boundary(alive: Alive) {
           : [[rowHtml(B_LOOSE)], [rowHtml(B_LOOSE), `<div class="row total"><span>合計</span><span class="num">${looseTotal()}</span></div>`]]
     const result: Record<Room['id'], string> = {
       one: '<p class="verdict-line tone-ok">困りません</p>',
-      two: '<p class="verdict-line tone-bad">1件消えた</p>',
-      order: '<p class="verdict-line tone-bad">材料が足りない</p>',
+      two: '<p class="verdict-line tone-bad">1件消えました</p>',
+      order: '<p class="verdict-line tone-bad">材料が足りません</p>',
     }
     if (calm) {
       if (!(await sleep(150, alive))) return false
@@ -504,19 +537,19 @@ function boundary(alive: Alive) {
   }
   const short: Record<Room['id'], string> = { one: '先生1人', two: '受付2人', order: '材料の注文' }
   const reasons: Record<Room['id'], string> = {
-    one: '書くのは1人だけ。開いてから保存するまでが、だれとも重なりません。表計算で十分です。',
-    two: '2人の、開いてから保存するまでが重なると、1件が消えます。DB か、同時に書ける表計算サービスにします。',
-    order: '書くのは1人でも、形のちがう人数が入ると、合計が黙ってずれます。入れてよい形を決めておきます。',
+    one: '書くのは1人だけなので、開いてから保存するまでがだれとも重なりません。表計算で十分です。',
+    two: '2人の「開いてから保存するまで」が重なると、1件が消えます。DB か、同時に書ける表計算サービスにします。',
+    order: '書くのが1人でも、形のちがう人数が入ると、合計が黙ってずれます。入れてよい形を決めておきます。',
   }
   quiz({
-    ask: 'ファイルのままで困らないのは、どの教室？',
+    ask: 'ファイルのままで困らないのは、どの教室でしょうか？',
     choices: ROOMS.map((r) => ({ id: r.id, label: `${TEXT[r.id][0]} ${short[r.id]}`, right: !troubled(r), reason: reasons[r.id] })),
     reset,
     play: (c) => act(c.id as Room['id']),
     why: [
-      `イは、同時に書く人が2人。開いてから保存するまでが重なると、1件が消えます。${term('coedit', '同時に書ける表計算サービス')}か、DB を考えます。`,
-      'ウは、書く人は1人でも、形がずれると困る使い方です。入れてよい形を決められる DB が向いています。',
-      'アは、どちらでもありません。小さな表を1人で使うなら、表計算で十分です。',
+      `イは、同時に書く人が2人います。開いてから保存するまでが重なると1件が消えるので、${term('coedit', '同時に書ける表計算サービス')}か DB を考えます。`,
+      'ウは、書く人が1人でも、形がずれると困る使い方です。入れてよい形を決められる DB が向いています。',
+      'アはどちらでもありません。小さな表を1人で使うなら、表計算で十分です。',
     ],
     done: () => setControls({ label: 'まとめ', run: next }),
   })
@@ -528,9 +561,9 @@ function closing() {
   ending.hidden = false
   more.hidden = false
   more.open = false
-  say('表計算か、DB か。迷ったら、この2つを聞きます。')
-  ending.innerHTML = `<q>「何人が同時に書きますか？」</q><q>「間違った形で入ったら困りますか？」</q>
-    <p>1人で書く小さな表なら、表計算で十分です。同時に書く人がいる、形がずれると困る。どちらかが「はい」なら、DB を考えます。</p>`
+  setMission('closing')
+  ending.innerHTML = `<q>「何人が同時に書きますか？」</q><q>「形のちがう値が入ったら困りますか？」</q>
+    <p>1人で書く小さな表なら、表計算で十分です。同時に書く人がいるか、形がずれると困るか。どちらかが「はい」なら、DB を考えます。</p>`
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
 }
 
