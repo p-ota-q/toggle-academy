@@ -2,7 +2,6 @@
 // ここに書いた観点は、そのレッスンでは確認の機械が見ない。直したら、ここから消す。新しいレッスンは足さない
 export const NOT_YET: Record<string, string[]> = {
   'change-the-number': ['W35'],
-  'excel-as-db': ['W33', 'W34', 'W35', 'W37'],
   'follow-one-order': ['W34', 'W35', 'W37'],
   'name-hides-work': ['W35', 'W37'],
   'plausible-answer': ['W34', 'W35', 'W37'],
