@@ -87,7 +87,7 @@ const MISSION = {
   inside: '中では注文が DB まで届いていました。消えたのは帰りの返事です。',
   twice: `DB に同じ注文が2件あります。${term('double', '二重送信')}です。`,
   kept: '注文は入っていたので、ケーキは用意されます。',
-  checked: '確かめると、注文1 が入っていました。',
+  checked: '確かめると、注文1が入っていました。',
   ending: '画面にエラーが出たら、こう聞いてみましょう。',
 }
 steadyText(mission, Object.values(MISSION))
@@ -308,7 +308,7 @@ function failedOnTheWayBack() {
 
 const CUT_WHY = [
   '行きで切れたとき: 注文はサーバーに届かないので、DB には何も書かれません。',
-  '帰りで切れたとき: 注文は DB まで届いて書かれています。消えたのは、そのあとの返事だけです。',
+  '帰りで切れたとき: 注文は DB まで届いて書かれています。消えたのはそのあとの返事だけです。',
   'どちらのときも、画面は返事を受け取れません。中で何が起きたかを知らないまま、同じ「失敗しました」を表示します。',
 ]
 const QUIZ_WHY = [
@@ -369,7 +369,7 @@ const flow = createScenes([
       log.hidden = false
       log.innerHTML = (['go', 'back'] as const)
         .filter((c) => tried.has(c))
-        .map((c) => `<li><b>${c === 'go' ? '行き' : '帰り'}で切った</b><span>画面:「失敗しました」</span><span class="${tried.get(c) ? 'kept' : ''}">DB: ${tried.get(c) ? '注文1 が残った' : '何も残っていない'}</span></li>`)
+        .map((c) => `<li><b>${c === 'go' ? '行き' : '帰り'}で切った</b><span>画面:「失敗しました」</span><span class="${tried.get(c) ? 'kept' : ''}">DB: ${tried.get(c) ? '注文1が残った' : '何も残っていない'}</span></li>`)
         .join('')
       if (tried.size === 2) {
         mission.textContent = MISSION.both
