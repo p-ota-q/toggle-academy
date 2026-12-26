@@ -143,7 +143,8 @@ export function render(slug: string, source: string, glossary: Glossary): Articl
       const tag = ordered ? 'ol' : 'ul'
       out.push(`<${tag}>${items.map((it) => {
         for (const p of checkSentence(it.text)) problems.push(`${where(it.line)}: ${p}`)
-        return `<li>${safe(() => inline(it.text, glossary, used, where(it.line)))}</li>`
+        // ことばの補足は、shared/terms.ts が .term-host のすぐ後ろに開く。<li> の後ろ(<ol> の直下)に開くと、並びの形が崩れるため
+        return `<li><span class="term-host">${safe(() => inline(it.text, glossary, used, where(it.line)))}</span></li>`
       }).join('')}</${tag}>`)
       continue
     }
