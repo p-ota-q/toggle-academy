@@ -79,3 +79,15 @@ export function steadyText(el: HTMLElement, texts: string[] = []) {
   addEventListener('resize', update)
   update()
 }
+
+/** 理由の文などが、下に貼りついた操作欄(bar)の裏に隠れているときだけ、隠れている分だけ送る(W27、W34)。
+ *  上の文や絵は、なるべく画面に残す。同じ操作の中で何度呼んでも、描く直前に1回だけ測る */
+let revealing = 0
+export function revealAbove(el: HTMLElement, bar: HTMLElement) {
+  cancelAnimationFrame(revealing)
+  revealing = requestAnimationFrame(() => {
+    if (!el.textContent?.trim()) return
+    const hidden = el.getBoundingClientRect().bottom - (innerHeight - bar.offsetHeight - 8)
+    if (hidden > 0) scrollBy({ top: hidden, behavior: calm ? 'auto' : 'smooth' })
+  })
+}
