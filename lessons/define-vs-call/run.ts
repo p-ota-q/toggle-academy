@@ -1,7 +1,7 @@
 // 小さなコードを、本物の JavaScript と同じ決まりで1行ずつ動かし、起きたことを順に並べる。
 // 画面は、この並び(events)をそのまま見せるだけにする。絵が台本ではなく、計算の結果になるように(docs/direction.md の5)。
 // 決まりは JavaScript に合わせる: function で書いた関数は、動かし始める前に用意される(巻き上げ)。
-// 書いた所を通っても、中の手順は動かない。呼んだときだけ、引数が箱に入って動き、return の答えが呼んだ所へ戻る
+// 定義した所を通っても、中の手順は動かない。呼んだときだけ、引数が箱に入って動き、return の答えが呼んだ所へ戻る
 
 export type Expr =
   | { num: number }
@@ -70,25 +70,25 @@ const calcWords = ([name, op, num]: [string, '-' | '/', number]) => `「${name}�
 function explainOf(stmt: Stmt): string | undefined {
   switch (stmt.kind) {
     case 'def':
-      return `「${stmt.name}」という名前で、中の手順をしまいます。( ) の中の「${stmt.param}」は、呼ばれたときに渡される値を入れる箱です。`
+      return `関数「${stmt.name}」を定義します。( ) の中の「${stmt.param}」は、呼ばれたときに渡される値が入る箱です。`
     case 'if':
-      return `「${stmt.param}」が ${stmt.atLeast} 以上なら、{ } の中へ進みます。そうでなければ、中を飛ばします。`
+      return `「${stmt.param}」が ${stmt.atLeast} 以上なら { } の中へ進み、そうでなければ中を飛ばします。`
     case 'return': {
       const v = stmt.value
       const what = 'num' in v ? String(v.num) : 'calc' in v ? calcWords(v.calc) : 'その値'
-      return `${what}を答えにして、呼んだ所へ返します。関数の手順は、ここで終わります。`
+      return `${what}を答えとして、呼んだ所へ返します。関数の手順はここで終わります。`
     }
     case 'let':
-      return `「${stmt.name}」という名前の、空の箱を作ります。`
+      return `「${stmt.name}」という名前の空の箱を作ります。`
     case 'set': {
       const v = stmt.value
-      if ('call' in v) return `「${v.call}」を、${v.arg} を渡して呼びます。返ってきた答えを、「${stmt.name}」の箱に入れます。`
-      if ('fn' in v) return `かっこが無いので、「${v.fn}」を呼びません。しまってある手順そのものを、「${stmt.name}」の箱に入れます。`
+      if ('call' in v) return `${v.arg} を渡して「${v.call}」を呼び、返ってきた答えを「${stmt.name}」の箱に入れます。`
+      if ('fn' in v) return `かっこが無いので「${v.fn}」は呼ばれず、関数そのものが「${stmt.name}」の箱に入ります。`
       return undefined
     }
     case 'expr': {
       const v = stmt.value
-      if ('call' in v) return `「${v.call}」を、${v.arg} を渡して呼びます。返ってきた答えを入れる先は、書いてありません。`
+      if ('call' in v) return `${v.arg} を渡して「${v.call}」を呼びます。返ってきた答えを入れる先は書いてありません。`
       return undefined
     }
     default:
@@ -111,7 +111,7 @@ export function layout(program: Stmt[]) {
         case 'def':
           add(stmt, `function ${s('name', stmt.name)}(${stmt.param}) {`, `function ${stmt.name}(${stmt.param}) {`, { head: stmt.name, inside: undefined, box: { name: stmt.param, param: true } })
           walk(stmt.body, depth + 1, stmt.name)
-          add(null, '}', '}', { explain: `「${stmt.name}」の手順は、ここまでです。` })
+          add(null, '}', '}', { explain: `関数「${stmt.name}」の定義はここまでです。` })
           break
         case 'if':
           add(stmt, `if (${stmt.param} >= ${stmt.atLeast}) {`, `if (${stmt.param} >= ${stmt.atLeast}) {`)
@@ -147,7 +147,7 @@ export function run(program: Stmt[]) {
   const ran = new Set<number>()
   const defs = new Map<string, Extract<Stmt, { kind: 'def' }>>()
   for (const stmt of program) if (stmt.kind === 'def') defs.set(stmt.name, stmt)
-  // 動かし始める前に、function で書いた関数をまとめて用意する(しまう)
+  // 動かし始める前に、function で書いた関数をまとめて用意する(巻き上げ)
   events.push({ type: 'prepare', defs: [...defs.keys()] })
   const vars: Record<string, Value> = {}
 
@@ -212,4 +212,4 @@ export function run(program: Stmt[]) {
 }
 
 /** 箱に出す文字 */
-export const valueText = (v: Value) => (v === undefined ? '空' : typeof v === 'number' ? String(v) : `${v.fn}の手順`)
+export const valueText = (v: Value) => (v === undefined ? '空' : typeof v === 'number' ? String(v) : `関数「${v.fn}」`)
