@@ -12,6 +12,10 @@ permissions:
 jobs:
   check:
     uses: ./.github/workflows/check.yml
+    # 呼び出す側で、呼ばれる側のジョブが使える権限の上限を決める。check.yml の keep-shots(プルリクエストのときだけ動く)が
+    # contents: write を持つので、ここで上限を開けておかないと、main に入ったときに確認が始まらない。ほかのジョブは read のまま
+    permissions:
+      contents: write
 
   build:
     if: github.ref == 'refs/heads/main'
