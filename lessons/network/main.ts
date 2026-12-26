@@ -412,7 +412,7 @@ const flow = createScenes([
     mission.textContent = MISSION[6]
     if (!(await until(attackerIsAtDb, alive))) return
     mission.textContent = MISSION[7]
-    say(`攻撃者は扉を端から順に試していて(${term('scan', 'ポートスキャン')})、開いていたので入れただけです。DB に直接つながるとアプリの確認を通らないので、パスワードが当たるまで何度でも試せます。`)
+    say(`攻撃者は${term('scan', 'ポートスキャン')}で扉を端から順に試していて、開いていたので入れただけです。DB に直接つながるとアプリの確認を通らないので、パスワードが当たるまで何度でも試せます。`)
     if (!(await sleep(2600, alive))) return
     await choose('なぜ通れたの？')
     if (alive()) flow.next()
