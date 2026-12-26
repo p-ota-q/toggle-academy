@@ -1,4 +1,4 @@
-import { $, calm } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -20,25 +20,40 @@ const panel = $('.panel')
 addTerms({
   file: {
     title: 'ファイル',
-    body: '<p>コードは、いくつものファイルに分けて書かれています。1つのボタンを押しただけでも、いくつものファイルの行が、順に動きます。</p><p>ファイルの一覧の並びは、名前の順などで、動く順番とは関係ありません。</p>',
+    body: '<p>コードは、いくつものファイルに分けて書かれています。ボタンを1つ押しただけでも、いくつものファイルの行が順に動きます。</p><p>ファイルの一覧は名前の順などで並んでいて、動く順番とは関係ありません。</p>',
   },
   db: {
     title: 'DB(データベース)',
-    body: '<p>アプリのデータをしまっておく場所です。注文を受けると、ここに1行書かれます。</p>',
+    body: '<p>アプリのデータを保存しておく場所です。注文を受けると、ここに1行書き込まれます。</p>',
   },
   if: {
     title: 'if(もし〜なら)',
-    body: '<p><code>if (…)</code> の ( ) の中が正しいときだけ、すぐ下の { } の中を動かします。正しくなければ、とばして先へ進みます。</p><p>値が決まっていないと、どちらへ進むか決まりません。</p>',
+    body: '<p><code>if (…)</code> は、( ) の中の条件が成り立つときだけ、続く { } の中を実行します。成り立たなければ { } の中を飛ばして先へ進みます。</p><p>値が決まっていないと、どちらへ進むかも決まりません。</p>',
   },
   call: {
-    title: '呼ぶ',
-    body: '<p><code>値段を計算(注文)</code> のように、名前のあとに ( ) を付けると、別の所に書いてある手順が動きます。これを「呼ぶ」と言います。( ) の中の値が、呼んだ先へ渡されます。</p><p>呼ばれた先が終わると、呼んだ行へ戻ってきます。</p>',
+    title: '呼び出し',
+    body: '<p><code>値段を計算(注文)</code> のように関数の名前のあとに ( ) を付けると、別の場所に定義してある関数が動きます。これを関数の呼び出しと言います。( ) の中の値は、呼び出した先へ渡されます。</p><p>呼び出した先の関数が終わると、呼び出した行へ戻ってきます。</p>',
+  },
+  local: {
+    title: '関数の中の変数',
+    body: '<p>変数は、値を入れておく名前の付いた入れ物です。関数の中で <code>let</code> や <code>const</code> で作った変数は、その関数の中でだけ使えます。関数が終わると消え、外の値は変わりません。</p>',
   },
   text: {
     title: '文字と数',
-    body: "<p>同じ「2」でも、<code>'2'</code> のように ' で囲んであるのは文字、<code>2</code> は数です。</p><p>画面の入力欄から読んだ値は、数字に見えても文字です。文字の '2' に 1 を足すと、つながって '21' になります。</p>",
+    body: "<p>同じ「2」でも、<code>'2'</code> のように ' で囲んであるのは文字で、<code>2</code> は数です。</p><p>画面の入力欄から読んだ値は、数字に見えても文字です。文字の '2' に 1 を足すと、つながって '21' になります。</p>",
   },
 })
+
+/** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の地図が上下に動かない(W37) */
+const MISSION = {
+  start: `からあげ弁当を注文すると ${term('db', 'DB')} に何がどんな形で入るのか、コードで確かめます。地図の棒1本が1行です。7つの${term('file', 'ファイル')}のどこから読み始めますか？`,
+  which: `注文の処理には ${term('if', 'if')} で道が分かれる所があります。注文ボタンを押した所から、どの注文を追いかけますか？`,
+  walk: `この1件に付いていきます。値が渡されるたびに、その形(どんな欄があるか、中身が${term('text', '文字か数か')})を見ます。`,
+  shape: '保存.js のこの行を読むとき、「注文」の中身はどうなっていますか？ 地図の印①〜⑤は、形が変わった所です。',
+  second: '次はからあげ弁当を6個にします。ほかは1件目と同じです。1件目の道(青)とどこで分かれますか？',
+  summary: 'コードを開いたら、こう聞いてみてください。',
+}
+steadyText(mission, Object.values(MISSION))
 
 /** 動きを減らしているときは、ほとんど待たずに結果の形にする。色の変化と数で、何が起きたかは分かる(W31) */
 const pause = (ms: number, alive: Alive) => sleep(calm ? Math.min(ms, 30) : ms, alive)
@@ -52,7 +67,7 @@ function drawApp(values: Partial<Record<Field, string>> = {}, o: { glow?: boolea
   app.innerHTML =
     `<span class="item">からあげ弁当</span>${box('個数')}${box('受け取り')}${box('クーポン')}` +
     `<span class="fake-button${o.glow ? ' glow' : ''}" aria-hidden="true">注文する</span>` +
-    (o.reply ? `<span class="reply">${esc(o.reply)}</span>` : '')
+    `<span class="reply">${o.reply ? esc(o.reply) : ''}</span>`
 }
 const appValues = (i: Partial<Input>): Partial<Record<Field, string>> => ({
   個数: i.個数 ?? '?',
@@ -200,11 +215,21 @@ const missing = (a: Shape, b: Shape) =>
   a.kind === 'fields' && b.kind === 'fields' ? b.fields.map(([k]) => k).filter((k) => !a.fields.some(([x]) => x === k)) : []
 
 /** 今の行が、下の操作欄に隠れないよう、要る分だけスクロールする(W26、W27) */
-function keepInView(target: Element | null = lens.querySelector('.now') ?? lens) {
+function keepInView(target: Element | null = [...lens.querySelectorAll('.now')].pop() ?? lens) {
   if (!target || lens.hidden) return
   const r = target.getBoundingClientRect()
   const limit = panel.getBoundingClientRect().top - 8
   if (r.bottom > limit) scrollBy({ top: Math.min(r.bottom - limit, Math.max(0, r.top - 60)), behavior: calm ? 'auto' : 'smooth' })
+}
+
+/** 場面に入ったとき、見るべき所(el の下のはし)が下に貼りついた操作の上に来るまで送る。前の場面からのスクロールを上書きするので、行き先は絶対の位置で決める(W26) */
+function showOnEnter(el: () => Element | null) {
+  requestAnimationFrame(() => {
+    const target = el()
+    if (!target) return
+    const want = target.getBoundingClientRect().bottom + scrollY - (innerHeight - panel.offsetHeight - 8)
+    if (want > 0) scrollTo({ top: want, behavior: calm ? 'auto' : 'smooth' })
+  })
 }
 
 /* ---------- 操作 ---------- */
@@ -222,18 +247,22 @@ function setControls(...actions: Action[]) {
     }),
   )
 }
-const say = (m: string, v = '') => {
+const say = (m: string) => {
   closeTerms()
   mission.innerHTML = m
-  voice.innerHTML = v
+  voice.innerHTML = ''
+}
+/** 答えの理由を、変わったコードや札のすぐ下に出す。下に貼りついた操作の裏に隠れたら、隠れた分だけ送る(W27、W34) */
+const tell = (html: string) => {
+  voice.innerHTML = html
+  if (html) revealAbove(voice, panel)
 }
 const setMeter = (html: string) => (meter.innerHTML = html)
 const readCount = (n: number) => `読んだ行 <b>${n}</b> / ${totalLines}`
 
 /** 選ぶ場面の共通の流れ。答えるたびに、前の ○× を消してから、その答えで起きることを動かす */
 interface Choice { label: string; right: boolean; play(alive: Alive): Promise<boolean>; why: string }
-function quiz(alive: Alive, o: { choices: Choice[]; reset(): void; answer: string; nextLabel: string; view?: () => Element | null }) {
-  const look = () => keepInView(o.view?.())
+function quiz(alive: Alive, o: { choices: Choice[]; reset(): void; answer: string; nextLabel: string }) {
   let missed = false
   let busy = false
   const right = o.choices.find((c) => c.right)!
@@ -255,20 +284,18 @@ function quiz(alive: Alive, o: { choices: Choice[]; reset(): void; answer: strin
   async function pick(c: Choice) {
     if (!(await start(c))) return
     if (c.right) {
-      voice.innerHTML = `${verdict(true)}${c.why}`
       setControls({ label: o.nextLabel, run: next })
+      tell(`${verdict(true)}${c.why}`)
     } else {
       missed = true
-      voice.innerHTML = `${verdict(false)}${c.why}`
       ask()
+      tell(`${verdict(false)}${c.why}`)
     }
-    look()
   }
   async function reveal() {
     if (!(await start(right))) return
-    voice.innerHTML = `${o.answer}${right.why}`
     setControls({ label: o.nextLabel, run: next })
-    look()
+    tell(`${o.answer}${right.why}`)
   }
   ask()
 }
@@ -293,7 +320,7 @@ function whereToStart(alive: Alive) {
     setMeter(readCount(0))
   }
   reset()
-  say(`からあげ弁当の注文で、${term('db', 'DB')}に何が、どんな形で入るのか。コードで確かめます。地図の棒1本が1行です。7つの${term('file', 'ファイル')}の、どこから読み始めますか？`)
+  say(MISSION.start)
   const sweep = async (locs: Loc[]) => {
     let n = 0
     for (const l of locs) {
@@ -318,13 +345,13 @@ function whereToStart(alive: Alive) {
         label: '一覧のいちばん上から',
         right: false,
         play: () => sweep(top),
-        why: `一覧の並びは、動く順番とは関係ありません。${top.length}行読んでも、注文ボタンを押したときに、どこから動き始めるのかが出てきません。`,
+        why: `一覧の並びは、動く順番とは関係ありません。${top.length}行読んでも、注文ボタンを押したときにどこから動き始めるのかは分かりません。`,
       },
       {
         label: 'いちばん長いファイルから',
         right: false,
         play: () => sweep(long.lines.map((_, line) => ({ file: long.name, line }))),
-        why: `いちばん長いのは、お店の人が使う画面のファイルでした。お客さんが注文するときには、1行も動きません。`,
+        why: 'いちばん長いのは、お店の人が使う管理画面のファイルでした。お客さんが注文するときには1行も動きません。',
       },
       {
         label: '注文ボタンを押した所から',
@@ -340,7 +367,7 @@ function whereToStart(alive: Alive) {
           drawLens('画面.js', 4, 7, { now: [start.line] })
           return a()
         },
-        why: '押した所から読むと、最初に動く1行が決まります。ここから、呼ばれる先へたどれます。',
+        why: `押した所から読むと、最初に動く1行が決まります。そこから${term('call', '呼び出される')}先へたどれます。`,
       },
     ],
     answer: '答えは「注文ボタンを押した所から」でした。',
@@ -361,7 +388,7 @@ function whichOne(alive: Alive) {
     setMeter('')
   }
   reset()
-  say(`注文には、${term('if', 'if')} で道が分かれる所があります。注文ボタンの所から、どの注文を追いかけますか？`)
+  say(MISSION.which)
   const follow = (known: Partial<Input>) => async (a: Alive) => {
     drawApp(appValues(known))
     const all = roads(ordersWith(known))
@@ -379,7 +406,7 @@ function whichOne(alive: Alive) {
     const pills: Record<number, string> = {}
     for (const [line, body] of [[3, 4], [6, 7], [9, 10]]) {
       const goes = all.map((r) => r.some((l) => l.file === '値段.js' && l.line === body))
-      pills[line] = goes.every(Boolean) ? 'はい' : goes.some(Boolean) ? 'どちらも' : 'いいえ'
+      pills[line] = goes.every(Boolean) ? '入る' : goes.some(Boolean) ? 'どちらも' : '入らない'
     }
     drawLens('値段.js', 1, 13, { visited, pills })
     return a()
@@ -387,36 +414,35 @@ function whichOne(alive: Alive) {
   quiz(alive, {
     reset,
     choices: [
-      { label: 'どんな注文でも', right: false, play: follow({}), why: '値が決まっていないので、if のたびに道が2つに分かれます。分かれた先も、全部読むことになります。' },
+      { label: 'どんな注文でも', right: false, play: follow({}), why: '値が決まっていないので、if のたびに道が2つに分かれます。分かれた先も全部読むことになります。' },
       {
         label: 'からあげ弁当を2個',
         right: false,
         play: follow({ 個数: '2' }),
-        why: '個数は決まっても、受け取り方とクーポンが決まっていません。そこで、まだ道が分かれます。1件とは、値を全部決めた注文のことです。',
+        why: '受け取り方とクーポンが決まっていないので、まだ道が分かれます。1件とは、値を全部決めた注文のことです。',
       },
       {
         label: '2個・店で受け取り・クーポンなし',
         right: true,
         play: follow(FIRST),
-        why: '値が全部決まっているので、if のたびに、進む道が1つに決まります。通らない道は、読みません。',
+        why: '値が全部決まっているので、if のたびに進む道が1つに決まります。通らない道は読みません。',
       },
     ],
     answer: '答えは「2個・店で受け取り・クーポンなし」でした。',
-    view: () => meter,
-    nextLabel: 'この1本を、値に付いていく',
+    nextLabel: 'この1件に付いていく',
   })
 }
 
 /** 3. 1本だけたどり、運んでいる値の形が変わる所に印を付ける */
 const STOP_WHY = [
   '',
-  '入力は、名前も中身もそのまま、注文.js に渡りました。ここでは、個数が空かどうかを見ただけです。',
-  "個数が、文字の '2' から数の 2 に変わりました。名前も「入力」から「注文」になります。",
-  '値段を計算は、自分の箱「合計」で金額を計算して返すだけです。注文の中身は、ここでは変わりません。',
-  '返ってきた 960 が、注文の中の「合計」に入りました。欄が1つ増えます。',
-  '注文の中身を写して、受け付けた時刻を足した「行」になりました。',
-  '合計は 5000 円より少ないので、印は付きません。行は、そのままの形で DB に書かれます。',
-  'DB から返ってきたのは注文番号だけ。それを文字につないで、返事の文字になりました。',
+  '入力は名前も中身もそのまま注文.js に渡りました。ここでは個数が空かどうかを見ただけです。',
+  "個数が文字の '2' から数の 2 に変わりました。名前も「入力」から「注文」になります。",
+  `「値段を計算」は、${term('local', '関数の中だけの変数')}「合計」で金額を計算して返すだけです。注文の中身はここでは変わりません。`,
+  '返ってきた 960 が注文の「合計」に入りました。欄が1つ増えます。',
+  '注文の中身を写し、受け付けた時刻を足して「行」ができました。',
+  '合計が 5000 円より少ないので、「確認」の欄は足されません。行はそのままの形で DB に書き込まれます。',
+  'DB から返ってきたのは注文番号だけです。それを文字につないで、返事の文字ができました。',
 ]
 function walk() {
   drawMap()
@@ -448,12 +474,11 @@ function walk() {
     threads = [{ locs: done, cls: 'r1' }]
     drawThreads()
     setMeter(readCount(linesOn([done]).size))
-    lensFor(s, tagHtml('運んでいるもの', s.before.name, s.before.shape))
-    mission.innerHTML = `この1件に付いていきます。値が渡されるたびに、その形(中の欄と、${term('text', '文字か数か')})を見ます。`
-    voice.innerHTML = ''
+    lensFor(s, tagHtml('今の値', s.before.name, s.before.shape))
+    say(MISSION.walk)
     const ask = document.createElement('p')
     ask.className = 'ask'
-    ask.textContent = 'ここを通ると、運んでいる値の形は変わりますか？'
+    ask.textContent = 'ここを通ると、値の形は変わりますか？'
     setControls(
       { label: '形が変わる', run: () => answer(true) },
       { label: '変わらない', run: () => answer(false) },
@@ -471,7 +496,7 @@ function walk() {
     drawThreads()
     setMeter(readCount(linesOn([done]).size))
     const changes = diff(s.before.shape, s.after.shape)
-    lensFor(s, tagHtml(s.changed ? '形が変わった' : 'そのまま', s.after.name, s.after.shape, changes, s.changed ? 'changed' : 'same'))
+    lensFor(s, tagHtml(s.changed ? '形が変わった' : '形は同じ', s.after.name, s.after.shape, changes, s.changed ? 'changed' : 'same'))
     if (s.file === '保存.js' && s.lines.includes(5)) drawDb([{ fields: road1.row! }])
     const last = at === stops.length - 1
     if (last) {
@@ -482,10 +507,9 @@ function walk() {
       setMeter(readCount(first1.size))
       drawApp(appValues(FIRST), { reply: road1.reply })
     }
-    voice.innerHTML = `${verdict(changed === s.changed)}${STOP_WHY[at]}`
     at += 1
-    setControls(last ? { label: '今の形を、聞かれたら', run: next } : { label: '次の所へ', run: showStop })
-    keepInView()
+    setControls(last ? { label: '今の形を答えてみる', run: next } : { label: '次の所へ', run: showStop })
+    tell(`${verdict(changed === s.changed)}${STOP_WHY[at - 1]}`)
   }
   // 最初の形は、画面で作ったときの形。ここに①の印を付けてから、歩き始める
   pins = [pinOf(stops[0], 0)]
@@ -508,7 +532,7 @@ function shapeNow(alive: Alive) {
     drawLens('保存.js', 0, 6, { now: [1], tag: tagHtml('この行で', '注文', null) })
   }
   reset()
-  say('保存.js の、この行を読むとき、「注文」の中はどうなっていますか？ 地図の印 ①〜⑤ が、形の変わった所です。')
+  say(MISSION.shape)
   const real = s5.before.shape
   const pickShape = (shape: Shape) => async (a: Alive) => {
     const mine = shape.kind === 'fields' ? [...shape.fields, ['受付', '12:05'] as [string, string]] : []
@@ -517,7 +541,7 @@ function shapeNow(alive: Alive) {
     drawLens('保存.js', 0, 6, {
       now: [1],
       tag:
-        tagHtml('あなたの読み', '注文', shape, diff(real, shape), 'mine', missing(shape, real)) +
+        tagHtml('あなたの答え', '注文', shape, diff(real, shape), 'mine', missing(shape, real)) +
         tagHtml('DB に入った行', '行', { kind: 'fields', fields: truth }, wrongKeys, 'truth'),
     })
     if (!(await pause(250, a))) return false
@@ -532,32 +556,34 @@ function shapeNow(alive: Alive) {
         label: "個数 '2'・合計なし",
         right: false,
         play: pickShape(at(0)),
-        why: 'それは画面で作ったときの形(①)です。②で個数が数になり、③で合計が足されています。その形なら、DB の行に合計が入らないはずです。',
+        why: 'それは画面で作ったときの形(①)です。そのあと②で個数が数になり、③で合計が足されたので DB の行には合計が入っています。',
       },
       {
         label: '個数 2・合計なし',
         right: false,
         play: pickShape(at(2)),
-        why: 'それは②のあとの形です。③で、値段を計算から返った合計が足されています。その形なら、DB の行に合計が入らないはずです。',
+        why: 'それは②のあとの形です。③で「値段を計算」から返ってきた合計が足されたので DB の行には合計が入っています。',
       },
       {
         label: '個数 2・合計 960',
         right: true,
         play: pickShape(at(4)),
-        why: '②で個数が数になり、③で合計が足されたあとの形です。印を順に見ると、今の形が言えます。',
+        why: '②で個数が数になり、③で合計が足されたあとの形です。印を順に見ていけば、今の形が言えます。',
       },
     ],
     answer: '答えは「個数 2・合計 960」でした。',
     nextLabel: '2件目の注文をたどる',
   })
+  // 「この行」が操作の裏に隠れないようにする
+  showOnEnter(() => lens.querySelector('.now'))
 }
 
 /** 5. 2本目は、どこで分かれるか */
 function secondRoad(alive: Alive) {
   const candidates: { at: Loc; label: string }[] = [
     { at: { file: '注文.js', line: 4 }, label: '① 個数を数にする所' },
-    { at: { file: '値段.js', line: 3 }, label: '② 5個以上か見る所' },
-    { at: { file: '保存.js', line: 2 }, label: '③ 5000円以上か見る所' },
+    { at: { file: '値段.js', line: 3 }, label: '② 5個以上かを見る所' },
+    { at: { file: '保存.js', line: 2 }, label: '③ 5000円以上かを見る所' },
   ]
   const reset = () => {
     drawMap()
@@ -571,7 +597,7 @@ function secondRoad(alive: Alive) {
     lens.hidden = true
   }
   reset()
-  say('次は、からあげ弁当を6個。ほかは1件目と同じです。1件目の道(青)と、どこで分かれますか？')
+  say(MISSION.second)
   const two = road2.visits.map(key)
   const go = (c: { at: Loc }) => async (a: Alive) => {
     const end = two.indexOf(key(c.at))
@@ -601,16 +627,16 @@ function secondRoad(alive: Alive) {
   quiz(alive, {
     reset,
     choices: [
-      { label: candidates[0].label, right: false, play: go(candidates[0]), why: 'ここでは、個数が 6 になるだけで、通る行は1件目と同じです。' },
+      { label: candidates[0].label, right: false, play: go(candidates[0]), why: 'ここでは個数が 6 になるだけで、通る行は1件目と同じです。' },
       {
         label: candidates[1].label,
         right: true,
         play: go(candidates[1]),
-        why: '6個は5個以上なので、1件目が通らなかった「200 円引く」行へ入ります。新しく読むのは、その1行だけ。ほかは1件目の道を、そのまま使えます。',
+        why: '6個は5個以上なので、1件目では通らなかった「200 円引く」行に入ります。新しく読むのはその1行だけで、ほかは1件目の道をそのまま使えます。',
       },
-      { label: candidates[2].label, right: false, play: go(candidates[2]), why: '6個でも合計は 2680 円。5000 円より少ないので、ここも1件目と同じ道を進みます。' },
+      { label: candidates[2].label, right: false, play: go(candidates[2]), why: '6個でも合計は 2680 円です。5000 円より少ないので、ここも1件目と同じ道を進みます。' },
     ],
-    answer: '答えは「② 5個以上か見る所」でした。',
+    answer: '答えは「② 5個以上かを見る所」でした。',
     nextLabel: 'まとめ',
   })
 }
@@ -626,9 +652,11 @@ function summary() {
   drawThreads()
   setMeter('')
   lens.hidden = true
-  say('コードを開いたら、こう聞いてみてください。')
+  say(MISSION.summary)
   ending.hidden = false
   controls.innerHTML = '<a href="../../index.html">トップへもどる</a>'
+  // 背の低い画面でも、聞いてみる2つの問いが見えるようにする
+  showOnEnter(() => ending.querySelector('q'))
 }
 
 const flow = createScenes([whereToStart, whichOne, walk, shapeNow, secondRoad, summary], {
