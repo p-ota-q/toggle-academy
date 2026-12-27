@@ -72,7 +72,7 @@ h1 { font-size: 1rem; }
 .explain p { margin: .25rem 0 .15rem; padding-top: .25rem; border-top: 1.5px dashed rgb(31 26 51 / .3); line-height: 1.55; font-weight: 500; }
 
 /* 例外。投げられた行から、呼んだ行へ、そのまた呼んだ行へと上がっていく */
-.chip { position: absolute; left: 0; top: 0; z-index: 4; padding: .05rem .5rem; border-radius: 99px; background: var(--bad); color: #fff; font: 800 .75rem/1.5 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: transform .45s ease-in-out, opacity .2s, background-color .25s; }
+.chip { position: absolute; left: 0; top: 0; z-index: 4; padding: .05rem .5rem; border-radius: 99px; background: var(--bad); color: #fff; font: 800 .75rem/1.5 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: translate .45s ease-in-out, opacity .2s, background-color .25s; }
 .chip.on { opacity: 1; }
 .chip.jump { transition: none; }
 .chip.pop { animation: pop .3s ease-out; }
