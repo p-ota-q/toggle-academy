@@ -79,11 +79,12 @@ function building(w: World) {
     }).join('')
     return `<rect class="rack" x="${RACK_X(r) - 2}" y="54" width="54" height="104" rx="4"/>${rows}`
   }).join('')
+  // 色の見本と、その名前。見本の枠と名前は別の <g> に入れる(名前は見本の枠の外に並べるため)
   const legend = [
     ['mine', 'あなた', 176],
     ['other', 'ほかの人', 236],
     ['free', '空き', 300],
-  ].map(([k, t, lx]) => `<rect class="cell ${k}" x="${lx}" y="170" width="10" height="12" rx="2"/><text class="left" x="${Number(lx) + 14}" y="180">${t}</text>`).join('')
+  ].map(([k, t, lx]) => `<g><rect class="cell ${k}" x="${lx}" y="170" width="10" height="12" rx="2"/></g><text class="left" x="${Number(lx) + 14}" y="180">${t}</text>`).join('')
   const labels = `<g class="label"><text x="${x + bw / 2 - 10}" y="${y - 6}">クラウドの会社のデータセンター</text></g>
       <g class="place"><rect x="${x + bw / 2 - 48}" y="196" width="96" height="17" rx="8"/><text x="${x + bw / 2}" y="208">${PLACE_NAME[w.place]}</text></g>`
   const power = `<g class="power ${w.power ? 'on' : 'off'}"><path class="cable" d="M350 0V${y}"/><path class="bolt" d="M352 8l-7 11h5l-3 9 8-12h-5z"/></g>`
