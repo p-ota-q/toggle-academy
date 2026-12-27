@@ -428,6 +428,12 @@ const flow = createScenes(
       setControls({ label: '最初から見る', style: 'wide quiet', run: () => flow.go(0) })
     },
   ],
-  { onEnter: () => closeTerms() },
+  {
+    onEnter: () => {
+      closeTerms()
+      // 前の場面で理由の文まで送っていても、新しい場面は何をするかの文から見せる(W01)
+      scrollTo({ top: 0 })
+    },
+  },
 )
 flow.go(0)

@@ -50,6 +50,8 @@ h1 { font-size: 1rem; }
 .walker { position: absolute; top: 0; left: 0; z-index: 3; display: grid; place-items: center; min-width: 2.6rem; height: 22px; padding: 0 .35rem; margin: -11px 0 0 0; border-radius: 99px; background: var(--who); color: #fff; font-size: .72rem; font-weight: 800; line-height: 1; white-space: nowrap; translate: var(--x, 0) var(--y, 0); transition: translate .55s ease-in-out, opacity .25s; }
 .walker.lead { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #f2b705; }
 .walker.stopped { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--bad); }
+/* 止められた人には、角に ✗ を付けたままにする(あとから別の人が同じ扉を通っても、止められたことが分かる) */
+.walker.stopped::after { content: "✗"; position: absolute; top: -9px; right: -9px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--bad); color: #fff; font-size: .62rem; }
 .walker.gone { opacity: 0; }
 
 /* この人について確かめたこと */
