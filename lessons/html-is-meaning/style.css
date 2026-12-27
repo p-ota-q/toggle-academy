@@ -48,7 +48,8 @@ h1 { font-size: 1rem; }
 .badge code { font-size: .72rem; font-weight: 800; }
 .badge.heading { background: var(--found); }
 .badge.none { background: var(--none); }
-.badge.found { box-shadow: 0 0 0 2.5px #fff, 0 0 0 4.5px var(--none); }
+/* 探す場面で見つけた答えの札。読み上げの欄の .found とは別の名前にする(同じ名前だと、札が欄の高さと並べ方を引き継いでしまう) */
+.badge.answer { box-shadow: 0 0 0 2.5px #fff, 0 0 0 4.5px var(--none); }
 @keyframes appear { from { opacity: 0; translate: .4rem -50%; } }
 
 /* ---- 読み上げソフトの、今読んでいる場所 ---- */
