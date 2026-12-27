@@ -111,7 +111,9 @@ function drawPhone(who: Who, page: Page | null, look: PhoneLook = {}) {
   const box = $(`#screen-${who}`)
   box.className = `screen${look.fresh ? ' fresh' : ''}${look.unused ? ' unused' : ''}`
   if (!page) {
-    box.innerHTML = '<p class="blank">まだ開いていません</p>'
+    // 開いたあとと同じ高さを取っておき、ページが届いても下のサーバーが動かないようにする(W27)
+    box.innerHTML = `<p class="blank">まだ開いていません</p><p class="item" aria-hidden="true">&nbsp;</p><p class="price-line" aria-hidden="true"><span class="price">&nbsp;</span></p>${who === 'me' ? '<span class="buy" aria-hidden="true">&nbsp;</span>' : ''}`
+    box.classList.add('empty')
     return
   }
   const price = `<span class="price${page.edited ? ' edited' : ''}${look.lit ? ' lit' : ''}">${page.price}円</span>`
@@ -180,19 +182,27 @@ const resultHtml = (r: Result) =>
   r.total === null ? '' : `<p class="result${r.total < DB.price[ITEM] ? ' bad' : ' ok'}">${r.math} = <b>${r.total}円</b>で受け付けました</p>`
 
 /** 金額を決めるコード。rule が null なら、値段の場所を空けておく(直す場面) */
+/** 開いていたコードの読み方は、描き直しても開いたままにする */
+const explainOpen = () => calc.querySelector<HTMLDetailsElement>('.explain')?.open ?? false
+const keepExplain = (open: boolean) => {
+  if (open) calc.querySelector<HTMLDetailsElement>('.explain')?.setAttribute('open', '')
+}
 function drawCalc(rule: Rule | null, result?: Result, lit: Token[] = []) {
+  const open = explainOpen()
   calc.hidden = false
   calc.className = 'calc'
   const code = rule
     ? CODE[rule].map((l) => `<code class="line">${lineHtml(l, lit)}</code>`).join('')
     : `<code class="line">合計 = <span class="tok blank">？</span> × <span class="tok from-order">注文の個数</span></code>`
   calc.innerHTML = `<p class="box-title">金額を決めるコード</p>${EXPLAIN}${code}${result ? resultHtml(result) : ''}`
+  keepExplain(open)
 }
 
 /** 最後の場面の、3つのお店のコード */
 const CARDS: Rule[] = ['db', 'discount', 'coupon']
 const NTH = ['1つ目', '2つ目', '3つ目']
 function drawCards(picked?: Rule, result?: Result) {
+  const open = explainOpen()
   calc.hidden = false
   calc.className = 'calc cards'
   calc.innerHTML =
@@ -203,6 +213,7 @@ function drawCards(picked?: Rule, result?: Result) {
           .map((l) => `<code class="line">${lineHtml(l, rule === picked ? result?.used : [])}</code>`)
           .join('')}${rule === picked && result ? resultHtml(result) : ''}</div></div>`,
     ).join('')
+  keepExplain(open)
 }
 
 /* ---------- 場面の状態 ---------- */
@@ -245,6 +256,11 @@ async function deliver(who: Who[], alive: Alive, page: () => Page) {
 
 /** 注文がサーバーに届き、サーバーが金額を決めて返すまで */
 async function send(order: Order, rule: Rule, page: Page, alive: Alive) {
+  // 前の注文と結果は消してから送る。新しい注文が届くまで、前の結果を出したままにしない(W07)
+  drawInbox(null)
+  drawDb({ open: true })
+  drawCalc(rule)
+  drawPhone('me', page)
   drawLane('down', order.direct ? '画面を通さずに作ったリクエスト' : '注文のリクエスト')
   if (order.direct) drawPhone('me', page, { unused: true })
   if (!(await sleep(beat(), alive))) return null
@@ -336,6 +352,8 @@ function sceneEdit(alive: Alive) {
       hold(label)
       drawPhone('me', edited(), { lit: true })
       if (!(await sleep(beat(), alive))) return
+      // 問いのあいだは、どこも光らせない(W17)
+      after()
       mission.textContent = MISSION.where
       ask(
         alive,
@@ -485,7 +503,9 @@ function sceneCheck(alive: Alive) {
     drawCards(rule)
     if (!(await sleep(beat() / 2, a))) return null
     drawInbox(TAMPERED, { lit: r.used.filter((u) => u.from === 'order').map((u) => u.row) })
-    drawDb({ open: true, coupon: true, lit: r.used.filter((u) => u.from === 'db').map((u) => u.row) })
+    // DB にない番号は、DB のクーポンの行を引けていないので光らせない(W07)
+    const missed = DB.coupon[TAMPERED.coupon ?? ''] === undefined ? ['coupon'] : []
+    drawDb({ open: true, coupon: true, lit: r.used.filter((u) => u.from === 'db' && !missed.includes(u.row)).map((u) => u.row) })
     drawCards(rule, r)
     return why
   }

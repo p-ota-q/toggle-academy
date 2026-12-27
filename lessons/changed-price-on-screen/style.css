@@ -13,7 +13,9 @@ code { font-family: inherit; }
 .phone { padding: .2rem .35rem .4rem; border: 3px solid var(--ink); border-radius: 16px; background: var(--ink); }
 .owner { color: #fff; font-size: .72rem; font-weight: 700; text-align: center; line-height: 1.5; }
 .screen { display: grid; align-content: start; justify-items: start; gap: .1rem; min-height: 78px; padding: .3rem .45rem; border-radius: 10px; background: #fff; transition: opacity .25s; }
-.screen .blank { align-self: center; color: var(--muted); font-size: .8rem; }
+.screen.empty { position: relative; }
+.screen.empty > :not(.blank) { visibility: hidden; }
+.screen .blank { position: absolute; inset: .3rem .45rem; color: var(--muted); font-size: .8rem; }
 .screen .item { font-size: .8rem; font-weight: 700; }
 .price-line { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .3rem; }
 .price { padding: 0 .2em; border-radius: 6px; font-size: 1.25rem; font-weight: 800; line-height: 1.3; white-space: nowrap; transition: background-color .25s, box-shadow .25s; }
@@ -21,17 +23,17 @@ code { font-family: inherit; }
 .price.lit { box-shadow: 0 0 0 3px var(--ink); }
 .tag { padding: 0 .35em; border-radius: 99px; background: var(--order); color: #fff; font-size: .68rem; font-weight: 700; white-space: nowrap; }
 .buy { display: inline-block; margin-top: .1rem; padding: 0 .9em; border-radius: 8px; background: var(--ink); color: #fff; font-size: .78rem; font-weight: 700; line-height: 1.7; }
-.done { text-wrap: balance; margin-top: .1rem; padding: 0 .4em; border-radius: 6px; background: #e3f3e8; color: var(--ok); font-size: .74rem; font-weight: 800; }
+.done { text-wrap: balance; margin-top: .1rem; padding: 0 .4em; border-radius: 6px; background: #e3f3e8; color: var(--ok); font-size: .78rem; font-weight: 800; line-height: 1.7; }
 .done.bad { background: #fde4e8; color: var(--bad); }
 .screen.fresh { animation: arrive .45s ease-out; }
 .screen.unused { opacity: .45; }
 @keyframes arrive { from { translate: 0 8px; opacity: .3; } }
 
 /* スマホとサーバーのあいだ */
-.lane { display: flex; justify-content: center; align-items: center; gap: .5rem; min-height: 28px; margin: .15rem 0; font-size: .8rem; font-weight: 700; }
+.lane { display: flex; justify-content: center; align-items: center; gap: .5rem; height: 28px; line-height: 1.2; margin: .15rem 0; font-size: .8rem; font-weight: 700; }
 .lane .quiet { color: var(--muted); font-weight: 500; }
 .lane.down .what { color: var(--order); }
-.lane .arrow { font-size: 1rem; font-weight: 900; }
+.lane .arrow { font-size: 1rem; font-weight: 900; line-height: 1; }
 .lane.up .arrow { animation: rise .6s ease-out; }
 .lane.down .arrow { color: var(--order); animation: fall .6s ease-out; }
 @keyframes rise { from { translate: 0 10px; opacity: 0; } }
@@ -121,6 +123,6 @@ code { font-family: inherit; }
   .mission { font-size: 1rem; }
   .screen { min-height: 70px; }
   .price { font-size: 1.1rem; }
-  .lane { min-height: 22px; margin: .05rem 0; }
+  .lane { height: 24px; margin: .05rem 0; }
   .controls button, .controls a { min-height: 46px; }
 }
