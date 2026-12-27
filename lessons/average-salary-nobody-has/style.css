@@ -1,0 +1,92 @@
+/* 色の意味: 灰色の棒は社員、金色の棒は社長と、社長から配った分。だいだいの点線は平均、青の実線は中央値。どの場面でも同じにする */
+:root { --bg: #f3ecdf; --ink: #241d14; --staff: #5d6672; --boss: #e3a72f; --boss-ink: #7a5200; --mean: #b5430c; --median: #1b5fa8; --ok: #12784a; --bad: #c4122f; --amt-w: 3.7rem; --row: 21px; --bar: 13px; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+
+/* ---- 10人の年収のグラフ ---- */
+.chart { margin: .5rem 0 0; padding: .45rem .6rem .35rem; border-radius: 16px; background: #fff; }
+.chart-head { font-size: .78rem; font-weight: 700; color: #4d4436; }
+.tags { position: relative; height: 1.45rem; margin-left: var(--amt-w); }
+.tag { position: absolute; top: .15rem; padding: 0 .35rem; border-radius: 6px; font-size: .74rem; font-weight: 800; line-height: 1.5; white-space: nowrap; transition: left .6s ease-in-out, background-color .3s; }
+.tags.bottom .tag { top: .1rem; }
+.tag.mean { color: var(--mean); background: #fff1e8; box-shadow: inset 0 0 0 1.5px var(--mean); }
+.tag.median { color: var(--median); background: #eaf2fd; box-shadow: inset 0 0 0 1.5px var(--median); }
+.tag.median.kept { background: var(--median); color: #fff; }
+.tag.budget { right: 0; left: auto; color: var(--ink); background: #f3ecdf; transition: none; }
+.rows { position: relative; height: calc(var(--row) * 10); }
+/* 1人1行。--slot の段に置く。並べ替えると、行が上下に動く */
+.row { position: absolute; left: 0; right: 0; top: calc(var(--slot) * var(--row)); height: var(--row); display: flex; align-items: center; transition: top .55s ease-in-out; }
+.amt { flex: none; width: var(--amt-w); padding-right: .45rem; text-align: right; font: 700 .8rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; transition: color .3s; }
+.amt.leveled { color: var(--boss-ink); }
+.lane { position: relative; flex: 1; height: 100%; }
+.bar { position: absolute; left: 0; top: calc((var(--row) - var(--bar)) / 2); height: var(--bar); border-radius: 0 4px 4px 0; background: var(--staff); transition: width .6s ease-out, background-color .3s, opacity .3s; overflow: hidden; }
+.bar.instant { transition: none; }
+.boss .bar { background: var(--boss); }
+.who { position: absolute; left: 20%; top: 50%; translate: 0 -50%; font-size: .72rem; font-weight: 800; line-height: 1; color: var(--ink); white-space: nowrap; }
+.short { position: absolute; left: 33%; top: 50%; translate: 0 -50%; padding: .1rem .35rem; border-radius: 5px; background: #fff; color: var(--bad); font-size: .72rem; font-weight: 800; line-height: 1.2; white-space: nowrap; box-shadow: inset 0 0 0 1.5px var(--bad); }
+/* 1億円は目盛りに収まらないので、右はしで切ったしるしを付ける */
+.over .bar { border-radius: 0; }
+.over .bar::after { content: ""; position: absolute; top: -2px; bottom: -2px; right: 6px; width: 6px; background: #fff; transform: skewX(-20deg); }
+
+/* 重ね絵: 平均と中央値の線、配った分、前後100万円の帯 */
+.overlay { position: absolute; top: 0; bottom: 0; left: var(--amt-w); right: 0; pointer-events: none; }
+.vline { position: absolute; top: -.35rem; bottom: -.35rem; width: 0; transition: left .6s ease-in-out; }
+.vline.mean { border-left: 2.5px dashed var(--mean); }
+.vline.median { border-left: 3px solid var(--median); }
+.extra { position: absolute; border-radius: 0 4px 4px 0; background: repeating-linear-gradient(-45deg, #f6c75a 0 5px, #d18f0f 5px 8px); box-shadow: 0 0 0 2px var(--ink); }
+.piece { position: absolute; background: var(--boss); border-radius: 0 4px 4px 0; box-shadow: inset 0 0 0 1.5px var(--boss-ink); }
+.band { position: absolute; top: -.2rem; bottom: -.2rem; border-radius: 6px; background: rgb(27 95 168 / .14); box-shadow: inset 0 0 0 2px rgb(27 95 168 / .5); }
+
+/* 行の様子 */
+.row.above .bar { box-shadow: 0 0 0 2px var(--ink); }
+.row.above .amt { color: var(--mean); }
+/* 薄くするのは棒だけ。数の文字は、読める濃さのまま灰色にする */
+.row.below .bar { opacity: .7; }
+.row.dropped .bar, .row.dropped .who { opacity: .25; }
+.row.dropped .amt, .row.out .amt, .row.far .amt { color: #6b6255; }
+.row.dropped .amt { text-decoration: line-through 2px; }
+.row.out .bar, .row.out .who { opacity: .2; }
+.row.mid .bar { box-shadow: 0 0 0 2px var(--median); }
+.row.mid .amt { color: var(--median); }
+.row.near .bar { box-shadow: 0 0 0 2px var(--median); }
+.row.near .amt { color: var(--median); }
+.row.far .bar, .row.far .who { opacity: .3; }
+/* 払う場面: 棒はその人に払う額の枠になり、用意したお金で、左から埋まっていく */
+.paying .bar { background: #fff; box-shadow: inset 0 0 0 1.5px var(--staff); }
+.paying .boss .bar { box-shadow: inset 0 0 0 1.5px var(--boss-ink); }
+.paid { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--staff); transition: width .3s ease-out; }
+.chart:not(.paying) .paid { display: none; }
+.boss .paid { background: var(--boss); }
+.row.lacking .bar { box-shadow: inset 0 0 0 2px var(--bad); }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わったグラフのすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、グラフと操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  :root { --row: 18px; --bar: 12px; }
+  .mission { font-size: 1rem; }
+  .chart { padding-block: .35rem .25rem; }
+  .tags { height: 1.35rem; }
+  .controls button, .controls a { min-height: 46px; }
+}
