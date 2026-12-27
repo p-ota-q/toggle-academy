@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3ecdf">
+<title>「&lt;b&gt;」と書いたら、文字が太くなった。それが、事故の入口 | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>名前の欄に書かれた記号</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+
+  <!-- 1〜4. ブラウザに届く HTML と、ブラウザの画面。HTML の1文字ずつに、だれが書いたかの色を付ける(色はブラウザには届かない) -->
+  <figure class="sheet" id="sheet" hidden>
+    <div class="legend" id="legend" aria-hidden="true">
+      <span class="key app">アプリを作った人が書いた</span>
+      <span class="key user">名前の欄に書かれた</span>
+    </div>
+    <p class="part-title">ブラウザに届く HTML</p>
+    <div class="strip" id="strip" role="img"></div>
+    <p class="part-title" id="screen-title">ブラウザの画面(参加者の一覧)</p>
+    <ul class="screen" id="screen"></ul>
+  </figure>
+
+  <!-- 5. 名前が届く2つの道。どちらも、HTML に混ぜるところを通る -->
+  <figure class="routes" id="routes" hidden>
+    <div class="row">
+      <div class="from" id="from-form"><p class="from-title">登録画面から</p><div class="mini" data-name></div><p class="stop" id="stop">✕ 登録できません</p></div>
+      <div class="from" id="from-link"><p class="from-title">リンクの中から</p><div class="mini" data-name></div></div>
+    </div>
+    <div class="row pipes" aria-hidden="true"><i id="pipe-form"></i><i id="pipe-link"></i></div>
+    <div class="mixer" id="mixer"><span class="mixer-title">HTML に名前を混ぜる</span><span class="how" id="how"></span></div>
+    <div class="row pipes" aria-hidden="true"><i id="pipe-out-form"></i><i id="pipe-out-link"></i></div>
+    <div class="row">
+      <div class="out" id="out-form"><p class="out-title">一覧を開いた人の画面</p><div class="out-body"></div></div>
+      <div class="out" id="out-link"><p class="out-title">リンクを開いた人の画面</p><div class="out-body"></div></div>
+    </div>
+  </figure>
+
+  <!-- 6. 一覧のページを作るコードと、その画面 -->
+  <section class="maker" id="maker" aria-label="一覧のページを作るコードと、その画面" hidden>
+    <ol class="code" id="code" aria-label="一覧のページを作るコード"></ol>
+    <div class="page" id="page"></div>
+  </section>
+
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+
+  <section class="ending" id="ending" hidden>
+    <q>「この文字は、だれが書きましたか。画面に混ぜるとき、文字として入れていますか？」</q>
+    <p>ブラウザは、届いた HTML の中の <code>&lt;</code> を見て、そこからをタグとして読みます。だれが書いた文字かは知りません。名前やひとことのように、ほかの人が書いた文字を混ぜるところでエスケープしていれば、記号は文字のまま画面に出ます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンでは、本物のプログラムの代わりに「命令」と書いた箱を置いています。ページの中で本物のプログラムは動かしていません。</li>
+        <li>ほかの人が書いた文字がページに混ざり、開いた人のブラウザで命令として動くことを、クロスサイトスクリプティング(XSS)といいます。保存された文字が、見た人の画面で動くもの(格納型)と、リンクの中の文字が、そのリンクを開いたページに混ざるもの(反射型)のほかに、ページのプログラムが文字を画面に入れるときに起きるもの(DOM 型)もあります。どれも、ほかの人が書いた文字を HTML として読ませてしまうことが元です。</li>
+        <li>動いた命令は、そのページのプログラムと同じことができます。画面に出ているものを読む、画面を書きかえる、読んだものをほかの場所へ送る、などです。どんなことが起きるかは、レッスン「口コミに書かれた文字が、読んだ人の画面で動き出した」で扱います。</li>
+        <li>文字が命令として読まれてしまう事故を、まとめてインジェクションといいます。データベースへの命令(SQL)に混ざるものもあります(レッスン「検索欄に書いた文字が、命令になった」)。</li>
+        <li>置きかえる記号は、混ぜる場所によって変わります。本文の中、タグの属性(<code>"</code> で囲んだ値)の中、URL の中、JavaScript の中では、それぞれ置きかえ方が違います。1つの置きかえで、どこでも守れるわけではありません。</li>
+        <li>React の <code>{ }</code> や Vue の <code>{{ }}</code> のように、多くの仕組みは、何もしなければエスケープしてから画面に入れます。気をつけるのは、それを外す書き方(React の dangerouslySetInnerHTML、Vue の v-html、JavaScript の innerHTML など)を使うところです。文字を入れるだけなら、JavaScript では textContent を使います。</li>
+        <li>innerHTML で入れた <code>&lt;script&gt;</code> は動かないと決められていますが、ほかのタグに付けた命令は動きます。<code>&lt;script&gt;</code> が動かないからといって、安全ではありません。</li>
+        <li>太字のように見た目を変えたいときは、HTML を自由に書かせず、決まった書き方だけを許してプログラムでタグに直す方法があります。どうしても HTML を受け付けるときは、許したタグだけを残して、ほかを取り除く道具を使います。これをサニタイズといいます。</li>
+        <li>登録画面で記号を止める確かめ(入力チェック)も役に立ちますが、それだけでは足りません。画面を通らずに届く文字もあるからです(レッスン「画面では止めたのに、マイナス3個の注文が入った」)。混ぜるところでのエスケープを基本にして、どこのプログラムなら動かしてよいかをブラウザに伝える決まり(CSP)を重ねると、守りが厚くなります。</li>
+        <li>escapeHtml は、このレッスンで付けた関数の名前です。同じ働きのものは、使う言語やテンプレートの仕組みによって名前が違います。</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
