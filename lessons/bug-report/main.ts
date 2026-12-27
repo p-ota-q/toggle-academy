@@ -45,7 +45,7 @@ addTerms({
 /** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が動かない(W37) */
 const MISSION = {
   order: 'お昼のお弁当を2つ、アプリで注文します。',
-  send: `アプリの問い合わせから、${term('bug')}をこう知らせました。${term('dev')}は、これを読んで試します。`,
+  send: `${term('bug')}を、こう知らせました。${term('dev')}は、これを読んで試します。`,
   why: 'あなたのスマホでは起きたのに、開発者のところでは起きませんでした。なぜでしょう？',
   rewrite: `何をしたかを書いて、送り直します。どう書けば、${term('repro', '同じことが起きる')}でしょうか？`,
   more: `同じことが起きました。いつ、どの${term('device')}でか、どうなるはずだったかも書き足します。`,
@@ -118,12 +118,12 @@ function drawPhone(done: Step[], next: Step | null, sending: boolean, onPress?: 
   const lit = (s: Step) => (s === next ? 'next' : '')
   // 光っている場所は、絵の中でも押せる。下のボタンと同じ操作
   const part = (s: Step, inner: string) =>
-    s === next ? `<button type="button" class="ui ${lit(s)}" data-step="${s}">${inner}</button>` : `<div class="ui">${inner}</div>`
+    s === next ? `<button type="button" class="ui ${lit(s)}" data-step="${s}" aria-label="${STEP_NAME[s]}">${inner}</button>` : `<div class="ui">${inner}</div>`
   phone.innerHTML = `
     <p class="status"><span>11:42</span><span aria-hidden="true">▮▮▮</span></p>
     <p class="app">お弁当の注文</p>
     <div class="item"><span class="pic" aria-hidden="true"></span><span>のり弁</span>${money(480)}</div>
-    ${part('coupon', `<span>クーポン ${DISCOUNT}円引き</span><span class="pill ${r.coupon ? 'on' : ''}">${r.coupon ? '使用中' : '使う'}</span>`)}
+    ${part('coupon', `<span>クーポン <b class="num">${DISCOUNT}円引き</b></span><span class="pill ${r.coupon ? 'on' : ''}">${r.coupon ? '使用中' : '使う'}</span>`)}
     ${part('two', `<span>個数</span><span class="stepper"><i aria-hidden="true">−</i><b>${r.qty}</b><i aria-hidden="true">＋</i></span>`)}
     <div class="sum"><span>合計</span>${money(r.total)}</div>
     ${part('order', `<span class="buy">${sending ? '送っています…' : '注文する'}</span>`)}
@@ -219,7 +219,7 @@ function drawDesk(d: Desk) {
   if (d.result && !running && d.same !== undefined) result += `<span class="same ${d.same ? 'yes' : 'no'}">${d.same ? '報告と同じ' : '報告と違う'}</span>`
   if (d.before && !running) result += `<span class="before">${d.before}</span>`
   let log = ''
-  if (d.log === 'unknown') log = row('ログ', chip('今日だけで <b class="num">1,284行</b>。いつのことか分からない', 'unknown'), 'log')
+  if (d.log === 'unknown') log = row('ログ', chip('今日のログは <b class="num">1,284行</b>。どれのことか分からない', 'unknown'), 'log')
   else if (d.log)
     log = row(
       'ログ',
@@ -228,16 +228,18 @@ function drawDesk(d: Desk) {
         .join('')}</span>${d.log.foot ? `<span class="log-foot">${d.log.foot}</span>` : ''}`,
       'log',
     )
-  const goal = d.goal
-    ? row('目標', `${chip(d.goal.text, d.goal.from)}${d.goal.met === undefined ? '' : `<span class="met ${d.goal.met ? 'yes' : 'no'}">${d.goal.met ? '目標のとおり' : '目標と比べられない'}</span>`}`)
-    : ''
+  // 目標は、試す前に決まっているものなので上に置く。目標と比べた結果は、結果の札のすぐ横に出す
+  const goal = d.goal ? row('目標', chip(d.goal.text, d.goal.from)) : ''
+  if (d.result && !running && d.goal?.met !== undefined)
+    result += `<span class="met ${d.goal.met ? 'yes' : 'no'}">${d.goal.met ? '目標のとおり' : '目標と比べられない'}</span>`
   deskCard.innerHTML = `<p class="card-title">${d.who}${d.tag ? `<span class="tag">${d.tag}</span>` : ''}<span class="meta"><time>${d.time}</time></span></p>
-    ${d.legend ? `<p class="legend">${chip('点線', 'habit')}は、報告に書いていないので、開発者がいつものやり方で決めたところ</p>` : ''}
+    ${d.legend ? `<p class="legend">${chip('点線', 'habit')}は、報告にないので開発者が決めたところ</p>` : ''}
+    ${goal}
     ${row('端末', chip(d.device.text, d.device.from))}
     ${row('手順', steps, 'steps')}
     ${row('結果', result)}
     ${d.tally ? `<p class="tally">${d.tally}</p>` : ''}
-    ${log}${goal}
+    ${log}
     ${d.reply ? `<p class="reply"><span>返事</span>${d.reply}</p>` : ''}`
 }
 
@@ -577,13 +579,13 @@ function sceneReceive(alive: Alive) {
     alive,
     [
       {
-        label: '「こちらでは使えます」と返す',
+        label: '「こちらでは使えます」',
         right: false,
         why: 'お客さんのところでは、不具合が残ったままです。',
         show: (alive) => exchange(alive, 'こちらでは使えます。直っているようです。', '(次の日)まだ使えません。', 'ほかのお客さんからも、同じ知らせが2件'),
       },
       {
-        label: '「どうすれば、同じことが起きますか？」と聞く',
+        label: '「どうすれば、同じことが起きますか？」',
         right: true,
         why: '手順が届いたので、あなたのところでも再現できました。',
         show: async (alive) => {
@@ -598,7 +600,7 @@ function sceneReceive(alive: Alive) {
         },
       },
       {
-        label: '「もう一度試してください」と返す',
+        label: '「もう一度試してください」',
         right: false,
         why: '同じことがもう一度起きただけで、手がかりは増えていません。',
         show: (alive) => exchange(alive, 'もう一度試してください。', 'もう一度試しましたが、やっぱり使えません。'),

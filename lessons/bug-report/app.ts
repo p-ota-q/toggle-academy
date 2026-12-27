@@ -47,7 +47,9 @@ export function run(steps: Step[], { fixed = false } = {}): Outcome {
   let remembered = 0
   const total = () => qty * BENTO + (tea ? TEA : 0) - (coupon ? DISCOUNT : 0)
   const now = (ok: boolean, message: string, more: Partial<Outcome> = {}): Outcome => ({ ok, message, qty, tea, coupon, total: total(), ...more })
-  let last = now(true, '')
+  // 最後に画面に出ている文と、注文したときの金額。途中の手順のあとも、そのときの個数と合計で返す
+  let message = ''
+  let paid: Partial<Outcome> = {}
   for (const step of steps) {
     if (step === 'two') qty = 2
     if (step === 'tea') tea = true
@@ -56,16 +58,17 @@ export function run(steps: Step[], { fixed = false } = {}): Outcome {
       if (tea) return now(false, COUPON_REFUSED, { refused: true })
       coupon = true
       remembered = total()
-      last = now(true, `${DISCOUNT}円引き`)
+      message = `${DISCOUNT}円引き`
     }
     if (step === 'order') {
       const sent = coupon && !fixed ? remembered : total()
       const correct = total()
       if (sent !== correct) return now(false, ORDER_FAILED, { sent, correct })
-      last = now(true, '注文できました', { sent, correct })
+      message = '注文できました'
+      paid = { sent, correct }
     }
   }
-  return last
+  return now(true, message, paid)
 }
 
 /** 円の書き方(1,440円) */

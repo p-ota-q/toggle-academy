@@ -17,6 +17,7 @@ time { font-variant-numeric: tabular-nums; }
 .phone { display: grid; gap: .3rem; padding: .35rem .5rem .6rem; border: 3px solid var(--ink); border-radius: 22px; background: #fff; font-size: .82rem; }
 .status { display: flex; justify-content: space-between; padding: 0 .4rem; font-size: .7rem; font-weight: 700; color: var(--sub); }
 .app { padding-bottom: .2rem; border-bottom: 1.5px solid #e2e6df; font-weight: 800; text-align: center; }
+.ui .num { font-weight: 400; }
 .item, .ui, .sum { display: flex; align-items: center; justify-content: space-between; gap: .3rem; min-height: 34px; padding: .15rem .4rem; border-radius: 9px; }
 .item { justify-content: flex-start; }
 .item .yen { margin-left: auto; }
@@ -74,7 +75,7 @@ button.ui { cursor: pointer; }
 .same.yes, .met.yes { background: var(--ink); color: #fff; }
 .same.no, .met.no { color: var(--sub); box-shadow: inset 0 0 0 1.5px var(--sub); }
 .before { font-size: .74rem; font-weight: 700; color: var(--sub); }
-.legend { margin: 0 0 .3rem; font-size: .74rem; line-height: 1.5; color: var(--sub); }
+.legend { margin: 0 0 .25rem; font-size: .74rem; line-height: 1.5; color: var(--sub); }
 .legend .chip { font-size: .7rem; padding: 0 .35rem; }
 .tally { margin: .2rem 0 0 2.9rem; font-size: .76rem; font-weight: 700; color: var(--sub); }
 .reply { display: flex; gap: .4rem; margin-top: .35rem; padding: .3rem .5rem; border-radius: 10px; background: var(--habit-bg); font-size: .85rem; font-weight: 700; animation: rise .3s ease-out; }

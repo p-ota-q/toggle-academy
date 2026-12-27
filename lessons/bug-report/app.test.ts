@@ -24,6 +24,11 @@ test('クーポンと2個にするの、2つの順番のうち、断られるの
   assert.deepEqual(failing, [['coupon', 'two']])
 })
 
+test('途中の手順のあとも、そのときの個数と合計が画面に出る', () => {
+  assert.deepEqual([run(['coupon']).total, run(['coupon', 'two']).total, run(['coupon', 'two']).qty], [380, 860, 2])
+  assert.equal(run(['coupon', 'two']).sent, undefined)
+})
+
 test('直したあとは、報告の手順でも 860円で注文できる', () => {
   const r = run(['coupon', 'two', 'order'], { fixed: true })
   assert.equal(r.ok, true)
