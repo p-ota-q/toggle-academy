@@ -30,7 +30,8 @@ h1 { font-size: 1rem; }
 .explain summary::-webkit-details-marker { display: none; }
 .explain[open] summary { background: var(--ink); color: #fff; }
 .explain p { margin: .1rem 0 .3rem; padding-top: .25rem; border-top: 1.5px dashed rgb(21 48 42 / .3); line-height: 1.55; font-weight: 500; }
-.line::before { counter-increment: line; content: counter(line); position: absolute; left: .3rem; color: #56706a; font: 600 .72rem/1 ui-monospace, Menlo, monospace; }
+/* 行の番号は、行の「?」を開いても、コードの行の高さにそろえる */
+.line::before { counter-increment: line; content: counter(line); position: absolute; top: 0; left: .3rem; color: #56706a; font: 600 .72rem/30px ui-monospace, Menlo, monospace; }
 .src { white-space: pre; font-size: clamp(.8rem, 3.8vw, .92rem); font-weight: 600; }
 .kw { color: #6b2fa8; }
 .str { color: #8a3b00; }
@@ -124,6 +125,7 @@ h1 { font-size: 1rem; }
 @media (max-height: 700px) {
   .stage { margin-top: .3rem; gap: .3rem; }
   .line { min-height: 26px; }
+  .line::before { line-height: 26px; }
   .explain summary { top: 0; width: 26px; height: 26px; }
   .lane { height: 28px; }
   .chip { top: 2px; height: 24px; }
