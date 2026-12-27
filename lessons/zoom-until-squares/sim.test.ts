@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { A4_DOTS, PHOTO, USES, aboutKB, brightestNear, capture, count, enough, eyeAt, rawBytes, scenery, spread, viewAt, zoomBetween } from './sim.ts'
+import { A4_DOTS, BIG, PHOTO, USES, aboutKB, brightestNear, busiest, capture, count, enough, eyeAt, rawBytes, scenery, spread, viewAt, zoomBetween } from './sim.ts'
 
 test('写真は、横 320 × 縦 240 の画素。1つの画素には、色が1つだけ入る', () => {
   const img = capture(PHOTO.w, PHOTO.h)
@@ -62,4 +62,18 @@ test('横 320 の写真で足りるのは、横 240 点のメッセージだけ�
   assert.equal(enough(by.flyer), false)
   assert.equal(spread(by.phone).toFixed(1), '3.4')
   assert.equal(spread(by.flyer).toFixed(1), '7.8')
+})
+
+test('縦横2倍の写真で囲む場所は、4つの画素の色がはっきり違う(4つに分かれたことが見える)', () => {
+  const small = capture(PHOTO.w, PHOTO.h)
+  const spot = brightestNear(small, PHOTO.w, PHOTO.h)
+  const area = { x: (spot.x - 6) * 2, y: (spot.y - 4) * 2, w: 24, h: 18 }
+  const big = capture(BIG.w, BIG.h, 2, area)
+  const at = busiest(big, area.w, area.h)
+  assert.ok(at.x >= 1 && at.x <= 10 && at.y >= 1 && at.y <= 7)
+  const lights = [0, 1, 2, 3].map((n) => {
+    const k = ((2 * at.y + (n >> 1)) * area.w + 2 * at.x + (n & 1)) * 4
+    return big[k] + big[k + 1] + big[k + 2]
+  })
+  assert.ok(Math.max(...lights) - Math.min(...lights) > 150)
 })

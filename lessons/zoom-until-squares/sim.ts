@@ -155,6 +155,22 @@ export function brightestNear(img: Uint8ClampedArray, w: number, h: number) {
   return { x: best.x, y: best.y }
 }
 
+/** 縦横2倍で撮った写真(横 w × 縦 h の一部)で、ふだんの写真の画素1つの場所に入った 2 × 2 の4つの色が、いちばん違う場所。
+ *  ふちを除いた、ふだんの写真の画素の座標(その一部の左上から)で返す。4つが同じ色だと、4つに分かれたことが見えないため */
+export function busiest(big: Uint8ClampedArray, w: number, h: number) {
+  let best = { x: 0, y: 0, spread: -1 }
+  for (let j = 1; j < h / 2 - 1; j++)
+    for (let i = 1; i < w / 2 - 1; i++) {
+      const lights = [0, 1, 2, 3].map((n) => {
+        const k = ((2 * j + (n >> 1)) * w + 2 * i + (n & 1)) * 4
+        return big[k] + big[k + 1] + big[k + 2]
+      })
+      const spread = Math.max(...lights) - Math.min(...lights)
+      if (spread > best.spread) best = { x: i, y: j, spread }
+    }
+  return { x: best.x, y: best.y }
+}
+
 /* ---------- 大きくして見る ---------- */
 
 export interface View {

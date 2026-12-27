@@ -3,7 +3,7 @@ import { createScenes, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
 import {
-  BIG, PHOTO, USES, aboutKB, aboutOne, brightestNear, capture, comma, count, ease, enough, eyeAt, rawBytes, spread, viewAt, zoomBetween,
+  BIG, PHOTO, USES, aboutKB, aboutOne, brightestNear, busiest, capture, comma, count, ease, enough, eyeAt, rawBytes, spread, viewAt, zoomBetween,
   type Area, type Use, type View,
 } from './sim.ts'
 
@@ -74,9 +74,14 @@ const SPOT = brightestNear(photo.getContext('2d')!.getImageData(0, 0, PHOTO.w, P
 /** 3の場面で並べる、目のあたりの範囲(ふだんの写真の画素の座標) */
 const CROP: Area = { x: SPOT.x - 6, y: SPOT.y - 4, w: 12, h: 9 }
 /** 縦横2倍で撮った写真の、同じ範囲。使うところだけ撮る */
-let bigCrop: HTMLCanvasElement | null = null
 const bigArea: Area = { x: CROP.x * 2, y: CROP.y * 2, w: CROP.w * 2, h: CROP.h * 2 }
-const getBigCrop = () => (bigCrop ??= toCanvas(capture(BIG.w, BIG.h, 2, bigArea), bigArea.w, bigArea.h))
+const bigPixels = capture(BIG.w, BIG.h, 2, bigArea)
+const bigCrop = toCanvas(bigPixels, bigArea.w, bigArea.h)
+/** 3の場面で囲む画素。新しい写真で、その場所に入った4つの色が違って見えるところ */
+const SPLIT = (() => {
+  const at = busiest(bigPixels, bigArea.w, bigArea.h)
+  return { x: CROP.x + at.x, y: CROP.y + at.y }
+})()
 
 /** キャンバスの大きさを、画面に見えている大きさに合わせる(くっきり描くため) */
 function fit(c: HTMLCanvasElement) {
@@ -111,6 +116,18 @@ function markPixel(ctx: CanvasRenderingContext2D, v: View, W: number, r: number,
   ctx.lineWidth = line
   ctx.strokeStyle = '#c2185b'
   ctx.strokeRect(x, y, s * w, s * h)
+  // 何個の画素が入っているかが分かるように、中の区切りにも細い線を引く
+  ctx.lineWidth = Math.max(1, r)
+  ctx.beginPath()
+  for (let i = 1; i < w; i++) {
+    ctx.moveTo(x + s * i, y)
+    ctx.lineTo(x + s * i, y + s * h)
+  }
+  for (let j = 1; j < h; j++) {
+    ctx.moveTo(x, y + s * j)
+    ctx.lineTo(x + s * w, y + s * j)
+  }
+  ctx.stroke()
   if (s * w < 10 * r) {
     ctx.lineWidth = 2.5 * r
     ctx.beginPath()
@@ -273,7 +290,7 @@ function sceneZoom(alive: Alive) {
     options: [
       { label: '毛の1本1本', right: false, why: '大きくしても、写っていない細かさは出てきません。見えてきたのは、1色ずつの四角です。' },
       { label: '色の付いた四角', right: true, why: `写真は、1色ずつの小さな四角を並べたものでした。この四角1つ1つを${term('pixel')}といいます。` },
-      { label: 'にじんだもや', right: false, why: `にじんで見えるのは、アプリが四角のあいだを${term('interp', '計算でなめらかにつなぐ')}ときです。写真に入っているのは、この四角です。` },
+      { label: 'にじんだ色', right: false, why: `にじんで見えるのは、アプリが四角のあいだを${term('interp', '計算でなめらかにつなぐ')}ときです。写真に入っているのは、この四角です。` },
     ],
     reset: () => showLook({ zoom: 1 }),
     play: (_o, live) => zoomTo(1, 16, {}, live),
@@ -327,13 +344,13 @@ function sceneDouble(alive: Alive) {
   const draw = () => {
     const pa = fit(a)
     drawPixels(pa.ctx, photo, CROP, pa.W, pa.H)
-    if (marked) markPixel(pa.ctx, CROP, pa.W, pa.r, SPOT.x, SPOT.y)
+    if (marked) markPixel(pa.ctx, CROP, pa.W, pa.r, SPLIT.x, SPLIT.y)
     const pb = fit(b)
     pb.ctx.clearRect(0, 0, pb.W, pb.H)
     if (shot) {
       const v = { x: 0, y: 0, w: bigArea.w, h: bigArea.h }
-      drawPixels(pb.ctx, getBigCrop(), v, pb.W, pb.H)
-      if (marked) markPixel(pb.ctx, v, pb.W, pb.r, SPOT.x * 2 - bigArea.x, SPOT.y * 2 - bigArea.y, 2, 2)
+      drawPixels(pb.ctx, bigCrop, v, pb.W, pb.H)
+      if (marked) markPixel(pb.ctx, v, pb.W, pb.r, SPLIT.x * 2 - bigArea.x, SPLIT.y * 2 - bigArea.y, 2, 2)
     }
   }
   const reset = () => {
