@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e6ecf2">
+<title>0.1 + 0.2 は、0.3 ではない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>0.1 + 0.2 の答え</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+
+  <!-- 注ぐ機械。メーターは、アプリが小数1桁に丸めて出している表示 -->
+  <section class="machine" id="machine" aria-label="注ぐ機械とコード" hidden>
+    <p class="meter"><span class="meter-title">表示</span><b id="meter">0.0 L</b></p>
+    <div class="machine-body">
+      <ol class="code" id="code" aria-label="コード"></ol>
+      <div class="device">
+        <svg class="cup" id="cup" viewBox="0 0 90 140" role="img" aria-label="コップ">
+          <rect class="nozzle" x="34" y="0" width="22" height="14" rx="3"/>
+          <rect class="stream" id="stream" x="41" y="14" width="8" height="98"/>
+          <clipPath id="cup-inside"><path d="M16 40 L74 40 L68 128 L22 128 Z"/></clipPath>
+          <g clip-path="url(#cup-inside)">
+            <rect class="liquid" id="liquid" x="10" y="40" width="70" height="88"/>
+          </g>
+          <path class="cup-line" d="M14 38 L22 130 L68 130 L76 38"/>
+          <line class="brim" x1="10" y1="40" x2="80" y2="40"/>
+          <text class="brim-label" x="45" y="35" text-anchor="middle">0.3 L</text>
+          <path class="spill" id="spill" d="M15 40 C 8 44, 10 90, 11 131 M75 40 C 82 44, 80 90, 79 131"/>
+          <rect class="puddle" id="puddle" x="2" y="129" width="86" height="9" rx="4.5"/>
+        </svg>
+        <p class="device-tag" id="device-tag" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数の中身を、桁をふやして見る -->
+  <section class="digits" id="digits" aria-label="数の中身" hidden>
+    <div class="digit-row" id="row-amount">
+      <span class="who">amount の中身<small>(0.1 を3回足した)</small></span>
+      <code class="num" id="num-amount"></code>
+    </div>
+    <div class="digit-row" id="row-literal">
+      <span class="who">比べる 0.3<small>(コードに書いた数)</small></span>
+      <code class="num" id="num-literal"></code>
+    </div>
+    <p class="places" id="places"></p>
+  </section>
+
+  <!-- 目盛りを分けていく。窓はいつも、今の目盛りの1区切りを、はしからはしまで見せる -->
+  <section class="ruler" id="ruler" aria-label="目盛り" hidden>
+    <div class="track">
+      <svg class="ruler-svg" id="ruler-svg" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <span class="pin" id="pin"><b id="pin-label"></b></span>
+      <span class="put" id="put" hidden>置かれる数</span>
+    </div>
+    <p class="ends"><code id="end-left"></code><code id="end-right"></code></p>
+    <p class="written"><span id="written-title"></span><code id="written"></code></p>
+    <dl class="kept" id="kept" hidden></dl>
+  </section>
+
+  <!-- 0.3 のまわりを大きく拡大した目盛り。上ほど大きい数 -->
+  <section class="close" id="close" aria-label="0.3 のまわりの目盛り" hidden>
+    <dl class="kept parts"><dt>0.1 の中身</dt><dd id="inside-1"></dd><dt>0.2 の中身</dt><dd id="inside-2"></dd></dl>
+    <div class="close-scale" id="close-scale"></div>
+  </section>
+
+  <!-- 手数料の合計 -->
+  <section class="ledger" id="ledger" aria-label="手数料の合計" hidden>
+    <p class="ledger-count">使われた回数<b id="count">0 回</b></p>
+    <div class="ledger-row" id="row-float"><span>小数で足した合計<code>total = total + 0.1</code></span><b id="sum-float">0.00 円</b></div>
+    <div class="ledger-row" id="row-exact"><span>正しい合計</span><b id="sum-exact">0.00 円</b></div>
+    <div class="ledger-row" id="row-int" hidden><span>銭の整数で足した合計<code>sen = sen + 10</code></span><b id="sum-int"></b></div>
+  </section>
+
+  <!-- 体温の記録 -->
+  <section class="thermo" id="thermo" aria-label="体温の記録" hidden>
+    <div class="thermo-card">
+      <p>記録した体温<b>36.6℃</b></p>
+      <p>中身<code id="temp-inside"></code></p>
+    </div>
+    <div class="scales" id="scales" hidden>
+      <div class="scale-row"><span>体温計のきざみ<b>0.1℃</b></span><i class="bar wide"></i></div>
+      <div class="scale-row"><span>中身のずれ<b>0.0000000000000014℃</b></span><i class="bar thin"></i><small class="thin-note">細すぎて見えません(0.1℃ の約70兆分の1)</small></div>
+    </div>
+  </section>
+
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+
+  <section class="ending" id="ending" hidden>
+    <q>「ぴったり比べていませんか。ずれてはいけない数ですか、少しなら構わない数ですか？」</q>
+    <p>0.1 は2進数では書ききれないので、コンピューターは決まった桁で切って、近い数に置きかえます。ずれはほんの少しですが、<code>===</code> でぴったり比べると「違う」になり、何億回も足すと見えてきます。お金のようにずれてはいけない数は、円や銭の整数で数えます。体温や重さのように測った数なら、ずれは測る誤差よりずっと小さいので、ぴったり比べずに範囲で比べます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>JavaScript の数は、IEEE 754 という決まりの64ビットの浮動小数点数(倍精度)です。0 と 1 を、最初の 1 から数えて53桁ぶん持てます。10進数にすると、15〜17桁くらいです。</li>
+        <li>Python の float、Java や C# の double など、多くの言語の小数も同じ形です。だから多くの言語で <code>0.1 + 0.2</code> は <code>0.30000000000000004</code> になります。</li>
+        <li>JavaScript は数を画面に出すとき、その目盛りだと分かるいちばん短い桁で出します。0.1 と書いた数は「0.1」で通じますが、0.1 + 0.2 の答えは 0.3 と書いた数の隣の目盛りなので、「0.3」では通じず、長く出ます。</li>
+        <li>0.1 と 0.2 の中身を足した答えは、2つの目盛りのちょうど真ん中でした。ちょうど真ん中のときは、2進数の最後の桁が 0 になる側に置く決まりです(偶数への丸め)。</li>
+        <li>整数は、約9000兆(2 の53乗)までなら、目盛りの上にぴったり乗ります。JavaScript では <code>Number.MAX_SAFE_INTEGER</code> がその上限です。お金を円や銭の整数で数えるのは、このためです。</li>
+        <li>10進数のまま計算する種類の数もあります。Java の BigDecimal、C# の decimal、Python の decimal などです。DB でも、金額の列には小数ではなく整数か DECIMAL のような型を使うのがふつうです。</li>
+        <li>測った数をぴったり比べたいときは、差が十分小さいか(<code>Math.abs(a - b) &lt; 0.001</code> のように)で比べます。どれだけの差を許すかは、その数の大きさと、測る誤差で決めます。</li>
+        <li><code>!==</code> を <code>&lt;</code> に変えても、安心とは限りません。0.1 を10回足すと <code>0.9999999999999999</code> になるので、「1 より小さいあいだ注ぐ」と書くと、1 L のコップに11回注ぎます。</li>
+        <li>この機械の図は、仕組みを見せるための例です。実際の機械は、ふつう量をセンサーで測って止めます。</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ask" id="ask" hidden></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
