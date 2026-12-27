@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef0e6">
+<title>検索の一番上。それは「一番正しい」という意味ではない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>検索の順番は、何で決まる？</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="search" id="search" aria-label="検索の結果" hidden>
+    <p class="query"><span class="query-box" id="query">ひざ 痛み 治す</span><span class="lens" aria-hidden="true"></span></p>
+    <p class="legend" id="legend"></p>
+    <ol class="results" id="results"></ol>
+  </section>
+  <section class="opened" id="opened" aria-label="開いたページ" hidden></section>
+  <section class="pair" id="pair" aria-label="2つの検索" hidden></section>
+  <!-- 答えの理由や結果は、変わった結果やページのすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden></section>
+  <details class="more" id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>実際の検索は、もっと多くの手がかりを使います。検索した言葉の意味や、検索した場所、ページが安全に開けるかなども見ます。このレッスンでは、4つにしぼりました。点の付け方も、本当はもっと細かく、公開されていない所もあります。</li>
+    <li>ネットには数えきれないほどのページがあり、書かれた文を1つずつ確かめきることはできません。そのため、検索の会社は、数えたり比べたりしやすい手がかりで点を付けています。</li>
+    <li>病気やお金のように、間違うと困る話では、検索の会社も、信頼できそうなサイトを上に出す工夫をしています。それでも、ページに書かれた文を1つずつ確かめて、正しいものだけを上に出しているわけではありません。</li>
+    <li>紹介(リンク)は、点を上げるために、お金で買われたり、仲間のサイト同士で増やされたりすることもあります。検索の会社は、見つけると順位を下げますが、すべては見つけられません。</li>
+    <li>結果の上のほうに、小さく「広告」と書かれたものが並ぶこともあります。お金を払って出しているもので、このレッスンの点とは別のしくみで並びます。</li>
+    <li>役所や病院のページにも、古い情報や間違いがあることはあります。日付や、その話がどこから来たのかも見ます。</li>
+    <li>このレッスンのサイト、ページ、会社、病院、点は、すべて架空のものです。病気の治し方を教えるものではありません。痛みが続くときは、医療機関に相談してください。</li>
+  </ul></details>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
