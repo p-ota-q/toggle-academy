@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e4eee6">
+<title>ちょうど5,000円の人だけ、送料がかかる | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>境目の値</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <figure class="stage" id="stage" hidden>
+    <!-- コードと、その中の変数 -->
+    <section class="program" aria-label="コード">
+      <div class="vars" id="vars"></div>
+      <div class="codewrap">
+        <ol class="code" id="code"></ol>
+        <p class="cover" id="cover" hidden>コードの中は見えません</p>
+      </div>
+    </section>
+    <!-- 決まりと、コードの答えを、同じ数直線に並べる -->
+    <section class="ruler" aria-label="決まりとコードの答え">
+      <div class="head">
+        <p class="rule term-host" id="rule"></p>
+        <p class="legend" id="legend" aria-hidden="true"></p>
+      </div>
+      <div class="rows">
+        <span class="lane-name" aria-hidden="true">決まり</span>
+        <div class="lane" id="lane-rule" role="img"></div>
+        <span class="lane-name" aria-hidden="true">コード</span>
+        <div class="lane" id="lane-code" role="img"></div>
+        <span class="lane-name unit" id="unit" aria-hidden="true"></span>
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+        <div class="over" id="over" aria-hidden="true"></div>
+      </div>
+    </section>
+  </figure>
+  <!-- 答えの理由や結果は、変わった帯やマスのすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「ちょうど5,000円のときは、どちらですか？」</q>
+    <p>「5,000円以上」と「5,000円を超える」では、ちょうど5,000円の人の扱いが変わります。数の決まりを見たら、<button type="button" class="term" data-term="boundary" aria-expanded="false">境目</button>ちょうどの値がどちらに入るかを聞いてください。試すときは、境目とその両どなり(4,999円、5,000円、5,001円)を選びます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンのコードは JavaScript です。<code>&gt;</code> は左が右より大きいときだけ <code>true</code>(はい)、<code>&gt;=</code> は左が右より大きいか等しいときに <code>true</code> になります。<code>&lt;</code> と <code>&lt;=</code> も同じ関係です。</li>
+        <li>境目にある値を「境界値」と呼び、境目とその両どなりを選んで試すやり方を「境界値分析」と呼びます。テストの技法として広く使われています。</li>
+        <li><code>&gt;</code> と <code>&gt;=</code> の取り違えのように、境目が1つずれる間違いは「オフバイワンエラー」と呼ばれます。数を1つ多く、または少なく数える間違いも同じ仲間です。</li>
+        <li>「以上」「以下」「まで」は境目の数を含み、「超える」「より大きい」「未満」は含みません。決まりの言葉があいまいなときは、決めた人に確かめます。</li>
+        <li>円は1円より細かくならないので、両どなりは1円ずつずらしました。小数のある値(重さの 0.1kg など)は、扱ういちばん小さい単位だけずらします。</li>
+        <li><code>total &gt; 4999</code> と書いても、1円単位の金額なら結果は同じです。ただし決まりの数とコードの数が違うので、読む人が取り違えやすくなります。決まりと同じ 5000 を使って <code>&gt;=</code> で書くほうが読みやすくなります。</li>
+        <li>このレッスンでは全部の金額で実行して比べましたが、ふつうは試す値の組み合わせが多すぎて、全部は試せません。だから、間違いの起きやすい境目を選んで試します。</li>
+        <li>境目ちょうどの金額は、たまたま出るとは限りません。送料無料に合わせて買い足す人がいれば、ちょうどの金額はねらって作られます。</li>
+        <li>「合計」が税込みか税抜きか、割引の前か後かでも、境目に当たる人が変わります。これも聞いておきたい点です。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

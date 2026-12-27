@@ -1,0 +1,132 @@
+/* 色の意味: 緑は「無料・受付」、青は「送料あり・お断り」。決まりと違う答えは、赤い枠と × で示す。どの場面でも同じにする */
+:root { --bg: #e4eee6; --ink: #15302a; --paper: #fff; --yes: #0f7044; --no: #2a5597; --bad: #c4122f; --now: #fff1a8; --dim: #4c5f58; --unknown: #dfe5e2; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+/* 文の場所の高さは、main.ts の steadyText で、このレッスンでいちばん長い文に合わせる(W37) */
+.mission { font-weight: 700; font-size: 1rem; line-height: 1.5; }
+.mission code, .voice code, .ending code, .term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
+
+.stage { margin: .45rem 0 0; display: grid; gap: .4rem; }
+
+/* ---- コードと変数 ---- */
+.program { padding: .35rem .4rem .4rem; border-radius: 14px; background: var(--paper); }
+.vars { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .4rem; }
+.vars .term-note { flex-basis: 100%; margin: 0; }
+.vars-title { font-size: .75rem; font-weight: 700; color: var(--dim); }
+.var { display: inline-flex; align-items: baseline; gap: .25rem; padding: .05rem .45rem; border: 2px solid var(--ink); border-radius: 8px; font-size: .78rem; white-space: nowrap; }
+.var small { font-size: .7rem; color: var(--dim); }
+.var code { font-size: .75rem; }
+.var b { min-width: 2.6em; font: 800 .95rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: right; }
+.var.write { animation: write .4s ease-out; }
+@keyframes write { from { background: var(--now); } }
+.codewrap { position: relative; margin-top: .3rem; }
+.code { margin: 0; padding: 0; list-style: none; counter-reset: line; }
+.line { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4rem; min-height: 30px; padding: 0 2.1rem 0 1.6rem; border-radius: 8px; transition: background-color .2s; }
+/* 行の意味。行の右の「?」で開く(W15) */
+.explain { flex-basis: 100%; font-size: .82rem; }
+.explain summary { position: absolute; top: 1px; right: 1px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain[open] summary { background: var(--ink); color: #fff; }
+.explain p { margin: .1rem 0 .3rem; padding-top: .25rem; border-top: 1.5px dashed rgb(21 48 42 / .3); line-height: 1.55; font-weight: 500; }
+.line::before { counter-increment: line; content: counter(line); position: absolute; left: .3rem; color: #56706a; font: 600 .72rem/1 ui-monospace, Menlo, monospace; }
+.src { white-space: pre; font-size: clamp(.8rem, 3.8vw, .92rem); font-weight: 600; }
+.kw { color: #6b2fa8; }
+.str { color: #8a3b00; }
+.line.now { background: var(--now); }
+.line.skipped .src, .line.skipped .src * { color: #5e6d68; }
+.note { margin-left: auto; font-size: .75rem; font-weight: 800; white-space: nowrap; }
+.note:empty { display: none; }
+.line.yes .note, .line.no .note { padding: 0 .5em; border-radius: 99px; color: #fff; }
+.line.yes .note { background: var(--yes); }
+.line.no .note { background: var(--no); }
+.line.skipped .note { padding: 0 .5em; border-radius: 99px; color: #4d5a56; background: #eef1f0; box-shadow: inset 0 0 0 1.5px #8a9792; }
+.sub { padding: 0 .2em; border-radius: 5px; background: var(--now); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+/* 2行目の比べ方。原因は赤い下線、直したところはだいだいの枠 */
+.cond.why { padding: 0 .1em; border-radius: 4px; background: #ffe1e6; box-shadow: inset 0 -3px 0 var(--bad); }
+.cond.changed { padding: 0 .15em; border-radius: 4px; background: #ffe3c9; box-shadow: inset 0 0 0 2px #b54708; }
+.slot { display: inline-grid; place-items: center; min-width: 4.5em; padding: 0 .3em; border: 2px dashed #b54708; border-radius: 6px; color: #8a3b00; font-weight: 800; }
+.cover { position: absolute; inset: -2px; display: grid; place-items: center; margin: 0; border-radius: 10px; background: repeating-linear-gradient(-45deg, #2b3a36 0 10px, #34463f 10px 20px); color: #fff; font-weight: 700; font-size: .9rem; }
+
+/* ---- 数直線(決まりと、コードの答え) ---- */
+.ruler { padding: .4rem .5rem .35rem; border-radius: 14px; background: var(--paper); }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .15rem .6rem; }
+.head .term-note { flex-basis: 100%; margin: .2rem 0 .3rem; }
+.rule { font-size: .92rem; font-weight: 700; }
+.tag { display: inline-block; margin-right: .4em; padding: 0 .45em; border-radius: 6px; background: var(--ink); color: #fff; font-size: .75rem; vertical-align: .08em; }
+.legend { display: flex; align-items: center; gap: .3rem; font-size: .74rem; font-weight: 700; white-space: nowrap; }
+.sw { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; }
+.sw.yes { background: var(--yes); }
+.sw.no { background: var(--no); }
+.sw.no + .sw { margin-left: .35rem; }
+.rows { display: grid; grid-template-columns: 2.7rem 1fr; grid-template-rows: auto auto auto; gap: 4px .35rem; align-items: center; margin-top: .35rem; padding-right: 1.1rem; }
+.lane-name { font-size: .72rem; font-weight: 800; white-space: nowrap; }
+.lane-name.unit { grid-row: 3; color: var(--dim); text-align: right; }
+.lane { position: relative; grid-column: 2; height: 32px; overflow: hidden; border-radius: 6px; background: #c7cfcc; }
+#lane-rule { grid-row: 1; }
+#lane-code { grid-row: 2; }
+/* まだ試していないところは、答えが分からない */
+.lane.unknown { background: repeating-linear-gradient(-45deg, var(--unknown) 0 6px, #f2f5f4 6px 12px); }
+.seg { position: absolute; top: 0; bottom: 0; transition: left .6s ease-in-out, width .6s ease-in-out; }
+.seg.yes { background: var(--yes); }
+.seg.no { background: var(--no); }
+.seg.bad { z-index: 1; box-shadow: inset 0 0 0 3px var(--bad); }
+.seg.bad::after { content: ""; position: absolute; inset: 0; background: var(--bad); opacity: .5; }
+/* マスに区切った数直線の、区切りの線とマスの中の文字 */
+.cells { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.cells span { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; border-left: 1px solid rgb(255 255 255 / .75); color: #fff; font-size: .66rem; font-weight: 800; white-space: nowrap; }
+.cells span:first-child { border-left: 0; }
+/* 試した値の答えの札(拡大していない数直線) */
+.chip { position: absolute; top: 3px; z-index: 3; translate: -50% 0; display: inline-flex; align-items: center; gap: 2px; height: 26px; padding: 0 .4em; border: 2px solid #fff; border-radius: 7px; color: #fff; font-size: .74rem; font-weight: 800; white-space: nowrap; animation: pin .35s ease-out; }
+.chip.yes { background: var(--yes); }
+.chip.no { background: var(--no); }
+.chip.bad { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+.chip .x { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--bad); font-size: .7rem; line-height: 1; }
+@keyframes pin { from { translate: -50% -6px; opacity: 0; } }
+/* 目盛り */
+.ticks { position: relative; grid-column: 2; grid-row: 3; height: 1.2rem; }
+.ticks span { position: absolute; top: 0; translate: -50% 0; font: 700 .7rem/1.6 ui-monospace, Menlo, monospace; color: var(--ink); white-space: nowrap; }
+.ticks.dense span { font-size: .62rem; }
+.ticks span.start { translate: 0 0; }
+.ticks span.end { translate: -100% 0; }
+/* 試した値の数字 */
+.ticks span.tried { padding: 0 2px; border-radius: 4px; background: var(--ink); color: #fff; }
+/* 今試している列と、次に拡大する範囲。2本の帯の上に重ねる */
+.over { position: relative; grid-column: 2; grid-row: 1 / 3; align-self: stretch; z-index: 4; pointer-events: none; }
+.col { position: absolute; top: -3px; bottom: -3px; min-width: 4px; translate: 0 0; border-radius: 4px; box-shadow: 0 0 0 3px var(--now), 0 0 0 5px var(--ink); }
+.lens { position: absolute; top: -4px; bottom: -4px; min-width: 6px; border: 3px dashed var(--ink); border-radius: 6px; background: rgb(255 241 168 / .35); transition: left .6s ease-in-out, width .6s ease-in-out; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: var(--paper); }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった数直線のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: var(--paper); font-size: .93rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: var(--paper); }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .3rem -.75rem 0; padding: .25rem .75rem calc(.7rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .15rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .wide { flex: 1 1 100%; }
+.controls .mono { font: 800 1rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.controls .set { padding-inline: .25rem; font-size: .9rem; white-space: nowrap; }
+.controls .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、コードと数直線が、下の操作欄の上に収まるようにする(W26) */
+@media (max-height: 700px) {
+  .stage { margin-top: .3rem; gap: .3rem; }
+  .line { min-height: 26px; }
+  .explain summary { top: 0; width: 26px; height: 26px; }
+  .lane { height: 28px; }
+  .chip { top: 2px; height: 24px; }
+  .controls button, .controls a { min-height: 46px; }
+  .voice { margin-top: .45rem; padding-block: .4rem; }
+}
