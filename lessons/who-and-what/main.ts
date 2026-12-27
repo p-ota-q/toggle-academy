@@ -248,6 +248,8 @@ async function go(who: Who, room: Room, alive: Alive, claims: Who = who) {
 
 /** 新しい場面の絵を、始めの状態にする */
 function fresh(w: World, l: Layout, lead: Who | null) {
+  // 前の場面や前の答えの色が、ゆっくり消えていくのを見せない
+  plan.classList.add('instant')
   setWorld(w)
   layout = l
   plan.hidden = false
@@ -259,6 +261,8 @@ function fresh(w: World, l: Layout, lead: Who | null) {
   clearMarks()
   if (lead) addWalker(lead, true)
   ledger(lead ? person(lead) : null)
+  void plan.offsetWidth
+  plan.classList.remove('instant')
 }
 
 /* ---------- 答える ---------- */
