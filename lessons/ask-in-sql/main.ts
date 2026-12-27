@@ -136,6 +136,7 @@ const rowHtml = (t: Table, key: number, cells: Value[]) =>
 function showDb(table = '会員') {
   db = copyDb(BASE)
   dbView.hidden = false
+  sheet.className = 'sheet'
   renderTabs(table)
   renderTable(db[table])
 }
@@ -150,7 +151,7 @@ function showReply(out: Outcome) {
     const { cols, rows } = out.result
     reply.className = 'reply copy'
     reply.innerHTML =
-      `<p class="reply-title">返ってきた結果(${term('copy', '写し')})<span class="count">${out.reply}</span></p>` +
+      `<p class="reply-title">返ってきた${term('copy', '写し')}<span class="count">${out.reply}</span></p>` +
       `<table class="grid small" aria-label="返ってきた結果"><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>` +
       `<tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${cellHtml(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
   } else {
@@ -165,6 +166,8 @@ function showReply(out: Outcome) {
 async function send(s: Stmt, alive: Alive): Promise<Outcome | null> {
   const out = run(db, s)
   const t = db[s.table]
+  // 背の低い画面では、表が下の操作欄の裏に隠れる。光る表が見えるところまで、隠れた分だけ送る(W26)
+  revealAbove(dbView, panel)
   const light = (role: Role) => {
     sql.querySelectorAll('.clause').forEach((c) => c.classList.remove('now'))
     const c = clauseOf(role)
@@ -221,7 +224,13 @@ async function send(s: Stmt, alive: Alive): Promise<Outcome | null> {
   if (out.removed.length) {
     for (const key of out.removed) rowEl(key)?.classList.add('gone')
     if (!(await sleep(beat(), alive))) return null
-    for (const key of out.removed) rowEl(key)?.remove()
+    // 消した行は、もう DB にない。どこにあったかだけを、中身のない印で残す
+    for (const key of out.removed) {
+      const tr = rowEl(key)
+      if (!tr) continue
+      tr.className = 'removed'
+      tr.innerHTML = `<td colspan="${t.cols.length}">消した行</td>`
+    }
   }
   db = out.db
   showReply(out)

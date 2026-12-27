@@ -79,6 +79,7 @@ h1 { font-size: 1rem; }
 /* 足した行と、消える行 */
 .grid tr.added td { background: var(--w-bg); font-weight: 700; animation: appear .45s ease-out; }
 .grid tr.added td:first-child { box-shadow: inset 4px 0 0 var(--w); }
+.grid tr.removed td { height: var(--row); padding: 0 .5rem; border: 2px dashed var(--x); background: #fff; color: var(--x); font-size: .78rem; font-weight: 800; text-align: center; }
 .grid tr.gone td { background: var(--x-bg); color: var(--x); text-decoration: line-through; text-decoration-thickness: 2px; animation: fade .55s ease-in forwards; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes fade { to { opacity: .35; } }
@@ -112,7 +113,7 @@ h1 { font-size: 1rem; }
 /* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
 .panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
 .controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
-.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; text-wrap: balance; }
 /* 答えは2つずつ並べる。3つ横に並べると、文字が3行に折れる */
 .controls .answer { flex: 1 1 40%; font-size: .95rem; }
 .controls .answer.chosen:disabled { box-shadow: inset 0 0 0 3px var(--now); }
