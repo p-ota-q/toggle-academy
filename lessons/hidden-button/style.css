@@ -123,3 +123,12 @@ code { font-family: inherit; }
   .lane { height: 24px; margin: .05rem 0; }
   .controls button, .controls a { min-height: 44px; }
 }
+/* もっと背の低い画面(ブラウザのバーが出たスマホ)では、掲示板と JS をさらに詰め、サーバーのコードが操作欄の上に見えるようにする(W26) */
+@media (max-height: 600px) {
+  .mission { line-height: 1.4; }
+  .board { min-height: calc(3 * 1.25rem + .3rem + .4rem); padding-block: .2rem; }
+  .post { min-height: 1.25rem; }
+  .js { min-height: 3rem; }
+  .js-closed { min-height: 1.75rem; }
+  .code .line { line-height: 1.4; }
+}
