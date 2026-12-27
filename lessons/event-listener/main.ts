@@ -127,6 +127,8 @@ function makeStage(kind: AppKind, lines: Line[], added: number | null = null): S
   let state = start(lines, cfg.fields)
   let explainable = false
   const opened = new Set<number>()
+  /** 最後に起きたイベントの印。答えの理由を読むあいだも、何が起きたかが見えるように、次の操作まで残す */
+  let shown: Beat['event']
 
   /* 画面。人に見えるもの */
   app.innerHTML =
@@ -134,11 +136,11 @@ function makeStage(kind: AppKind, lines: Line[], added: number | null = null): S
       ? `<div class="screen" id="screen"><p class="screen-title">画面</p><p class="closed-note">まだ開いていません</p>
           <div class="screen-row"><div class="field" id="field"><small>メモ欄</small><span class="field-text" id="field-text"></span></div>
           <span class="fake-button" id="target">保存<span class="burst" id="burst" aria-hidden="true"></span></span></div></div>
-         <p class="listeners" id="listeners"><span class="lt">ボタンに登録された${term('listener')}</span><b class="lv" id="lv"></b></p>`
+         <p class="listeners" id="listeners"><span class="lt">ボタンの${term('listener')}</span><b class="lv" id="lv"></b></p>`
       : `<div class="screen" id="screen"><p class="screen-title">画面</p><p class="closed-note">まだ開いていません</p>
           <div class="screen-row"><div class="field num" id="target"><small>個数</small><span class="field-text" id="field-text"></span><span class="burst" id="burst" aria-hidden="true"></span></div>
           <div class="out"><small>合計</small><span><b id="out"></b> 円</span></div></div></div>
-         <p class="listeners" id="listeners"><span class="lt">個数の欄に登録された${term('listener')}</span><b class="lv" id="lv"></b></p>`
+         <p class="listeners" id="listeners"><span class="lt">個数の欄の${term('listener')}</span><b class="lv" id="lv"></b></p>`
   const screen = $('#screen', app)
   const fieldText = $('#field-text', app)
   const target = $('#target', app)
@@ -213,22 +215,23 @@ function makeStage(kind: AppKind, lines: Line[], added: number | null = null): S
     vars.innerHTML = `<span class="var-name">保存したメモ</span><span class="arr">[ ${chips}${more} ]</span>`
   }
 
-  const draw = (s: State, b?: Beat) => {
+  const draw = (s: State, b: Beat | undefined = shown ? { line: null, event: shown, state: s } : undefined) => {
     drawApp(s, b)
     drawCode(s, b)
     drawVars(s)
   }
   draw(state)
 
-  /** 拍を順に見せる。keep なら、最後に起きたイベントの印を、次の操作まで残す(答えの理由を読むあいだ、何が起きたかが見えるように) */
+  /** 拍を順に見せる。keep なら、最後に起きたイベントの印を、次の操作まで残す */
   const play = async (beats: Beat[], alive: Alive, keep = false) => {
+    shown = undefined
     for (const b of beats) {
       draw(b.state, b)
       if (b.line !== null) code.children[b.line]?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })
       if (!(await sleep(b.event ? beat() * 1.4 : beat(), alive))) return false
     }
-    const event = keep ? [...beats].reverse().find((b) => b.event)?.event : undefined
-    draw(state, event ? { line: null, event, state } : undefined)
+    shown = keep ? [...beats].reverse().find((b) => b.event)?.event : undefined
+    draw(state)
     return true
   }
 
@@ -248,6 +251,7 @@ function makeStage(kind: AppKind, lines: Line[], added: number | null = null): S
       return ok
     },
     async change(alive, value) {
+      shown = undefined
       setMoment(null, 'next')
       setMoment(2, 'now')
       if (kind === 'memo' && !calm) {
@@ -281,6 +285,7 @@ function makeStage(kind: AppKind, lines: Line[], added: number | null = null): S
       draw(state)
     },
     restore(s) {
+      shown = undefined
       state = structuredClone(s)
       draw(state)
     },
@@ -331,10 +336,10 @@ function sceneName(alive: Alive) {
   }
   const options = () =>
     setControls(
-      { label: '動く', run: () => void answer('動く') },
-      { label: '動かない', run: () => void answer('動かない') },
+      { label: '動く', style: 'choice', run: () => void answer('動く') },
+      { label: '動かない', style: 'choice', run: () => void answer('動かない') },
       ...(missed && !solved ? [{ label: '答えを見る', style: 'quiet', run: () => void answer(null) }] : []),
-      ...(solved ? [{ label: '押したら呼ぶように登録する', run: () => flow.next() }] : []),
+      ...(solved ? [{ label: '押したら呼ぶように登録する', style: 'next', run: () => flow.next() }] : []),
     )
   const answer = async (pick: string | null) => {
     say('')
@@ -342,16 +347,16 @@ function sceneName(alive: Alive) {
     s.restore(before)
     if (!(await s.fire(alive, 3))) return
     s.explain()
-    const why = '押したことはブラウザに伝わりましたが、このボタンに登録された関数がないので、何も呼ばれません。'
+    const why = 'このボタンには、押されたら呼ぶ関数が登録されていないからです。'
     if (pick === '動かない') {
       solved = true
-      say(`${verdict(true)}名前が同じでも、ボタンと関数はつながりません。${why}`)
+      say(`${verdict(true)}名前が同じでも、つながりません。${why}`)
     } else if (pick === '動く') {
       missed = true
-      say(`${verdict(false)}名前が同じでも、ボタンと関数はつながりません。${why}`)
+      say(`${verdict(false)}名前が同じでも、つながりません。${why}`)
     } else {
       solved = true
-      say(`答えは「動かない」です。${why}`)
+      say(`答えは「動かない」です。名前が同じでも、つながりません。${why}`)
     }
     options()
   }
@@ -387,7 +392,7 @@ function scenePass(alive: Alive) {
     busy()
     if (!(await s.fire(alive, 3))) return
     say(again ? '押すたびに呼ばれます。コードの実行が終わっても、登録はブラウザに残っています。' : 'click が起きたので、ブラウザが登録された「保存」を呼びました。')
-    setControls({ label: 'もう一度 保存を押す', run: () => void press(true) }, { label: '保存() と書いたら？', run: () => flow.next() })
+    setControls({ label: 'もう一度押す', run: () => void press(true) }, { label: '保存() と書いたら？', style: 'next', run: () => flow.next() })
   }
 }
 
@@ -407,7 +412,7 @@ function predict(o: { kind: AppKind; lines: Line[]; mission: keyof typeof MISSIO
     setControls(
       ...o.choices.map((c) => ({ label: c.label, style: 'choice', run: () => void pick(c) })),
       ...(missed && !solved ? [{ label: '答えを見る', style: 'quiet', run: () => void pick(null) }] : []),
-      ...(solved ? [{ label: o.next, run: () => flow.next() }] : []),
+      ...(solved ? [{ label: o.next, style: 'next', run: () => flow.next() }] : []),
     )
   const pick = async (c: Choice | null) => {
     say('')
@@ -453,13 +458,13 @@ const flow = createScenes(
         kind: 'total',
         lines: total(),
         mission: 'total',
-        answer: '開いたときと、個数を変えたとき',
+        answer: '開いたときと、変えたとき',
         next: 'まとめへ',
         steps: async (s) => (await s.open(alive)) && (await s.change(alive, '2')) && (await s.fire(alive, 2)),
         choices: [
-          { label: 'ページを開いたときだけ', right: false, why: `個数を変えたときにも動きました。個数の欄の ${term('input')} に「計算」を登録してあるからです。` },
-          { label: '個数を変えたときだけ', right: false, why: 'ページを開いたときにも動きました。最後の行の「計算()」が、その場で呼んでいるからです。' },
-          { label: '開いたときと、個数を変えたとき', right: true, why: `開いたときは最後の行の「計算()」が呼び、個数を変えたときは ${term('input')} のイベントでブラウザが呼びました。` },
+          { label: '開いたときだけ', right: false, why: `個数を変えたときにも動きました。個数の欄の ${term('input')} に「計算」を登録してあるからです。` },
+          { label: '変えたときだけ', right: false, why: 'ページを開いたときにも動きました。最後の行の「計算()」が、その場で呼んでいるからです。' },
+          { label: '開いたときと、変えたとき', right: true, why: `開いたときは最後の行の「計算()」が呼び、個数を変えたときは ${term('input')} のイベントでブラウザが呼びました。` },
         ],
       }),
     () => {

@@ -62,13 +62,20 @@ export const escape = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', 
 
 /** コードの1行を HTML にする。part があれば、その部分に印を付ける */
 export function lineHtml(code: string, part?: string, cls = '') {
-  const at = part ? code.lastIndexOf(part) : -1
   const color = (s: string) =>
     escape(s)
       .replace(/^(\s*)(const|function)(?= )/, '$1<span class="kw">$2</span>')
       .replace(/'([^']*)'/g, '<span class="str">\'$1\'</span>')
-  if (at < 0 || !part) return color(code)
-  return `${color(code.slice(0, at))}<mark class="${cls}">${color(part)}</mark>${color(code.slice(at + part.length))}`
+  const marked = (text: string) => {
+    const at = part ? text.lastIndexOf(part) : -1
+    if (at < 0 || !part) return color(text)
+    return `${color(text.slice(0, at))}<mark class="${cls}">${color(part)}</mark>${color(text.slice(at + part.length))}`
+  }
+  // 最後の引数や、= の右側はひとまとまりにして、途中で折り返さない(「保存」と「())」が別の行に分かれないように)
+  const comma = code.lastIndexOf(', ')
+  const cut = comma >= 0 ? comma + 2 : code.indexOf(' = ') >= 0 ? code.indexOf(' = ') + 3 : -1
+  if (cut < 0) return marked(code)
+  return `${marked(code.slice(0, cut))}<span class="arg">${marked(code.slice(cut))}</span>`
 }
 
 const copy = (s: State): State => structuredClone(s)
