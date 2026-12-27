@@ -193,7 +193,7 @@ function sceneWeb(alive: Alive) {
         setPhone(e.who, { open: true, version: '1.1', tag: tags[e.who] }, true)
       }
     }
-    phones.forEach((p, i) => !p.open && (tags[i] = 'まだ開かない'))
+    phones.forEach((p, i) => !p.open && (tags[i] = '開いていない'))
     drawWeb(phones, tags)
     const what = '開いた人から順に、サーバーの 1.1 を受け取りました。'
     if (guess === 'open') {
