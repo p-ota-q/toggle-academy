@@ -1,0 +1,124 @@
+/* 色の意味: だいだいは「人が手でする作業」、青は「頼まれた物(作った物)を使う作業」、青緑は「仕組みが代わりにする作業」、灰色は「作る人から見えていないところ」。どの場面でも同じにする */
+:root { --bg: #efe9df; --ink: #2b2522; --sub: #5a524c; --hand: #c2410c; --hand-bg: #fff1e6; --tool: #1d5fbf; --tool-bg: #e3edff; --auto: #0b6e7f; --auto-bg: #e3f3f5; --fog: #d6d2cc; --fog-ink: #48433e; --goal: #fff4d1; --goal-line: #c99700; --ok: #12784a; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+
+/* ---- 絵の全体 ---- */
+.board { display: grid; gap: .45rem; margin: .5rem 0 0; }
+
+/* 上: 頼んだ人の言葉と、頼まれた物 */
+.thing { display: grid; grid-template-columns: 1.2fr 1fr; gap: .45rem; }
+.note { padding: .35rem .55rem .45rem; border-radius: 14px; background: #fff; }
+.note-title { display: flex; align-items: center; gap: .3rem; font-size: .75rem; font-weight: 700; color: var(--sub); }
+.note-title svg { flex: none; width: 15px; height: 15px; }
+.note.need { box-shadow: inset 0 0 0 2px var(--ok); }
+.note.need .note-title { color: var(--ok); }
+.bubble { margin-top: .15rem; font-size: .84rem; font-weight: 600; line-height: 1.5; }
+
+.sketch { position: relative; padding: .35rem .5rem .5rem; border-radius: 14px; background: #fff; }
+.cap { font-size: .75rem; font-weight: 700; color: var(--sub); }
+.mini { position: relative; display: grid; align-content: start; gap: 3px; height: 5.3rem; margin-top: .2rem; padding: .25rem .3rem; border: 2px dashed var(--tool); border-radius: 8px; background: #f6f9fe; }
+.mini.built { border-style: solid; }
+.mini-title { font-size: .68rem; font-weight: 700; line-height: 1.3; color: #1f2a3a; }
+.mini-head { display: grid; grid-template-columns: 1fr 1.3fr 1fr; height: 14px; border-radius: 3px; background: #e2e7ee; font-size: .6rem; font-weight: 700; line-height: 14px; text-align: center; color: #13366e; }
+.mini-head.on { background: #cfe0ff; }
+.mini-row { height: 8px; border-radius: 3px; background: #e7ebf1; }
+.mini-btn { position: absolute; right: .3rem; bottom: .3rem; padding: .05rem .4rem; border-radius: 6px; background: var(--tool); color: #fff; font-size: .66rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.mini.draft .mini-btn { background: #fff; color: var(--tool); box-shadow: inset 0 0 0 1.5px var(--tool); }
+.mini-sum { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4px; }
+.mini-sum i, .mini-sum b { height: 9px; border-radius: 3px; background: #e7ebf1; }
+.mini-sum b { background: #bcd2f7; }
+.mini.blank { place-items: center; align-content: center; border-color: #9c958d; background: #faf8f5; color: #6b645d; font-size: 1.5rem; font-weight: 800; }
+.mail { display: grid; justify-items: center; align-content: center; height: 5.3rem; margin-top: .2rem; border: 2px solid var(--auto); border-radius: 8px; background: var(--auto-bg); color: #08444f; font-size: .7rem; font-weight: 700; line-height: 1.4; text-align: center; }
+.mail svg { width: 30px; height: 20px; margin-bottom: .1rem; color: var(--auto); }
+.mail b { white-space: nowrap; }
+/* 質問で決まった、作る物の細かいところ */
+.tag { position: absolute; left: .3rem; bottom: 1.75rem; padding: .05rem .35rem; border-radius: 4px; background: #ffe066; color: #3a2e00; font-size: .68rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 2px rgb(0 0 0 / .2); rotate: 3deg; }
+.stamp { position: absolute; top: .3rem; right: .4rem; padding: 0 .35rem; border: 2px solid var(--ok); border-radius: 6px; background: #fff; color: var(--ok); font-size: .72rem; font-weight: 800; }
+.paper { position: absolute; left: .35rem; bottom: .3rem; width: 15px; height: 21px; border: 1.5px solid #5f5a55; border-radius: 2px; background: #fff repeating-linear-gradient(#fff 0 3px, #b9b3ac 3px 4px) content-box; padding: 3px; transition: width .3s, height .3s; }
+.paper.wide { width: 21px; height: 15px; }
+/* 今の操作で変わったところだけを光らせる */
+.sketch .fresh { outline: 3px solid #f59f00; outline-offset: 1px; animation: pop .45s ease-out; }
+@keyframes pop { from { scale: 1.12; } }
+
+/* 下: 頼んだ人の仕事 */
+.work { padding: .35rem .5rem .5rem; border-radius: 14px; background: #fff; }
+.work-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .2rem; }
+.work-title { font-size: .75rem; font-weight: 700; color: var(--sub); }
+.steps { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+/* 灰色の行も、見えた行も、同じ高さにする。見えても絵の高さが変わらない(W37) */
+.step { display: grid; grid-template-columns: 1fr 3.4rem 3.3rem; align-items: center; gap: .4rem; min-height: 34px; padding: .1rem .45rem; border-radius: 8px; background: var(--hand-bg); transition: background-color .3s; }
+.s-label { font-size: .84rem; font-weight: 600; line-height: 1.35; }
+.s-bar { position: relative; height: 10px; border-radius: 5px; background: #ece6dd; }
+.s-bar i { display: block; height: 100%; max-width: 100%; border-radius: 5px; background: var(--hand); transition: width .5s ease-out; }
+.s-min { font-size: .84rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.step.fog { background: var(--fog); }
+.step.fog .s-label, .step.fog .s-min { color: var(--fog-ink); font-size: .78rem; font-weight: 500; }
+.step.fog .s-bar { background: none; }
+/* 頼まれた物(作った物)を使う作業。作った物と同じ青 */
+.step.tool { background: var(--tool-bg); box-shadow: inset 0 0 0 2px var(--tool); }
+.step.tool .s-bar i { background: var(--tool); }
+/* 頼まれた物が代わる作業。頼まれた物と同じ、青い点線 */
+.step.target { outline: 2px dashed var(--tool); outline-offset: -2px; }
+/* 仕組みが代わりにする作業。人の手は 0分 */
+.step.auto { background: var(--auto-bg); }
+.step.auto .s-label { color: #4c585c; }
+.step.auto .s-min { color: var(--auto); font-weight: 800; }
+.step.auto .s-bar { height: auto; background: none; }
+.step.auto .s-bar::after { content: "自動"; display: block; width: max-content; margin: 0 auto; padding: 0 .4em; border-radius: 99px; background: var(--auto); color: #fff; font-size: .7rem; font-weight: 700; line-height: 1.6; }
+.step.auto .s-bar i { display: none; }
+.step.fresh { animation: appear .6s ease-out; }
+@keyframes appear { from { background-color: #fff3bf; translate: -6px 0; } }
+
+/* 仕事の行き先。ここに届けば用事が終わる */
+.goal { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: .4rem; min-height: 34px; margin-top: 6px; padding: .1rem .45rem; border-radius: 8px; background: var(--goal); box-shadow: inset 0 0 0 2px var(--goal-line); transition: background-color .3s; }
+.g-flag svg { display: block; width: 18px; height: 18px; color: #8a6400; }
+.g-label { font-size: .84rem; font-weight: 700; line-height: 1.35; }
+.g-time { font-size: .9rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.goal.fog { background: var(--fog); box-shadow: none; }
+.goal.fog .g-label, .goal.fog .g-time { color: var(--fog-ink); font-size: .78rem; font-weight: 500; }
+.goal.fog .g-flag svg { color: var(--fog-ink); }
+.goal.auto { background: var(--auto-bg); box-shadow: inset 0 0 0 2px var(--auto); }
+.goal.auto .g-time { color: var(--auto); }
+
+/* 人の手の時間の合計。見出しの右に出す */
+.total { display: flex; align-items: baseline; gap: .35rem; }
+.t-label { font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.t-min { min-width: 4.6em; font-size: 1.05rem; font-weight: 800; text-align: right; white-space: nowrap; color: var(--hand); font-variant-numeric: tabular-nums; }
+.total.none .t-min { color: var(--auto); }
+.total.fog .t-min, .total.fog .t-label { color: var(--fog-ink); }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった絵のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; scroll-margin-bottom: 11rem; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-top: .2rem; }
+.controls > * { grid-column: 1 / -1; }
+/* 質問は2つずつ並べる */
+.controls > .q { grid-column: auto; }
+.controls button, .controls a { min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: .92rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .go { background: var(--ok); }
+.controls .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、絵と操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .98rem; }
+  .step, .goal { min-height: 30px; }
+  .mini, .mail { height: 4.9rem; }
+  .controls button, .controls a { min-height: 46px; font-size: .88rem; }
+}
