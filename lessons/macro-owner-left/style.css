@@ -1,0 +1,129 @@
+/* 色の意味: 緑は表計算の画面、だいだいは「今の操作で動くもの」と「止まったときの手作業」、赤は間に合わないこと。どの場面でも同じにする */
+:root { --bg: #e6efe4; --ink: #17261c; --sheet: #1d6b43; --lit: #c2410c; --lit-bg: #ffe2cc; --yes: #1d6b43; --bad: #c4122f; --muted: #56635a; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+
+/* ---- チームと請求書のようす(どの場面でも同じ場所にある) ---- */
+.office { margin-top: .5rem; padding: .5rem .6rem .6rem; border-radius: 16px; background: #fff; }
+.when { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .15rem .6rem; }
+.when-label { min-width: 7.2em; font-size: .9rem; white-space: nowrap; }
+.months { display: grid; grid-template-columns: repeat(26, 1fr); gap: 2px; height: 8px; margin: 0; padding: 0; list-style: none; }
+.months li { border-radius: 2px; background: #d5ddd3; transition: background-color .2s; }
+.months li.on { background: var(--sheet); }
+.months li.moved.on { background: var(--lit); }
+.months li.tax.on { background: var(--bad); }
+.log { grid-column: 1 / -1; font-size: .85rem; line-height: 1.5; color: var(--ink); }
+
+/* 窓(表計算の画面、マクロの中、手順、返事など)。中身が変わっても、高さはなるべく変えない */
+.stage { min-height: 8.4rem; margin-top: .35rem; }
+.win { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.win-title { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .35rem; padding: .15rem .5rem; background: var(--sheet); color: #fff; font-size: .78rem; font-weight: 700; line-height: 1.5; }
+.win-title .term { color: #fff; }
+.grid-icon { display: inline-block; width: 12px; height: 12px; border: 1.5px solid #fff; border-radius: 2px; background: linear-gradient(#fff 0 0) 50% 0 / 1.5px 100% no-repeat, linear-gradient(#fff 0 0) 0 50% / 100% 1.5px no-repeat; }
+.tag { display: inline-block; padding: 0 .4em; border-radius: 99px; background: rgb(255 255 255 / .22); font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.tag.note { background: #fff; color: var(--sheet); }
+.tag.lock { background: #fff; color: var(--bad); }
+.win-body { padding: .4rem .55rem .45rem; font-size: .85rem; }
+.macro-btn { display: inline-block; padding: .2rem .6rem; border: 2px solid #8c998f; border-radius: 6px; background: #eef3ee; font-weight: 800; white-space: nowrap; transition: background-color .25s, border-color .25s, color .25s; }
+.macro-btn.lit { border-color: var(--lit); background: var(--lit-bg); box-shadow: 0 0 0 3px var(--lit-bg); }
+.macro-btn.ran { border-color: var(--sheet); background: var(--sheet); color: #fff; }
+.out { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; margin: .4rem 0 0; }
+.out div { padding: .15rem .35rem; border-radius: 6px; background: #f2f5f1; }
+.out dt { font-size: .7rem; color: var(--muted); white-space: nowrap; }
+.out dd { margin: 0; font-size: 1rem; font-weight: 800; white-space: nowrap; }
+.bad-rate { margin-top: .35rem; color: var(--bad); font-weight: 800; }
+.bad-rate small { margin-left: .5em; font-size: .78rem; color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+.code pre { margin: 0; font-size: .78rem; line-height: 1.55; white-space: pre-wrap; }
+.code .ln { display: inline-block; width: 2.2em; color: var(--muted); }
+.code mark { padding: 0 .2em; border-radius: 4px; background: var(--lit-bg); box-shadow: inset 0 0 0 1.5px var(--lit); color: var(--ink); font-weight: 800; }
+.code .find { margin-top: .2rem; font-size: .78rem; font-weight: 700; color: var(--lit); }
+.paper ol { margin: 0; padding-left: 1.3rem; }
+.paper li { line-height: 1.55; }
+.paper li.lost { color: var(--muted); font-weight: 800; }
+.chat .bubble { padding: .4rem .6rem; border-radius: 12px 12px 12px 2px; background: #eef1f6; line-height: 1.55; }
+.files ul { margin: 0; padding: 0; list-style: none; }
+.files li { display: flex; justify-content: space-between; gap: .5rem; padding: .15rem 0; border-bottom: 1px solid #e3e8e2; }
+.files li.more { color: var(--muted); }
+.files b { color: var(--bad); white-space: nowrap; }
+.lock .prompt { font-weight: 700; }
+.lock .field { margin-top: .3rem; padding: .15rem .5rem; border: 2px solid #8c998f; border-radius: 6px; color: var(--muted); letter-spacing: .2em; }
+.note dl { margin: 0; display: grid; gap: .1rem; }
+.note dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: .4rem; padding: .05rem .25rem; border-radius: 5px; line-height: 1.45; }
+.note dt { font-weight: 700; color: var(--muted); font-size: .78rem; padding-top: .1em; }
+.note dd { margin: 0; }
+.note dl div.lit { background: var(--lit-bg); }
+.note .fixed { display: block; margin-top: .3rem; padding-top: .25rem; border-top: 1.5px dashed rgb(23 38 28 / .3); color: var(--yes); font-weight: 700; }
+.note .fixed b { margin-left: .5em; white-space: nowrap; }
+
+/* だれが何をできるか */
+.who { width: 100%; margin-top: .45rem; border-collapse: collapse; table-layout: fixed; font-size: .8rem; }
+.who td:first-child, .who tbody th { width: 7.4em; }
+.who thead th { padding: 0 0 .1rem; font-weight: 700; text-align: center; vertical-align: bottom; transition: opacity .25s; }
+.who .face { display: grid; place-items: center; width: 26px; height: 26px; margin: 0 auto; border-radius: 50%; background: var(--ink); color: #fff; font-size: .8rem; }
+.who .away { display: block; min-height: 1.4em; font-size: .7rem; line-height: 1.4; color: var(--bad); white-space: nowrap; }
+.who thead th.notyet .face { background: #b9c2bb; }
+.who thead th.notyet .away { color: var(--muted); }
+.who thead th.left .face, .who thead th.moved .face { background: #9aa59d; }
+.who tbody th { padding: .1rem .3rem .1rem .1rem; font-weight: 700; text-align: left; white-space: nowrap; border-radius: 6px 0 0 6px; }
+.who tbody td { height: 26px; text-align: center; transition: background-color .3s; }
+.who tbody td i { display: inline-block; width: 15px; height: 15px; border-radius: 50%; border: 2px solid #b9c2bb; vertical-align: middle; transition: background-color .3s, border-color .3s; }
+.who tbody td.yes i { border-color: var(--yes); background: var(--yes); }
+.who tbody td.fading i { border: 2px dashed var(--yes); background: #e2efe6; }
+.who tbody td.left, .who tbody td.moved { background: #eef0ee; }
+.who tbody td.left i, .who tbody td.moved i, .who tbody td.notyet i { border-color: transparent; background: #d5dbd6; width: 8px; height: 8px; }
+.who tbody td.changed { background: #fff1a8; }
+/* 今の操作で見るところ */
+.who tr.lit th, .who tr.lit td { background: var(--lit-bg); }
+.who tr.lit th { box-shadow: inset 3px 0 0 var(--lit); }
+.who thead th.lit .face { box-shadow: 0 0 0 3px var(--lit-bg), 0 0 0 5px var(--lit); }
+.who tbody td.lit { background: var(--lit-bg); }
+
+/* マクロが止まったら、手で作ると何日か */
+.load { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .1rem .5rem; margin-top: .45rem; }
+.load-label { font-size: .78rem; font-weight: 700; }
+.track { position: relative; grid-column: 1; height: 12px; border-radius: 6px; background: #e3e8e2; }
+.track .fill { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--lit); transition: width .3s ease-out, background-color .3s; }
+.track .fill.over { background: var(--bad); }
+.track .deadline { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
+.load-days { grid-column: 2; grid-row: 1 / 3; display: grid; justify-items: end; font-size: 1.05rem; white-space: nowrap; line-height: 1.25; }
+.load-days small { font-size: .7rem; font-weight: 700; color: var(--muted); }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった絵のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+/* 4つの道や答えは、2つずつ並べる */
+.controls:has(> :nth-child(3)) button { flex: 1 1 calc(50% - .25rem); font-size: .88rem; }
+.controls .route.tried { background: #4a5a4f; }
+.controls .wide { flex-basis: 100% !important; background: var(--sheet); }
+.controls .quiet { flex: 1 1 100% !important; min-height: 44px; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、窓とチームの表が、下の操作欄の上に収まるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .98rem; line-height: 1.45; }
+  .stage { min-height: 7rem; margin-top: .25rem; }
+  .office { padding-block: .4rem .5rem; }
+  .who { margin-top: .3rem; }
+  .who .face { width: 24px; height: 24px; }
+  .win-body { padding: .3rem .5rem .35rem; }
+  .who tbody td { height: 22px; }
+  .controls button, .controls a { min-height: 46px; padding-block: .2rem; }
+}
