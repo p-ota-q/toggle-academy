@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efe9f7">
+<title>機械は間違えていない。書いたとおりに、間違えた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>バグの見つけ方</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <figure class="desk" id="desk" hidden>
+    <!-- 書いた人が思っていたこと。頭の中にしかないので、機械はこれを読まない -->
+    <section class="head" id="head" aria-label="書いた人の頭の中">
+      <p class="who">書いた人の頭の中</p>
+      <p class="thought" id="thought"></p>
+    </section>
+    <!-- 書いてあること。機械が読むのは、こちらだけ -->
+    <section class="program" id="program" aria-label="書いてあること(コード)">
+      <div class="top">
+        <p class="who">書いてあること(コード)</p>
+        <p class="input" id="input"></p>
+      </div>
+      <ol class="code" id="code"></ol>
+    </section>
+    <section class="result" id="result" aria-label="動かした結果"></section>
+  </figure>
+  <!-- 答えの理由や結果は、変わった言葉や結果のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「思っていたことと、書いてあることは、同じですか？」</q>
+    <p>機械は、書いた人の気持ちではなく、書いてあることに従います。同じ値なら、何度動かしても同じように間違えます。おかしな答えが出たら、機械を疑う前に具体的な値を1つ決めて、コードを書いてあるとおりに声に出して読んでください。思っていたことと意味が違う言葉のところに、<button type="button" class="term" data-term="bug" aria-expanded="false">バグ</button>があります。</p>
+    <p>自分で書いたコードは、思っていたことで読んでしまい、違いに気づきにくいものです。AI が書いたコードでも同じで、AI に頼んだことと、書いてあることが同じかを読んで確かめます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンのコードは JavaScript です。JavaScript では日本語の名前(<code>送料</code>、<code>曜日</code> など)も使えますが、仕事のコードでは英語の名前がふつうです。<code>画面に出す</code> と <code>アラームを鳴らす</code> は、このレッスンのために作った名前です。</li>
+        <li>コードを1行ずつ声に出して人に説明していくと、説明の途中で自分の間違いに気づくことがよくあります。机の上のアヒルのおもちゃに説明してもよいことから、「ラバーダック・デバッグ」と呼ばれています。</li>
+        <li>バグを見つけて直す作業を「デバッグ」といいます。具体的な値を1つ決めて、1行ずつ読み、変数の中身を追うのが基本です。デバッガーという道具を使うと、1行ずつ止めながら実際の中身を見られます。</li>
+        <li><code>a || b</code> は、どちらか1つでも「はい」なら「はい」になります。どの曜日も、「土ではない」か「日ではない」のどちらかは必ず「はい」なので、このアラームは毎日鳴りました。両方とも「はい」のときだけにするには <code>&amp;&amp;</code> を使います。</li>
+        <li>「同じ値なら、何度動かしても同じ答え」は、このレッスンのコードのように、渡した値だけで答えが決まる場合の話です。今の時刻、乱数、通信の結果などを使うコードは、同じように動かしても答えが変わることがあります。</li>
+        <li>機械そのものが本当に壊れていることも、ないわけではありません。部品の故障、ほかの人が作った部品(ライブラリ)のバグ、設定の違いなどです。ただ、自分たちが書いたところに原因があることのほうが、ずっと多くあります。</li>
+        <li>頭の中のこと自体が、決まりとして決まっていないこともあります。「5,000円以上」なのか「5,000円を超える」なのか、決めた人に確かめるまで分からないときは、書く前に聞きます。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
