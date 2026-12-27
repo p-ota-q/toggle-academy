@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e8ece4">
+<title>「動きません」だけでは、だれも直せない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>バグ報告</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- お客さんの手元と、開発者の手元。そのあいだを渡るのは、報告の文だけ -->
+  <section class="stage" id="stage" aria-label="お客さんの手元と、開発者の手元">
+    <div class="order" id="order" hidden>
+      <div class="phone" id="phone" aria-label="お客さんのスマホ"></div>
+      <div class="trail">
+        <p class="trail-title">あなたがしたこと</p>
+        <ol id="trail"></ol>
+      </div>
+    </div>
+    <article class="card you" id="you" hidden></article>
+    <article class="report" id="report" hidden></article>
+    <article class="card desk" id="desk" hidden></article>
+  </section>
+  <!-- 答えの理由や結果は、変わった報告や試した結果のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「どうすれば、同じことが起きますか？」</q>
+    <p>不具合を知らせるときは、何をしたかを順番どおりに、何が起きたか、どうなるはずだったか、いつ、どの端末でかを書きます。受け取った側は、まず同じことを起こしてから直し、同じ手順で直ったことを確かめます。AI に直してもらうときも同じです。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>不具合の報告では、ふつう「再現手順」「実際の結果」「期待する結果」「環境」(端末、OS、ブラウザやアプリの版)を書きます。多くの開発の場で、報告のひな形にこれらの欄があります。</li>
+        <li>手順は、最初の画面から順番どおりに、1つずつ書きます。自分では関係ないと思った操作が、原因のこともあります。このレッスンの不具合も、クーポンと個数の順番で起きるかどうかが変わりました。</li>
+        <li>今回の不具合は、クーポンを使ったときの金額をアプリが覚えておき、個数を変えたあともその古い金額を送っていた、というものです。お店の側(サーバー)が金額を計算し直して比べたので、合わない注文を断り、その理由をログに残しました。</li>
+        <li>時刻は、ログを探す手がかりになります。ログの時刻は、日本の時刻ではなく世界の標準の時刻(UTC)で書かれていることもあります。</li>
+        <li>画面の写真(スクリーンショット)や録画があると、何が起きたかがもっと伝わります。パスワード、住所、カードの番号など、人に見せてはいけないものが写っていないかを確かめてから送ります。</li>
+        <li>たまにしか起きないときは、何回試して何回起きたかを書きます。それも、同じことを起こすための手がかりになります。</li>
+        <li>受け取った側は、「こちらでは起きません」と閉じる前に、「どうすれば、同じことが起きますか？」と聞きます。起こせないまま直すと、直ったかどうかも確かめられません。</li>
+        <li>AI に直してもらうときも、「動きません」だけを渡すと、AI はいちばんありそうな原因を推測して直します。手順、起きたこと、どうなるはずだったか、エラーの文やログを渡すと、推測ではなく起きたことから直せます。「直しました」と言われたら、報告の手順で確かめます。</li>
+        <li>このレッスンでは、お客さんの問い合わせが開発者にそのまま届くようにしました。実際には、お店の窓口や係の人が間に入ることが多く、その人が手順を聞き返すこともあります。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
