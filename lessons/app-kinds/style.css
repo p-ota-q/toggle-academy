@@ -30,11 +30,9 @@ h1 { font-size: 1rem; }
 .clock { display: inline-flex; align-items: baseline; gap: .4rem; }
 .clock small { font-size: .75rem; color: var(--sub); font-weight: 700; }
 .clock b { min-width: 3.2em; font: 800 1.15rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center; }
-.days { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 0; padding: 0; list-style: none; font-size: .75rem; font-weight: 700; color: var(--sub); text-align: center; }
+.days { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 0; padding: 0; list-style: none; background: linear-gradient(#cfc9dd, #cfc9dd) no-repeat center 5px / 75% 3px; font-size: .75rem; font-weight: 700; color: var(--sub); text-align: center; }
 .days li { position: relative; padding-top: 12px; white-space: nowrap; }
 .days li::before { content: ""; position: absolute; top: 2px; left: 50%; width: 9px; height: 9px; translate: -50% 0; border-radius: 50%; background: #cfc9dd; }
-.days li:not(:first-child)::after { content: ""; position: absolute; top: 5px; right: 50%; width: 100%; height: 3px; background: #cfc9dd; z-index: -1; }
-.days li { z-index: 0; }
 .days li.now { color: var(--ink); }
 .days li.now::before { background: var(--ink); box-shadow: 0 0 0 3px #d9d2ee; }
 
@@ -82,6 +80,8 @@ h1 { font-size: 1rem; }
 .notice.came { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .25); animation: arrive .45s ease-out; }
 .notice.none { border: 1.5px dashed var(--old); color: var(--old); }
 .app-chip .chip { font-size: .9rem; }
+.device-box { display: grid; justify-items: center; gap: .15rem; }
+.device-name { font-size: .7rem; white-space: nowrap; }
 .printer { position: relative; display: grid; justify-items: center; gap: .1rem; }
 .printer svg { width: 48px; height: 40px; }
 .printer b { font-size: .7rem; }
@@ -110,6 +110,9 @@ h1 { font-size: 1rem; }
 .panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
 .controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .fit { flex: 1 1 auto; white-space: nowrap; }
+/* 答えが3つと「答えを見る」のときは、「答えを見る」を次の行に置いて、答えの文字を折らない */
+.controls:has(> :nth-child(4)) .quiet { flex-basis: 100%; min-height: 44px; }
 .controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 
 /* 背の低い画面でも、端末と操作が同時に見えるようにする(W26) */

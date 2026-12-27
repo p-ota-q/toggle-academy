@@ -67,8 +67,7 @@ addTerms({
 
 /** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる(W37) */
 const MISSION = {
-  webFix: `注文アプリで、合計が送料の分だけ少なく出る不具合を直しました。この${term('web')}の直した${term('version', '版')}を、${term('server')}に置きます。`,
-  webAsk: '8人のお客さんの手元には、直した 1.1 がいつ届くでしょうか？ 予想してから、時間を進めます。',
+  web: `合計が少なく出る不具合を直して、${term('version', '版')} 1.1 を${term('server')}に置きました。この${term('web')}を使う8人の手元には、いつ届くでしょうか？`,
   store: `同じ注文アプリを、ストアで配る${term('native')}としても出しています。直した 1.1 を${term('review', '審査')}に出して、時間を進めてください。`,
   who: '1か月たっても、2人の手元は 1.0 のままです。この2人の手元を 1.1 にできるのは、だれでしょうか？',
   planA: `新しいアプリを作ります。${term('pwa')}は、ホーム画面に置いて開ける Web アプリです。願いに合うのは、どの作り方でしょうか？`,
@@ -158,13 +157,13 @@ function drawWeb(phones: WebPhone[], tags: string[] = []) {
 function sceneWeb(alive: Alive) {
   town.hidden = false
   makePhones('web')
-  band.innerHTML = `<div class="node server"><b>サーバー</b>${chip('1.0')}</div>`
+  band.innerHTML = `<div class="node server"><b>サーバー</b>${chip('1.1')}</div>`
   when.innerHTML = `<span class="clock"><small>今日</small><b id="time">${hour(WEB_FROM)}</b></span>`
   const time = $('#time')
-  const serverChip = () => $('.server .chip', band)
   let phones = webStart()
   drawWeb(phones)
-  mission.innerHTML = MISSION.webFix
+  mission.innerHTML = MISSION.web
+  replay($('.server .chip', band), 'arrive')
 
   const reset = () => {
     phones = webStart()
@@ -177,15 +176,7 @@ function sceneWeb(alive: Alive) {
       { label: '本人が更新したとき', run: () => void run('update') },
       { label: '明日の朝に一斉に', run: () => void run('morning') },
     )
-  setControls({
-    label: '直した版をサーバーに置く',
-    run: () => {
-      serverChip().outerHTML = chip('1.1')
-      replay(serverChip(), 'arrive')
-      mission.textContent = MISSION.webAsk
-      options()
-    },
-  })
+  options()
 
   async function run(guess: 'open' | 'update' | 'morning') {
     setControls()
@@ -353,6 +344,8 @@ function sceneWho(alive: Alive) {
 
 interface Plan {
   title: string
+  /** 選んだ作り方で動かす端末 */
+  device: string
   wishes: { wish: Wish; text: string }[]
   text: string
   next: string
@@ -363,6 +356,7 @@ const KIND_LABEL: Record<Kind, string> = { web: 'Web アプリ', pwa: 'PWA', sto
 function scenePlan(alive: Alive, p: Plan) {
   plan.hidden = false
   $('#plan-title').textContent = p.title
+  $('#device-name').textContent = p.device
   const wishes = $('#wishes')
   wishes.innerHTML = p.wishes.map((w) => `<li data-wish="${w.wish}"><i class="mark" aria-hidden="true"></i><span>${w.text}</span><span class="visually-hidden result"></span></li>`).join('')
   const route = $('#route')
@@ -396,7 +390,7 @@ function scenePlan(alive: Alive, p: Plan) {
   const answer = (['web', 'pwa', 'store'] as Kind[]).find((k) => p.wishes.every((w) => grants(k, w.wish)))!
   const options = () =>
     setControls(
-      ...(['web', 'pwa', 'store'] as Kind[]).map((k) => ({ label: KIND_LABEL[k], run: () => void choose(k) })),
+      ...(['web', 'pwa', 'store'] as Kind[]).map((k) => ({ label: KIND_LABEL[k], style: 'fit', run: () => void choose(k) })),
       ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void choose(answer, true) }] : []),
     )
   options()
@@ -416,13 +410,19 @@ function scenePlan(alive: Alive, p: Plan) {
     reset()
     device.classList.add(kind === 'web' ? 'in-browser' : 'on-home')
     // 直した版の通り道を、順に光らせる
-    const path = kind === 'store' ? ['審査', 'ストア', '持ち主の更新'] : ['サーバー']
+    const path = kind === 'store' ? ['審査', 'ストア'] : ['サーバー']
     for (const [n, name] of path.entries()) {
       route.insertAdjacentHTML('beforeend', `${n ? '<span class="arrow" aria-hidden="true">→</span>' : ''}<span class="hop">${name}</span>`)
       if (!(await sleep(beat(), alive))) return
     }
     if (kind === 'store') {
-      route.insertAdjacentHTML('beforeend', '<span class="arrow" aria-hidden="true">→</span><span class="hop wait">待つ</span>')
+      route.insertAdjacentHTML('beforeend', '<span class="arrow" aria-hidden="true">→</span><span class="hop wait">持ち主の更新を待つ</span>')
+      // 月に1回の直しなら、待っているうちに更新が入る。毎日の直しは、待っている間に次の直しが来る
+      if (p.wishes.some((w) => w.wish === 'monthly-fix')) {
+        if (!(await sleep(beat(), alive))) return
+        appChip.innerHTML = chip('1.1')
+        replay($('.chip', appChip), 'arrive')
+      }
     } else {
       route.insertAdjacentHTML('beforeend', '<span class="arrow" aria-hidden="true">→</span><span class="hop">次に開いたとき</span>')
       appChip.innerHTML = chip('1.1')
@@ -435,7 +435,7 @@ function scenePlan(alive: Alive, p: Plan) {
     const ok = grants(kind, feature.wish)
     if (feature.wish === 'notify') {
       notice.className = `notice ${ok ? 'came' : 'none'}`
-      notice.textContent = ok ? 'セールのお知らせ' : '✕ 届かない'
+      notice.textContent = ok ? 'お知らせ' : '✕ 届かない'
     } else {
       link.className = `link ${ok ? 'linked' : 'cut'}`
       link.textContent = ok ? '' : '✕'
@@ -456,6 +456,7 @@ function scenePlan(alive: Alive, p: Plan) {
 
 const PLAN_A: Plan = {
   title: 'セールの案内アプリ',
+  device: 'お客さんの iPhone',
   wishes: [
     { wish: 'fast-fix', text: '毎日のように直して、すぐ届けたい' },
     { wish: 'notify', text: `iPhone にも、セールの${term('notify')}を送りたい` },
@@ -470,6 +471,7 @@ const PLAN_A: Plan = {
 }
 const PLAN_B: Plan = {
   title: 'お店のレジのアプリ',
+  device: 'お店の iPhone',
   wishes: [
     { wish: 'monthly-fix', text: '直しは月に1回くらいでよい' },
     { wish: 'bluetooth', text: `お店の iPhone から、${term('bluetooth')}でプリンターに印刷したい` },
