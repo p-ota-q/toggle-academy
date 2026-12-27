@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e4ece6">
+<title>DB には、「ほしいもの」を言葉で頼む | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>DB への頼み方を読む</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <figure class="query" id="query" hidden>
+    <figcaption class="query-title">送る SQL</figcaption>
+    <ol class="sql" id="sql" aria-label="SQL の1文"></ol>
+  </figure>
+  <section class="db" id="db" aria-label="DB の中" hidden>
+    <p class="db-title">DB の中(本物のデータ)</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="sheet" id="sheet"></div>
+  </section>
+  <section class="reply" id="reply" aria-live="polite" hidden></section>
+  <!-- 答えの理由や結果は、変わった表や返ってきた結果のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この SQL は、見るだけですか、変えますか。どの表のどの行に効きますか？」</q>
+    <p>アプリのボタンの裏では、こうした SQL が DB に送られています。最初の1語が SELECT なら見るだけで、INSERT、UPDATE、DELETE なら DB の中の本物が変わります。どの表かは FROM や UPDATE のあとに、どの行かは WHERE のあとに書いてあります。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>SQL は、表の形でデータをしまう DB(リレーショナルデータベース)に頼むための言葉です。国際規格(ISO/IEC 9075)があり、DB の種類ごとに少しずつ書き方の違いがあります。</li>
+        <li>どう探すかは、DB の中の仕組み(オプティマイザー、プランナーなどと呼ばれます)が、表の大きさや索引(インデックス)を見て決めます。このレッスンの絵では、上から1行ずつ確かめるように描いています。</li>
+        <li>書く順は SELECT、FROM、WHERE ですが、DB は FROM、WHERE、SELECT の順に考えるものとして説明されます。絵が光る順も、この考える順にしてあります。</li>
+        <li>このレッスンでは、表や列の名前を日本語にしました。日本語の名前を使える DB は多いですが、実際には members、name のような英語の名前がよく使われます。SELECT のようなキーワードは、大文字でも小文字でも同じです。</li>
+        <li>UPDATE や DELETE で WHERE を書かないと、表の全部の行が対象になります(レッスン「1人の名前を直すつもりが、全員が同じ名前になった」)。</li>
+        <li>送ったとたんに本物が変わるのは、多くの DB や道具が、1文ごとに確定する設定(自動コミット)で動くからです。BEGIN で始めれば、COMMIT で確定する前に ROLLBACK で取り消せます(トランザクション)。確定したあとは、バックアップなどから戻すしかありません。</li>
+        <li>書きかえた行の数は、DB によって「UPDATE 2」のような短い形で返ってきます。この絵では日本語にしました。RETURNING を付けて、書きかえた行そのものを返させられる DB もあります。</li>
+        <li>SELECT で返ってくるのは写しなので、アプリの画面でその値を書きかえても、DB の中は変わりません。変えるには UPDATE を送ります。</li>
+        <li>SELECT では、並べる順(ORDER BY)、数を数える(COUNT)、2つの表をつないで見る(JOIN)なども、1文で頼めます。</li>
+        <li>検索欄に打った文字を、そのまま SQL の文に混ぜて送ると、その文字が命令として読まれることがあります(レッスン「検索欄に書いた文字が、命令になった」)。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
