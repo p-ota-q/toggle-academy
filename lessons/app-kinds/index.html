@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e6e1f5">
+<title>直したのに、まだ古いままの人がいる | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>直した版の届き方</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <figure class="stage" id="stage">
+    <!-- 8人のお客さんの端末。上に、直した版を置く場所(サーバー、または審査とストア)がある -->
+    <div class="town" id="town" hidden>
+      <div class="band" id="band"></div>
+      <div class="when" id="when"></div>
+      <ol class="phones" id="phones" aria-label="8人のお客さんの端末"></ol>
+      <figcaption class="tally">
+        <span class="legend" aria-hidden="true"><i class="chip old">1.0</i>不具合あり <i class="chip new">1.1</i>直した版</span>
+        <span id="count"></span>
+      </figcaption>
+    </div>
+    <!-- 新しく作るアプリの願いと、選んだ作り方で、その願いがかなうか -->
+    <div class="plan" id="plan" hidden>
+      <div class="wishes">
+        <p class="plan-title" id="plan-title"></p>
+        <ul id="wishes"></ul>
+      </div>
+      <div class="try">
+        <div class="route" id="route"></div>
+        <div class="device-row">
+          <div class="device" id="device">
+            <div class="screen">
+              <span class="browser-bar" id="browser-bar">ブラウザ</span>
+              <span class="notice" id="notice"></span>
+              <span class="app-chip" id="app-chip"></span>
+            </div>
+          </div>
+          <div class="printer" id="printer" hidden>
+            <span class="link" id="link"></span>
+            <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="6" y="12" width="36" height="18" rx="4" fill="#3d3550"/><rect x="12" y="4" width="24" height="9" rx="2" fill="#8d86a3"/><rect x="14" y="26" width="20" height="3" rx="1.5" fill="#fff"/></svg>
+            <span class="paper" id="paper"></span>
+            <b>プリンター</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この直しは、いつ、だれに届きますか？」</q>
+    <p>Web アプリは、サーバーに置いた直しが、次に開いた人から届きます。ストアで配るアプリは、審査を通ったあと、更新した人の手元にだけ届きます。更新しない人の手元には、急ぎの不具合でも古い版が残ります。作り方を選ぶときは、使いたい端末の機能と、直しの届き方を一緒に考えます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>人数や、だれがいつ開いたか、いつ更新したかは、このレッスンのための架空の例です。</li>
+        <li>Web アプリでも、ブラウザが前に受け取ったファイルをしばらく使い回すこと(キャッシュ)があります。開いたままのページも、読み込み直すまで前の版で動きます。そのため「たいてい、次に開いたとき」です。</li>
+        <li>PWA は、電波のないところでも動けるように、受け取った中身を端末に取っておけます(サービスワーカー)。その作りでは、新しい版を裏で受け取っておき、ふつうはいったん全部閉じて、次に開いたときに切りかわります。届くまでに、1回多く開くことになります。</li>
+        <li>Apple は、出されたアプリの約9割が24時間以内に審査されると案内しています(2023年の案内)。混む時期や、決まりに合わないところがあると、もっとかかります。Google Play でも審査があり、数日かかることがあります。</li>
+        <li>急ぎの不具合では、Apple に早めの審査を頼む仕組みがあります。また、新しい版を一部の人から少しずつ配る仕組み(段階的な配信)もあります。どちらの場合も、手元の版が入れかわるのは、更新が入ったときです。</li>
+        <li>作る側にできることもあります。古い版を開いた人に「更新してください」と出して使えなくする作りや、サーバーが古い版からの注文を受け付けない作りです。それでも、手元を新しい版にするのは持ち主の更新です。</li>
+        <li>直す場所がサーバーの側なら、ストアのアプリでも、直したその時から全員に効きます。たとえば合計の計算をサーバーでしていれば、サーバーを直すだけで済みます。「その直しは、端末とサーバーのどちらの中身ですか」と聞くと、届くまでの時間が分かります。</li>
+        <li>iPhone では、iOS 16.4 から、ホーム画面に置いた Web アプリにも通知を送れるようになりました。ブラウザで開いたままのページには送れません。Android の Chrome では、ブラウザで開いたページにも送れます。</li>
+        <li>Web のページから Bluetooth の機器につなぐ仕組み(Web Bluetooth)は、Android の Chrome などでは使えますが、iPhone の Safari は対応していません(2026年12月の時点)。iPhone のほかのブラウザも、ほとんどは Safari と同じ仕組み(WebKit)で動いているので、同じです。</li>
+        <li>ストアで配るアプリは、ネイティブアプリとも呼ばれます。Web の画面をアプリの中に入れてストアで配る作りもあり、その場合は、どの部分を直すかで届き方が変わります。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

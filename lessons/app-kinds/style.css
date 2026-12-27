@@ -1,0 +1,122 @@
+/* 色の意味: 赤は不具合のある 1.0、緑は直した 1.1。どの場面でも同じにする */
+:root { --bg: #e6e1f5; --ink: #231d33; --sub: #4d4660; --old: #b3122c; --new: #0d6e38; --line: #8d86a3; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+
+.stage { margin: .5rem 0 0; }
+
+/* 版の札。1.0 は赤、1.1 は緑。まだ何もないところは点線 */
+.chip { display: inline-grid; place-items: center; min-width: 2.3em; height: 1.45em; padding: 0 .3em; border: 1.5px dashed var(--line); border-radius: 5px; font: 800 .74rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-style: normal; color: var(--sub); white-space: nowrap; }
+.chip.old { border: 0; background: var(--old); color: #fff; }
+.chip.new { border: 0; background: var(--new); color: #fff; }
+.chip.arrive { animation: arrive .5s ease-out; }
+@keyframes arrive { from { translate: 0 -20px; opacity: .15; } }
+.legend { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; }
+.legend .chip { margin-left: .3rem; }
+.legend .chip:first-child { margin-left: 0; }
+
+/* ---- 8人の端末と、直した版を置く場所 ---- */
+.town { padding: .55rem .5rem .5rem; border-radius: 16px; background: #fff; }
+.band { display: flex; justify-content: center; align-items: center; gap: .25rem; min-height: 50px; }
+.node { display: grid; justify-items: center; gap: .15rem; min-width: 4.6rem; padding: .25rem .5rem; border: 2px solid var(--ink); border-radius: 10px; background: #f4f2f9; transition: box-shadow .3s, background-color .3s; }
+.node b { font-size: .78rem; line-height: 1.2; white-space: nowrap; }
+.node.send { background: #fff4c2; box-shadow: 0 0 0 3px #f2c200; animation: nudge .5s ease-out; }
+@keyframes nudge { 40% { translate: 0 3px; } }
+.arrow { color: var(--sub); font-weight: 800; }
+.when { display: flex; justify-content: center; min-height: 30px; margin: .35rem 0 .2rem; }
+.clock { display: inline-flex; align-items: baseline; gap: .4rem; }
+.clock small { font-size: .75rem; color: var(--sub); font-weight: 700; }
+.clock b { min-width: 3.2em; font: 800 1.15rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center; }
+.days { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 0; padding: 0; list-style: none; font-size: .75rem; font-weight: 700; color: var(--sub); text-align: center; }
+.days li { position: relative; padding-top: 12px; white-space: nowrap; }
+.days li::before { content: ""; position: absolute; top: 2px; left: 50%; width: 9px; height: 9px; translate: -50% 0; border-radius: 50%; background: #cfc9dd; }
+.days li:not(:first-child)::after { content: ""; position: absolute; top: 5px; right: 50%; width: 100%; height: 3px; background: #cfc9dd; z-index: -1; }
+.days li { z-index: 0; }
+.days li.now { color: var(--ink); }
+.days li.now::before { background: var(--ink); box-shadow: 0 0 0 3px #d9d2ee; }
+
+.phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem 0; margin: 0; padding: 0; list-style: none; }
+.phone { position: relative; display: grid; justify-items: center; gap: .15rem; }
+.phone .body { position: relative; display: grid; place-items: center; width: 40px; height: 56px; border: 2.5px solid var(--ink); border-radius: 9px; background: var(--ink); }
+.phone .screen { position: absolute; inset: 3px 2px 6px; border-radius: 4px; background: #fff; transition: background-color .3s; }
+.phone.closed .screen { background: #5a5368; }
+.phones.store .phone .screen { background: #ece9f3; }
+.phone .slot { position: relative; }
+.phone .mark { position: absolute; top: -9px; right: -14px; display: none; min-width: 20px; height: 20px; padding: 0 .3em; border-radius: 10px; font-size: .68rem; font-weight: 800; line-height: 20px; text-align: center; color: #fff; white-space: nowrap; }
+.phone.blocked .mark, .phone.why .mark { display: block; background: var(--old); }
+.phone.act .mark { display: block; background: var(--new); }
+.phone.blocked .body { animation: shake-off .45s ease-out; }
+@keyframes shake-off { 30% { translate: 0 -4px; } }
+.phone .tag { min-height: 1.1rem; font-size: .68rem; font-weight: 700; line-height: 1.1rem; color: var(--sub); white-space: nowrap; }
+.phone.why .tag { padding: 0 .3em; border-radius: 4px; background: #ffe0e5; color: var(--old); }
+.tally { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .6rem; margin-top: .35rem; padding-top: .35rem; border-top: 1.5px dashed #cfc9dd; font-size: .78rem; font-weight: 700; }
+#count { white-space: nowrap; }
+#count b { padding: 0 .3em; border-radius: 4px; color: #fff; }
+#count b.bad { background: var(--old); }
+#count b.good { background: var(--new); }
+
+/* ---- どの作り方にするか ---- */
+.plan { display: grid; gap: .5rem; padding: .6rem .7rem; border-radius: 16px; background: #fff; }
+.plan-title { font-size: .95rem; font-weight: 800; }
+#wishes { display: grid; gap: .3rem; margin: .25rem 0 0; padding: 0; list-style: none; }
+#wishes li { display: flex; align-items: flex-start; gap: .45rem; padding: .25rem .4rem; border-radius: 8px; background: #f4f2f9; font-size: .88rem; line-height: 1.5; transition: background-color .3s; }
+#wishes .mark { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: .05rem; border: 2px dashed var(--line); border-radius: 50%; font-style: normal; font-weight: 800; font-size: .8rem; }
+#wishes li.ok { background: #dff3e7; }
+#wishes li.ok .mark { border: 0; background: var(--new); color: #fff; }
+#wishes li.ng { background: #ffe0e5; }
+#wishes li.ng .mark { border: 0; background: var(--old); color: #fff; }
+#wishes li.judged .mark { animation: arrive .4s ease-out; }
+.try { display: grid; gap: .4rem; }
+.route { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem; min-height: 28px; font-size: .76rem; font-weight: 700; }
+.hop { padding: .05rem .45rem; border-radius: 99px; background: #ece9f3; white-space: nowrap; animation: arrive .35s ease-out; }
+.hop.wait { background: #fff4c2; }
+.device-row { display: flex; justify-content: center; align-items: center; gap: 1.6rem; }
+.device { position: relative; width: 92px; height: 118px; border: 3px solid var(--ink); border-radius: 14px; background: var(--ink); }
+.device .screen { position: absolute; inset: 5px 4px 10px; display: grid; place-items: center; border-radius: 8px; background: #ece9f3; overflow: hidden; }
+.browser-bar { position: absolute; top: 0; left: 0; right: 0; display: none; padding: .05rem 0; background: #cfc9dd; font-size: .62rem; font-weight: 700; text-align: center; }
+.device.in-browser .browser-bar { display: block; }
+.notice { position: absolute; top: 16px; left: 3px; right: 3px; min-height: 1.6em; border-radius: 6px; font-size: .6rem; font-weight: 700; line-height: 1.6em; text-align: center; white-space: nowrap; }
+.notice.came { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .25); animation: arrive .45s ease-out; }
+.notice.none { border: 1.5px dashed var(--old); color: var(--old); }
+.app-chip .chip { font-size: .9rem; }
+.printer { position: relative; display: grid; justify-items: center; gap: .1rem; }
+.printer svg { width: 48px; height: 40px; }
+.printer b { font-size: .7rem; }
+.link { position: absolute; top: 18px; right: calc(100% + 2px); width: 1.4rem; height: 0; border-top: 3px dashed var(--line); font-size: .7rem; font-weight: 800; line-height: 0; text-align: center; color: var(--old); }
+.link.linked { border-top: 3px solid var(--new); }
+.link.cut { border-top-color: var(--old); }
+.paper { min-height: 1.3rem; font-size: .62rem; font-weight: 700; }
+.paper.out { padding: 0 .3em; border: 1px solid var(--line); background: #fff; animation: print .4s ease-out; }
+@keyframes print { from { translate: 0 -8px; opacity: 0; } }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった絵のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、端末と操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; }
+  .town { padding-block: .4rem; }
+  .band { min-height: 44px; }
+  .controls button, .controls a { min-height: 46px; }
+  .device { height: 106px; }
+}
