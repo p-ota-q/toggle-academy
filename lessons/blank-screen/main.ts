@@ -483,7 +483,7 @@ function sceneError(alive: Alive) {
     },
   ]
   quiz(alive, options, () => [
-    { label: '画面の「もう一度」を押す', run: () => void retry(), style: 'quiet half' },
+    { label: '「もう一度」を押す', run: () => void retry(), style: 'quiet half' },
     { label: '3人の画面へ', run: () => flow.next(), style: 'go half' },
   ])
 }
