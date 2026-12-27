@@ -118,7 +118,7 @@ function drawPhone(done: Step[], next: Step | null, sending: boolean, onPress?: 
   const lit = (s: Step) => (s === next ? 'next' : '')
   // 光っている場所は、絵の中でも押せる。下のボタンと同じ操作
   const part = (s: Step, inner: string) =>
-    s === next ? `<button type="button" class="ui ${lit(s)}" data-step="${s}" aria-label="${STEP_NAME[s]}">${inner}</button>` : `<div class="ui">${inner}</div>`
+    s === next ? `<button type="button" class="ui ${lit(s)}" data-step="${s}">${inner}</button>` : `<div class="ui">${inner}</div>`
   phone.innerHTML = `
     <p class="status"><span>11:42</span><span aria-hidden="true">▮▮▮</span></p>
     <p class="app">お弁当の注文</p>
