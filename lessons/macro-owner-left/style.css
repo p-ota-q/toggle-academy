@@ -56,8 +56,8 @@ h1 { font-size: 1rem; }
 .note dt { font-weight: 700; color: var(--muted); font-size: .78rem; padding-top: .1em; }
 .note dd { margin: 0; }
 .note dl div.lit { background: var(--lit-bg); }
-.note .fixed { display: flex; justify-content: space-between; gap: .5rem; margin-top: .3rem; padding-top: .25rem; border-top: 1.5px dashed rgb(23 38 28 / .3); color: var(--yes); font-weight: 700; }
-.note .fixed b { white-space: nowrap; }
+.note .fixed { display: block; margin-top: .3rem; padding-top: .25rem; border-top: 1.5px dashed rgb(23 38 28 / .3); color: var(--yes); font-weight: 700; }
+.note .fixed b { margin-left: .5em; white-space: nowrap; }
 
 /* だれが何をできるか */
 .who { width: 100%; margin-top: .45rem; border-collapse: collapse; table-layout: fixed; font-size: .8rem; }
@@ -111,7 +111,7 @@ h1 { font-size: 1rem; }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
 .controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
 /* 4つの道や答えは、2つずつ並べる */
-.controls:has(> :nth-child(3)) button { flex: 1 1 calc(50% - .25rem); }
+.controls:has(> :nth-child(3)) button { flex: 1 1 calc(50% - .25rem); font-size: .88rem; }
 .controls .route.tried { background: #4a5a4f; }
 .controls .wide { flex-basis: 100% !important; background: var(--sheet); }
 .controls .quiet { flex: 1 1 100% !important; min-height: 44px; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }

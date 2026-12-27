@@ -224,7 +224,7 @@ const STAGES = {
         <div class="lit"><dt>税率を変えるとき</dt><dd>「設定」シートの B2 を変える</dd></div>
         <div><dt>確かめ方</dt><dd>1通を電卓で計算して比べる</dd></div>
         <div><dt>止まったとき</dt><dd>「手順」シートのとおりに手で作る</dd></div>
-      </dl><p class="fixed">B2 を 10% に変えて実行し、1通を確かめた<b>20分</b></p>`,
+      </dl><p class="fixed">B2 を 10% に変えて実行し、1通を確かめた。<b>かかった時間 20分</b></p>`,
     ),
 }
 
