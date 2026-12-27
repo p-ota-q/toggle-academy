@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3ecdf">
+<title>平均年収は、600万円。そんな人は、1人もいない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>「平均年収」を読む</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 10人の年収を、1人1本の横の棒で並べる。どの場面でも同じ場所に置く(W37) -->
+  <figure class="chart" id="chart" aria-label="10人の年収のグラフ"></figure>
+  <!-- 答えの理由や結果は、変わったグラフのすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「その平均に、飛び抜けた値は入っていませんか。真ん中の人は、いくらですか？」</q>
+    <p>平均は全部を合わせて同じに分けた額なので、飛び抜けた値が1つあるだけで大きく動きます。「ふつうの人はいくら？」と知りたいときは、低い順に並べた真ん中の値である中央値を聞きましょう。合計を見積もるときは、平均が役に立ちます。どちらもうそではなく、答えている問いが違うのです。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンの平均は、全部を足して人数で割る「算術平均」(相加平均)です。平均には、ほかの求め方もあります。</li>
+        <li>中央値は、人数が奇数なら真ん中の1人の値、偶数なら真ん中の2人の平均です。このレッスンの10人では、5番目と6番目がどちらも300万円でした。</li>
+        <li>平均や中央値のように、たくさんの値を1つの数で表したものを「代表値」と呼びます。いちばん多く出てくる値(最頻値)も、代表値の1つです。</li>
+        <li>ほかの値から大きく離れた値を「外れ値」と呼びます。打ち間違いのこともあれば、本当に大きい値のこともあるので、元の1件を見てから扱いを決めます。</li>
+        <li>年収のように、少なめの人が多く、ごく一部に大きな値がある数では、平均が中央値より高くなりやすいです。厚生労働省の国民生活基礎調査(2023年)でも、2022年の1世帯あたりの所得は、平均が約524万円、中央値が405万円でした。</li>
+        <li>求人の平均年収を見るときは、だれを数えたのか(社長や役員を含むか)と、何人の平均かを聞くと、中身が分かります。人数が少ないほど、1人の影響が大きくなります。</li>
+        <li>中央値は真ん中の人しか見ないので、合計や全員分の費用を見積もるときには使えません。</li>
+        <li>求人の年収は、ふつう税金などが引かれる前の額(額面)で書かれます。</li>
+        <li>このレッスンの会社と10人は、架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ているグラフのすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ask" id="ask" hidden></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
