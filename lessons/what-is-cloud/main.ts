@@ -180,6 +180,7 @@ function setup(w: Partial<World>, layout: 'picture' | 'ending' = 'picture') {
   wasCovered = world.covered
   render()
   say('')
+  controls.replaceChildren()
   document.body.dataset.layout = layout
   sceneBox.hidden = layout === 'ending'
   ending.hidden = layout !== 'ending'
@@ -341,7 +342,7 @@ const flow = createScenes([
       return: `${term('give', '返した')}日から、請求は増えません。空いた分は、ほかの人が借りていきました。`,
     }
     quiz(
-      [{ label: 'このまま様子を見る' }, { label: 'PC の設定画面を閉じる' }, { label: '借りた1台を返す', wide: true }],
+      [{ label: 'このまま様子を見る' }, { label: 'PC の画面を閉じる' }, { label: '借りた1台を返す', wide: true }],
       '請求を止めるには？',
       2,
       async (i, shown) => {
@@ -354,6 +355,8 @@ const flow = createScenes([
           if (!(await sleep(calm ? 250 : 650, alive))) return false
           update({ time: `${month}か月後`, note: `請求 ${yen(billAfter(how, month))}`, ...(how === 'return' && month === 2 ? { mine: 'taken' as const } : {}) })
         }
+        // 3か月後に、あなたの区切りがどうなったかを光らせて見せる(借りたまま、または、ほかの人が借りた)
+        update({ glow: 'mine' })
         say(`${mark(!stillRenting(how), shown)}${REASON[how]}`)
         return true
       },

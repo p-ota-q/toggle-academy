@@ -14,9 +14,9 @@ main { padding: 0; }
   .voice { font-size: .9rem; }
 }
 .scene svg { display: block; width: 100%; height: auto; overflow: visible; }
-.scene text { font: 700 10px/1 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
+.scene text { font: 700 11px/1 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
 .scene text.left { text-anchor: start; }
-.label.small text { font-size: 9px; }
+.label.small text { font-size: 10px; }
 
 /* 線。PC とスマホから、建物の入口へ */
 .wire { fill: none; stroke: #7d8ba0; stroke-width: 2.5; stroke-dasharray: 4 4; transition: stroke .15s; }
@@ -37,7 +37,7 @@ main { padding: 0; }
 .cell.free { fill: #fff; stroke: #c3ccd8; stroke-width: 1; }
 .cell.mine { fill: var(--mine); }
 .legend .cell.free { stroke: #7d8ba0; }
-.legend text { font-size: 9px; }
+.legend text { font-size: 10px; }
 .roster rect { fill: #fff; }
 .roster path { stroke: var(--mine); stroke-width: 1.2; }
 .place rect { fill: var(--ink); }
@@ -67,7 +67,7 @@ main { padding: 0; }
 .pc .body { fill: var(--ink); }
 .pc-screen rect { fill: #fff; }
 .pc-screen .mark { fill: #ffe8a3; }
-.pc-screen text { font-size: 9px; }
+.pc-screen text { font-size: 10px; }
 .pc-screen.closed > rect { fill: #2e3a4b; }
 .pc-screen text.off { fill: #c3ccd8; }
 

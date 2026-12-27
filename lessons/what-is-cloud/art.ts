@@ -60,7 +60,7 @@ export const MINE_CENTER: [number, number] = [mineBox.x + CELL_W / 2, mineBox.y 
 const BUS_X = 130
 const ENTRY_Y = 128
 export const ROUTE = {
-  phone: [[54, 188], [BUS_X, 188], [BUS_X, ENTRY_Y], [BUILDING.x, ENTRY_Y], MINE_CENTER] as [number, number][],
+  phone: [[54, 200], [BUS_X, 200], [BUS_X, ENTRY_Y], [BUILDING.x, ENTRY_Y], MINE_CENTER] as [number, number][],
   pc: [[112, 72], [BUS_X, 72], [BUS_X, ENTRY_Y], [BUILDING.x, ENTRY_Y], MINE_CENTER] as [number, number][],
 }
 const LINE_Y = [56, 74, 92]
@@ -97,13 +97,13 @@ function wires(w: World) {
   const entry = sea
     ? `<path class="wire" d="M${BUS_X} ${ENTRY_Y}H134"/><path class="sea" d="M134 ${ENTRY_Y}q4-5 8 0t8 0 8 0 8 0"/><path class="wire" d="M166 ${ENTRY_Y}H162"/><g class="label small"><text x="148" y="${ENTRY_Y - 9}">海</text></g>`
     : `<path class="wire" d="M${BUS_X} ${ENTRY_Y}H${BUILDING.x}"/>`
-  return `<g id="wires"><path class="wire" d="M112 72H${BUS_X}V188H54"/>${entry}</g>`
+  return `<g id="wires"><path class="wire" d="M112 72H${BUS_X}V200H54"/>${entry}</g>`
 }
 
 function pc(w: World) {
   const lines = w.closed
     ? '<text class="off" x="59" y="76">閉じています</text>'
-    : w.lines.map((t, i) => `${w.glow === 'region' && i === 0 ? `<rect class="mark" x="13" y="${LINE_Y[i] - 12}" width="92" height="16" rx="3"/>` : ''}<text class="left" x="16" y="${LINE_Y[i]}">${t}</text>`).join('')
+    : w.lines.map((t, i) => `${w.glow === 'region' && i === 0 ? `<rect class="mark" x="13" y="${LINE_Y[i] - 12}" width="92" height="16" rx="3"/>` : ''}<text class="left" x="14" y="${LINE_Y[i]}">${t}</text>`).join('')
   return `<g class="pc"><rect class="body" x="6" y="34" width="106" height="76" rx="6"/><path class="body" d="M0 110h118l-8 8H8z"/></g>
     <g class="pc-screen${w.closed ? ' closed' : ''}"><rect x="11" y="39" width="96" height="66" rx="2"/>${lines}</g>
     <g class="label"><text x="59" y="132">あなたの PC</text></g>`
@@ -117,7 +117,7 @@ function phone(w: World) {
     fail: '<text class="x" x="17" y="29">×</text>',
   }
   return `<g class="phone" transform="translate(20 166)"><rect class="body" width="34" height="44" rx="6"/><rect class="screen ${w.phone}" x="3" y="5" width="28" height="32" rx="2"/>${screens[w.phone]}</g>
-    <g class="label small"><text class="left" x="60" y="183">お客さんの</text><text class="left" x="60" y="196">スマホ</text></g>`
+    <g class="label small"><text class="left" x="60" y="181">お客さんの</text><text class="left" x="60" y="194">スマホ</text></g>`
 }
 
 const GLOW: Record<Exclude<Glow, ''>, string> = {
