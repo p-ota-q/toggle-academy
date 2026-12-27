@@ -50,7 +50,7 @@ addTerms({
 const MISSION = {
   made: `Aさんが、毎月の請求書を作る${term('macro')}を書きました。BさんとCさんが手で3日かけていた仕事です。ボタンを押してみましょう。`,
   years: `マクロは毎月使われます。2年のあいだにチームで何が変わり、異動のときに何が${term('handover', '引き継がれる')}かを見てみましょう。`,
-  stuck: `Aさんが${term('transfer')}した翌月、税率が 8% から 10% に変わりました。${term('closing')}まであと5日です。作る道を1つずつ試してください。`,
+  stuck: `Aさんが${term('transfer')}した翌月です。${term('closing')}の前に、今月の請求書を作る道を1つずつ試してください。`,
   back: 'マクロができた日に戻ります。Aさんがこの日に30分だけ使えるなら、何をしておけば、あの月に直せたでしょうか？',
   ending: '表計算で仕事をしていても、これは聞けます。',
 }
@@ -102,7 +102,7 @@ const HERE_TEXT = { here: '', left: '退職', moved: '異動', notyet: '' } as c
 const AWAY_TEXT = { here: '', left: '退職しました', moved: '異動しました', notyet: 'まだいません' } as const
 
 who.tHead!.rows[0].innerHTML =
-  '<td></td>' + PEOPLE.map((w) => `<th scope="col" data-col="${w}"><span class="face">${w}</span><small class="here"></small><span class="visually-hidden">さん</span></th>`).join('')
+  '<td></td>' + PEOPLE.map((w) => `<th scope="col" data-col="${w}"><span class="face">${w}</span><small class="away"></small><span class="visually-hidden">さん</span></th>`).join('')
 who.tBodies[0].innerHTML = ROWS.map(
   (r) => `<tr data-row="${r.key}"><th scope="row">${r.label}</th>${PEOPLE.map((w) => `<td data-col="${w}"><i></i><span class="visually-hidden"></span></td>`).join('')}</tr>`,
 ).join('')
@@ -114,7 +114,7 @@ function drawTeam(m: Month, lit: Lit = {}) {
     const p = m.people[w]
     const head = $<HTMLElement>(`thead [data-col="${w}"]`, who)
     head.className = `${p.here}${lit.col === w ? ' lit' : ''}`
-    $('.here', head).textContent = HERE_TEXT[p.here]
+    $('.away', head).textContent = HERE_TEXT[p.here]
     for (const r of ROWS) {
       const cell = $<HTMLElement>(`tr[data-row="${r.key}"] [data-col="${w}"]`, who)
       const can = p.here === 'here' ? p[r.key] : 'no'
@@ -224,7 +224,7 @@ const STAGES = {
         <div class="lit"><dt>税率を変えるとき</dt><dd>「設定」シートの B2 を変える</dd></div>
         <div><dt>確かめ方</dt><dd>1通を電卓で計算して比べる</dd></div>
         <div><dt>止まったとき</dt><dd>「手順」シートのとおりに手で作る</dd></div>
-      </dl><p class="fixed">B2 を 8% → 10% に変えて実行。1通を確かめた<b>20分</b></p>`,
+      </dl><p class="fixed">B2 を 10% に変えて実行し、1通を確かめた<b>20分</b></p>`,
     ),
 }
 
@@ -289,7 +289,7 @@ const ROUTES: { route: Route; label: string; lit: Lit; why: string }[] = [
   },
   {
     route: 'code',
-    label: 'マクロの中を開いて直す',
+    label: '中を開いて直す',
     lit: { row: 'fix' },
     why: `税率は${term('hardcode', 'コードの中に直接')}書かれていました。1.08 は4か所にあり、どれを直せばよいか、直して壊れないかを確かめられる人がいません。`,
   },
@@ -348,10 +348,10 @@ interface Choice {
   why: string
 }
 const CHOICES: Choice[] = [
-  { measure: 'backup', label: 'ファイルを毎日バックアップする', why: '戻せるのは前と同じファイルだけで、どれも税率は 8% のままです。直し方はどこにも残っていません。' },
-  { measure: 'password', label: 'パスワードで中を守る', why: '壊されなくなった代わりに、直す道もふさがりました。パスワードを知っているのは、異動したAさんだけです。' },
-  { measure: 'more', label: 'もっと多くの仕事もまかせる', why: '止まったときに手でやる量が15日分に増え、直せる人は0人のままです。' },
-  { measure: 'note', label: '何をするかと直し方を書く', why: 'Bさんがメモのとおりに税率を 10% に変え、1通を電卓で確かめました。コードを読めなくても、20分で直せました。' },
+  { measure: 'backup', label: '毎日バックアップする', why: '戻せるのは前と同じファイルだけで、どれも税率は 8% のままです。直し方はどこにも残っていません。' },
+  { measure: 'password', label: 'パスワードで守る', why: '壊されなくなった代わりに、直す道もふさがりました。パスワードを知っているのは、異動したAさんだけです。' },
+  { measure: 'more', label: 'もっと仕事をまかせる', why: '止まったときに手でやる量が15日分に増え、直せる人は0人のままです。' },
+  { measure: 'note', label: '直し方を書いて残す', why: 'Bさんがメモのとおりに税率を 10% に変え、1通を電卓で確かめました。コードを読めなくても、20分で直せました。' },
 ]
 
 /** 4. 作った日に戻って、30分で何を残すかを選ぶ。選んだら2年を早送りして、あの月を見る */
@@ -390,7 +390,7 @@ function sceneBack(alive: Alive) {
     else STAGES[c.measure]()
     busy = false
     if (right) {
-      say(`${reveal ? '答えは「何をするかと直し方を書く」です。' : verdict(true)}${c.why}`)
+      say(`${reveal ? '答えは「直し方を書いて残す」です。' : verdict(true)}${c.why}`)
       setControls({ label: 'まとめ', run: () => flow.next() })
       return
     }
