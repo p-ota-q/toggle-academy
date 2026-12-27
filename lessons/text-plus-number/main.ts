@@ -53,7 +53,7 @@ addTerms({
 const MISSION = {
   test: 'テストする人になって、カートの「−」と「＋」を両方とも押し、数が1つずつ変わるかを確かめてください。',
   plus: `値には、文字列か数値かという${term('type')}があります。1 のときに「＋」を押すと動くコードを、1行ずつ${term('run')}して型を見ます。`,
-  minus: '今度は「−」のコードです。2 のときに押すと、count には文字列の "2" が入ります。2行目の count - 1 は、どうなるでしょうか？',
+  minus: '今度は「−」のコードです。2 のときに押すと、count には文字列の <code>"2"</code> が入ります。2行目の <code>count - 1</code> は、どうなるでしょうか？',
   fix: `${term('Number', '<code>Number( )</code>')} で囲むと、文字列を数値に変えられます。1 のときの「＋」で 2 になるように、囲む場所をコードの中でタップしてください。`,
   ending: 'コードを書けなくても、これは聞けます。',
 }
@@ -247,15 +247,15 @@ interface Option {
 function scenePlus(alive: Alive) {
   mission.innerHTML = MISSION.plus
   const options: Option[] = [
-    { label: '数値の 2', right: false, why: 'count が文字列なので、+ は足し算をせずにつなぎました。' },
-    { label: '文字列の "11"', right: true, why: '+ は、どちらかが文字列だと、もう片方も文字列に変えてつなぎます。"1" と "1" をつないで "11" になりました。' },
-    { label: 'エラーになる', right: false, why: 'JavaScript では、文字列と数値を + してもエラーにならず、つなぎます。' },
+    { label: '数値の 2', right: false, why: 'count が文字列なので、<code>+</code> は足し算をせずにつなぎました。' },
+    { label: '文字列の "11"', right: true, why: '<code>+</code> は、どちらかが文字列だと、もう片方も文字列に変えてつなぎます。' },
+    { label: 'エラーになる', right: false, why: 'JavaScript では、文字列と数値を <code>+</code> してもエラーにならず、つなぎます。' },
   ]
   /** 1行目を実行したあとの状態で、2行目を問う */
   const question = (lab: Lab) => {
     lab.point(1)
     setAsk('2行目の count + 1 は、どうなる？')
-    setControls(...options.map((o) => ({ label: o.label, run: () => void choose(o) })))
+    setControls(...options.map((o) => ({ label: o.label, run: () => void choose(o), style: 'opt' })))
   }
   const choose = async (o: Option) => {
     setControls()
@@ -297,11 +297,11 @@ function scenePlus(alive: Alive) {
 
 /** 3. 「−」は、文字列を数値に変えてから引く。だから「−」だけを試すと、正しく見える */
 function sceneMinus(alive: Alive) {
-  mission.textContent = MISSION.minus
+  mission.innerHTML = MISSION.minus
   const options: Option[] = [
-    { label: '数値の 1', right: true, why: '- は数値の計算しかしないので、"2" を数値の 2 に変えてから引きました。「−」だけを試すと、正しく動いて見えます。' },
-    { label: '文字列の "2"', right: false, why: '- は、文字列を数値に変えてから引きます。2 - 1 で、数値の 1 になりました。' },
-    { label: 'エラーになる', right: false, why: 'エラーにはならず、"2" を数値の 2 に変えてから引きました。' },
+    { label: '数値の 1', right: true, why: '<code>-</code> は数値の計算しかしないので、<code>"2"</code> を数値の 2 に変えてから引きました。「−」だけを試すと、正しく動いて見えます。' },
+    { label: '文字列の "2"', right: false, why: '<code>-</code> は、文字列を数値に変えてから引きます。<code>2 - 1</code> で、数値の 1 になりました。' },
+    { label: 'エラーになる', right: false, why: 'エラーにはならず、<code>"2"</code> を数値の 2 に変えてから引きました。' },
   ]
   const start = () => {
     const lab = new Lab(minus(), '2')
@@ -309,7 +309,7 @@ function sceneMinus(alive: Alive) {
     lab.point(1)
     return lab
   }
-  const question = () => setControls(...options.map((o) => ({ label: o.label, run: () => void choose(o) })))
+  const question = () => setControls(...options.map((o) => ({ label: o.label, run: () => void choose(o), style: 'opt' })))
   const choose = async (o: Option) => {
     setControls()
     say('')
@@ -343,9 +343,9 @@ function sceneFix(alive: Alive) {
   let busy = false
   let picked: FixAt | null = null
   const WHY: Record<FixAt, string> = {
-    1: '入力欄から取り出したところで数値にしたので、1 + 1 が足し算になりました。',
+    1: '入力欄から取り出したところで数値にしたので、<code>1 + 1</code> が足し算になりました。',
     2: '右の 1 はもともと数値です。左の count が文字列のままなので、つなぎました。',
-    3: '2行目でつないだあとなので、"11" が数値の 11 になっただけでした。',
+    3: '2行目でつないだあとなので、<code>"11"</code> が数値の 11 になっただけでした。',
   }
   // 直す場所を探すこと自体が学びなので、コードの中の値をタップして選ぶ(docs/direction.md の基準2の例外)
   const slots = (i: number, slot: HTMLElement) => {
