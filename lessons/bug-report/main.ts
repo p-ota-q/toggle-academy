@@ -311,7 +311,7 @@ function ask(alive: Alive, options: Option[], next: Action) {
     setControls()
     say('')
     if (!(await o.show(alive))) return
-    say(`${reveal ? `答えは「${o.label}」です。` : verdict(o.right)}${o.why}`)
+    say(`${reveal ? `答えは${o.label.startsWith('「') ? o.label : `「${o.label}」`}です。` : verdict(o.right)}${o.why}`)
     if (o.right) setControls(next)
     else
       setControls(
