@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e8e6f0">
+<title>検索欄に書いた文字が、命令になった | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>検索欄の文字と SQL</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="stage" id="stage" aria-label="アプリ、サーバー、DB" hidden>
+    <figure class="app" id="app">
+      <figcaption class="cap">アプリの画面</figcaption>
+      <p class="search"><span class="search-name">名前でさがす</span><span class="field" id="field"></span></p>
+      <p class="result" id="result" aria-live="polite"></p>
+    </figure>
+    <figure class="server" id="server">
+      <figcaption class="cap">サーバーのコード</figcaption>
+      <div class="code" id="code"></div>
+      <ol class="lines" id="lines" aria-label="別の画面のコード" hidden></ol>
+      <div class="sent">
+        <p class="cap">DB に届いたもの</p>
+        <div class="lane"><span class="lane-name">SQL の文</span><code class="sql" id="sql"></code></div>
+        <div class="lane" id="val-lane" hidden><span class="lane-name">値</span><code class="sql vals" id="vals"></code></div>
+        <p class="keys" id="keys"></p>
+        <details class="explain" id="sql-explain" hidden><summary aria-label="DB の読み方">?</summary><p id="sql-why"></p></details>
+      </div>
+    </figure>
+    <figure class="db" id="db">
+      <figcaption class="cap">DB の会員の表</figcaption>
+      <ul class="members" id="members" aria-label="会員"></ul>
+      <p class="db-reply" id="db-reply" hidden></p>
+    </figure>
+  </section>
+  <!-- 答えの理由や結果は、DB の表と読み方のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「入力は、SQL の命令の文につながずに、値として別に渡していますか？」</q>
+    <p>DB は、どこまでが値かを ' の印で決めます。検索欄の文字を命令の文につなぐと、書かれた記号しだいで値が途中で終わり、続きが命令として読まれます。値の場所を ? にして別に渡せば、何を書かれてもただの文字です。コードの中で、SQL の文に <code>+</code> や <code>${ }</code> で入力をつないでいるところを見つけたら、この質問をしてください。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このように、入力の文字が命令の一部として読まれてしまう弱点を SQL インジェクションといいます。ウェブの安全の情報をまとめている OWASP の Top 10 でも、「インジェクション」の分類に入っています。</li>
+        <li>守り方の第一は、値の場所を ? のような印(プレースホルダー)にして、値を別に渡す書き方です。パラメーター化クエリ、プリペアドステートメントとも呼ばれます。OWASP の SQL Injection Prevention Cheat Sheet でも、いちばん最初に勧められています。</li>
+        <li>印の形は、DB や道具によって違います。<code>?</code> のほかに <code>$1</code>、<code>:name</code> などがあります。</li>
+        <li>命令の文と値を、本当に別々に DB へ送る仕組み(PostgreSQL の拡張問い合わせ、MySQL のプリペアドステートメントなど)のほかに、道具が値の中の記号を無害な形に直してから文に入れるものもあります。どちらでも、値は値として扱われます。</li>
+        <li>SQL の値の中で ' を文字として書くには、<code>''</code> と2つ重ねます。ただ、入力の記号を自分で直していく書き方はもれが出やすく、OWASP でも強く勧めない方法とされています。</li>
+        <li>表や列の名前、並べる順の指定(ORDER BY のあとの列)は、? の場所にできません。そういうところは、コードの中で決めた候補から選ぶようにします。</li>
+        <li>名前に ' が入る人もいます。記号を書けなくするのは、ken's さんのような会員を困らせるだけで、正しい直し方ではありません。入力の形を確かめること(バリデーション)は役に立ちますが、それだけでは守れません。</li>
+        <li>AND は OR より先にまとまります。この例の文は、<code>(公開 = 'はい' AND 名前 = 'ken') OR ('あ' = 'あ')</code> と読まれました。</li>
+        <li>入力は検索欄だけではありません。URL のうしろの文字、画面に見えない送信の値、ほかのシステムから届いたデータも、だれかが書き換えられる文字です。</li>
+        <li>入りこんだ命令しだいで、見えるだけでなく、データを書きかえたり消したりされることもあります。アプリが DB を使うときの権限を、要るものだけにしておくのも守りの1つです。</li>
+        <li>このレッスンの絵では、DB が文字を左から1字ずつ読むように描きました。実際の DB は、文を言葉に分けてから(字句解析)、文の形を読み取ります(構文解析)。' で値の始まりと終わりを決めるところは同じです。</li>
+        <li>表や列の名前は日本語にしました。「公開」の列は、実際には true と false で持つことが多いです。コードの <code>入力</code> も、説明のために日本語の名前にした変数です。</li>
+        <li>同じ形の事故は、HTML に文字を混ぜるとき(レッスン「口コミに書かれた文字が、読んだ人の画面で動き出した」)や、AI に読ませる文章(レッスン「読ませたページに、AI への命令が書いてあった」)でも起きます。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
