@@ -22,7 +22,7 @@ h1 { font-size: 1rem; }
 .line[data-tone=loop] { box-shadow: inset 4px 0 0 var(--loop); }
 .line[data-tone=batch] { box-shadow: inset 4px 0 0 var(--batch); }
 /* 探す場面: コードの行そのものを押して答える */
-.pick { margin: 0 0 0 -.25rem; padding: .05rem .15rem; border: 2px dashed rgb(42 33 24 / .45); border-radius: 7px; background: #fff; color: inherit; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
+.pick { min-height: 28px; margin: 1px 0 1px -.25rem; padding: .15rem .15rem; border: 2px dashed rgb(42 33 24 / .45); border-radius: 7px; background: #fff; color: inherit; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
 .pick:disabled { opacity: 1; }
 .line.picked .pick { border-style: solid; border-color: var(--ink); background: var(--line-now); }
 /* 行の意味。動いた行の右の「?」で開く */
