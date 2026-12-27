@@ -272,7 +272,7 @@ interface Option {
   why: string
 }
 /** 先に選んでから、本当に動かして確かめる。外したら同じ場面で選び直せる */
-function ask(options: Option[], run: () => Promise<boolean>, after: (right: boolean) => void) {
+function ask(options: Option[], run: () => Promise<boolean>, after: (right: boolean) => void, style = '') {
   const choose = async (o: Option) => {
     setControls()
     say('')
@@ -280,7 +280,7 @@ function ask(options: Option[], run: () => Promise<boolean>, after: (right: bool
     say(`${verdict(o.right)}${o.why}`)
     after(o.right)
   }
-  setControls(...options.map((o) => ({ label: o.label, run: () => void choose(o) })))
+  setControls(...options.map((o) => ({ label: o.label, style, run: () => void choose(o) })))
 }
 const again = { label: 'もう一度選ぶ', style: 'quiet', run: () => flow.go(flow.index) }
 
@@ -366,6 +366,8 @@ function sceneGrow(alive: Alive) {
     ],
     () => show(1),
     (right) => (right ? setControls(more()) : setControls(again, more())),
+    // 数の入った短い札が折れないように、1行に1つずつ並べる(W19)
+    'wide',
   )
 }
 
