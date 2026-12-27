@@ -291,7 +291,7 @@ const flow = createScenes([
     const fill = () => {
       const has = (id: string) => found.has(id)
       $('#who').textContent = has('owner') ? '健康食品を売る会社' : '？'
-      $('#why').textContent = has('buy') || has('review') ? '商品を買ってもらうため' : '？'
+      $('#why').textContent = has('buy') || has('review') ? '商品を売るため' : '？'
       $('#found').classList.toggle('done', found.size === need)
     }
     const parts = SHOP_PAGE.map((part) => {
@@ -334,7 +334,7 @@ const flow = createScenes([
       + card('knee', 'ひざ 痛み 治す', PAGES[0].site, PAGES[0].title, '受診が遅れることも')
     let solved = false
     let picked = -1
-    const ANSWERS = ['カレーの作り方', 'ひざの痛みの治し方']
+    const ANSWERS = ['カレー', 'ひざの痛み']
     const show = () =>
       setControls([
         ...ANSWERS.map((label, i) => ({ label, run: () => answer(i), pressed: picked === i })),
