@@ -1,0 +1,124 @@
+/* 形の意味: 文字列は、1文字ずつのマスを引用符ではさんだ紙。数値は、青い丸。どの場面でも同じにする
+   色の意味: 青い輪は「値を見た」、だいだいは「入れた」、点線のだいだいは「型を変えた」、緑の輪は「計算の答え」 */
+:root { --bg: #ecefe3; --ink: #1f2a1c; --paper: #fff4c6; --paper-ink: #8a5a0b; --num: #1d5fb8; --read: #1d5fb8; --read-bg: #dbe8ff; --write: #b83a08; --write-bg: #ffdcc4; --ok: #12784a; --bad: #c4122f; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+.mission code, .voice code, .ending code, .term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
+
+.stage { display: grid; gap: .45rem; margin-top: .5rem; }
+
+/* ---- お客さんが見るカート。数は、型の見えないふつうの形 ---- */
+.shop { padding: .35rem .7rem .5rem; border-radius: 14px; background: #fff; box-shadow: 0 1px 0 rgb(0 0 0 / .12); }
+.shop-title { font-size: .75rem; font-weight: 700; color: #4d5a49; }
+.item { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+.item-name { flex: 1 1 auto; display: grid; font-weight: 700; line-height: 1.3; }
+.item-name small { font-size: .75rem; font-weight: 500; color: #4d5a49; white-space: nowrap; }
+.stepper { flex: none; display: flex; align-items: center; gap: .3rem; }
+.key { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e3e6dc; font-weight: 800; transition: background-color .2s; }
+.key.on { background: var(--ink); color: #fff; animation: press .3s ease-out; }
+@keyframes press { 40% { scale: .85; } }
+.qty { display: grid; place-items: center; min-width: 3.2rem; height: 36px; padding: 0 .4rem; border: 2px solid #8b9487; border-radius: 8px; font: 700 1.1rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; transition: background-color .25s, border-color .25s, box-shadow .25s; }
+.qty.read { border-color: var(--read); box-shadow: 0 0 0 3px var(--read-bg); }
+.qty.write { border-color: var(--write); background: var(--write-bg); }
+.sub { flex: 0 0 auto; margin-left: auto; min-width: 4.6rem; font-weight: 700; text-align: right; white-space: nowrap; }
+
+/* ---- 1. 試した記録 ---- */
+.log { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.log:empty { display: none; }
+.log li { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .4rem; min-height: 38px; padding: .15rem .6rem; border-radius: 10px; background: #fff; }
+.log .op { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e3e6dc; font-weight: 800; }
+.log .move { font: 600 1rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.log .mark { font-size: .85rem; font-weight: 800; white-space: nowrap; }
+.log .ok .mark { color: var(--ok); }
+.log .ng { background: #fff0f2; box-shadow: inset 0 0 0 2px var(--bad); }
+.log .ng .mark, .log .ng .move b { color: var(--bad); }
+
+/* ---- 2〜4. コード ---- */
+.code { margin: 0; padding: .3rem .3rem; list-style: none; background: #fff; border-radius: 14px; counter-reset: line; }
+.line { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: 38px; padding: .2rem 2.6rem .2rem 1.7rem; border-radius: 9px; transition: background-color .2s; scroll-margin: 70px 0 230px; }
+.line::before { counter-increment: line; content: counter(line); position: absolute; left: .3rem; top: .5rem; width: 1rem; color: #56634f; font: 600 .72rem/1.5 ui-monospace, Menlo, monospace; text-align: right; }
+.src { white-space: pre-wrap; font-size: clamp(.82rem, 3.8vw, .98rem); line-height: 1.6; font-weight: 600; }
+.kw { color: #6b2fa8; }
+.line.next { background: #fff7cc; box-shadow: inset 4px 0 0 var(--ink); }
+.line.now { background: #fff1a8; }
+.src mark.fix { padding: 0 .1em; border-radius: 4px; background: #d6f0dc; color: #0b5a35; font-weight: 800; }
+.line.fixed { box-shadow: inset 4px 0 0 var(--ok); }
+/* 行の意味。実行した行の右の「?」で開く */
+.explain { flex-basis: 100%; font-size: .82rem; }
+.explain summary { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain[open] summary { background: var(--ink); color: #fff; }
+.explain p { margin: .25rem 0 .2rem; padding-top: .3rem; border-top: 1.5px dashed rgb(31 42 28 / .3); line-height: 1.55; font-weight: 500; }
+
+/* ---- 箱(変数)と、計算の台 ---- */
+.works { display: flex; gap: .5rem; align-items: stretch; }
+.shelf { flex: none; display: grid; align-content: start; gap: .1rem; }
+.box { display: grid; grid-template-rows: auto 1fr; min-width: 5.6rem; border: 2.5px solid var(--ink); border-radius: 10px; background: #fff; text-align: center; transition: border-color .25s, background-color .25s; }
+.box .label { padding: 0 .4rem; border-radius: 6px 6px 0 0; background: var(--ink); color: #fff; font: 700 .75rem/1.6 ui-monospace, Menlo, monospace; }
+.box .val { display: grid; place-items: center; padding: .3rem .4rem; }
+.box .empty { font-size: .75rem; color: #56634f; }
+.box.write { border-color: var(--write); background: var(--write-bg); }
+.box.write .label { background: var(--write); }
+.bench { flex: 1 1 auto; min-width: 0; padding: .25rem .5rem .35rem; border: 2px dashed rgb(31 42 28 / .35); border-radius: 12px; }
+.bench-title { font-size: .75rem; font-weight: 700; color: #4d5a49; }
+.expr { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .35rem; min-height: 3.5rem; }
+.sym { font: 800 1.25rem/1 ui-monospace, Menlo, monospace; }
+.call { font: 700 .9rem/1 ui-monospace, Menlo, monospace; color: var(--ok); }
+
+/* 値の形。文字列は紙のマス、数値は青い丸 */
+.v { display: inline-grid; justify-items: center; gap: .05rem; }
+.v small { font-size: .66rem; font-weight: 700; line-height: 1.2; color: #4d5a49; white-space: nowrap; }
+.v .shape { display: inline-flex; align-items: center; height: 2.1rem; white-space: nowrap; font: 800 1.15rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; transition: box-shadow .25s; }
+.txt .shape { padding: 0 .2rem; border: 2px solid var(--paper-ink); border-radius: 3px; background: var(--paper); color: var(--ink); }
+.txt .q { color: var(--paper-ink); }
+.txt i { display: grid; place-items: center; min-width: 1.05em; height: 100%; font-style: normal; }
+.txt i + i { border-left: 1.5px dashed #c79a4a; }
+.num .shape { justify-content: center; min-width: 2.1rem; padding: 0 .5rem; border-radius: 999px; background: var(--num); color: #fff; }
+.v.read .shape { box-shadow: 0 0 0 3px var(--read-bg), 0 0 0 5px var(--read); }
+.v.changed .shape { outline: 3px dashed var(--write); outline-offset: 2px; animation: turn .45s ease-out; }
+.v.result .shape { box-shadow: 0 0 0 3px #d6f0dc, 0 0 0 5px var(--ok); animation: pop .4s ease-out; }
+@keyframes turn { from { scale: .7; opacity: .4; } }
+@keyframes pop { from { scale: 1.25; } }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった値のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+.voice code { background: #eef1e8; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .wide { flex: 1 1 100%; }
+.controls button:disabled { background: #8b9487; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、カートとコードと計算が、下の操作欄の上に収まるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; }
+  .stage { gap: .35rem; margin-top: .35rem; }
+  .shop { padding-block: .25rem .35rem; }
+  .line { min-height: 32px; padding-block: .05rem; }
+  .src { font-size: clamp(.8rem, 3.7vw, .92rem); line-height: 1.5; }
+  .expr { min-height: 3.1rem; }
+  .v .shape { height: 1.9rem; font-size: 1.05rem; }
+  .controls button, .controls a { min-height: 46px; }
+}
+
+/* ---- 4. 直す場所を、コードの中でタップして選ぶ ---- */
+.slot-b { display: inline-grid; place-items: center; min-width: 34px; min-height: 34px; margin: 0 .05em; padding: 0 .3em; border: 2px dashed var(--ink); border-radius: 8px; background: #fff; font: inherit; font-weight: 800; vertical-align: middle; }
+.slot-b.picked { border-style: solid; background: #d6f0dc; }
+.slot-b:disabled { opacity: 1; cursor: default; }
