@@ -52,7 +52,7 @@ const MISSION = {
 steadyText(mission, Object.values(MISSION))
 
 const ASK = {
-  race: '先に返事が届くのは、どちら？',
+  race: '先に頼んだ「東」と、あとに頼んだ「東京」。先に返事が届くのは？',
   abort: '「東」の返事は、どうなるでしょうか？',
 }
 
@@ -313,8 +313,8 @@ function sceneRace(alive: Alive) {
   let misses = 0
   const options = () =>
     setControls(
-      { label: '先に頼んだ「東」', run: () => void choose(false) },
-      { label: 'あとに頼んだ「東京」', run: () => void choose(true) },
+      { label: '「東」', run: () => void choose(false) },
+      { label: '「東京」', run: () => void choose(true) },
       ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void choose(true, true) }] : []),
     )
   const choose = async (right: boolean, reveal = false) => {
@@ -323,7 +323,7 @@ function sceneRace(alive: Alive) {
     draw('none', -1)
     if (!(await play('none', alive))) return
     if (right) {
-      say(`${reveal ? '答えは「あとに頼んだ「東京」」です。' : verdict(true)}「東」は候補が多く、探すのに時間がかかりました。返事は、頼んだ順に届くとは限りません。`)
+      say(`${reveal ? '答えは「東京」です。' : verdict(true)}「東」は候補が多く、探すのに時間がかかりました。返事は、頼んだ順に届くとは限りません。`)
       ask('')
       setControls({ label: 'コードを見る', run: () => flow.next() })
       return
@@ -350,7 +350,7 @@ function sceneCheck(alive: Alive) {
   const options = () =>
     setControls(
       { label: '出す前に0.5秒待つ', run: () => void choose('wait') },
-      { label: '一覧を空にしてから出す', run: () => void choose('clear') },
+      { label: '空にしてから出す', run: () => void choose('clear') },
       { label: '今の入力と同じ文字か確かめる', run: () => void choose('check') },
       ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void choose('check', true) }] : []),
     )
@@ -359,6 +359,8 @@ function sceneCheck(alive: Alive) {
     say('')
     showCode([READ, AWAIT, SLOT[fix], SHOW])
     draw(fix, -1)
+    // 背の低い画面では、コードの札が下の操作欄に隠れる。隠れた分だけ送ってから動かす
+    revealAbove(codeBox, panel)
     if (!(await play(fix, alive))) return
     const right = fix === 'check'
     say(`${reveal ? '答えは「今の入力と同じ文字か確かめる」です。' : verdict(right)}${WHY[fix]}`)
@@ -388,18 +390,19 @@ function sceneAbort(alive: Alive) {
   }
   const options = () =>
     setControls(
-      { label: '遅れて届き、一覧を書きかえる', run: () => void choose('late') },
-      { label: '届くが、一覧には出さない', run: () => void choose('drop') },
-      { label: 'もう待たない', run: () => void choose('gone') },
+      { label: '届いて上書きする', run: () => void choose('late') },
+      { label: '届くが出さない', run: () => void choose('drop') },
+      { label: 'スマホはもう待たない', run: () => void choose('gone') },
       ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void choose('gone', true) }] : []),
     )
   const choose = async (pick: Pick, reveal = false) => {
     lockControls()
     say('')
     draw('abort', -1)
+    revealAbove(codeBox, panel)
     if (!(await play('abort', alive))) return
     const right = pick === 'gone'
-    say(`${reveal ? '答えは「もう待たない」です。' : verdict(right)}${WHY[pick]}`)
+    say(`${reveal ? '答えは「スマホはもう待たない」です。' : verdict(right)}${WHY[pick]}`)
     if (right) {
       ask('')
       setControls({ label: 'まとめ', run: () => flow.next() })

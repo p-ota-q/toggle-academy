@@ -102,8 +102,8 @@ h1 { font-size: 1rem; }
 @media (max-height: 700px) {
   .mission { font-size: .98rem; line-height: 1.45; }
   .stage { margin-top: .35rem; }
-  .lanes { grid-template-rows: auto 7.4rem; }
-  .list li { min-height: 1.45rem; line-height: 1.45rem; }
+  .lanes { grid-template-rows: auto 6.4rem; }
+  .list li { min-height: 1.4rem; line-height: 1.4rem; }
   .search { min-height: 1.9rem; }
   .line { min-height: 32px; }
   .line[data-key=slot] { min-height: 2.7rem; }
