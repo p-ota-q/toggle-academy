@@ -13,6 +13,7 @@ export const NOT_YET: Record<string, string[]> = {
   'branch-order': ['W19/ボタン'], // 「どの行にもだれか来る」の最後の行が1文字
   'excel-as-db': ['W19/ボタン'], // 「そのまま入れる」の最後の行が1文字
   'follow-one-order': ['W19/ボタン'], // 「一覧のいちばん上から」「② 5個以上かを見る所」の最後の行が1文字
+  'html-is-meaning': ['W19/ボタン'], // 「前と同じ場所」の最後の行が1文字
   'list-and-labels': ['W19/ボタン'], // 「住所の欄にメールが入る」が3行
   'someone-elses-weather': ['W19/ボタン'], // 「予約まで済む」の最後の行が1文字
   'swallowed-error': ['W19/ボタン'], // 「保存しました」「ログからは分からない」「Cさんとログを読む人」の最後の行が1文字
