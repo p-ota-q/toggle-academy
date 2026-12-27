@@ -107,7 +107,7 @@ main { padding: 0; }
 /* 済ませた書き方の工夫は、もう押せない。押したことが分かるように印を付ける */
 .controls button:disabled { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--easy); }
 .controls button:disabled { position: relative; }
-.controls button:disabled::before { content: "✓"; position: absolute; top: .15rem; left: .45rem; color: var(--easy); font-weight: 800; }
+.controls button:disabled::before { content: "✓"; position: absolute; top: -.4rem; left: -.3rem; display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--easy); color: #fff; font-size: .72rem; font-weight: 800; }
 
 /* ---- まとめと、開いて読むもの ---- */
 .ending { margin: .25rem .75rem 0; padding: 1.1rem; border-radius: 16px; background: #fff; }
