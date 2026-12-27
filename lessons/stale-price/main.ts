@@ -17,6 +17,9 @@ const hourFig = $('#hour')
 const pagesFig = $('#pages')
 const ending = $('#ending')
 
+/** 数と単位(1,200円、12回 など)を、途中で折り返さない */
+const nb = (text: string) => `<span class="nb">${text}</span>`
+
 addTerms({
   db: {
     title: 'DB(データベース)',
@@ -44,7 +47,7 @@ addTerms({
 const MISSION = {
   noCache: `ネットのお店でコーヒー豆を売っています。お客さんが商品ページを開くたびに、${term('server', 'サーバー')}は ${term('db', 'DB')} に値段を問い合わせます。`,
   cache: `同じことを何度も問い合わせないように、DB の答えをサーバーの中に写しておく${term('cache', 'キャッシュ')}を置きました。`,
-  fixed: 'セールのために、店の人が DB の値段を 980円 に直しました。',
+  fixed: `セールのために、店の人が DB の値段を ${nb('980円')} に直しました。`,
   ttl: `キャッシュに${term('ttl', '期限(TTL)')}を10分付けました。期限が切れた写しは使わず、次のお客さんのときに DB に問い合わせて写し直します。`,
   choose: `店長は「セールの値段は、直してから${ALLOWED}分のうちに出ていればよい。DB はなるべく混ませたくない」と言っています。`,
   del: `今度は期限を待たずに、値段を直したときにキャッシュの写しを消す(${term('invalidate', '無効化')})ようにしました。`,
@@ -55,7 +58,7 @@ steadyText(mission, Object.values(MISSION))
 /** ボタンのすぐ上の短い問い(40字まで) */
 const ASK = {
   next: '次に開く30人には、いくらと出るでしょうか？',
-  choose: '条件を守り、DB への問い合わせが一番少ない期限は？',
+  choose: '条件を守り、問い合わせが一番少ない期限は？',
   del: '3つのページを開くと、前の値段が出るのは？',
 }
 
@@ -182,7 +185,7 @@ function sceneNoCache(alive: Alive) {
       lockControls()
       $('#crowd').classList.remove('next')
       if (!(await openPages(crowd(PEOPLE, OLD, false).visits, alive))) return
-      say('30人とも同じ 1,200円 なのに、DB には30回問い合わせました。お客さんが多い時間ほど、DB は混んで遅くなります。')
+      say(`${nb('30人')}とも同じ ${nb('1,200円')} なのに、DB には${nb('30回')}問い合わせました。お客さんが多い時間ほど、DB は混んで遅くなります。`)
       setControls({ label: 'DB の答えを写しておく', run: () => flow.next() })
     },
   })
@@ -214,8 +217,8 @@ function sceneCache(alive: Alive) {
     screen.classList.add('stale')
     say(
       right
-        ? `${verdict(true)}サーバーはキャッシュから答えるので、直した DB には問い合わせません。写しは 1,200円 のままです。`
-        : `${verdict(false)}30人とも 1,200円 でした。サーバーはキャッシュから答えるので、直した DB を見に行きません。`,
+        ? `${verdict(true)}サーバーはキャッシュから答えるので、直した DB には問い合わせません。写しは ${nb('1,200円')} のままです。`
+        : `${verdict(false)}${nb('30人')}とも ${nb('1,200円')} でした。サーバーはキャッシュから答えるので、直した DB を見に行きません。`,
     )
     ask('')
     const go = { label: 'キャッシュに期限を付ける', run: () => flow.next() }
@@ -238,7 +241,7 @@ function sceneCache(alive: Alive) {
       lockControls()
       $('#crowd').classList.remove('next')
       if (!(await openPages(crowd(PEOPLE, OLD, true).visits, alive))) return
-      say('DB に問い合わせたのは、最初の1人のときだけです。残りの29人には、キャッシュの写しから答えました。')
+      say(`DB に問い合わせたのは、最初の${nb('1人')}のときだけです。残りの${nb('29人')}には、キャッシュの写しから答えました。`)
       setControls({ label: '店の人が値段を直す', run: () => void fix() })
     },
   })
@@ -319,7 +322,7 @@ function sceneTtl(alive: Alive) {
       const h = hour(10)
       if (!(await playHour(h, false, alive))) return
       say(
-        `直してから写し直すまでの${minutes(h.staleMinutes)}、前の値段が出つづけました。期限が10分なので、長いときは10分近く残ります。`,
+        `直してから写し直すまでの${nb(minutes(h.staleMinutes))}、前の値段が出つづけました。期限が${nb('10分')}なので、長いときは${nb('10分')}近く残ります。`,
       )
       setControls({ label: '期限の長さを決める', run: () => flow.next() })
     },
@@ -339,9 +342,9 @@ function sceneChoose(alive: Alive) {
     )
   }
   const WHY: Record<number, string> = {
-    1: `${minutes(hour(1).staleMinutes)}で新しい値段になりましたが、問い合わせは1時間に${hour(1).asks}回です。${ALLOWED}分まで古くてよいなら、ここまで短くしなくて済みます。`,
-    5: `期限が${ALLOWED}分なら、前の値段が残るのは長くても${ALLOWED}分です。問い合わせは1時間に${hour(5).asks}回で済みます。`,
-    60: `直してから${minutes(hour(60).staleMinutes)}、前の値段が出つづけました。店長の言う${ALLOWED}分を大きく超えています。`,
+    1: `${nb(minutes(hour(1).staleMinutes))}で新しい値段になりましたが、問い合わせは1時間に${nb(`${hour(1).asks}回`)}です。${nb(`${ALLOWED}分`)}まで古くてよいなら、ここまで短くしなくて済みます。`,
+    5: `期限が${nb(`${ALLOWED}分`)}なら、前の値段が残るのは長くても${nb(`${ALLOWED}分`)}です。問い合わせは1時間に${nb(`${hour(5).asks}回`)}で済みます。`,
+    60: `直してから${nb(minutes(hour(60).staleMinutes))}、前の値段が出つづけました。店長の言う${nb(`${ALLOWED}分`)}を大きく超えています。`,
   }
   const choose = async (ttl: number, reveal = false) => {
     lockControls()
@@ -422,9 +425,9 @@ function sceneDelete(alive: Alive) {
     )
   }
   const WHY: Record<Pick, string> = {
-    none: '消したのは商品ページの写しだけです。一覧とおすすめ欄には写しが残っていて、1,200円 が出ました。',
+    none: `消したのは商品ページの写しだけです。一覧とおすすめ欄には写しが残っていて、${nb('1,200円')} が出ました。`,
     others: '値段の写しは3つのページにありましたが、コードが消したのは商品ページの分だけでした。消し忘れた2つには、期限がなければいつまでも前の値段が出ます。',
-    product: '商品ページは写しを消したので、DB に問い合わせて 980円 が出ました。前の値段が出たのは、消していない一覧とおすすめ欄です。',
+    product: `商品ページは写しを消したので、DB に問い合わせて ${nb('980円')} が出ました。前の値段が出たのは、消していない一覧とおすすめ欄です。`,
   }
   const choose = async (pick: Pick, reveal = false) => {
     lockControls()

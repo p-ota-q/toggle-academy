@@ -14,7 +14,7 @@ h1 { font-size: 1rem; }
 .col { display: grid; align-content: start; justify-items: center; gap: .25rem; padding: .35rem .3rem .45rem; border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; text-align: center; transition: box-shadow .25s, background-color .25s; }
 .col.next { box-shadow: 0 0 0 3px #ffd84d, 0 0 0 5px var(--ink); }
 .tag { font-size: .72rem; font-weight: 800; color: var(--muted); }
-.wire { align-self: center; height: 4px; border-radius: 2px; background: var(--line); transition: background-color .2s; }
+.wire { align-self: center; height: 5px; background: #a5967f; transition: background-color .2s; }
 .wire.on { background: var(--ask); }
 .people { display: grid; grid-template-columns: repeat(6, 10px); gap: 3px; }
 .people i { width: 10px; height: 10px; border: 1.5px solid #b3a691; border-radius: 50%; transition: background-color .2s, border-color .2s; }

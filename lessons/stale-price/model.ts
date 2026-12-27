@@ -131,7 +131,7 @@ export const stalePages = (results: PageResult[]) => results.filter((r) => r.sho
 
 /** 値段を保存するときに動くコード(この場面のもの) */
 export const SAVE_CODE: { code: string; explain: string }[] = [
-  { code: 'db.update("コーヒー豆", { price: 980 })', explain: 'DB にあるコーヒー豆の値段を 980 に書きかえます。' },
+  { code: 'db.update("コーヒー豆", 980)', explain: 'DB にあるコーヒー豆の値段を 980 に書きかえます。' },
   { code: 'cache.delete("商品ページ")', explain: 'キャッシュから「商品ページ」の写しを消します。次にだれかが商品ページを開くと、写しがないので DB に問い合わせて、写し直します。' },
 ]
 export const DELETED: Page[] = ['商品ページ']
