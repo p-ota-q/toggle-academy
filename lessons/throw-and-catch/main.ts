@@ -23,7 +23,6 @@ const mission = $('#mission')
 const stage = $('#stage')
 const code = $('#code')
 const msg = $('#msg')
-const bal = $('#bal')
 const phone = $('#phone')
 const consoleBox = $('#console')
 const consoleOut = $('#console-out')
@@ -103,12 +102,16 @@ class Picture {
   private texts = new Map<string, Line>()
   /** 例外が今いる所 */
   private at: HTMLElement | null = null
+  /** 行の「?」を出さずにおくか。次に動く行を問う場面では、答えるまで出さない(行の意味に答えが書いてあるため) */
+  quiet = false
+  /** 払う の見出しの横に出す、残高 */
+  private balance = el('span', 'stamp')
 
   constructor(program: Program, balance: number, added: Stmt[] = []) {
     code.replaceChildren(this.frame(program, 'ボタン', added, 0))
     msg.textContent = '(まだ何も出ていません)'
     msg.className = 'msg empty'
-    bal.textContent = `残高 ${yen(balance)}`
+    this.balance.textContent = `残高 ${yen(balance)}`
     phone.classList.remove('flash')
     consoleOut.textContent = '(まだ何も出ていません)'
     consoleOut.className = 'out empty'
@@ -124,6 +127,7 @@ class Picture {
     box.style.setProperty('--depth', String(depth))
     const head = el('div', 'head')
     head.append(el('code', 'src', HEAD[fn]), explain(HEAD_EXPLAIN[fn], `関数「${fn === 'ボタン' ? '注文ボタンを押したとき' : fn}」の意味`))
+    if (fn === '払う') head.append(this.balance)
     box.append(head)
     for (const line of compile(program, fn, added).lines) {
       const row = el('div', `line ${line.kind}${line.added ? ' added' : ''}`)
@@ -163,7 +167,14 @@ class Picture {
   }
   private opened(row: HTMLElement) {
     const more = row.querySelector<HTMLElement>('.explain')
-    if (more) more.hidden = false
+    if (more && !this.quiet) more.hidden = false
+  }
+  /** 動いた行と、飛ばした行の「?」を、あとから出す */
+  openAll() {
+    this.quiet = false
+    this.lines.forEach((row) => {
+      if (['done', 'skipped', 'threw', 'caught'].some((c) => row.classList.contains(c))) this.opened(row)
+    })
   }
   /** 行が見えるところまで、最小限だけ送る(W27)。下の操作欄の高さを見て、その上に収める */
   private follow(target: HTMLElement) {
@@ -207,9 +218,7 @@ class Picture {
           phone.classList.add('flash')
         }
         if (effect?.what === 'balance') {
-          bal.textContent = `残高 ${yen(effect.value)}`
-          row.classList.add('paid')
-          this.stamp(row, `残高 ${yen(effect.value)}`)
+          this.balance.textContent = `残高 ${yen(effect.value)}`
         }
         if (effect?.what === 'log') {
           consoleOut.textContent = effect.text
@@ -370,6 +379,7 @@ function sceneUncaught(alive: Alive) {
 async function sceneCaught(alive: Alive) {
   mission.innerHTML = MISSION.caught
   const p = new Picture(catchAtButton, 1200)
+  p.quiet = true
   picture = p
   const { before, after } = splitAtThrow(run(catchAtButton, 1200).events)
   await p.play(before, alive, true)
@@ -390,6 +400,7 @@ async function sceneCaught(alive: Alive) {
     p.line(id).classList.add('chosen')
     say('')
     if (!(await p.play(after, alive))) return
+    p.openAll()
     const right = text === RIGHT
     say(`${verdict(right)}${why(text)}`)
     const go = { label: 'どこで受け止める？', run: () => flow.next() }
