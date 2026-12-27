@@ -14,19 +14,21 @@ h1 { font-size: 1rem; }
 .spot { position: relative; display: grid; justify-items: center; align-content: end; padding-bottom: 4px; }
 .outside { grid-column: 1; grid-row: 1 / 3; }
 .gate { grid-column: 2; grid-row: 1 / 3; }
-.hall { grid-column: 3; grid-row: 1 / 3; background: repeating-linear-gradient(90deg, transparent 0 6px, #eef2f5 6px 12px); }
+.hall { grid-column: 3; grid-row: 1 / 3; background: #eef2f5; }
 .door.a, .room.a { grid-row: 1; }
 .door.b, .room.b { grid-row: 2; }
 .door { grid-column: 4; }
 .room { grid-column: 5; justify-items: end; align-content: center; gap: 1px; padding: 0 .2rem 0 0; border: 2px solid #c9d3da; border-radius: 10px; margin: 2px 0; transition: border-color .3s, background-color .3s; }
 .name { color: #3c4b57; font-size: .72rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
-/* 入口と扉は、縦の壁で描く。壁のまん中が通り道 */
-.gate::before, .door::before { content: ""; position: absolute; top: 4px; bottom: 26px; left: 50%; width: 4px; translate: -50% 0; border-radius: 2px; background: var(--ink); }
-.gate::before { bottom: 30px; }
+/* 入口は縦の壁で描き、まん中のすき間を人が通る。扉は細い線 */
+.gate::before, .gate::after, .door::before { content: ""; position: absolute; left: 50%; width: 4px; translate: -50% 0; border-radius: 2px; background: var(--ink); }
+.gate::before { top: 14px; height: 18px; }
+.gate::after { top: 62px; height: 20px; }
 .door::before { top: 6px; bottom: 26px; background: #6f7f8b; }
 .gate .name { position: absolute; top: -2px; left: 50%; translate: -50% 0; padding: 0 .2rem; background: #fff; }
 /* 確かめること(社員証、名簿など)の札 */
-.chip { position: relative; z-index: 1; max-width: 100%; padding: 0 .25rem; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font-size: .68rem; font-weight: 800; line-height: 1.45; text-align: center; transition: background-color .3s, border-color .3s, color .3s; }
+.chip { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; padding: 0 .25rem; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font-size: .68rem; font-weight: 800; line-height: 1.45; text-align: center; transition: background-color .3s, border-color .3s, color .3s; }
+.chip .part { white-space: nowrap; }
 .chip.none { border-style: dashed; border-color: var(--line); color: #5b6a75; font-weight: 600; }
 .chip.pass { border-color: var(--ok); background: #e2f5ea; color: var(--ok); }
 .chip.fail { border-color: var(--bad); background: #fde6ea; color: var(--bad); }
@@ -84,6 +86,7 @@ h1 { font-size: 1rem; }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
 .controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
 .controls button:disabled { background: #6c7a85; }
+.controls .fit { flex: 1 1 auto; }
 .controls .wide { flex: 1 1 100%; }
 .controls .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .controls .quiet:disabled { color: #4f5d68; box-shadow: inset 0 0 0 2px #6c7a85; }

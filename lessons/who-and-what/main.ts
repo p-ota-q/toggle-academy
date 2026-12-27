@@ -92,8 +92,8 @@ const WORDS: Record<World, { span: string; outside: string; gate: string; hall: 
 }
 
 const GATE_CHIP: Record<World, Record<GateCheck, string>> = {
-  building: { none: 'なし', id: '社員証', idAndRole: '社員証と名簿' },
-  app: { none: 'なし', id: 'だれか', idAndRole: 'だれかと経理か' },
+  building: { none: 'なし', id: '社員証', idAndRole: '社員証と|名簿' },
+  app: { none: 'なし', id: 'だれか', idAndRole: 'だれかと|経理か' },
 }
 const DOOR_CHIP: Record<World, Record<DoorCheck, string>> = {
   building: { none: 'なし', id: '社員証', role: '名簿' },
@@ -109,7 +109,13 @@ const spotEl = (s: Spot) => $(`[data-spot="${s}"]`, track)
 
 function setChip(id: 'gate' | 'door-a' | 'door-b', text: string, kind: 'none' | 'check', isNew = false) {
   const c = chip(id)
-  c.textContent = text
+  // 2つのことを確かめる札は、言葉の切れ目でだけ折り返す(| が切れ目)
+  c.replaceChildren(...text.split('|').map((t) => {
+    const part = document.createElement('span')
+    part.className = 'part'
+    part.textContent = t
+    return part
+  }))
   c.className = `chip ${kind === 'none' ? 'none' : ''} ${isNew ? 'set' : ''}`
 }
 function markChip(id: 'gate' | 'door-a' | 'door-b', pass: boolean) {
@@ -276,7 +282,7 @@ function ask(alive: Alive, choices: Choice[], after: (alive: Alive) => Action[])
     render(c.right ? after(alive) : [])
   }
   const render = (extra: Action[]) => {
-    const list: Action[] = choices.map((c) => ({ label: c.label, run: () => void answer(c) }))
+    const list: Action[] = choices.map((c) => ({ label: c.label, style: 'fit', run: () => void answer(c) }))
     const right = choices.find((c) => c.right)
     if (wrongOnce && !extra.length && right) list.push({ label: '答えを見る', style: 'wide quiet', run: () => void answer(right) })
     setControls(...list, ...extra)
