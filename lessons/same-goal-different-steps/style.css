@@ -76,12 +76,12 @@ h1 { font-size: 1rem; }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
 .controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
 .controls .wide { flex: 1 1 100%; min-height: 46px; font-size: .9rem; }
-.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls .quiet { flex: 0 0 auto; padding-inline: .9rem; white-space: nowrap; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls .quiet.full { flex: 1 1 100%; min-height: 44px; }
 
 /* 背の低い画面でも、名簿や棒と操作が同時に見えるようにする(W26) */
 @media (max-height: 700px) {
   .mission { font-size: .96rem; line-height: 1.5; }
-  .page { grid-template-rows: 4rem auto; }
   .lane { margin-top: .35rem; }
   .controls button, .controls a { min-height: 46px; }
   .controls .wide { min-height: 44px; font-size: .86rem; }

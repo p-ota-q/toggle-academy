@@ -212,7 +212,7 @@ function sceneHalf(alive: Alive) {
   const choices = () =>
     setControls(
       ...(['before', 'after', 'here'] as Side[]).map((s) => ({ label: SIDE_LABEL[s], run: () => void choose(s) })),
-      ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void choose(path[step].side, true) }] : []),
+      ...(misses ? [{ label: '答えを見る', style: 'quiet full', run: () => void choose(path[step].side, true) }] : []),
     )
   choices()
 
@@ -360,8 +360,8 @@ function sceneGrow(alive: Alive) {
   })
   ask(
     [
-      { label: '100倍の700回になる', right: false, why: '開く回数は14回でした。1回開くたびに残りが半分になるので、人数が100倍になっても、7回ほど増えるだけです。' },
-      { label: '7回ほど増えるだけ', right: true, why: '7回から14回へ、7回増えただけです。人数が2倍になるたびに、開く回数は1回ずつ増えます。' },
+      { label: '700回になる', right: false, why: '開く回数は14回でした。1回開くたびに残りが半分になるので、人数が100倍になっても、7回ほど増えるだけです。' },
+      { label: '7回ほど増える', right: true, why: '7回から14回へ、7回増えただけです。人数が2倍になるたびに、開く回数は1回ずつ増えます。' },
       { label: '7回のまま', right: false, why: '開く回数は14回に増えました。人数が2倍になるたびに、開く回数は1回ずつ増えます。' },
     ],
     () => show(1),
@@ -380,7 +380,7 @@ function sceneMachine(alive: Alive) {
   drawRace(bigAmount(LEVELS[2]), BIG_SCALE, lanes(LEVELS[2]))
   ask(
     [
-      { label: '1万倍速い機械', right: false, why: '100万人では機械のほうが早くても、人数が100倍になると、1人目からの時間も100倍になります。' },
+      { label: '速い機械', right: false, why: '100万人では機械のほうが早くても、人数が100倍になると、1人目からの時間も100倍になります。' },
       { label: '真ん中から探す人', right: true, why: '1人目からの手順は、人数が100倍になると時間も100倍になります。機械を1万倍速くしても、量が増えれば追いつかれます。' },
       { label: '同じくらい', right: false, why: '差は大きく開きました。1人目からの手順は、人数が100倍になると時間も100倍になります。' },
     ],
