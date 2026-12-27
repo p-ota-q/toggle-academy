@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e9e4f7">
+<title>失敗は、上へ飛んでいく。だれが、受け止めますか | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>例外の行き先</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="stage" id="stage" aria-label="お客さんの画面とコード">
+    <!-- いちばん外側。ブラウザが、ボタンの関数を呼ぶ。受け止められなかった例外は、ここまで上がってくる -->
+    <div class="outside">
+      <div class="phone" id="phone">
+        <b class="title">お客さんの画面</b>
+        <span class="msg" id="msg"></span>
+      </div>
+      <div class="console" id="console">
+        <b class="title">コンソール</b>
+        <code class="out" id="console-out"></code>
+      </div>
+    </div>
+    <div class="code" id="code" role="group" aria-label="コード"></div>
+    <span class="chip" id="chip" aria-hidden="true">例外</span>
+  </section>
+  <!-- 答えの理由や結果は、コードのすぐ下に要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「ここで失敗したら、次に動くのはどの行ですか。受け止めた人は、何をしますか？」</q>
+    <p>例外が投げられると、その場の続きは動きません。呼んだ関数へ、そのまた呼んだ関数へと、<code>catch</code> が見つかるまで抜けていきます。だれも受け止めなければ、そこで止まります。</p>
+    <p>受け止めるのは、失敗した所のすぐ近くではなく、失敗したあとにどうするかを決められる所です。<code>catch</code> を見つけたら、その中で何をしているかまで読んでください。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンのコードは JavaScript です。<code>throw</code> で投げた例外は、関数の呼び出しの記録(コールスタック)をさかのぼり、いちばん近い <code>catch</code> で受け止められます。</li>
+        <li>実際のファイルでは、3つの関数は離れた所に書かれていて、別のファイルにあることもよくあります。この絵では、呼ばれた順が分かるように、呼ぶ行のすぐ下に並べました。</li>
+        <li>ブラウザで、ボタンを押したときの関数から例外が抜けると、その関数はそこで終わり、ブラウザがコンソールに「Uncaught Error」と書き出します。ページそのものは止まらず、ほかのボタンは動き続けます。お客さんには、何も起きなかったように見えます。</li>
+        <li>サーバーでは、受け止められなかった例外をフレームワークが受け取って、エラーの画面を返すことが多いです。<a href="../swallowed-error/index.html">「保存しました」と出たのに、どこにも残っていない</a>も見てください。</li>
+        <li><code>catch</code> の中でできることは、記録する、お客さんに伝える、もう一度試す、別の方法に切り替える、などです。下の関数で受け止めても、どうするかを決められないときは、<code>throw e</code> と書いて投げ直すと、呼んだ関数に知らせられます。</li>
+        <li>いちばん外側で受け止めたときも、<code>console.error(e)</code> などで記録しておくと、あとで原因を調べられます。このレッスンでは、見やすくするために省きました。</li>
+        <li><code>try</code> に <code>finally { }</code> を付けると、例外が投げられても投げられなくても、最後に必ず動く行を書けます。</li>
+        <li>このレッスンの「払う」は、残高を比べるだけの簡単なものです。実際の支払いは、決済の会社に頼んで返事を待つので、時間がかかります。そのときは <code>await</code> を付けて返事を待ち、失敗を例外として受け取ることがよくあります。<code>await</code> を付け忘れると、<code>try</code> を抜けたあとに失敗が届くので、<code>catch</code> では受け止められません。</li>
+        <li>JavaScript では日本語の名前も使えます。表示、払う、在庫を減らす、メールを送る は、このレッスンのための名前です。実際のコードでは英語の名前がよく使われます。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

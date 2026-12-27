@@ -1,0 +1,110 @@
+/* 色の意味: 赤は例外とその通り道、緑は受け止めた所、灰色は飛ばされた行と、まだ呼ばれていない関数。どの場面でも同じにする */
+:root { --bg: #e9e4f7; --ink: #1f1a33; --sub: #4f4a5e; --now: #fff1a8; --bad: #b3122d; --bad-bg: #ffe3e8; --ok: #0d6b3c; --ok-bg: #dcf3e6; --idle: #f1eff6; --add: #e6f0ff; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1rem; line-height: 1.55; }
+.mission code, .voice code, .ending code, .term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
+
+/* ---- 絵 ---- */
+.stage { position: relative; margin-top: .5rem; }
+
+/* いちばん外側: お客さんの画面と、作った人が見るコンソール */
+.outside { display: grid; gap: .3rem; }
+.phone, .console { display: flex; align-items: center; gap: .6rem; min-height: 2.1rem; padding: .3rem .6rem; border-radius: 12px; background: #fff; transition: background-color .25s, box-shadow .25s; }
+.phone { border: 2.5px solid var(--ink); }
+.console { border: 2px dashed #8a8499; background: #f7f6fa; }
+.outside .title { flex: none; font-size: .72rem; color: var(--sub); }
+/* 文が変わっても高さが変わらないように、1行に収める(下のコードが動かないように。W27) */
+.msg, .out { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg { flex: 1 1 auto; font-weight: 800; font-size: .92rem; }
+.msg.empty, .out.empty { color: var(--sub); font-weight: 500; font-size: .82rem; }
+.out { flex: 1 1 auto; font-size: .8rem; font-weight: 700; }
+.out .bad { color: var(--bad); }
+.phone.flash { box-shadow: 0 0 0 3px var(--now); }
+.console.hit { border-color: var(--bad); border-style: solid; background: var(--bad-bg); }
+
+/* コード。呼ばれる関数の中身は、呼ぶ行のすぐ下に並べる */
+.code { margin-top: .45rem; }
+.frame { position: relative; padding: .15rem .2rem .25rem; border: 2px dashed #a29cb3; border-radius: 12px; background: var(--idle); transition: background-color .25s, border-color .25s; }
+.frame .frame { margin: .1rem 0 .15rem calc(var(--depth) * .85rem + .3rem); }
+.frame.active { border-style: solid; border-color: var(--ink); background: #fff; }
+.frame.finished { border-style: solid; border-color: #8a8499; background: #fff; }
+.frame.unwound { border-color: var(--bad); background: #fff7f8; }
+.head, .line { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: 27px; padding: .1rem 2rem .1rem 1.15rem; border-radius: 7px; transition: background-color .2s; scroll-margin: 80px 0 140px; }
+.line { padding-left: calc(1.15rem + (var(--depth) - 1) * .85rem); }
+.src { white-space: pre-wrap; font-size: clamp(.74rem, 3.45vw, .86rem); line-height: 1.4; font-weight: 600; }
+.head .src { font-weight: 800; }
+.frame.idle .src { color: var(--sub); }
+.line.brace { min-height: 20px; }
+.line.added { background: var(--add); box-shadow: inset 3px 0 0 #3a63c2; }
+
+/* 動いたようす */
+.line::before { content: ""; position: absolute; left: .3rem; top: .3rem; width: .8rem; font: 800 .75rem/1.4 system-ui, sans-serif; color: var(--ok); }
+.line.done::before { content: "✓"; }
+.line.now { background: var(--now); }
+.line.waiting { box-shadow: inset 0 0 0 2px #6d6680; }
+.line.pass .src { color: var(--sub); }
+.line.skipped { background: #ececf1; }
+.line.skipped .src { color: var(--sub); text-decoration: line-through; text-decoration-color: rgb(79 74 94 / .5); }
+.line.threw { background: var(--bad-bg); box-shadow: inset 3px 0 0 var(--bad); }
+.line.caught { background: var(--ok-bg); box-shadow: inset 3px 0 0 var(--ok); }
+.line.chosen { outline: 3px solid var(--ink); outline-offset: -1px; }
+/* 行の横の札。行の高さを変えないように、重ねて置く */
+.stamp { position: absolute; right: 2rem; top: 50%; translate: 0 -50%; padding: 0 .4em; border-radius: 99px; font: 700 .7rem/1.6 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; white-space: nowrap; background: #fff; }
+.stamp:empty { display: none; }
+.line.waiting .stamp { color: #4a4458; box-shadow: inset 0 0 0 1.5px #6d6680; }
+.line.skipped .stamp { color: var(--sub); box-shadow: inset 0 0 0 1.5px #8a8499; }
+.line.caught .stamp { color: var(--ok); box-shadow: inset 0 0 0 1.5px var(--ok); }
+/* 払う の見出しの横の残高。コードに重ねず、見出しのあとに並べる(幅が足りなければ次の行へ) */
+.head .stamp { position: static; translate: none; margin-left: .4rem; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* 次に動く行を選ぶ場面: 行そのものを押す */
+.pick { display: block; width: 100%; min-height: 28px; margin: -.1rem 0; padding: .1rem .3rem; border: 2px dashed var(--ink); border-radius: 7px; background: #fff; text-align: left; }
+.pick .src { color: var(--ink); }
+
+/* 行の意味。右の「?」で開く */
+.explain { flex-basis: 100%; font-size: .8rem; }
+.explain summary { position: absolute; top: 0; right: 2px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain[open] summary { background: var(--ink); color: #fff; }
+.explain p { margin: .25rem 0 .15rem; padding-top: .25rem; border-top: 1.5px dashed rgb(31 26 51 / .3); line-height: 1.55; font-weight: 500; }
+
+/* 例外。投げられた行から、呼んだ行へ、そのまた呼んだ行へと上がっていく */
+.chip { position: absolute; left: 0; top: 0; z-index: 4; padding: .05rem .5rem; border-radius: 99px; background: var(--bad); color: #fff; font: 800 .75rem/1.5 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: transform .45s ease-in-out, opacity .2s, background-color .25s; }
+.chip.on { opacity: 1; }
+.chip.jump { transition: none; }
+.chip.pop { animation: pop .3s ease-out; }
+.chip.caught { background: var(--ok); }
+@keyframes pop { from { scale: 1.5; } }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+.ending a { color: inherit; }
+
+/* ---- 答えの理由(コードのすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+.voice code { background: #f1eff6; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .row { flex-basis: 100%; min-height: 46px; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面では、行を少し詰める(W26) */
+@media (max-height: 700px) {
+  .head, .line { min-height: 26px; padding-block: .05rem; }
+  .controls button, .controls a { min-height: 46px; }
+  .controls .row { min-height: 44px; }
+}
