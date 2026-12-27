@@ -192,8 +192,11 @@ async function send(job: Job, alive: Alive, joined = false): Promise<Outcome | n
   }
   const hasUser = (r: string) => [...sql.querySelectorAll('.u')].some((e) => e.classList.contains(r))
   const danger = hasUser('r-cmd') || hasUser('r-quote')
+  // 検索欄の文字が届いていないとき(入力を使わない文)は、その札を出さない(W07)
+  const fromField = document.querySelector('#sql .u, #vals .u') !== null
   keys.innerHTML =
-    '<span class="key k-val">値</span><span class="key k-cmd">命令</span><span class="key k-user">検索欄の文字</span>' +
+    '<span class="key k-val">値</span><span class="key k-cmd">命令</span>' +
+    (fromField ? '<span class="key k-user">検索欄の文字</span>' : '') +
     (danger ? '<span class="key k-bad">命令になった</span>' : '')
   sqlWhy.innerHTML = explainReading(job, out)
   sqlExplain.hidden = false
