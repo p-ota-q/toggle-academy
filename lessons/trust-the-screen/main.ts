@@ -198,13 +198,13 @@ const cakeRows = (c: Cake, hot?: Field): [string, string, boolean?][] => FIELDS.
 
 /* ---------- 絵: 通り道 ---------- */
 
-type LaneLook = '' | 'go' | 'back' | 'lit'
+type LaneLook = '' | 'go' | 'reply' | 'lit'
 function drawLane(box: HTMLElement, look: LaneLook) {
   box.className = `lane${look ? ` ${look}` : ''}`
   box.innerHTML =
     look === 'go'
       ? '<span class="pill">リクエスト ↓</span>'
-      : look === 'back'
+      : look === 'reply'
         ? '<span class="pill reply">返事 ↑</span>'
         : look === 'lit'
           ? '<span class="pill lit">運ぶだけ</span>'
@@ -284,7 +284,7 @@ async function send(from: From, req: Request, check: ServerCheck, alive: Alive):
     if (!(await sleep(beat() * 0.8, alive))) return null
     drawCode(shopRows4(check, { checkState: r.ok ? 'pass' : 'stop' }))
     if (!r.ok) {
-      drawLane(laneOf(from), 'back')
+      drawLane(laneOf(from), 'reply')
       drawStatus(statusBox(from), { text: '断られました', sub: '(400)', tone: 'bad' }, '')
       server.classList.remove('busy')
       return r
@@ -296,7 +296,7 @@ async function send(from: From, req: Request, check: ServerCheck, alive: Alive):
     if (!(await sleep(beat() * 0.8, alive))) return null
   }
   drawShopDb({ stock: r.stock })
-  drawLane(laneOf(from), 'back')
+  drawLane(laneOf(from), 'reply')
   drawStatus(statusBox(from), { text: '受け付けました', sub: yen(r.total ?? 0), tone: 'ok' }, '')
   server.classList.remove('busy')
   return r
@@ -332,7 +332,7 @@ async function sendCake(c: Cake, alive: Alive): Promise<boolean> {
     rows[k].state = stop ? 'stop' : 'pass'
     drawCode(rows)
     if (stop) {
-      drawLane(laneTool, 'back')
+      drawLane(laneTool, 'reply')
       drawStatus(toolStatus, { text: '断られました', sub: '(400)', tone: 'bad' }, '')
       server.classList.remove('busy')
       return true
@@ -346,7 +346,7 @@ async function sendCake(c: Cake, alive: Alive): Promise<boolean> {
   rows[k].state = 'done'
   rows[k + 1] = { html: `<b>${yen(r.total ?? 0)}</b> で受け付ける`, state: 'now' }
   drawCode(rows)
-  drawLane(laneTool, 'back')
+  drawLane(laneTool, 'reply')
   drawStatus(toolStatus, { text: '受け付けました', sub: yen(r.total ?? 0), tone: 'ok' }, '')
   server.classList.remove('busy')
   return true
@@ -613,10 +613,12 @@ function sceneBirthday(alive: Alive) {
     day: 'サーバーも受け取りの日を確かめているので、昨日の受け取りは断られました。',
     candles: 'サーバーはろうそくの本数を確かめていないので、999本の注文がそのまま入り、在庫は −799本になりました。',
   }
+  // 決まりの数字は、スマホの画面の札で見る(ボタンの文字に数字を入れると、折れて読みにくい)
+  const CHOICE: Record<Field, string> = { qty: '個数', day: '受け取りの日', candles: 'ろうそくの本数' }
   choose(
     alive,
     FIELDS.map((f) => ({
-      label: `${RULES[f].label}(${RULES[f].screen})`,
+      label: CHOICE[f],
       right: !SERVER_CHECKS.includes(f),
       run: async (a: Alive) => {
         start(f)
