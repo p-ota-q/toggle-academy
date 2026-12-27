@@ -426,8 +426,8 @@ function sceneWhere(alive: Alive) {
     return t && t.k === 'try' ? [t, ...t.handler] : []
   }
   const options: (Option & { program: Program; fn: Fn })[] = [
-    { label: '「払う(3000)」の1行だけを囲む', right: false, program: catchAroundPay, fn: '注文する', why: '払えていないのに、在庫を減らして確認メールも送りました。「注文する」の続きの行は、失敗に気づけません。' },
-    { label: '「注文する」の中を全部囲む', right: false, program: catchInOrder, fn: '注文する', why: '注文は止まりましたが、画面には「注文を受け付けました」と出ました。「注文ボタンを押したとき」は、失敗に気づけません。' },
+    { label: '「払う(3000)」の1行だけを囲む', right: false, program: catchAroundPay, fn: '注文する', why: '払えていないのに、在庫を減らして確認メールも送りました。1行だけで受け止めたので、「注文する」は失敗に気づかず先へ進みました。' },
+    { label: '「注文する」の中を全部囲む', right: false, program: catchInOrder, fn: '注文する', why: '注文は止まりましたが、画面には「注文を受け付けました」と出ました。「注文ボタンを押したとき」は、失敗を知らないまま次の行へ進みました。' },
     { label: '「注文ボタンを押したとき」の中を囲む', right: true, program: catchAtButton, fn: 'ボタン', why: '画面に出せる所で受け止めたので、お客さんに伝えられました。在庫もメールもそのままです。' },
   ]
   const choose = async (o: (typeof options)[number], reveal = false) => {
@@ -436,7 +436,7 @@ function sceneWhere(alive: Alive) {
     const p = new Picture(o.program, 1200, tryOf(o.program, o.fn))
     picture = p
     if (!(await p.play(run(o.program, 1200).events, alive))) return
-    say(`${reveal ? `答えは「${o.label}」です。` : verdict(o.right)}${o.why}`)
+    say(`${reveal ? '答えは、「注文ボタンを押したとき」の中で受け止めることです。' : verdict(o.right)}${o.why}`)
     if (o.right) return setControls({ label: 'まとめ', run: () => flow.next() })
     setControls({ label: 'もう一度選ぶ', style: 'quiet', run: () => flow.go(flow.index) }, { label: '答えを見る', run: () => void choose(options[2], true) })
   }
