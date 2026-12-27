@@ -66,6 +66,7 @@ const MISSION = {
   week: `平日だけ鳴らすはずのアラームが、土曜の朝にも鳴ったそうです。まず1週間分${term('run')}して、同じことが起きるか見ます。`,
   readAlarm: `土曜の日で、書いてあるとおりに読み上げます。${term('neq', '<code>!==</code>')} は「等しくない」という意味です。`,
   tapAlarm: '頭の中の文と比べて、意味が違う言葉をタップしてください。',
+  fixed: '書いてあることを、頭の中と同じ意味に書き直して実行しました。',
   hello: 'あいさつの画面に「こんにちは、名前さん」と出ました。今度は自分で読みます。2行目には、何と書いてあるでしょうか？',
   ending: '機械がおかしいと思ったら、まずこう聞いてください。',
 }
@@ -329,6 +330,7 @@ function sceneReadShip(alive: Alive) {
   async function fix() {
     lockControls(true)
     say('')
+    mission.innerHTML = MISSION.fixed
     show(shipping('>='))
     code.querySelectorAll('.seg-gap').forEach((s) => s.classList.add('is-fixed'))
     readNow()
@@ -401,6 +403,7 @@ function sceneAlarm(alive: Alive) {
   async function fix() {
     lockControls(true)
     say('')
+    mission.innerHTML = MISSION.fixed
     show(alarm('&&', '土'))
     code.querySelectorAll('.seg-gap').forEach((s) => s.classList.add('is-fixed'))
     week()
