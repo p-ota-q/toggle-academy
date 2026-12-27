@@ -13,23 +13,25 @@ code { font-weight: 700; }
 
 /* ---- アプリと相手。画面の部分と、その部分のために頼む相手を、同じ行に並べる ---- */
 .stage { display: grid; grid-template-columns: minmax(0, 1.1fr) 2.5rem minmax(0, 1fr); grid-template-rows: auto repeat(var(--rows), auto) .45rem; row-gap: .4rem; margin: .5rem 0 0; }
-.stage.weather { grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr); }
+.stage.weather { grid-template-columns: minmax(0, 1.15fr) 2.3rem minmax(0, 1fr); }
 .phone { grid-column: 1; grid-row: 1 / -1; border: 3px solid var(--ink); border-radius: 20px; background: #fff; }
 .app-title { grid-column: 1; grid-row: 1; padding: .45rem .75rem .25rem; border-bottom: 1.5px solid #dfe5ea; font-size: .8rem; font-weight: 800; }
 .part { position: relative; grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .4rem; min-width: 0; min-height: 2.9rem; margin: 0 .45rem; padding: .3rem .45rem; border-radius: 10px; background: #f3f6f9; transition: background-color .3s, box-shadow .3s; }
 /* 届いたレスポンスから作った部分は、相手の色になる */
 .part.from { background: var(--tint); box-shadow: inset 4px 0 0 var(--c); }
-.stage.weather .part { flex-direction: column; align-items: flex-start; min-height: 6.2rem; }
+.stage.weather .part { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-height: 4.6rem; }
+/* 天気アプリの絵は右上に置いて、気温の文字の幅を空けておく */
+.stage.weather .part > .icon { position: absolute; top: .3rem; right: .4rem; }
 
 .holder { display: grid; gap: .3rem; width: 100%; }
 .holder i { display: block; height: .55rem; border-radius: 4px; background: #dfe5ea; }
 .holder i:nth-child(2) { width: 70%; }
 .holder i:nth-child(3) { width: 45%; }
 .note { font-size: .75rem; color: var(--sub); }
-.fail { font-size: .8rem; font-weight: 700; color: var(--bad); line-height: 1.4; }
+.fail { font-size: .75rem; font-weight: 700; color: var(--bad); line-height: 1.4; }
 .done { font-size: .82rem; font-weight: 800; color: #12613a; }
 .w-where { font-size: .72rem; font-weight: 700; color: var(--sub); }
-.w-main { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4rem; font-size: 1.15rem; line-height: 1.4; }
+.w-main { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .35rem; font-size: .98rem; line-height: 1.45; }
 .w-main b, .w-line b, .w-sub b { white-space: nowrap; }
 .w-sub { font-size: .8rem; }
 .icon { flex: none; width: 28px; height: 24px; }
@@ -82,19 +84,19 @@ b.odd { padding: 0 .2em; border-radius: 5px; background: #ffe3e3; color: var(--b
 .stage.alone .wire, .stage.alone .peer { visibility: hidden; }
 
 /* ---- API の仕様 ---- */
-.spec { margin-top: .6rem; padding: .5rem .6rem .6rem; border-radius: 14px; background: #fff; }
+.spec { margin-top: .5rem; padding: .45rem .6rem .55rem; border-radius: 14px; background: #fff; }
 .spec-title { margin-bottom: .3rem; font-size: .82rem; font-weight: 700; }
 .spec-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .spec-head { margin-bottom: .2rem; font-size: .76rem; font-weight: 700; color: var(--sub); }
-.spec dl { display: grid; gap: .25rem; margin: 0; }
-.slot { display: flex; align-items: center; justify-content: space-between; gap: .3rem; min-height: 2.2rem; padding: .15rem .4rem; border-radius: 8px; background: #f1f4f7; transition: background-color .3s, box-shadow .3s; }
-.slot dt { display: grid; min-width: 0; line-height: 1.25; }
+.spec dl { display: grid; gap: .2rem; margin: 0; }
+.slot { display: flex; align-items: center; justify-content: space-between; gap: .3rem; min-height: 1.85rem; padding: .1rem .4rem; border-radius: 8px; background: #f1f4f7; transition: background-color .3s, box-shadow .3s; }
+.slot dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3rem; min-width: 0; line-height: 1.3; }
 .slot code { font-size: .78rem; overflow-wrap: anywhere; }
 .slot small { font-size: .66rem; color: var(--sub); }
 .slot dd { margin: 0; font-size: .86rem; font-weight: 800; white-space: nowrap; }
 .slot.filled { background: #dceafb; box-shadow: inset 0 0 0 1.5px #1b5fa8; }
 .slot.changed, .slot.changed.filled { background: #fff1a8; box-shadow: inset 0 0 0 1.5px #b08a00; }
-.slot.changed code s { display: block; font-weight: 500; color: #56616b; }
+.slot.changed code s { display: block; font-size: .7rem; font-weight: 500; color: #56616b; }
 .slot.ghost { background: #ffe8e8; box-shadow: inset 0 0 0 1.5px var(--bad); }
 .slot.ghost dd { color: var(--bad); }
 

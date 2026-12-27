@@ -132,7 +132,7 @@ interface Row {
 let rows = new Map<Peer, Row>()
 const row = (peer: Peer) => rows.get(peer)!
 
-type PartState = 'empty' | 'wait' | 'ok' | 'odd' | 'timeout' | 'refused' | 'paid' | 'paying' | 'unpaid'
+type PartState = 'empty' | 'wait' | 'ok' | 'odd' | 'timeout' | 'refused' | 'paid' | 'button' | 'unpaid'
 
 /** アプリの画面の、その部分に出るもの。アプリが届いたレスポンスから作る */
 function setPart(peer: Peer, state: PartState, reply: Reply = forecastReply()) {
@@ -142,19 +142,19 @@ function setPart(peer: Peer, state: PartState, reply: Reply = forecastReply()) {
   const holder = (lines: number) => `<span class="holder" aria-hidden="true">${'<i></i>'.repeat(lines)}</span>`
   if (state === 'empty') part.innerHTML = holder(big ? 3 : peer === 'map' ? 2 : 1)
   else if (state === 'wait') part.innerHTML = `${holder(1)}<span class="note">読み込み中…</span>`
-  else if (state === 'timeout') part.innerHTML = `<span class="fail">${peer === 'map' ? '地図を表示できません' : '読み込めません'}</span>`
+  else if (state === 'timeout') part.innerHTML = `<span class="fail">${peer === 'map' ? '地図を読み込めません' : '読み込めません'}</span>`
   else if (state === 'refused') part.innerHTML = `<span class="fail">天気を読み込めません</span>`
   else if (peer === 'weather') {
     const w = weatherText(reply)
     const odd = (s: string) => (s.startsWith('undefined') ? `<b class="odd">${s}</b>` : `<b>${s}</b>`)
     part.innerHTML = big
-      ? `<span class="w-where">明日のほしぞら市</span><span class="w-main">${RAIN}<b>${w.weather}</b>${odd(w.temp)}</span><span class="w-sub">降水確率 <b>${w.rain}</b></span>`
+      ? `<span class="w-where">明日のほしぞら市</span>${RAIN}<span class="w-main"><b>${w.weather}</b>${odd(w.temp)}</span><span class="w-sub">降水確率 <b>${w.rain}</b></span>`
       : `<span class="w-line">${RAIN}<b>${w.weather}</b>${odd(w.temp)}<span class="w-rain">降水 <b>${w.rain}</b></span></span>`
   } else if (peer === 'map') part.innerHTML = `${MAP}<span class="visually-hidden">キャンプ場への地図</span>`
   else if (peer === 'own')
     part.innerHTML = `<span class="slots" aria-hidden="true"><i class="free"></i><i></i><i class="free"></i><i class="free"></i><i></i></span><span class="own-text">空き <b>3区画</b></span>`
   else {
-    const label = state === 'paid' ? '予約できました' : state === 'unpaid' ? '支払いができませんでした' : '予約して払う'
+    const label = state === 'paid' ? '予約できました' : state === 'unpaid' ? '払えませんでした' : '予約して払う'
     part.innerHTML = state === 'paid' || state === 'unpaid' ? `<span class="${state === 'paid' ? 'done' : 'fail'}">${label}</span>` : `<span class="fake-button">${label}</span>`
   }
 }
@@ -197,7 +197,7 @@ function buildStage(kind: 'weather' | 'camp', options: { hidden?: boolean; machi
   )
   // 最初の問いの答えを先に見せないように、相手は答えるまで見せない(W08)
   stage.classList.toggle('alone', options.hidden ?? false)
-  for (const p of peers) setPart(p, 'empty')
+  for (const p of peers) setPart(p, p === 'pay' ? 'button' : 'empty')
 }
 
 /** 紙(リクエストかレスポンス)を、線の上で動かす。動きを減らしているときは動かさず、線の色だけを変える */
@@ -260,7 +260,6 @@ async function openCamp(world: World, alive: Alive) {
 /** アプリの「予約して払う」を押して、支払いの会社にリクエストを送る */
 async function pay(world: World, alive: Alive) {
   const part = row('pay').part
-  setPart('pay', 'paying')
   part.classList.add('pressed')
   if (!(await pause(400, alive))) return false
   return request('pay', answer('pay', world), alive)
@@ -336,8 +335,8 @@ function sceneAsk(alive: Alive) {
   predict(
     {
       options: [
-        { label: 'スマホのセンサーで予想した', right: false, why: `スマホ1台では、明日のほしぞら市の雨は分かりません。${truth}` },
-        { label: 'アプリが自分で計算した', right: false, why: `アプリの中では、予報を計算していません。${truth}` },
+        { label: 'スマホが測った', right: false, why: `スマホ1台では、明日のほしぞら市の雨は分かりません。${truth}` },
+        { label: 'アプリが計算した', right: false, why: `アプリの中では、予報を計算していません。${truth}` },
         { label: '天気の会社に聞いた', right: true, why: `観測も予報の計算も天気の会社がしていて、アプリは届いた${term('response', 'レスポンス')}を画面に出しただけです。` },
       ],
       next: '何を送っている？',
@@ -396,7 +395,7 @@ function sceneRename(alive: Alive) {
   predict(
     {
       options: [
-        { label: '気温がおかしな表示になる', right: true, why: `アプリは今も temp という名前を読みます。届いたレスポンスに temp はないので、気温が${term('undefined')}(値がない)になりました。` },
+        { label: '気温がおかしくなる', right: true, why: `アプリは今も temp という名前を読みます。届いたレスポンスに temp はないので、気温が${term('undefined')}(値がない)になりました。` },
         { label: 'いつもどおり出る', right: false, why: 'アプリは、書かれたとおり temp という名前を読むだけです。名前が変わったことには、アプリを直すまで気づけません。' },
         { label: 'リクエストが断られる', right: false, why: 'リクエストは今までどおり受け付けられ、レスポンスも届きました。読む名前が合わないので、気温だけが出ません。' },
       ],
@@ -440,10 +439,10 @@ function sceneMapDown(alive: Alive) {
     {
       options: [
         { label: 'アプリが開かない', right: false, why: 'ほかの部分は別の相手から届いて、表示されました。出ないのは地図だけです。' },
-        { label: '地図のところだけ出ない', right: true, why: `地図の会社からレスポンスが来ないので、アプリは${term('timeout', '時間切れ')}であきらめました。ほかの部分は別の相手から届きました。` },
-        { label: '全部いつもどおり出る', right: false, why: '地図はアプリの中にはありません。地図の会社が答えないので、地図だけが出ませんでした。' },
+        { label: '地図だけ出ない', right: true, why: `地図の会社からレスポンスが来ないので、アプリは${term('timeout', '時間切れ')}であきらめました。ほかの部分は別の相手から届きました。` },
+        { label: '全部いつもどおり', right: false, why: '地図はアプリの中にはありません。地図の会社が答えないので、地図だけが出ませんでした。' },
       ],
-      next: '支払いの会社が止まったら？',
+      next: '支払いが止まったら？',
       run: (alive) => openCamp(world, alive),
     },
     alive,
@@ -459,8 +458,8 @@ function scenePayDown(alive: Alive) {
     {
       options: [
         { label: 'アプリが開かない', right: false, why: '開くときには支払いの会社に頼まないので、アプリは開きました。止まったのは、払うところです。' },
-        { label: '見られるが、予約で止まる', right: true, why: '開くときは支払いの会社に頼まないので、画面はふつうに出ます。止まるのは、お金を払う最後の一歩です。' },
-        { label: 'いつもどおり予約できる', right: false, why: 'アプリの中では支払いができません。支払いの会社が答えないので、払えず、予約も済みませんでした。' },
+        { label: '開くが、払えない', right: true, why: '開くときは支払いの会社に頼まないので、画面はふつうに出ます。止まるのは、お金を払う最後の一歩です。' },
+        { label: '予約まで済む', right: false, why: 'アプリの中では支払いができません。支払いの会社が答えないので、払えず、予約も済みませんでした。' },
       ],
       next: '料金が変わったら？',
       run: async (alive) => (await openCamp(world, alive)) && (await pause(500, alive)) && pay(world, alive),
@@ -485,8 +484,8 @@ function sceneLimit(alive: Alive) {
     {
       question: '夕方の18時に開くと、どうなるでしょうか？',
       options: [
-        { label: 'いつもどおり全部出る', right: false, why: '無料の100回は、お昼前に使い切りました。それより後のリクエストは断られ、天気が出ません。' },
-        { label: '天気のところだけ出ない', right: true, why: `天気の会社は${term('apikey', 'API キー')}でこのアプリを見分けて、101回目からは断ります。地図や空き区画は、ほかの相手から届きました。` },
+        { label: '全部いつもどおり', right: false, why: '無料の100回は、お昼前に使い切りました。それより後のリクエストは断られ、天気が出ません。' },
+        { label: '天気だけ出ない', right: true, why: `天気の会社は${term('apikey', 'API キー')}でこのアプリを見分けて、101回目からは断ります。地図や空き区画は、ほかの相手から届きました。` },
         { label: 'アプリが開かない', right: false, why: '断られたのは、天気の会社へのリクエストだけです。地図や空き区画は、ほかの相手から届きました。' },
       ],
       next: 'まとめ',
