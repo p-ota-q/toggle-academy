@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e6ecf5">
+<title>「東京」と打ったのに、「東」の結果が出る | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>1文字ごとの検索</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 左がお客さんのスマホの画面。右が、画面には出ない時間の帯(上から下へ時間が進む)。検索1回ごとに1本の帯で、頼んでから返事が届くまでを描く -->
+  <figure class="stage" id="stage" aria-label="スマホの画面と、検索の返事を待つ時間">
+    <div class="phone" id="phone">
+      <p class="ph-label">お客さんのスマホ</p>
+      <p class="search" id="search"><span class="glass" aria-hidden="true"></span><span class="typed" id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      <ol class="list" id="list" aria-label="候補の一覧"></ol>
+      <p class="hits" id="hits"></p>
+    </div>
+    <div class="clock" id="clock">
+      <p class="cover" id="cover">お客さんの画面には出ないところ</p>
+      <div class="clock-inner" id="clock-inner">
+        <p class="clock-title">頼んでから、返事が届くまで</p>
+        <div class="lanes" id="lanes"></div>
+      </div>
+    </div>
+  </figure>
+  <!-- 一覧に出すコード。検索1回ごとに同じコードが動き、今どの行にいるかを札で示す -->
+  <section class="code-box" id="code-box" aria-label="1文字打つたびに動くコード" hidden>
+    <p class="code-title">1文字打つたびに動くコード</p>
+    <ol class="code" id="code"></ol>
+  </section>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「返事の順番が入れ替わったら、どうなりますか？」</q>
+    <p>1文字打つたびに検索を頼むと、いくつもの返事が同時に向かってきます。返事は頼んだ順に届くとは限らず、届いた順に一覧を書きかえる作りだと、遅れて届いた古い返事が新しい結果を上書きします。これを競合状態(レースコンディション)と呼びます。直し方は、届いた返事が今の入力への返事かを確かめて古いものを捨てるか、次を頼むときに前の検索を取り消すかです。</p>
+    <p>作っている人の手元では通信が速く、候補も少ないので、順番が入れ替わりにくく気づきにくい不具合です。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>返事にかかる時間は、候補の数だけでなく、サーバーの混み具合、通信の状態、一度調べた結果を取っておく仕組み(キャッシュ)があるかどうかでも変わります。この絵では、候補の数だけで時間が決まるように簡単にしました。どんな理由でも、順番は入れ替わります。</li>
+        <li>サーバーを速くしても、この不具合はなくなりません。どの検索も同じだけ速くなるだけなので、時間のかかる検索とかからない検索の順番は入れ替わったままです。</li>
+        <li>地名と件数は、例として作ったものです。</li>
+        <li>React の公式の文書(react.dev の「You Might Not Need an Effect」)にも、「hello」と速く打つと「hell」の返事が「hello」よりあとに届き、違う結果を出してしまう例が載っています。直し方として、useEffect の後片付けの関数で「無視する」印を立て、古い返事を捨てる書き方が紹介されています。</li>
+        <li>Vue では、watch の中で onWatcherCleanup(Vue 3.5 から)を使い、次に動く前に前の検索を取り消す書き方ができます。</li>
+        <li>ブラウザの fetch で取り消すには、AbortController を使います。fetch に signal を渡しておき、abort() を呼ぶと、待っていた await は AbortError というエラーになります。そのエラーを受け止めて、一覧には何も出さないようにします。</li>
+        <li>取り消すのは、スマホの側で返事を待つことです。サーバーがすでに始めた検索まで止まるとは限りません。</li>
+        <li>「今の入力と同じ文字か」を確かめる代わりに、頼むたびに番号を振り、いちばん新しい番号の返事だけを出す方法もあります。古い返事を捨てる作りと取り消す作りは、いっしょに使うこともよくあります。</li>
+        <li>打つ手が止まるまで少し待ってから頼む作り(デバウンス)にすると、頼む回数は減ります。けれども打つ途中で手が止まれば、同じように返事が入れ替わります。古い返事への備えは、別に要ります。</li>
+        <li>日本語入力では、変換の途中の「と」「とう」でも入力のイベントが出ることがあります。そのたびに検索を頼むと、同じことが起きます。</li>
+        <li>検索の候補のほかにも、タブの切り替え、ページ送り、絞り込みなど、続けて何かを頼む画面ならどこでも起きます。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ask" id="ask" hidden></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
