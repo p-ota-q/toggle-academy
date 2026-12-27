@@ -496,7 +496,8 @@ function sceneDecide(alive: Alive) {
     const right = plan === 'mail'
     if (!right) misses += 1
     const o = options.find((x) => x.plan === plan)!
-    say(`${reveal ? '答えは「合計を毎週メールで上司に届ける」でした。' : verdict(right)}${o.why}`)
+    // 答えを見たときは、答えの名前と、理由の初めの1文だけにする(多くても2文。W34)
+    say(reveal ? `答えは「${o.label}」でした。${o.why.split('。')[0]}。` : `${verdict(right)}${o.why}`)
     buttons(right)
   }
   buttons(false)
