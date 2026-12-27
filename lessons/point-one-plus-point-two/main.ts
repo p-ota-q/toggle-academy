@@ -445,7 +445,7 @@ function sceneFix(alive: Alive) {
   }
   setControls(
     { label: '表示の桁をふやす', run: () => void choose('wide') },
-    { label: '0.1 を 0.10 と書く', run: () => void choose('tenth') },
+    { label: '0.10 と書く', run: () => void choose('tenth') },
     { label: 'mL の整数で数える', run: () => void choose('ml') },
   )
 }
