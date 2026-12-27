@@ -269,7 +269,7 @@ function sceneLookalike(alive: Alive) {
     if (b.key === 'steps-head') {
       solved = true
       mission.textContent = MISSION.fix
-      shown.classList.add('found')
+      shown.classList.add('answer')
       phone.querySelectorAll<HTMLButtonElement>('.probe').forEach((t) => (t.disabled = true))
       say(
         `${reveal ? '答えは「作り方」でした。' : verdict(true)}「作り方」は ${term('div')} に CSS で大きな文字を付けただけでした。見出しのタグではないので、読み上げソフトには章の分け目が伝わりません。`,
