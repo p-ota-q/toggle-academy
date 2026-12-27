@@ -184,7 +184,8 @@ class Lane {
     const box = this.part('.ph-state')
     box.dataset.state = state
     $('b', box).textContent = main
-    $('small', box).textContent = this.locked && state === 'busy' ? 'ボタンは押せません' : sub
+    // 押せなくしたボタンは、返事が来るまでも来たあとも押せないまま。そのあいだに届く2回目は、ボタンを通っていない
+    $('small', box).textContent = this.locked && state !== 'idle' && !sub ? 'ボタンは押せません' : sub
   }
 
   /** アプリが受付番号を作る */
