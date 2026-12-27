@@ -1,6 +1,7 @@
 // 確認そのものの確認。悪い例を、ちゃんと見つけるか
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { listed, NOT_YET } from './not-yet.ts'
 import { checkBuiltHtml, checkCode, checkLesson, checkLock, checkPrivacy, checkPullRequest, checkWorkflow, CSP, hasPrivateWord, walkIds } from './rules.ts'
 
 const one = (problems: string[], pattern: RegExp) => {
@@ -97,4 +98,15 @@ test('できあがったページ', () => {
   one(check(page('<img src="https://example.com/a.png">')), /外部から/)
   one(check(page('<a href="/index.html">x</a>')).slice(0, 1), /\/ で始まる/)
   one(check('<p>x</p>'), /CSP/)
+})
+
+test('直すまでの一覧: 番号だけなら、その観点の確かめ方を全部見ない。「/」のあとまで書けば、その確かめ方だけ', () => {
+  assert.equal(listed(['W34'], 'W34'), true)
+  assert.equal(listed(['W34'], 'W34/隠れる'), true)
+  assert.equal(listed(['W34/隠れる'], 'W34/隠れる'), true)
+  assert.equal(listed(['W34/隠れる'], 'W34'), false)
+  assert.equal(listed(['W34/隠れる'], 'W34/奥'), false)
+  assert.equal(listed([], 'W02/先へ'), false)
+  // 一覧の項目は、番号か、番号/確かめ方の名前
+  for (const [slug, items] of Object.entries(NOT_YET)) for (const item of items) assert.match(item, /^W\d{2}(\/(隠れる|先へ|ボタン|奥))?$/, `${slug}: ${item}`)
 })

@@ -7,10 +7,12 @@ on:
 
 permissions:
   contents: read
+  # 本文は、動いた時点の最新を API で読む(下の「本文」)
+  pull-requests: read
 
-concurrency:
-  group: pr-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+# concurrency は付けない。本文を続けて直すと、付けていたときは古い実行が cancelled で残り、
+# マージのルール(「変えた範囲と本文」が必須)に止められることがあった。どの実行も最後まで動かし、
+# どの実行も、動いた時点の最新の本文を読むので、あとから終わった実行の結果も、今の本文の結果になる
 
 jobs:
   rules:
@@ -27,7 +29,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: node checks/pr.ts
+      - name: 本文
         env:
           BASE_REF: ${{ github.base_ref }}
-          PR_BODY: ${{ github.event.pull_request.body }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # 出来事(edited など)に入っている本文は、その時点のもの。あとから直した本文で確かめるため、今の本文を読む
+          PR_BODY="$(gh api "repos/$REPO/pulls/$NUMBER" --jq '.body // ""')"
+          export PR_BODY
+          node checks/pr.ts
