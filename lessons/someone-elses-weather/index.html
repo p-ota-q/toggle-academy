@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e6eef5">
+<title>天気アプリは、天気を観測していない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>天気アプリの予報</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- アプリの画面の部分と、その部分のためにリクエストを送る相手を、同じ高さの行に並べる -->
+  <figure class="stage" id="stage" aria-label="アプリと、リクエストを送る相手" hidden></figure>
+  <!-- 天気の会社の API の仕様。リクエストとレスポンスの決まった形 -->
+  <section class="spec" id="spec" aria-label="API の仕様" hidden></section>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「このアプリは、だれに何を頼んでいますか。相手が止まったら、どこまで動きますか？」</q>
+    <p>アプリの画面には、ほかの会社の API から届いたものがたくさん混ざっています。決まった形で頼めば中の作りを知らなくても使えますが、相手が止まったり、形や料金を変えたりすると、その部分は自分たちだけでは直せません。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>API は Application Programming Interface の略です。プログラムがほかのプログラムに頼みごとをするときの、入口と決まった形をまとめて呼びます。このレッスンの API は、インターネットの向こうのサーバーに頼む Web API です。</li>
+        <li>自社のサーバーとも、API でやりとりします。実際には、アプリがまず自社のサーバーに頼み、そのサーバーが天気や地図の会社に頼む作りもよくあります。どちらの作りでも、相手が止まると、その相手に頼んでいる部分が止まります。</li>
+        <li>このレッスンでは、リクエストとレスポンスの中身を短く書きました。本物は HTTP という決まりに沿って URL に送り、レスポンスは JSON という書き方で返すことが多いです。</li>
+        <li>どこまで動くかは、アプリの作り方で決まります。このアプリは、部分ごとに届いたものから出す作りでした。全部のレスポンスがそろうまで画面を出さない作りだと、1つの相手が遅いだけで、画面全体が出なくなります。</li>
+        <li>時間切れのときは、相手のところで処理が済んだのかどうかが、頼んだ側からは分からないことがあります。支払いでは特に気をつけるところです。</li>
+        <li>形を変えるとき、相手はふつう前もって知らせ、古い形もしばらく使えるようにします(版を分けるなど)。それでも、アプリを直し忘れると、このレッスンのように止まります。作り方によっては、おかしな値が出るだけでなく、画面全体がエラーで止まることもあります。</li>
+        <li>回数の上限を超えたときは、HTTP の 429(Too Many Requests)という番号で断られることがよくあります。何回まで無料か、いつ数え直すかは、相手ごとに決まっています。値上げには、1回あたりの値段が上がる、無料の枠がなくなる、などの形もあります。払えば使い続けられますが、アプリの費用が増えます。</li>
+        <li>備え方には、止まったことが分かる表示を出す、前に届いたレスポンスを少しのあいだ取っておいて使う(キャッシュ)、ほかの会社にも頼めるようにしておく、などがあります。どれも、止まる前に決めておくことです。</li>
+        <li>天気を自分で予報するには、各地の観測と大きな計算の機械が要り、日本では予報を出す仕事に国の許可も要ります。多くのアプリは、それを持つ会社の API に頼むほうが、早く安く作れます。</li>
+        <li>天気の会社も、観測のデータの多くを国の気象の機関(日本なら気象庁)から受け取って、予報を作っています。天気の会社が自分で天気アプリを作っていることもあります。</li>
+        <li>このレッスンのアプリ、町、キャンプ場、会社は、どれも架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ask" id="ask" hidden></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
