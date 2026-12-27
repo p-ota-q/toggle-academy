@@ -3,7 +3,13 @@ import assert from 'node:assert/strict'
 import { evaluate, lineHtml, num, runAll, say, source, step, text, type Env, type Expr } from './sim.ts'
 import { minus, plus } from './programs.ts'
 
-const strip = (html: string) => html.replace(/<[^>]+>/g, '').replaceAll('&quot;', '"')
+/** 画面に出す文字だけを取り出す(テストで比べるため。HTML として使うものではない) */
+const strip = (html: string) =>
+  html
+    .split('<')
+    .map((part, i) => (i ? part.slice(part.indexOf('>') + 1) : part))
+    .join('')
+    .replaceAll('&quot;', '"')
 
 test('画面に出すコードは、JavaScript として読める形になっている', () => {
   assert.deepEqual(plus().map((l) => strip(lineHtml(l))), ['let count = input.value', 'count = count + 1', 'input.value = count'])

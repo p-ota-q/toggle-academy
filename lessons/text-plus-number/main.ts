@@ -100,6 +100,9 @@ function showCart(field: string, how?: 'read' | 'write') {
   if (how) qty.classList.add(how)
 }
 
+/** カートのボタンの「押した」印を消す。場面に入るたびに、前に押した印を残さない */
+const resetKeys = () => document.querySelectorAll('.key').forEach((k) => k.classList.remove('on'))
+
 /* ---------- コードを1行ずつ実行して、値の型を見せる ---------- */
 
 const readsField = (e: Expr): boolean => e.t === 'field' || (e.t === 'op' ? readsField(e.l) || readsField(e.r) : e.t === 'Number' ? readsField(e.arg) : false)
@@ -155,24 +158,23 @@ class Lab {
     this.point(null)
     this.lines[at].classList.add('now')
     this.lines[at].scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })
-    benchTitle.textContent = `${at + 1}行目の = の右側`
     box.classList.remove('write')
-    for (const [k, f] of r.frames.entries()) {
-      expr.innerHTML = exprHtml(f.expr)
-      // 入力欄から取り出すときは、画面の入力欄を光らせる
-      if (k === 0 && readsField(line.stmt.expr)) qty.classList.add('read')
-      if (!(await sleep(beat(), alive))) return false
-      qty.classList.remove('read')
-    }
-    if (line.stmt.t === 'field') {
-      // 入力欄には、文字列として入る。数値だったときは、文字列に変わるところを見せる
-      if (r.stored) {
-        benchTitle.textContent = `${at + 1}行目: 入力欄に入る値`
-        expr.innerHTML = valueHtml(r.stored, 'changed')
+    // 変数をそのまま入力欄に戻すだけの行は、計算の台を書きかえない。直前の行の計算の答えを、見えるまま残すため
+    const plainCopy = line.stmt.t === 'field' && line.stmt.expr.t === 'var'
+    if (plainCopy && !(await sleep(beat(), alive))) return false
+    if (!plainCopy) {
+      benchTitle.textContent = `${at + 1}行目の = の右側`
+      for (const [k, f] of r.frames.entries()) {
+        expr.innerHTML = exprHtml(f.expr)
+        // 入力欄から取り出すときは、画面の入力欄を光らせる
+        if (k === 0 && readsField(line.stmt.expr)) qty.classList.add('read')
         if (!(await sleep(beat(), alive))) return false
+        qty.classList.remove('read')
       }
-      showCart(this.env.field, 'write')
-    } else this.drawBox('write')
+    }
+    // 入力欄には、数値を入れても文字列として入る(3行目の「?」に書いてある)
+    if (line.stmt.t === 'field') showCart(this.env.field, 'write')
+    else this.drawBox('write')
     this.finish(at)
     return true
   }
@@ -180,10 +182,12 @@ class Lab {
   /** 1行を、動かさずにすぐ実行する(場面の始めの状態を作るため) */
   instant(at: number) {
     const r = step(this.program[at], this.env)
-    expr.innerHTML = exprHtml(r.frames.at(-1)!.expr)
-    benchTitle.textContent = `${at + 1}行目の = の右側`
     if (this.program[at].stmt.t === 'field') showCart(this.env.field)
-    else this.drawBox()
+    else {
+      expr.innerHTML = exprHtml(r.frames.at(-1)!.expr)
+      benchTitle.textContent = `${at + 1}行目の = の右側`
+      this.drawBox()
+    }
     this.finish(at)
   }
 
@@ -209,7 +213,7 @@ function sceneTest() {
     field = runAll(op === '+' ? plus() : minus(), before).field
     showCart(field, 'write')
     const key = $(op === '+' ? '#key-plus' : '#key-minus')
-    key.classList.remove('on')
+    resetKeys()
     void key.offsetWidth
     key.classList.add('on')
     const want = Number(before) + (op === '+' ? 1 : -1)
@@ -245,7 +249,7 @@ function scenePlus(alive: Alive) {
   const options: Option[] = [
     { label: '数値の 2', right: false, why: 'count が文字列なので、+ は足し算をせずにつなぎました。' },
     { label: '文字列の "11"', right: true, why: '+ は、どちらかが文字列だと、もう片方も文字列に変えてつなぎます。"1" と "1" をつないで "11" になりました。' },
-    { label: 'エラーで止まる', right: false, why: 'JavaScript では、文字列と数値を + してもエラーにならず、つなぎます。' },
+    { label: 'エラーになる', right: false, why: 'JavaScript では、文字列と数値を + してもエラーにならず、つなぎます。' },
   ]
   /** 1行目を実行したあとの状態で、2行目を問う */
   const question = (lab: Lab) => {
@@ -296,8 +300,8 @@ function sceneMinus(alive: Alive) {
   mission.textContent = MISSION.minus
   const options: Option[] = [
     { label: '数値の 1', right: true, why: '- は数値の計算しかしないので、"2" を数値の 2 に変えてから引きました。「−」だけを試すと、正しく動いて見えます。' },
-    { label: '文字列の "2" のまま', right: false, why: '- は、文字列を数値に変えてから引きます。2 - 1 で、数値の 1 になりました。' },
-    { label: 'エラーで止まる', right: false, why: 'エラーにはならず、"2" を数値の 2 に変えてから引きました。' },
+    { label: '文字列の "2"', right: false, why: '- は、文字列を数値に変えてから引きます。2 - 1 で、数値の 1 になりました。' },
+    { label: 'エラーになる', right: false, why: 'エラーにはならず、"2" を数値の 2 に変えてから引きました。' },
   ]
   const start = () => {
     const lab = new Lab(minus(), '2')
@@ -392,6 +396,7 @@ function sceneEnding() {
 const flow = createScenes([sceneTest, scenePlus, sceneMinus, sceneFix, sceneEnding], {
   onEnter: () => {
     closeTerms()
+    resetKeys()
     voice.textContent = ''
     setAsk()
     setControls()
