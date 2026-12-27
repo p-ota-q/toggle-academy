@@ -1,0 +1,111 @@
+/* 色の意味: 青は PC のブラウザの頼み、紫は右の機械(スマホ)の頼み、緑は返ってきたページ、だいだいは localhost が指した先。どの場面でも同じにする */
+:root { --bg: #e6eef2; --ink: #16273a; --pc: #1565c0; --phone: #7b2cbf; --answer: #0b7a3e; --lh: #a14f00; --lh-bg: #fff1d6; --deploy: #c2410c; --glow: #f59f00; --bad: #c4122f; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 27rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+main { padding: 0; }
+/* 文の場所の高さは、main.ts の steadyText で、いちばん長い文に合わせる。行の数が変わっても、下の絵が跳ばない(W37) */
+.mission { padding: 0 .75rem; font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+
+/* 背の低い画面でも、2台の機械と操作が一度に見えるようにする。上の文と操作の分を引いた高さに合わせて、絵を縮める(W26) */
+.scene { width: clamp(230px, calc((100svh - 330px) * 1.4), 100%); margin: .3rem auto 0; padding: 0 .75rem; }
+@media (max-height: 700px) {
+  .mission { font-size: .95rem; }
+  .voice { font-size: .9rem; }
+}
+.scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scene text { font: 700 11px/1 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
+.scene text.left { text-anchor: start; }
+
+/* 機械の枠 */
+.frame rect { fill: #f8fafc; stroke: var(--ink); stroke-width: 2; }
+.frame .title { font-size: 12.5px; }
+.device.glowing .frame rect { stroke: var(--glow); stroke-width: 3.5; animation: glow 1.2s ease-in-out infinite; }
+.chip rect { fill: var(--ink); }
+.chip text { fill: #fff; font-size: 10px; }
+
+/* ブラウザ */
+.browser > rect { fill: #fff; stroke: #8796a5; stroke-width: 1.5; }
+.urlbar rect { fill: #e9eef3; }
+.urlbar.glowing rect { stroke: var(--glow); stroke-width: 3; animation: glow 1.2s ease-in-out infinite; }
+.scene .url { font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.scene .url.empty { fill: #6b7785; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+.scene .lh { fill: var(--lh); font-weight: 800; }
+.scene .dim { fill: #5b6775; }
+.scene .app-title { font-size: 12px; }
+.scene .item { font-size: 11px; font-weight: 500; }
+.check { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+.err-mark { fill: var(--bad); }
+.scene .err-x { fill: #fff; font-size: 12px; }
+.scene .err { fill: var(--bad); font-size: 11.5px; }
+.scene .err-why { font-size: 10px; font-weight: 500; }
+
+/* 3000番。開発サーバーが待っているか */
+.slot rect { stroke-width: 1.8; }
+.slot.dev rect { fill: #e3f4e8; stroke: var(--answer); }
+.slot.empty rect { fill: #fff; stroke: #7d8a98; stroke-dasharray: 4 3; }
+.slot.stopped rect { fill: #e5e7ea; stroke: #7d8a98; }
+.scene .slot-name { font-size: 11.5px; }
+.scene .slot-state { font-size: 10.5px; font-weight: 500; }
+.slot.empty text, .slot.stopped text { fill: #4b5663; }
+
+/* localhost が指した先の札。URL の中の localhost と同じ色 */
+.tag rect { fill: var(--lh-bg); stroke: var(--lh); stroke-width: 1.5; }
+.scene .tag text { font-size: 11.5px; }
+
+/* インターネットと、公開用のサーバー、トンネル */
+.net { fill: none; stroke: #8a97a5; stroke-width: 3; }
+.scene .net-name { font-size: 10.5px; fill: #3f4c5a; }
+.public rect { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.public.app rect { fill: #e3f4e8; stroke: var(--answer); }
+.scene .public-name { font-size: 10.5px; }
+.scene .public-state { font-size: 9.5px; font-weight: 500; }
+.gate rect { fill: #f3ecfb; stroke: var(--phone); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.scene .gate text { font-size: 11px; }
+/* 閉じた PC。形は動かさず、暗さだけで見せる */
+.sleep rect { fill: #0e1622; opacity: .8; }
+.scene .sleep text { fill: #fff; font-size: 13px; }
+
+/* 頼みが通った道。だれの頼みかで色を分ける(W06) */
+.trail { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.trail.by-pc { stroke: var(--pc); }
+.trail.by-phone { stroke: var(--phone); }
+.trail.by-chat { stroke: #5f6b78; stroke-dasharray: 2 5; }
+.trail.by-deploy { stroke: var(--deploy); }
+.head.by-pc { fill: var(--pc); }
+.head.by-phone { fill: var(--phone); }
+.dot { stroke: #fff; stroke-width: 1.5; }
+.dot.pc { fill: var(--pc); }
+.dot.phone { fill: var(--phone); }
+.dot.chat { fill: #5f6b78; }
+.dot.deploy { fill: var(--deploy); }
+.dot.answer { fill: var(--answer); }
+@keyframes glow { 50% { stroke-opacity: .25; } }
+
+/* ---- 答えの理由。変わった絵のすぐ下に、要点だけを出す(W34) ---- */
+.voice { position: relative; margin: .5rem .75rem 0; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 50%; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin-top: .4rem; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
+.controls .ask { flex-basis: 100%; margin: 0; font-weight: 700; }
+.controls button, .controls a { flex: 1 1 40%; min-height: 48px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: .9rem; font-weight: 700; padding: .3rem .5rem; line-height: 1.3; text-decoration: none; display: grid; place-items: center; text-align: center; }
+.controls .quiet { flex: 1 1 25%; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls [aria-pressed=true] { box-shadow: 0 0 0 3px var(--glow); }
+.controls button:disabled { opacity: .45; cursor: default; }
+
+.ending { margin: .25rem .75rem 0; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+.ending li { margin-top: .35rem; line-height: 1.6; }
+details { margin: 1rem .75rem; padding: 0 1rem .5rem; border-radius: 14px; background: #fff; font-size: .92rem; line-height: 1.6; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
+details ul { margin: 0; padding-left: 1.2rem; }
+details li { margin-bottom: .5rem; }
+/* 「答えを見る」で出した答えの札。正解・不正解(shared/verdict.ts)とは別の色にする */
+.answer-tag { display: inline-block; margin-right: .4em; padding: 0 .55em; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 800; white-space: nowrap; }
+.voice code, .term-note code, .ending code, details code { padding: 0 .15em; border-radius: 4px; background: #eef3f8; font-weight: 700; }

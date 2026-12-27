@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e6eef2">
+<title>自分の画面では見えるのに、友だちには見えない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>送った URL の行き先</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <div class="scene" id="scene">
+    <svg id="picture" viewBox="0 0 360 256" role="img" aria-label="">
+      <g id="art"></g>
+      <g id="trip"></g>
+    </svg>
+  </div>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden></section>
+  <details id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>localhost は、数字で書くと 127.0.0.1(新しい形の住所では ::1)です。ループバックと呼ばれ、リクエストは機械の外へ出ずに、同じ機械の中へ戻ってきます。だから、localhost を 127.0.0.1 に書きかえて送っても、結果は同じです。</li>
+    <li>3000 はポートの番号です。開発サーバーによって、5173 や 8080 などを使うこともあります。どの番号でも、localhost なら開いた機械自身の中を探します。</li>
+    <li>開発サーバーによっては、同じ Wi-Fi の中のスマホから、PC の住所(192.168.… のような番号)で開けるように設定できます。それでも、家の外にいる友だちには届かず、PC を閉じれば止まります。</li>
+    <li>PC に外から届く入口を付ける仕組みは、トンネルと呼ばれます。少しの間だけ見てもらうには便利ですが、届く先はあなたの PC です。PC を閉じると止まり、開けているあいだは、そのアドレスを知っている人ならだれでも PC の開発サーバーに届きます。</li>
+    <li>公開した場所は、URL を知っている人ならだれでも開けます。見せたくないデータや、鍵やパスワードを入れないようにします。</li>
+    <li>PC でアプリを直しても、公開用のサーバーのアプリは変わりません。直したら、もう一度置き直します。</li>
+    <li>このレッスンのアプリ、URL、友だちは架空のものです。</li>
+  </ul></details>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
