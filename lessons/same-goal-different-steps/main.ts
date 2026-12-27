@@ -272,7 +272,7 @@ interface Option {
   why: string
 }
 /** 先に選んでから、本当に動かして確かめる。外したら同じ場面で選び直せる */
-function ask(options: Option[], run: () => Promise<boolean>, after: (right: boolean) => void, style = '') {
+function ask(options: Option[], run: () => Promise<boolean>, after: (right: boolean) => void) {
   const choose = async (o: Option) => {
     setControls()
     say('')
@@ -280,7 +280,7 @@ function ask(options: Option[], run: () => Promise<boolean>, after: (right: bool
     say(`${verdict(o.right)}${o.why}`)
     after(o.right)
   }
-  setControls(...options.map((o) => ({ label: o.label, style, run: () => void choose(o) })))
+  setControls(...options.map((o) => ({ label: o.label, run: () => void choose(o) })))
 }
 const again = { label: 'もう一度選ぶ', style: 'quiet', run: () => flow.go(flow.index) }
 
@@ -360,14 +360,12 @@ function sceneGrow(alive: Alive) {
   })
   ask(
     [
-      { label: '700回になる', right: false, why: '開く回数は14回でした。1回開くたびに残りが半分になるので、人数が100倍になっても、7回ほど増えるだけです。' },
-      { label: '7回ほど増える', right: true, why: '7回から14回へ、7回増えただけです。人数が2倍になるたびに、開く回数は1回ずつ増えます。' },
-      { label: '7回のまま', right: false, why: '開く回数は14回に増えました。人数が2倍になるたびに、開く回数は1回ずつ増えます。' },
+      { label: '人数と同じだけ増える', right: false, why: '開く回数は14回でした。1回開くたびに残りが半分になるので、人数が100倍になっても、7回ほど増えるだけです。' },
+      { label: '少し増えるだけ', right: true, why: '7回から14回へ、7回増えただけです。人数が2倍になるたびに、開く回数は1回ずつ増えます。' },
+      { label: '変わらない', right: false, why: '開く回数は14回に増えました。人数が2倍になるたびに、開く回数は1回ずつ増えます。' },
     ],
     () => show(1),
     (right) => (right ? setControls(more()) : setControls(again, more())),
-    // 数の入った短い札が折れないように、1行に1つずつ並べる(W19)
-    'wide',
   )
 }
 
