@@ -92,6 +92,12 @@ const SLOT_TEXT: Record<Exclude<Slot, 'hidden'>, [string, string]> = {
   empty: ['3000番', '待つプログラムなし'],
   stopped: ['開発サーバー', '止まっています'],
 }
+/** 読み上げで言う、3000番のようす。絵の札は「3000番」を見出しにしているので、読み上げでは「3000番」を重ねて言わない */
+const SLOT_SPOKEN: Record<Exclude<Slot, 'hidden'>, string> = {
+  dev: 'では、開発サーバーが待っています',
+  empty: 'では、待っているプログラムがありません',
+  stopped: 'の開発サーバーは止まっています',
+}
 function slot(x: number, s: Slot) {
   if (s === 'hidden') return ''
   const [a, b] = SLOT_TEXT[s]
@@ -147,7 +153,7 @@ export function describe(p: Picture) {
     if (s.url) parts.push(`ブラウザの URL は ${s.url}。`)
     const page = { blank: '', loading: 'ページを読み込み中。', app: '買い物メモのアプリが出ています。', refused: '「ページを開けません。接続が拒否されました」と出ています。', offline: '「ページを開けません。つなぐ先がオフライン」と出ています。' }[s.page]
     if (page) parts.push(page)
-    if (s.slot !== 'hidden') parts.push(`${machine}の中の 3000番は、${SLOT_TEXT[s.slot].join('、')}。`)
+    if (s.slot !== 'hidden') parts.push(`${machine === 'PC' ? 'PC の' : 'スマホの'}中の 3000番${SLOT_SPOKEN[s.slot]}。`)
     if (s.tag) parts.push(`${s.tag}。`)
     return parts.join('')
   }

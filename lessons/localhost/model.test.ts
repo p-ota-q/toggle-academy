@@ -62,3 +62,12 @@ test('公開用のサーバーとスリープは、出したときだけ絵に�
   assert.ok(text(draw({ ...blank(), asleep: true })).includes('閉じてスリープ中'))
   assert.match(describe({ ...blank(), asleep: true }), /スリープ/)
 })
+
+test('読み上げでは、3000番を重ねて言わず、PC と「の」の間に空白を入れる', () => {
+  for (const slot of ['dev', 'empty', 'stopped'] as const) {
+    const said = describe({ ...blank(), left: side('あなたの PC', { slot }), right: side('友だちのスマホ', { slot }) })
+    assert.equal(said.match(/3000番/g)?.length, 2, said)
+    assert.ok(said.includes('PC の中の 3000番'), said)
+    assert.ok(said.includes('スマホの中の 3000番'), said)
+  }
+})

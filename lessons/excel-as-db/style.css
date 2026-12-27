@@ -98,6 +98,8 @@ h1 { font-size: .95rem; line-height: 1.35; }
 .panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
 .controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
 .controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 52px; padding: .3rem .4rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: .9rem; font-weight: 700; line-height: 1.3; text-decoration: none; display: grid; place-items: center; text-align: center; }
+/* ボタンの文字が2行に折れるときは、行の長さをそろえ、最後の行に1文字だけ残さない(W19) */
+.controls button, .controls a { text-wrap: balance; }
 .controls button.a { background: var(--a); } .controls button.b { background: var(--b); }
 .controls button:disabled { opacity: .45; }
 .controls .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
