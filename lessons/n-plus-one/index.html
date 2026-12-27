@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efe9df">
+<title>100件の一覧に、101回聞きに行くコード | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>一覧のページと DB</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="stage" id="stage" aria-label="コードと問い合わせ" hidden>
+    <ol class="code" id="code" aria-label="コード"></ol>
+    <figure class="trips" id="trips">
+      <div class="stats">
+        <p class="stat"><span class="stat-name" id="trip-name">DB に聞いた回数</span><b class="stat-value" id="trip-count">0回</b></p>
+        <p class="stat"><span class="stat-name">ページが開くまで</span><b class="stat-value" id="trip-time">0.00秒</b><span class="page-state" id="page-state"></span></p>
+      </div>
+      <div class="cells" id="cells" role="img" aria-label="問い合わせはまだありません"></div>
+      <figcaption class="legend" id="legend"></figcaption>
+    </figure>
+  </section>
+  <!-- 答えの理由や結果は、問い合わせのマスのすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この for の中で、DB や API に聞いていますか。件数が増えたら、何回聞きますか？」</q>
+    <p>一覧を1回で取ったあと、繰り返しの中で1件ずつ DB や API に聞くと、件数と同じ回数だけ聞きに行きます。1回ずつは速いので、どの行も悪く見えません。件数の少ない試験のときは気づかず、件数が増えてから遅くなります。まとめて1回で聞けば、件数が増えても回数は増えません。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>一覧を取る1回(1)と、件数の分(N)を足して、この形を「N+1 問題」と呼びます。</li>
+        <li>1回5ミリ秒は、この教材で決めた数です。アプリのサーバーと DB が同じ建物の中にあれば、1回の往復は1ミリ秒より短いこともあります。遠い場所の DB や、混んでいる DB では、1回が数十ミリ秒になります。どちらでも、回数をかけた分だけ待つことは同じです。</li>
+        <li>DB の側にも、1回ごとに SQL を受け取って読み、結果を返す手間がかかります。同じページを大勢が同時に開くと、DB に届く問い合わせも件数と人数をかけた数になります。</li>
+        <li>このレッスンのコードは、JavaScript に似せた架空のものです。<code>db.顧客.探す()</code> のような書き方は、ORM(表の行をプログラムの値として扱える道具)でよく見る形です。ORM では SQL が見えないので、1行の裏で何回 SQL が送られているかに気づきにくくなります。</li>
+        <li>多くの ORM には、関係するデータを前もってまとめて取る書き方があります。たとえば Ruby on Rails の <code>includes</code>、Django の <code>select_related</code> と <code>prefetch_related</code>、Laravel の <code>with</code> です。</li>
+        <li>まとめ方には、このレッスンの <code>WHERE id IN (…)</code> で2回にする方法のほか、JOIN で注文と顧客を1回の SQL で取る方法もあります。<code>IN</code> に入れる番号がとても多いときは、DB の決まりに合わせて何回かに分けて送ります。</li>
+        <li>1回ずつは速いので、時間のかかった SQL だけを記録する仕組み(スロークエリログ)には出てきません。見つけるには、1回のページで送った SQL の数を数えるか、問い合わせを順に並べて見せる道具(トレース)で、同じ形の SQL がずらりと並んでいないかを見ます。</li>
+        <li>for の中で別のサーバーの API を1件ずつ呼ぶのも、同じ形です。まとめて聞ける API を用意するか、まとめて呼ぶ仕組みを使います。</li>
+        <li>1件ずつの問い合わせを同時に送れば、待ち時間は短くなることがあります。それでも回数は減らないので、DB や API の負担は変わりません。</li>
+        <li>一覧を20件ずつのページに分けても、1ページの中で21回聞いていれば、同じ形です。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
