@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e4efe9">
+<title>返事が来ないので、もう一度押した。2回払った | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>返事が来ない支払い</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上がスマホ、下がサーバー。リクエストは左の道を下へ、レスポンスは右の道を上へ進む。2つの場合を左右に並べて比べる -->
+  <figure class="lanes" id="lanes" aria-label="スマホとサーバーのやりとり" hidden></figure>
+  <!-- 冪等かどうか: 同じリクエストを2回効かせたときの、サーバーのデータ -->
+  <figure class="ops" id="ops" aria-label="リクエストと、サーバーのデータ" hidden>
+    <p class="op-req" id="op-req"><span class="op-label">リクエスト</span><b id="op-ask"></b></p>
+    <div class="op-data"><span class="op-label">サーバーのデータ</span><b id="op-now"></b></div>
+    <ol class="op-log" id="op-log" aria-label="届いたあとのデータ"></ol>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「同じリクエストが2回届いたら、どうなりますか？」</q>
+    <p>返事が来ないとき、人もアプリも同じリクエストをもう一度送ります。届いた中身だけでは、サーバーには送り直しか新しい買い物かが分かりません。買い物1回ごとに受付番号を付けて送り、サーバーが同じ番号には前の結果を返せば、何回届いても請求は1回です。ボタンを押せなくするだけでは、自動の再試行や再読み込みは止められません。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>HTTP の決まり(RFC 9110)では、GET、PUT、DELETE などは冪等とされ、返事を読む前に通信が切れたときは、自動で送り直せるとされています。新しく作ったり払ったりするときによく使う POST は、冪等ではありません。</li>
+        <li>受付番号は、実際には「冪等キー」と呼ばれます。アプリが買い物ごとに、まず重ならない長い文字の列(UUID など)を作って送ります。この絵では、見やすい短い数字にしました。</li>
+        <li>冪等キーを HTTP のヘッダー(Idempotency-Key)として決めるための草案が、インターネットの決まりを作る IETF で話し合われています。決済のサービスの API には、同じ考えの仕組みを前から用意しているものがあります。</li>
+        <li>サーバーは番号と結果の控えを、決めた期間だけ残し、そのあとは消します。期間が過ぎてから同じ番号が届くと、新しいリクエストとして扱われることがあります。</li>
+        <li>1回目の処理がまだ終わらないうちに、同じ番号の2回目が届くこともあります。草案では、そのときは「まだ処理中です」(409)と返すとしています。同じ番号で中身が違うリクエストには、エラー(422)を返すとしています。</li>
+        <li>時刻で見分けようとしても、うまくいきません。すぐにもう1冊買い足す人もいれば、数分たってから自動で送り直されることもあります。</li>
+        <li>押したらボタンを押せなくするのは、うっかりの2度押しを減らすのに役立ちます。けれども、再読み込み、戻ってからの押し直し、別のタブ、アプリの自動の再試行、途中の機械の送り直しは止められません。</li>
+        <li>自動の再試行は、ふつう待つ時間を少しずつ延ばし、回数にも上限を付けます。冪等にしてあるからこそ、安心して送り直せます。</li>
+        <li>この絵では、サーバーが自分でカードに請求しています。実際には、サーバーがさらに決済の会社へリクエストを送るので、その間でも同じことが起きます。そこにも受付番号を付けて送ります。</li>
+        <li>注文の取り消しのように冪等なリクエストでも、2回目のレスポンスは「もう取り消してあります」のように1回目と違うことがあります。冪等かどうかは、サーバーのデータが1回分のままかで決まります。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ask" id="ask" hidden></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
