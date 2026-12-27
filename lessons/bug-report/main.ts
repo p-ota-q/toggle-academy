@@ -219,7 +219,7 @@ function drawDesk(d: Desk) {
   if (d.result && !running && d.same !== undefined) result += `<span class="same ${d.same ? 'yes' : 'no'}">${d.same ? '報告と同じ' : '報告と違う'}</span>`
   if (d.before && !running) result += `<span class="before">${d.before}</span>`
   let log = ''
-  if (d.log === 'unknown') log = row('ログ', chip('今日のログは <b class="num">1,284行</b>。どれのことか分からない', 'unknown'), 'log')
+  if (d.log === 'unknown') log = row('ログ', chip('今日のログは <b class="num">1,284行</b>。どれのことか分からない', 'unknown', 'text'), 'log')
   else if (d.log)
     log = row(
       'ログ',
