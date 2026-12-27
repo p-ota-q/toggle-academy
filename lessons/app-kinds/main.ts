@@ -309,6 +309,8 @@ function sceneWho(alive: Alive) {
     setControls()
     say('')
     drawStore(month, 'month')
+    // 前に選んだ相手の光を消す。光るのは、今選んだ相手だけ(W06、W13)
+    band.querySelectorAll('.node').forEach((n) => n.classList.remove('send'))
     const from = who === 'maker' ? '.maker' : who === 'store' ? '.store' : ''
     if (from) replay($(from, band), 'send')
     if (!(await sleep(beat(), alive))) return
