@@ -20,6 +20,12 @@ export function callsIn(file: string, code: string): Set<string> {
       const callee = n.callee
       const name = callee.type === 'Identifier' ? callee.name : callee.type === 'MemberExpression' ? (callee.property.name ?? callee.property.value) : undefined
       if (typeof name === 'string') found.add(name)
+      // 何の関数を呼んだかも残す(document.write など)。受け手は、名前か、最後のプロパティの名前
+      if (typeof name === 'string' && callee.type === 'MemberExpression') {
+        const object = callee.object
+        const owner = object.type === 'Identifier' ? object.name : object.type === 'MemberExpression' ? (object.property.name ?? object.property.value) : undefined
+        if (typeof owner === 'string') found.add(`${owner}.${name}`)
+      }
     }
     if (/^(Import|Export)/.test(n.type ?? '') && typeof n.source?.value === 'string') found.add(`import:${n.source.value}`)
     for (const [key, value] of Object.entries(n)) if (key !== 'parent') walk(value)
@@ -29,13 +35,16 @@ export function callsIn(file: string, code: string): Set<string> {
 }
 
 const NETWORK = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'WebTransport', 'RTCPeerConnection', 'sendBeacon', 'importScripts']
-const UNSAFE = ['eval', 'Function', 'write', 'writeln']
+const UNSAFE = ['eval', 'Function']
+/** 文字を HTML としてページに書き込み、中のプログラムも動かす呼び出し。write という名前のほかの関数(自分で作った関数や、ファイルに書く関数)は止めない */
+const DOCUMENT_WRITE = /^(document|doc|\w*Document)\.(write|writeln)$/
 
 export function checkCode(file: string, code: string): string[] {
   const calls = callsIn(file, code)
   const problems: string[] = []
   for (const name of NETWORK) if (calls.has(name)) problems.push(`${file}: ${name} を呼んでいます。外部との通信は入れません`)
   for (const name of UNSAFE) if (calls.has(name)) problems.push(`${file}: ${name} は、文字をプログラムとして動かすので使いません`)
+  for (const call of calls) if (DOCUMENT_WRITE.test(call)) problems.push(`${file}: ${call} は、文字を HTML として書き込み、中のプログラムも動かすので使いません`)
   for (const c of calls) if (/^import:(https?:)?\/\//.test(c)) problems.push(`${file}: 外部のアドレスから読み込んでいます(${c.slice(7)})`)
   if (/\.test\.ts$/.test(file) && ['skip', 'only', 'todo'].some((n) => calls.has(n))) problems.push(`${file}: テストを飛ばす書き方(skip、only、todo)が残っています`)
   return problems
@@ -69,6 +78,8 @@ export function checkLesson({ slug, files }: Lesson, listed: Set<string>): strin
   // W33: 文の途中で手で改行しない。読点やひらがなのすぐあとの <br> は、文の途中で切っている
   if (!pending(slug, 'W33')) {
     for (const [f, text] of Object.entries(files)) {
+      // テストのファイルは画面に出ないので見ない(テストの名前に「<br>」と書いても、文の途中の改行にはならない)
+      if (f.endsWith('.test.ts')) continue
       const m = text.match(/[、ぁ-ゖ]\s*<br\s*\/?>/)
       if (m) say(`${f}: 文の途中で <br> を使っています(「${m[0].slice(0, 1)}<br>」)。改行の位置は画面の幅に任せます(W33)`)
       if (f.endsWith('.css') && /word-break\s*:\s*auto-phrase/.test(text)) say(`${f}: word-break: auto-phrase は使いません。言葉のまとまりで無理に折り返すと、1語だけ次の行に落ちます(W33)`)

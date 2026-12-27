@@ -68,6 +68,9 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragin
   transition-duration: .25s !important;
   scroll-behavior: auto !important;
 }
+/* 場面に入った瞬間(shared/scenes.ts が付ける)。前の場面や前の答えの色や位置を、変化を見せずにすぐ始めの状態にする(W03)。
+   動きを減らしているときの色の変化より後ろに書いて、こちらを効かせる */
+:root[data-entering] *, :root[data-entering] *::before, :root[data-entering] *::after { transition: none !important; }
 .settings { position: relative; flex: none; margin-left: auto; }
 .settings-open { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 1.5rem; font-weight: 800; line-height: 1; }
 .settings-open[aria-expanded=true] { background: rgb(0 0 0 / .1); }

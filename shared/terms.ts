@@ -1,6 +1,8 @@
 // 初めての人がつまずく言葉に、その場で開ける短い説明を付ける部品。
 // 文の中の言葉をタップすると、その文のすぐ下に説明が開く。もう一度タップするか「とじる」で閉じる。
 
+import { revealAbove, stickyBar } from './dom.ts'
+
 export interface Term {
   title: string
   /** 説明の本文(HTML)。誤解しやすい点を先回りして書く */
@@ -54,7 +56,11 @@ document.addEventListener('click', (event) => {
   host?.after(note)
   button.setAttribute('aria-controls', id)
   button.setAttribute('aria-expanded', 'true')
-  note.scrollIntoView({ block: 'nearest' })
+  // 開いた説明は、下に貼りついた操作欄の裏に隠れないところまで送る。理由の文の中の言葉を開いたときも読めるように(W14、W34)。
+  // 説明が長くて収まらないときは、説明の始まりを画面に残す。操作欄の中や窓(dialog)の中で開いたときと、操作欄のないページでは、画面に入るだけ送る
+  const bar = stickyBar()
+  if (bar && !bar.contains(note) && !note.closest('dialog')) revealAbove(note, bar, { keepTop: true })
+  else note.scrollIntoView({ block: 'nearest' })
 })
 
 // 説明の元になった言葉が画面から消えたら(場面の文が書きかわったら)、説明も閉じる

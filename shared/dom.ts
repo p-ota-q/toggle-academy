@@ -141,14 +141,29 @@ export function steadyText(el: HTMLElement, texts: string[] = []) {
   update()
 }
 
+/** 下に貼りついた操作欄。#controls を含む欄のうち、position が sticky か fixed で、下に付くもの。なければ null */
+export function stickyBar(): HTMLElement | null {
+  let bar = document.querySelector<HTMLElement>('#controls')
+  while (bar) {
+    const style = getComputedStyle(bar)
+    if (['sticky', 'fixed'].includes(style.position) && style.bottom !== 'auto') return bar
+    bar = bar.parentElement
+  }
+  return null
+}
+
 /** 理由の文などが、下に貼りついた操作欄(bar)の裏に隠れているときだけ、隠れている分だけ送る(W27、W34)。
- *  上の文や絵は、なるべく画面に残す。同じ操作の中で何度呼んでも、描く直前に1回だけ測る */
-let revealing = 0
-export function revealAbove(el: HTMLElement, bar: HTMLElement) {
-  cancelAnimationFrame(revealing)
-  revealing = requestAnimationFrame(() => {
-    if (!el.textContent?.trim()) return
-    const hidden = el.getBoundingClientRect().bottom - (innerHeight - bar.offsetHeight - 8)
+ *  上の文や絵は、なるべく画面に残す。同じ要素について同じ操作の中で何度呼んでも、描く直前に1回だけ測る。
+ *  keepTop を付けると、要素が長くて操作欄の上に収まらないときは、要素の始まりが画面の上に残るところで止める(開いた言葉の補足など) */
+const revealing = new Map<Element, number>()
+export function revealAbove(el: HTMLElement, bar: HTMLElement, options: { keepTop?: boolean } = {}) {
+  cancelAnimationFrame(revealing.get(el) ?? 0)
+  revealing.set(el, requestAnimationFrame(() => {
+    revealing.delete(el)
+    if (!el.isConnected || !el.textContent?.trim()) return
+    const r = el.getBoundingClientRect()
+    let hidden = r.bottom - (innerHeight - bar.offsetHeight - 8)
+    if (options.keepTop) hidden = Math.min(hidden, r.top - 8)
     if (hidden > 0) scrollBy({ top: hidden, behavior: calm ? 'auto' : 'smooth' })
-  })
+  }))
 }

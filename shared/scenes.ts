@@ -17,12 +17,23 @@ export function createScenes(scenes: Scene[], options: { onEnter?: (index: numbe
     token += 1
     const my = token
     index = Math.max(0, Math.min(scenes.length - 1, to))
-    if (back) back.hidden = index === 0
-    options.onEnter?.(index)
-    // 最後の場面まで来たら、地図の上で「読んだ」になる
-    const slug = currentSlug()
-    if (slug && index === scenes.length - 1) setRead(slug, true)
-    void scenes[index](() => my === token)
+    // 場面に入ったら、ページの上(何をするかの文)が見えるところまで戻す。前の場面で下へ送ったままだと、新しい場面の目的が見えない(W01)
+    if (scrollY > 0) scrollTo({ top: 0, behavior: 'instant' })
+    // 前の場面や前の答えの色や位置が、ゆっくり元に戻っていくのを見せない(W03)。
+    // 場面の関数が始めに作る状態(最初の待ちまで)は、色の変化(transition)なしですぐに描き、そのあとの変化は、いつもどおり動かす
+    const root = document.documentElement
+    root.dataset.entering = ''
+    try {
+      if (back) back.hidden = index === 0
+      options.onEnter?.(index)
+      // 最後の場面まで来たら、地図の上で「読んだ」になる
+      const slug = currentSlug()
+      if (slug && index === scenes.length - 1) setRead(slug, true)
+      void scenes[index](() => my === token)
+      void root.offsetWidth
+    } finally {
+      delete root.dataset.entering
+    }
   }
   if (back) back.onclick = () => go(index - 1)
   // 設定(動きを減らす)は、見出しの右の「⋯」から開く。切り替えたら、今の場面を最初から見せ直す
