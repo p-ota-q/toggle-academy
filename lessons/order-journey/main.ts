@@ -1,4 +1,4 @@
-import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
+import { $, calm, pace, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -183,7 +183,7 @@ async function move(lane: 'go' | 'back', from: number, to: number, start: number
     trailTo(lane, start, to, kind)
     return sleep(220, alive)
   }
-  const ms = (Math.abs(to - from) / SPEED) * 1000
+  const ms = (Math.abs(to - from) / SPEED) * 1000 * pace
   const begin = performance.now()
   for (;;) {
     await new Promise(requestAnimationFrame)

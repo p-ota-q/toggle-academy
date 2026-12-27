@@ -37,44 +37,48 @@ export function setCalm(on: boolean) {
 }
 
 /* ---- 動きの速さ(W40) ----
- * 動きが速くて追いつけない人のために、「ゆっくり」「ふつう」「はやい」を選べる。この端末に覚え、どのページでも同じになる。
- * 速さは、待ち時間(sleep、wait)と、CSS や element.animate() の動きの両方に効く。結果そのもの(何が出るか)は変えない */
-export type Speed = 'slow' | 'normal' | 'fast'
-const SPEED_KEY = 'toggle-academy:speed'
-const PACES: Record<Speed, number> = { slow: 1.6, normal: 1, fast: 0.6 }
-export const SPEEDS: { value: Speed; label: string }[] = [
-  { value: 'slow', label: 'ゆっくり' },
-  { value: 'normal', label: 'ふつう' },
-  { value: 'fast', label: 'はやい' },
-]
-let speedPicked: Speed = (() => {
+ * 動きが速くて追いつけない人のために、「⋯」の設定のスライダー(左がカメ、右がウサギ)で、好きな速さに合わせられる。
+ * この端末に覚え、どのページでも同じになる。
+ * 速さは、待ち時間(sleep、wait)と、CSS や element.animate() の動きの両方に効く。結果そのもの(何が出るか)は変えない。
+ * スライダーの値は「速さ」の段(log2)。0 がふつう、-1.6 がいちばん遅い(待ち時間がふつうの約3倍)、1 がいちばん速い(半分) */
+export const SPEED_MIN = -1.6
+export const SPEED_MAX = 1
+const PACE_KEY = 'toggle-academy:pace'
+const clampSpeed = (v: number) => Math.min(SPEED_MAX, Math.max(SPEED_MIN, Math.round(v * 10) / 10))
+let speedLevel = (() => {
   try {
-    const v = localStorage.getItem(SPEED_KEY)
-    return v === 'slow' || v === 'fast' ? v : 'normal'
+    const saved = Number(localStorage.getItem(PACE_KEY))
+    if (localStorage.getItem(PACE_KEY) !== null && Number.isFinite(saved)) return clampSpeed(saved)
+    // 前の3つのボタンで選んだ速さを引き継ぐ(ゆっくり = 待ち時間 1.6倍、はやい = 0.6倍)
+    const old = localStorage.getItem('toggle-academy:speed')
+    if (old === 'slow') return clampSpeed(-Math.log2(1.6))
+    if (old === 'fast') return clampSpeed(-Math.log2(0.6))
   } catch {
-    return 'normal'
+    // 覚えていなければ、ふつう
   }
+  return 0
 })()
-/** 今の速さ */
-export const speed = () => speedPicked
-/** 待ち時間にかける倍率。ゆっくりは長く、はやいは短くなる。使うたびに見る */
-export let pace = PACES[speedPicked]
+/** 今の速さの段。0 がふつう、マイナスほど遅く、プラスほど速い */
+export const speedValue = () => speedLevel
+/** 待ち時間にかける倍率。遅いほど長く、速いほど短くなる。使うたびに見る */
+export let pace = 2 ** -speedLevel
 /** 動いている途中の動きにも、新しい速さを効かせる */
 const retime = (animations: Animation[]) => {
   for (const a of animations) a.playbackRate = 1 / pace
 }
 function applySpeed() {
-  pace = PACES[speedPicked]
-  document.documentElement.dataset.speed = speedPicked
+  pace = 2 ** -speedLevel
+  document.documentElement.dataset.pace = pace.toFixed(2)
   retime(document.getAnimations())
 }
-/** 「動きの速さ」で切り替える。この端末に覚える */
-export function setSpeed(value: Speed) {
-  speedPicked = value
+/** 「動きの速さ」のスライダーで変える。この端末に覚える */
+export function setSpeed(value: number) {
+  speedLevel = clampSpeed(value)
   try {
-    localStorage.setItem(SPEED_KEY, value)
+    localStorage.setItem(PACE_KEY, String(speedLevel))
+    localStorage.removeItem('toggle-academy:speed')
   } catch {
-    // 覚えられなくても、今のページでは切り替える
+    // 覚えられなくても、今のページでは変える
   }
   applySpeed()
 }

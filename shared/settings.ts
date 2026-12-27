@@ -1,7 +1,7 @@
 // 設定。「動きを減らす」と「動きの速さ」。レッスンと地図と索引では、見出しの右の「⋯」から開く。
 // 閉じているときは小さな「⋯」だけにして、本文や絵の上に重ねない(docs/walkthrough.md の W30)。
 // 値はこの端末に覚え、どのページでも同じになる(shared/dom.ts)
-import { calm, calmBySystem, setCalm, setSpeed, speed, SPEEDS } from './dom.ts'
+import { calm, calmBySystem, pace, setCalm, setSpeed, SPEED_MAX, SPEED_MIN, speedValue } from './dom.ts'
 
 /** 「動きを減らす」の切り替え。押すたびに onChange を呼ぶ */
 export function calmSwitch(onChange?: () => void) {
@@ -31,7 +31,16 @@ export function calmSwitch(onChange?: () => void) {
   return row
 }
 
-/** 「動きの速さ」。ゆっくり、ふつう、はやいの3つから選ぶ(W40)。押すたびに onChange を呼ぶ */
+const TURTLE = '<svg viewBox="0 0 32 24" aria-hidden="true"><ellipse cx="15" cy="13" rx="10" ry="7" fill="#3f8f5b"/><path d="M8 13h14M11 8l2 10M19 8l-2 10" stroke="#2c6b42" stroke-width="1.5" fill="none"/><circle cx="27" cy="13" r="3.5" fill="#6fae7f"/><circle cx="28" cy="12" r=".9" fill="#1d1a26"/><rect x="8" y="18" width="4" height="4" rx="2" fill="#6fae7f"/><rect x="18" y="18" width="4" height="4" rx="2" fill="#6fae7f"/></svg>'
+const RABBIT = '<svg viewBox="0 0 32 24" aria-hidden="true"><ellipse cx="13" cy="15" rx="9" ry="6" fill="#c9c4d3"/><circle cx="23" cy="11" r="4.5" fill="#c9c4d3"/><ellipse cx="22" cy="4" rx="1.6" ry="4.5" fill="#c9c4d3"/><ellipse cx="25.5" cy="4.5" rx="1.6" ry="4.5" fill="#c9c4d3"/><circle cx="24.5" cy="10.5" r=".9" fill="#1d1a26"/><circle cx="4.5" cy="14" r="2.2" fill="#ece9f1"/><rect x="9" y="19" width="5" height="3" rx="1.5" fill="#b3adc0"/><rect x="18" y="19" width="5" height="3" rx="1.5" fill="#b3adc0"/></svg>'
+
+/** 読み上げで伝える、今の速さ */
+const speedText = () => {
+  if (Math.abs(pace - 1) < 0.04) return 'ふつう'
+  return pace > 1 ? `ふつうよりゆっくり(待ち時間 ${pace.toFixed(1)}倍)` : `ふつうより速い(待ち時間 ${pace.toFixed(1)}倍)`
+}
+
+/** 「動きの速さ」。左にカメ、右にウサギの絵を置いたスライダー1本(W40)。動かすたびに onChange を呼ぶ */
 export function speedChoice(onChange?: () => void) {
   const row = document.createElement('div')
   row.className = 'speed-row'
@@ -39,30 +48,40 @@ export function speedChoice(onChange?: () => void) {
   title.className = 'speed-title'
   title.id = `speed-title-${Math.random().toString(36).slice(2, 8)}`
   title.textContent = '動きの速さ'
-  const group = document.createElement('div')
-  group.className = 'speed-choice'
-  group.setAttribute('role', 'radiogroup')
-  group.setAttribute('aria-labelledby', title.id)
-  const buttons = SPEEDS.map(({ value, label }) => {
-    const b = document.createElement('button')
-    b.type = 'button'
-    b.setAttribute('role', 'radio')
-    b.dataset.speed = value
-    b.textContent = label
-    b.onclick = () => {
-      setSpeed(value)
-      show()
-      onChange?.()
-    }
-    return b
+  const line = document.createElement('div')
+  line.className = 'speed-line'
+  const slider = document.createElement('input')
+  slider.type = 'range'
+  slider.className = 'speed-slider'
+  slider.min = String(SPEED_MIN)
+  slider.max = String(SPEED_MAX)
+  slider.step = '0.1'
+  slider.value = String(speedValue())
+  slider.setAttribute('aria-labelledby', title.id)
+  // ふつうの位置に目盛りを置き、近くで離すとふつうにそろえる
+  const ticks = document.createElement('datalist')
+  ticks.id = `${title.id}-ticks`
+  ticks.innerHTML = '<option value="0"></option>'
+  slider.setAttribute('list', ticks.id)
+  const show = () => slider.setAttribute('aria-valuetext', speedText())
+  slider.addEventListener('input', () => {
+    const v = Number(slider.value)
+    setSpeed(Math.abs(v) <= 0.1 ? 0 : v)
+    show()
+    onChange?.()
   })
-  const show = () => buttons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.speed === speed())))
+  slider.addEventListener('change', () => {
+    slider.value = String(speedValue())
+  })
   show()
-  const note = document.createElement('p')
-  note.className = 'calm-note'
-  note.textContent = '動きと待ち時間の速さです。追いつけないときは「ゆっくり」にします。この端末に覚えます。'
-  group.append(...buttons)
-  row.append(title, group, note)
+  const slow = document.createElement('span')
+  slow.className = 'speed-end'
+  slow.innerHTML = TURTLE
+  const fast = document.createElement('span')
+  fast.className = 'speed-end'
+  fast.innerHTML = RABBIT
+  line.append(slow, slider, fast, ticks)
+  row.append(title, line)
   return row
 }
 

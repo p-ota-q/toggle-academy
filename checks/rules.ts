@@ -74,6 +74,12 @@ export function checkLesson({ slug, files }: Lesson, listed: Set<string>): strin
       if (f.endsWith('.css') && /word-break\s*:\s*auto-phrase/.test(text)) say(`${f}: word-break: auto-phrase は使いません。言葉のまとまりで無理に折り返すと、1語だけ次の行に落ちます(W33)`)
     }
   }
+  // W40: 自分で時間を数えて動かすところ(setTimeout、performance.now()、requestAnimationFrame の時刻)にも、「動きの速さ」の pace をかける
+  for (const [f, text] of Object.entries(files)) {
+    if (!/\.ts$/.test(f)) continue
+    const timed = /setTimeout\(|performance\.now\(\)|requestAnimationFrame\(\s*frame/.test(text)
+    if (timed && !/\bpace\b/.test(text)) say(`${f}: 自分で時間を数えて動かしていますが、「動きの速さ」の pace をかけていません。待ち時間は sleep か wait で待つか、時間に pace をかけます(W40)`)
+  }
   return problems
 }
 

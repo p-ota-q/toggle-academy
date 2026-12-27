@@ -51,7 +51,7 @@ function tween(ms: number, step: (t: number) => void, alive: Alive) {
     const start = performance.now()
     const frame = (now: number) => {
       if (!alive()) return done(false)
-      const t = Math.min(1, (now - start) / ms)
+      const t = Math.min(1, (now - start) / (ms * pace))
       step(ease(t))
       if (t < 1) requestAnimationFrame(frame)
       else done(true)

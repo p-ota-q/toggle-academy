@@ -31,6 +31,8 @@ test('レッスンの作り', () => {
   one(lesson({ main: main + "\nmission.innerHTML = '原因の = を、コードの中で<br>タップしてください。'" }), /W33/)
   assert.deepEqual(lesson({ main: main + "\nslip.innerHTML = '404<br>見つかりません。'" }), [])
   one(checkLesson({ slug: 'good', files: { 'index.html': html, 'main.ts': main, 'style.css': '.mission { word-break: auto-phrase; }' } }, new Set(['good'])), /W33/)
+  one(checkLesson({ slug: 'good', files: { 'index.html': html, 'main.ts': main, 'stage.ts': 'export const later = (f: () => void) => setTimeout(f, 500)' } }, new Set(['good'])), /W40/)
+  assert.deepEqual(checkLesson({ slug: 'good', files: { 'index.html': html, 'main.ts': main, 'stage.ts': "import { pace } from '../../shared/dom.ts'\nexport const later = (f: () => void) => setTimeout(f, 500 * pace)" } }, new Set(['good'])), [])
   one(lesson({ main: 'show()' }), /createScenes/)
   one(lesson({ main: `${main}; show('× 不正解')` }), /基準4/)
   one(lesson({ html: html.replace('<h1>', '<textarea></textarea><h1>') }), /打ち込む/)
