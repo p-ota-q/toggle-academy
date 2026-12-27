@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e8e3f3">
+<title>見出しは、「大きい文字」のことではない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>HTML の見出し</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <figure class="stage" id="stage">
+    <!-- 見本のページ。中のタグは本物で、読み上げの動きは、ここから本物の h1〜h6 を探して作る -->
+    <section class="phone" id="phone" aria-label="見本のページ">
+      <div class="sample" id="sample"></div>
+      <div class="gutter" id="gutter"></div>
+      <div class="ring" id="ring" aria-hidden="true" hidden></div>
+    </section>
+    <div class="reader" id="reader">
+      <p class="speech" id="speech"></p>
+      <div class="found">
+        <p class="found-title">読み上げソフトが見つけた見出し</p>
+        <ol class="chips" id="chips" role="list"></ol>
+      </div>
+    </div>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この大きな文字は、見出しのタグですか？ それとも CSS で大きくしただけですか？」</q>
+    <p>HTML は部分ごとの役目を、CSS は見た目を、JavaScript は動きを受け持ちます。目で見て同じページでも、タグが違えば、読み上げソフトのように画面を見ないで読む仕組みへの伝わり方が変わります。画面を見ながら「これは何の役目の部分ですか」と聞いてみてください。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>見出しのタグは <code>h1</code> から <code>h6</code> までの6段階です。数字はページの中の章の深さを表していて、文字の大きさを決めるものではありません。</li>
+        <li>ブラウザには、CSS を書かなくても見出しを大きな太字で出す、最初から決まった見た目があります。そのため「大きくしたいから h2」と使われやすくなります。小さく見せたい見出しも、タグは変えずに CSS で小さくします。</li>
+        <li>読み上げソフトの多くには、見出しから見出しへ飛ぶ操作や、見出しの一覧を出す機能があります。読み上げの言い方は、ソフトや設定によって違います。このレッスンの「見つけた見出し」は、その一覧を簡単にしたものです。</li>
+        <li><code>div</code> に <code>role="heading"</code> と <code>aria-level="2"</code> を付けると、読み上げソフトには見出しとして伝わります。ただ、同じ役目の HTML のタグがあるときは、そのタグ(ここでは <code>h2</code>)を使うのが基本です。</li>
+        <li>言葉が重要だと伝えたいときは、<code>strong</code> のタグがあります。見た目を目立たせたいだけなら CSS で決めます。</li>
+        <li>読み上げソフトのほかに、検索エンジンや、目次を自動で作る仕組みなども、HTML のタグをページの組み立てを読み取る手がかりにしています。</li>
+        <li>押したら開く、数を数えて出す、といった動きは JavaScript で書きます。JavaScript で見た目を変えることもできますが、役目は HTML、見た目は CSS と分けておくと、あとから直す場所が分かりやすくなります。</li>
+        <li>見本のページは、このレッスンのために作った架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
