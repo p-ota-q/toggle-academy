@@ -72,7 +72,7 @@ const EYE = eyeAt(PHOTO.w, PHOTO.h)
 /** 目の光の、いちばん明るい画素。大きくしたときに枠で囲む */
 const SPOT = brightestNear(photo.getContext('2d')!.getImageData(0, 0, PHOTO.w, PHOTO.h).data, PHOTO.w, PHOTO.h)
 /** 3の場面で並べる、目のあたりの範囲(ふだんの写真の画素の座標) */
-const CROP: Area = { x: SPOT.x - 6, y: SPOT.y - 4, w: 12, h: 9 }
+const CROP: Area = { x: SPOT.x - 4, y: SPOT.y - 3, w: 8, h: 6 }
 /** 縦横2倍で撮った写真の、同じ範囲。使うところだけ撮る */
 const bigArea: Area = { x: CROP.x * 2, y: CROP.y * 2, w: CROP.w * 2, h: CROP.h * 2 }
 const bigPixels = capture(BIG.w, BIG.h, 2, bigArea)
@@ -109,7 +109,7 @@ function markPixel(ctx: CanvasRenderingContext2D, v: View, W: number, r: number,
   const y = (py - v.y) * s
   ctx.save()
   ctx.lineJoin = 'miter'
-  const line = Math.max(1, Math.min(3 * r, s * w * 0.18))
+  const line = Math.max(1, Math.min(2.5 * r, s * w * 0.12))
   ctx.lineWidth = line + 2 * r
   ctx.strokeStyle = '#fff'
   ctx.strokeRect(x, y, s * w, s * h)

@@ -67,10 +67,10 @@ test('横 320 の写真で足りるのは、横 240 点のメッセージだけ�
 test('縦横2倍の写真で囲む場所は、4つの画素の色がはっきり違う(4つに分かれたことが見える)', () => {
   const small = capture(PHOTO.w, PHOTO.h)
   const spot = brightestNear(small, PHOTO.w, PHOTO.h)
-  const area = { x: (spot.x - 6) * 2, y: (spot.y - 4) * 2, w: 24, h: 18 }
+  const area = { x: (spot.x - 4) * 2, y: (spot.y - 3) * 2, w: 16, h: 12 }
   const big = capture(BIG.w, BIG.h, 2, area)
   const at = busiest(big, area.w, area.h)
-  assert.ok(at.x >= 1 && at.x <= 10 && at.y >= 1 && at.y <= 7)
+  assert.ok(at.x >= 1 && at.x <= 6 && at.y >= 1 && at.y <= 4)
   const lights = [0, 1, 2, 3].map((n) => {
     const k = ((2 * at.y + (n >> 1)) * area.w + 2 * at.x + (n & 1)) * 4
     return big[k] + big[k + 1] + big[k + 2]
