@@ -108,7 +108,9 @@ function buildChart(options: { pays?: Person[]; sorted?: boolean; hidden?: boole
     '<figcaption class="chart-head">この会社で働く10人の年収(万円)</figcaption>' +
     '<div class="tags top"><span class="tag mean" id="tag-mean" hidden></span><span class="tag budget" id="tag-budget" hidden></span></div>' +
     '<div class="rows" id="rows">' +
-    people
+    // 読み上げの順も、見た目の並び(上から下)にそろえる
+    order
+      .map((id) => people.find((p) => p.id === id)!)
       .map(
         (p) =>
           `<div class="row${p.boss ? ' boss' : ''}" data-id="${p.id}" style="--slot: ${order.indexOf(p.id)}">` +
@@ -139,6 +141,11 @@ function showLine(kind: 'mean' | 'median', value: number, label = kind === 'mean
 /** 低い順に並べ替える。行が上下に動く(動きを減らしているときは、すぐに入れかわる) */
 function sortRows() {
   lowToHigh(people).forEach((id, slot) => rowOf(id).style.setProperty('--slot', String(slot)))
+}
+/** 並べ替えが済んだら、読み上げの順も見た目の並びにそろえる。行は --slot の場所に置くので、入れかえても見た目は動かない */
+function sortReadingOrder() {
+  const overlay = $('#overlay', chart)
+  for (const id of lowToHigh(people)) overlay.before(rowOf(id))
 }
 
 /** 低い順に並んだ行を、両はしから1人ずつ外していく。残った真ん中の人を光らせる */
@@ -394,6 +401,7 @@ function sceneMiddle(alive: Alive) {
       setControls()
       sortRows()
       if (!(await pause(650, alive))) return
+      sortReadingOrder()
       setControls({
         label: '両はしから1人ずつ外す',
         run: async () => {
