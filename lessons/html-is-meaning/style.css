@@ -1,5 +1,5 @@
 /* 色の意味: むらさきは「読み上げソフトが見出しとして見つけたもの」。どの場面でも同じにする */
-:root { --bg: #e8e3f3; --ink: #1f1a33; --found: #6a2fb0; --found-bg: #efe4ff; --none: #9a3412; --gutter: 4.9rem; }
+:root { --bg: #e8e3f3; --ink: #1f1a33; --found: #6a2fb0; --found-bg: #efe4ff; --none: #9a3412; --gutter: 5.2rem; }
 body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
 header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
 header { display: flex; align-items: center; gap: .75rem; }
@@ -43,7 +43,8 @@ h1 { font-size: 1rem; }
 /* 札がまだないときは、右の列の線も出さない */
 .gutter:empty { border-left-color: transparent; }
 .gutter { position: absolute; top: 0; right: 0; bottom: 0; width: var(--gutter); border-left: 1.5px dashed rgb(31 26 51 / .18); pointer-events: none; }
-.badge { position: absolute; right: .3rem; z-index: 3; display: flex; align-items: center; gap: .25rem; padding: .05rem .4rem .05rem .3rem; border-radius: 6px; background: #4a4458; color: #fff; font-size: .68rem; font-weight: 700; line-height: 1.5; white-space: nowrap; translate: 0 -50%; animation: appear .3s ease-out; }
+/* 札は1行で出す。右の列より広くなっても折り返さず、左へのばす */
+.badge { position: absolute; right: .3rem; z-index: 3; display: flex; width: max-content; align-items: center; gap: .25rem; padding: .05rem .4rem .05rem .3rem; border-radius: 6px; background: #4a4458; color: #fff; font-size: .68rem; font-weight: 700; line-height: 1.5; white-space: nowrap; translate: 0 -50%; animation: appear .3s ease-out; }
 .badge code { font-size: .72rem; font-weight: 800; }
 .badge.heading { background: var(--found); }
 .badge.none { background: var(--none); }

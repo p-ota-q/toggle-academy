@@ -53,6 +53,7 @@ const MISSION = {
   redesign: `デザインを新しくしました。変えたのは ${term('css')} だけです。見出しから見出しへ飛ぶと、どこに止まるでしょう？`,
   lookalike: '別の人が作った、見た目がそっくりなページです。こちらでも、見出しから見出しへ飛んでみます。',
   find: 'タグが違うのは、どの部分でしょう？ 部分をタップして、タグを確かめてください。',
+  fix: '「作り方」を h2 のタグに直して、もう一度、見出しから見出しへ飛んでみます。',
   stand: '「30分でできます」を、もっと目立たせてほしいと頼まれました。どう直しますか？',
   ending: '大きな文字を見かけたら、こう聞いてみてください。',
 }
@@ -267,6 +268,7 @@ function sceneLookalike(alive: Alive) {
     const shown = badge(b)
     if (b.key === 'steps-head') {
       solved = true
+      mission.textContent = MISSION.fix
       shown.classList.add('found')
       phone.querySelectorAll<HTMLButtonElement>('.probe').forEach((t) => (t.disabled = true))
       say(
