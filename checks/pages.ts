@@ -352,7 +352,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         continue
       }
       calmTimes.set(`${file}#${i}:${k}`, (await settleTimed(page, true)).ms + 300)
-      if (k < SPEED_PRESSES) normalAfter.set(`${file}#${i}:${k}`, flat(await seen(page)))
+      if (k < SPEED_PRESSES) normalAfter.set(`${file}#${i}:${k}`, await reason(page))
       const shifted = await page.evaluate(() => (globalThis as any).__shift as number)
       if (shifted >= 0.25) problems.push(`${where}: 「${name}」を押したあと、並びが大きくずれます(${shifted.toFixed(2)})。画面が跳んだように見えます(W27)`)
       await shot(page, file, `scene-${i + 1}-press-${k + 1}`, `場面${i + 1}で「${name}」を押したあと`)
@@ -576,6 +576,8 @@ async function checkShortAndMoving(file: string, problems: string[]) {
 const SPEED_PRESSES = 3
 const normalAfter = new Map<string, string>()
 const flat = (text: string) => text.replace(/\s+/g, ' ').trim()
+/** 答えの結果として出る文(○× と理由)。動いている途中の数(試した回数など)は、時間で変わるので比べない */
+const reason = async (page: Page) => flat(await page.evaluate(() => document.querySelector<HTMLElement>('#voice')?.innerText ?? ''))
 async function checkSpeeds(file: string, problems: string[]) {
   for (const [value, label] of [['slow', 'ゆっくり'], ['fast', 'はやい']] as const) {
     const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference', locale: 'ja-JP' })
@@ -607,16 +609,17 @@ async function checkSpeeds(file: string, problems: string[]) {
           const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20)
           const start = await figureTop(page)
           await choice.click()
-          await page.waitForTimeout(300)
-          await settleTimed(page, true)
+          // ゆっくりのときは、結果が出るまで長くかかる。理由の文がふつうの速さのときと同じになるまで、20秒まで待つ
+          let now = ''
+          for (let t = 0; t < 66; t++) {
+            await page.waitForTimeout(300)
+            now = await reason(page)
+            if (now === normal) break
+          }
           if ((await scene(page)).index !== i) continue
           const after = await figureTop(page)
           if (start && after && start.key === after.key && Math.abs(after.top - start.top) > 4) problems.push(`${where}: 「${name}」を押したあと、絵が上下に ${Math.round(Math.abs(after.top - start.top))}px ずれます(W37、W40)`)
-          const now = flat(await seen(page))
-          if (now !== normal) {
-            const at = [...now].findIndex((c, j) => c !== normal[j])
-            problems.push(`${where}: 「${name}」を押したあとの文が、ふつうの速さのときと違います(「…${now.slice(Math.max(0, at - 10), at + 20)}…」と「…${normal.slice(Math.max(0, at - 10), at + 20)}…」)。速さで結果を変えません(W40)`)
-          }
+          if (now !== normal) problems.push(`${where}: 「${name}」を押したあとの理由の文が、ふつうの速さのときと違います(「${now.slice(0, 40)}」と「${normal.slice(0, 40)}」)。速さで結果を変えません(W40)`)
         }
       }
     } catch (e) {
