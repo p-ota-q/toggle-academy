@@ -1,4 +1,4 @@
-import { $, calm, pace, steadyText } from '../../shared/dom.ts'
+import { $, calm, pace, revealAbove, steadyText } from '../../shared/dom.ts'
 import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -43,18 +43,11 @@ const MISSION = [
 const voice = $('#voice')
 const controls = $('#controls')
 const panel = $('.panel')
-/** 理由の文が、下に貼りついた操作の裏に隠れているときだけ、隠れている分だけ送る(W27)。
- *  上の文や絵は、なるべく画面に残す。操作のボタンが変わると操作の欄の高さも変わるので、そのたびに見る */
-let revealing = 0
-const reveal = () => {
-  // 同じ操作の中で何度呼ばれても、描く直前に1回だけ測って送る
-  cancelAnimationFrame(revealing)
-  revealing = requestAnimationFrame(() => {
-    if (!voice.textContent) return
-    const hidden = voice.getBoundingClientRect().bottom - (innerHeight - panel.offsetHeight - 8)
-    if (hidden > 0) scrollBy({ top: hidden, behavior: calm ? 'auto' : 'smooth' })
-  })
-}
+/** 理由の文が、下に貼りついた操作の裏に隠れているときだけ、隠れている分だけ送る(W27、W34)。
+ *  操作のボタンが変わると操作の欄の高さも変わり、理由の文の長さでも変わるので、どちらかの高さが変わるたびに見る */
+const reveal = () => revealAbove(voice, panel)
+new ResizeObserver(reveal).observe(panel)
+new ResizeObserver(reveal).observe(voice)
 /** 理由や結果を、変わった絵のすぐ下に出す(W34) */
 const say = (html: string) => {
   closeTerms()
@@ -404,7 +397,9 @@ const flow = createScenes([
     setup({ 443: 'anyone', 5432: 'nobody', home: true })
     mission.textContent = MISSION[5]
     await tap(5432)
-    sweepAt = 0 // 緑の線が届いたのを見せてから、攻撃者が順番にたどり着く
+    // 攻撃者は、扉を開ける前から端から順に試している。開けたあとは 443番の先の扉から試し直し、緑の線が届いたのを見せてから、順番に 5432番にたどり着く。
+    // 動きを減らしても、たどり着くまでの時間がふつうより長くならないようにする(W31)
+    sweepAt = sweep.indexOf(158)
     sweepWait = 0
     rules[5432] = 'anyone'
     refresh()

@@ -356,7 +356,7 @@ function laterScene(kind: 'array' | 'object', alive: Alive) {
   /** 3つの予想。どれを選んでも、本当に印刷して見せる */
   const guesses = [
     { id: 'same', label: '今までどおり届く', right: works },
-    { id: 'mail', label: '住所の欄にメールが入る', right: !works },
+    { id: 'mail', label: '住所にメールが入る', right: !works },
     { id: 'stop', label: 'エラーで止まる', right: false },
   ]
   const reasons: Record<string, string> =
