@@ -55,7 +55,7 @@ const MISSION = {
   without: `社長を数えずに、ほかの9人だけで${term('mean', '平均')}を出し直します。9人の平均は、いくらでしょうか？`,
   middle: `「ふつうの人は、いくら？」と知りたいときは、低い順に並べて真ん中の値を見ます。これを${term('median', '中央値')}と呼びます。`,
   rich: `社長の年収が、3,300万円から1億円に上がりました。ほかの9人は変わりません。${term('median', '中央値')}は、どうなるでしょうか？`,
-  payroll: `会社は来年も、10人に今と同じ年収を払います。1年分の${term('jinkenhi', '人件費')}は、どちらで見積もりますか？`,
+  payroll: `来年も10人に同じ年収を払います。1年分の${term('jinkenhi', '人件費')}は、平均600万円と中央値300万円のどちらで見積もりますか？`,
   typical: `入社すると、ふつうはいくらくらいもらえそうでしょうか？${term('mean', '平均')}と${term('median', '中央値')}の、どちらで考えますか？`,
   ending: 'この数字を見たら、こう聞いてみましょう。',
 }
@@ -310,7 +310,7 @@ function sceneAd(alive: Alive) {
       options: [
         { label: '半分くらい', right: false, why: '600万円以上は社長の1人だけで、残りの9人は300万円前後です。平均は、真ん中の人の額ではありません。' },
         { label: '1人だけ', right: true, why: '600万円を超えているのは社長だけで、ほかの9人は300万円前後です。' },
-        { label: 'だれもいない', right: false, why: '全員が平均より下になることはありません。社長の1人が、3,300万円もらっています。' },
+        { label: '0人', right: false, why: '全員が平均より下になることはありません。社長の1人が、3,300万円もらっています。' },
       ],
       next: '平均の計算を見る',
       run: async (_o, alive) => {
@@ -448,8 +448,8 @@ function scenePayroll(alive: Alive) {
   buildChart({ sorted: true })
   mission.innerHTML = MISSION.payroll
   const pays = people.map((p) => p.pay)
-  const byMean = '平均600万円 × 10人'
-  const byMedian = '中央値300万円 × 10人'
+  const byMean = '平均 × 10人'
+  const byMedian = '中央値 × 10人'
   predict(
     {
       options: [
@@ -493,7 +493,7 @@ function sceneTypical(alive: Alive) {
   predict(
     {
       options: [
-        { label: byMean, right: false, why: '600万円の前後100万円には、1人もいません。10人のうち9人は、平均に届いていません。' },
+        { label: byMean, right: false, why: '600万円の前後100万円には、だれもいません。10人のうち9人は、平均に届いていません。' },
         { label: '中央値の300万円', right: true, why: '300万円の前後100万円に、10人のうち9人がいます。ふつうの人を知りたいときは、真ん中を見ます。' },
       ],
       next: 'まとめ',
