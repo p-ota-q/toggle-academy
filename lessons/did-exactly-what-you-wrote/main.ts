@@ -120,6 +120,8 @@ function pieceEl(p: Piece, tap?: (p: Piece, el: HTMLElement) => void) {
   node.dataset.id = p.id
   node.append(document.createTextNode(p.text))
   if (p.chip) {
+    // 読み上げでも、言葉と答えのあいだに区切りが入るようにする
+    node.append(document.createTextNode(' '))
     const chip = document.createElement('small')
     chip.className = 'chip'
     chip.textContent = p.chip
@@ -310,13 +312,15 @@ function sceneReadShip(alive: Alive) {
       then: '「もし〜なら」は、頭の中の「〜なら」と同じ意味です。',
       free: '送料を0円にするところは、頭の中と同じです。今回は「いいえ」なので飛ばしました。',
     },
-    `頭の中は「5,000円以上」でしたが、書いてあるのは「5000 より大きい」でした。思っていたことと書いてあることの、この差を${term('bug')}と呼びます。`,
+    `頭の中は「5,000円以上」、書いてあるのは「5000 より大きい」でした。思っていたことと書いてあることの、この差を${term('bug')}と呼びます。`,
     () => setControls({ label: '「以上」と書き直して動かす', run: () => void fix() }),
   )
   setControls({
     label: '5,000円のときで読み上げる',
     run: async () => {
       lockControls(true)
+      // 比べるのは頭の中と読み上げなので、明細はいったん下げる(理由の文が出ても、頭の中が画面に残るように)
+      result.hidden = true
       if (!(await readAloud(alive, null, pick))) return
       mission.innerHTML = MISSION.tapShip
       setControls()
@@ -331,6 +335,7 @@ function sceneReadShip(alive: Alive) {
     machine(true)
     if (!(await runLines(alive, [{ at: 0 }, { at: 1 }, { at: 2 }]))) return
     machine(false)
+    result.hidden = false
     add('直したあと', fee(5000, '>='), false)
     say('書いてあることが頭の中と同じになり、ちょうど5,000円でも送料が0円になりました。')
     setControls({ label: '次の苦情へ', run: () => flow.next() })
@@ -534,6 +539,7 @@ const flow = createScenes([sceneAgain, sceneReadShip, sceneAlarm, sceneHello, sc
     input.replaceChildren()
     code.replaceChildren()
     result.replaceChildren()
+    result.hidden = false
     ending.hidden = true
     scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })
   },

@@ -15,7 +15,7 @@ h1 { font-size: 1rem; }
 .head { position: relative; padding: .3rem .7rem .4rem; border: 2px dashed #c9a23a; border-radius: 18px; background: var(--head); transition: opacity .25s; }
 .head.is-unread { opacity: .45; }
 .thought { font-size: .92rem; line-height: 1.55; font-weight: 600; }
-.th { padding: 0 .1em; border-radius: 4px; transition: background-color .25s, box-shadow .25s; }
+.th { border-radius: 4px; transition: background-color .25s, box-shadow .25s; }
 .th.is-same { background: var(--same-bg); box-shadow: inset 0 -2px 0 var(--same); }
 .th.is-diff { background: var(--diff-bg); box-shadow: inset 0 -2.5px 0 var(--diff); }
 
@@ -38,8 +38,9 @@ h1 { font-size: 1rem; }
 .line.is-run { background: var(--now); }
 .line.is-skip .src, .line.is-skip .src * { color: #6b6676; }
 .line.is-reading { background: var(--say-bg); }
-.seg-gap.is-diff { background: var(--diff-bg); box-shadow: inset 0 0 0 2px var(--diff); color: var(--diff); }
-.seg-gap.is-fixed { background: var(--same-bg); box-shadow: inset 0 0 0 2px var(--same); color: var(--same); }
+.seg-gap.is-diff, .seg-gap.is-fixed { padding: 0 .2em; border-radius: 4px; outline: 2px solid; outline-offset: 0; }
+.seg-gap.is-diff { background: var(--diff-bg); color: var(--diff); }
+.seg-gap.is-fixed { background: var(--same-bg); color: var(--same); }
 
 /* 読み上げ。コードの行のすぐ下に、言葉を1つずつ並べる */
 .say { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .3rem; margin: .1rem 0 .25rem; padding: .25rem .35rem; border-left: 3px solid var(--say); border-radius: 0 8px 8px 0; background: var(--say-bg); }
