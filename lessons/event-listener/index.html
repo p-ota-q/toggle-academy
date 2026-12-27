@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3e3c8">
+<title>ボタンはあるのに、押しても何も起きない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>ボタンを押したとき</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上が画面とブラウザが覚えていること、まん中が「いつ」、下がコード。コードの行の左に、その行が動いたときの番号が付く -->
+  <section class="stage" id="stage" aria-label="画面とコード" hidden>
+    <div class="app" id="app"></div>
+    <ol class="moments" id="moments" aria-label="いつのことか"></ol>
+    <ol class="code" id="code" aria-label="コード"></ol>
+    <p class="end" id="end">コードの実行は、ここで終わり</p>
+    <p class="vars" id="vars"></p>
+  </section>
+  <!-- 答えの理由や結果は、動いたコードのすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この動きは、何が起きたときに始まりますか。どこで頼んでいますか？」</q>
+    <p>画面のコードは、ページを開いたときに上から1回動いて終わります。そのあとの動きは、イベントが起きたときに、ブラウザが登録された関数を呼んだものです。どの要素の、どのイベントに、どの関数を登録しているかを探すと、いつ動くかが読めます。登録するときは、関数に ( ) を付けずに、名前だけを渡します。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンのコードは JavaScript です。メモ欄、ボタン、個数、合計は、画面の部品(要素)を入れた変数です。<code>document.querySelector('button')</code> のように、部品を取り出す行は省きました。</li>
+        <li>コードの実行が終わったあと、ブラウザはイベントを待ちます。イベントが起きると、そのイベントに登録された関数を呼びます。この順番を回す仕組みは、イベントループと呼ばれます。</li>
+        <li><code>addEventListener</code> に <code>undefined</code> を渡しても、エラーは出ません。何も登録されないだけです。だから、( ) を付けた書きまちがいは気づきにくくなります。</li>
+        <li>呼ぶときに値を渡したいときは、<code>addEventListener('click', () =&gt; 保存('買い物'))</code> のように、関数で包んで渡します。包んだ関数が押したときに呼ばれ、その中で <code>保存('買い物')</code> が動きます。</li>
+        <li>HTML に <code>onclick="保存()"</code> と書く登録の仕方もあります。こちらは属性の中に「押したときに動かすコード」を書くので、( ) を付けます。書く場所によって、( ) の要る・要らないが変わります。</li>
+        <li>1つの要素の1つのイベントに、いくつも関数を登録できます。起きたときに、登録した順に呼ばれます。同じ関数を同じイベントに2回登録しても、1回分になります。登録を外すときは <code>removeEventListener</code> を使います。</li>
+        <li>イベントには、click(押した)や input(値が変わった)のほかに、change(値が決まった)、submit(フォームを送った)、keydown(キーを押した)、load(読み込みが終わった)など、たくさんの種類があります。</li>
+        <li>ブラウザの開発者ツールでは、要素を選ぶと、その要素に登録されたイベントリスナーの一覧を見られます(Chrome や Edge なら「Event Listeners」)。押しても何も起きないときは、ここが空になっていないかを見ます。</li>
+        <li>イベントのほかにも、タイマー(<code>setTimeout</code>)や、サーバーからの返事が届いたときなど、コードの実行が終わったあとで関数が呼ばれる場面があります。どれも「何が起きたら、どの関数を呼ぶか」を先に頼んでおく書き方です。</li>
+        <li>画面を閉じても登録が残り、裏で動き続けることもあります。これは F54「閉じた画面が、裏で動き続けている」で扱います。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ているコードのすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <p class="ask" id="ask"></p>
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
