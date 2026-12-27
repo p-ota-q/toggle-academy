@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f1e9dc">
+<title>値段を直したのに、お客さんには前の値段 | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>値段とキャッシュ</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 左がお客さん、まん中がサーバー、右が DB。色は値段を表す(だいだいが前の 1,200円、緑が直した 980円) -->
+  <figure class="stage" id="stage" aria-label="お客さん、サーバー、DB" hidden>
+    <div class="col crowd" id="crowd">
+      <p class="tag">お客さん</p>
+      <div class="people" id="people" role="img"></div>
+      <p class="screen" id="screen"><span class="screen-name">画面の値段</span><b class="nb" id="shown">―</b></p>
+    </div>
+    <span class="wire" id="wire-a" aria-hidden="true"></span>
+    <div class="col server" id="server">
+      <p class="tag">サーバー</p>
+      <p class="pass" id="pass">そのつど DB に問い合わせる</p>
+      <div class="cache" id="cache" hidden>
+        <span class="cache-name">キャッシュ</span>
+        <b class="nb" id="cached">なし</b>
+        <span class="differs off" id="differs">DB と違う</span>
+      </div>
+    </div>
+    <span class="wire" id="wire-b" aria-hidden="true"></span>
+    <div class="col db" id="db">
+      <p class="tag">DB</p>
+      <p class="dbv"><span>コーヒー豆</span><b class="nb" id="dbprice"></b></p>
+      <p class="asked"><span>問い合わせ</span><b class="nb" id="asked">0回</b></p>
+      <p class="staff off" id="staff">店の人が 980円 で保存しました</p>
+    </div>
+  </figure>
+  <!-- 12時からの1時間。上が DB の値段、下がキャッシュの値段(お客さんに出る値段)。縦の線は DB への問い合わせ -->
+  <figure class="hour" id="hour" aria-label="12時からの1時間" hidden>
+    <p class="hour-head"><span class="nb">12:00〜13:00</span><span class="nb">1分に40人が開く</span><b class="nb" id="ttl-name"></b></p>
+    <p class="legend"><span class="key" data-price="old">1,200円</span><span class="key" data-price="new">980円</span><span class="key ask-key">DB への問い合わせ</span></p>
+    <div class="bands" id="bands" role="img"></div>
+    <p class="axis" aria-hidden="true"><span>12:00</span><span>12:15</span><span>12:30</span><span>12:45</span><span>13:00</span></p>
+    <p class="stats"><span>前の値段を見た人 <b class="nb" id="stale-people">―</b></span><span>DB への問い合わせ <b class="nb" id="asks">―</b></span></p>
+  </figure>
+  <!-- 値段を保存するときのコードと、ページごとのキャッシュ -->
+  <figure class="pages" id="pages" aria-label="値段を保存するコードと、ページごとのキャッシュ" hidden>
+    <p class="code-name">店の人が値段を保存したときに動くコード</p>
+    <ol class="code" id="code"></ol>
+    <p class="page-db">DB のコーヒー豆 <b class="nb" id="page-db"></b></p>
+    <table class="page-table">
+      <colgroup><col class="c-page"><col class="c-cache"><col class="c-shown"></colgroup>
+      <thead><tr><th scope="col">ページ</th><th scope="col">キャッシュ</th><th scope="col">開いた人の画面</th></tr></thead>
+      <tbody id="page-rows"></tbody>
+    </table>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この情報は、何分まで古くてよいですか。直したとき、だれがキャッシュを消しますか？」</q>
+    <p>キャッシュは DB の答えの写しなので、DB を直しても自動では変わりません。期限(TTL)を付ければ、古い値段が残るのは長くても期限の長さまでになります。短くするほど早く直りますが、そのぶん DB への問い合わせが増えます。直したときに消す方法なら、すぐに直ります。ただし、同じ値段の写しを持つ場所を全部消さないと、消し忘れた場所にだけ前の値段が残ります。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>この絵では、DB が1回ずつ順に答え、キャッシュはサーバーの中に1つだけあるように描きました。実際の DB は同時にいくつもの問い合わせに答えられますが、それにも上限があり、問い合わせが多いほど混んで遅くなります。</li>
+        <li>キャッシュを置く場所は1つではありません。サーバーのメモリー、Redis や Memcached のようなキャッシュ専用のサーバー、CDN(利用者の近くでページを配る仕組み)、ブラウザーの中などです。どこかで写しが残っていれば、そこから前の値段が出ます。</li>
+        <li>Redis では、キーに秒単位の期限を付けられ、期限が過ぎたキーは消えます。HTTP では、Cache-Control の max-age で、写しを何秒使ってよいかを伝えます(RFC 9111)。</li>
+        <li>期限を付けていない写しも、メモリーが足りなくなって、あまり使われていないものから追い出されたり、サーバーを再起動したりすると消えます。いつ消えるかは決まっていないので、「そのうち直る」に頼ると、いつまで前の値段が出るか分かりません。</li>
+        <li>この絵では、期限が切れた瞬間に次のお客さんが来ると考えました。お客さんが少ない時間は、期限が切れても、次のお客さんが来るまで問い合わせは起きません。</li>
+        <li>期限が切れたとき、たくさんのお客さんが同時に来ると、写しができるまでの間に全員が DB に問い合わせてしまうことがあります。人気の商品で起きやすい事故です。</li>
+        <li>直したときに消す方法と期限は、両方使うことがよくあります。消し忘れても、長くても期限の長さで直るからです。消す代わりに、保存するときに写しも新しい値段に書きかえる方法もあります。</li>
+        <li>写しは、値段だけを持つとは限りません。ページ全体や一覧の一部をまとめて写しておくと、同じ値段が、いくつもの写しの中に入ります。どの写しに値段が入っているかを知らないと、全部は消せません。</li>
+        <li>注文のときには、キャッシュを使わずに DB の値段で計算し直す作りもあります。そのときは、画面と請求の値段が食い違います。どの値段で請求するかも、決めておく必要があります。</li>
+        <li>お店、商品、値段、人数は、説明のための架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ask" id="ask" hidden></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
