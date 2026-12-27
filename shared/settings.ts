@@ -32,7 +32,7 @@ export function calmSwitch(onChange?: () => void) {
 }
 
 const TURTLE = '<svg viewBox="0 0 32 24" aria-hidden="true"><ellipse cx="15" cy="13" rx="10" ry="7" fill="#3f8f5b"/><path d="M8 13h14M11 8l2 10M19 8l-2 10" stroke="#2c6b42" stroke-width="1.5" fill="none"/><circle cx="27" cy="13" r="3.5" fill="#6fae7f"/><circle cx="28" cy="12" r=".9" fill="#1d1a26"/><rect x="8" y="18" width="4" height="4" rx="2" fill="#6fae7f"/><rect x="18" y="18" width="4" height="4" rx="2" fill="#6fae7f"/></svg>'
-const RABBIT = '<svg viewBox="0 0 32 24" aria-hidden="true"><ellipse cx="13" cy="15" rx="9" ry="6" fill="#c9c4d3"/><circle cx="23" cy="11" r="4.5" fill="#c9c4d3"/><ellipse cx="22" cy="4" rx="1.6" ry="4.5" fill="#c9c4d3"/><ellipse cx="25.5" cy="4.5" rx="1.6" ry="4.5" fill="#c9c4d3"/><circle cx="24.5" cy="10.5" r=".9" fill="#1d1a26"/><circle cx="4.5" cy="14" r="2.2" fill="#ece9f1"/><rect x="9" y="19" width="5" height="3" rx="1.5" fill="#b3adc0"/><rect x="18" y="19" width="5" height="3" rx="1.5" fill="#b3adc0"/></svg>'
+const RABBIT = '<svg viewBox="0 0 32 24" aria-hidden="true"><ellipse cx="13" cy="15" rx="9" ry="6" fill="#8e87a0"/><circle cx="23" cy="11" r="4.5" fill="#8e87a0"/><ellipse cx="22" cy="4" rx="1.6" ry="4.5" fill="#8e87a0"/><ellipse cx="25.5" cy="4.5" rx="1.6" ry="4.5" fill="#8e87a0"/><circle cx="24.5" cy="10.5" r=".9" fill="#1d1a26"/><circle cx="4.5" cy="14" r="2.2" fill="#c9c4d3"/><rect x="9" y="19" width="5" height="3" rx="1.5" fill="#6f6882"/><rect x="18" y="19" width="5" height="3" rx="1.5" fill="#6f6882"/></svg>'
 
 /** 読み上げで伝える、今の速さ */
 const speedText = () => {
