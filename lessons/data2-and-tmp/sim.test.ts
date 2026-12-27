@@ -41,7 +41,12 @@ test('名前を変えるのは名前だけ。キーワード、数、関数の�
 })
 
 test('画面の HTML は、もとの文字をそのまま並べたもの', () => {
-  const text = (html: string) => html.replace(/<[^>]+>/g, '')
+  // 画面に出す文字だけを取り出す(テストで比べるため。HTML として使うものではない)
+  const text = (html: string) =>
+    html
+      .split('<')
+      .map((part, i) => (i ? part.slice(part.indexOf('>') + 1) : part))
+      .join('')
   for (const l of [LINE1, LINE2, MAIL_TWICE, POINTS_WRONG, ...SETTINGS]) assert.equal(text(lineHtml(l)), l)
   assert.match(lineHtml(LINE2, { data2: 'hot' }), /class="nm hot" data-name="data2"/)
 })

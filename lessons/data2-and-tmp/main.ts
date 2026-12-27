@@ -44,13 +44,14 @@ addTerms({
 /** 文の中の変数の名前を、コードの文字にする(前後に空白などがあるものだけ) */
 const NAMES = ['tmp', 'data2', '税抜合計', '税込合計', '待ち時間', '待ち秒数', '個数', '税抜価格', '送り直す回数', 'メールに書く']
 const codeNames = (html: string) =>
-  html.replace(new RegExp(`(?<=^|[\\s、「])(${NAMES.join('|')})(?=[\\s」]|$)`, 'g'), '<code>$1</code>')
+  html.replace(new RegExp(`(?<=^|[\\s、。「]|</b>)(${NAMES.join('|')})(?=[\\s」]|$)`, 'g'), '<code>$1</code>')
 
 /** 場面ごとの、何をするかの文。全部を先に渡して文の場所の高さをそろえ、下のコードが上下に動かないようにする(W37) */
 const MISSION = {
   name: `請求のメールを作るコードです。45行目で、${term('variable', '変数')} data2 に消費税を足しています。data2 という名前から、中身について何が分かるでしょうか？`,
   trace: `中身を知るには、data2 に値を${term('assign', '代入')}した行を探すしかありません。コードの中の data2 をタップして、上へたどってください。`,
   trace2: 'data2 は、tmp を1.1倍して作っていました。tmp の中身も、名前からは分かりません。tmp もたどってください。',
+  traced: '中身が分かりました。このコードで、お客さんに届くメールの金額を確かめます。',
   run: `1,000円(${term('tax', '税抜')})の商品を2個注文したお客さんに、このメールが届きます。請求の金額はいくらになるでしょうか？`,
   rename: 'tmp を 税抜合計 に、data2 を 税込合計 に、名前だけ変えました。もう一度実行すると、メールの金額はどうなるでしょうか？',
   points: 'ポイントは「税抜の金額の100分の1」と決まっています。だれかが46行目を足しました。上の行をたどらずに、この行が決まりどおりか言えますか？',
@@ -317,6 +318,7 @@ function sceneTrace() {
     draw()
     jump('45', '2')
     jump('2', '1')
+    mission.innerHTML = MISSION.traced
     say('tmp は税抜の合計で、data2 はそれに税を足した税込の合計でした。名前では分からないので、44行上までたどって、やっと分かりました。')
     setControls({ label: '実行してメールを見る', run: () => flow.next() })
   }
@@ -328,7 +330,7 @@ function sceneTrace() {
 /** 予想してから実行する。答えの理由は、実行した結果のあとに出す */
 function predict(
   alive: Alive,
-  setup: { rows: Row[]; known: () => Known[]; mail: () => Mail; text: string; options: Option[]; after: (right: boolean) => Action[] },
+  setup: { rows: Row[]; known: () => Known[]; mail: () => Mail; text: string; options: Option[]; after: (right: boolean) => Action[]; cause: string },
 ) {
   const known = setup.known()
   drawCode(setup.rows)
@@ -343,11 +345,14 @@ function predict(
     drawKnown(fresh)
     drawMail(m)
     if (!(await play(setup.rows, fresh, m, alive))) return
+    // 結果を変えた行に、印を付ける
+    lineOf(setup.cause)?.classList.add('cause')
     say(`${verdict(o.right)}${o.why}`)
     const again = { label: 'もう一度選ぶ', style: 'quiet', run: () => flow.go(flow.index) }
     setControls(...(o.right ? [] : [again]), ...setup.after(o.right))
   }
-  setControls(...setup.options.map((o) => ({ label: o.label, run: () => void choose(o) })))
+  // 答えの札の長さに合わせて並べる。長い札は次の行に回り、文の途中で折れにくい
+  setControls(...setup.options.map((o) => ({ label: o.label, run: () => void choose(o), style: 'fit' })))
 }
 
 /** 3. 実行すると、税が2回足される */
@@ -364,6 +369,7 @@ function sceneRun(alive: Alive) {
       { label: '2,420円', right: true, why: 'data2 はもう税込だったので、税が2回足されて、220円多く請求しました。' },
     ],
     after: () => [{ label: '名前を変えてみる', run: () => flow.next() }],
+    cause: '45',
   })
 }
 
@@ -395,6 +401,7 @@ function sceneRename(alive: Alive) {
       { label: 'エラーで止まる', right: false, why: '使っている場所を全部同じ名前に変えたので、そのまま動きます。2,420円のままでした。' },
     ],
     after: () => [{ label: '45行目を直す', run: () => void fix() }],
+    cause: '45',
   })
 }
 
@@ -427,6 +434,7 @@ function scenePoints(alive: Alive) {
       { label: 'たどらないと分からない', right: false, why: '名前に「税込」とあるので、この行だけで決まりと違うと分かります。実行すると、22 ポイントが付きました。' },
     ],
     after: () => [{ label: '税抜合計 に直す', run: () => void fix() }],
+    cause: '46',
   })
 }
 
@@ -443,7 +451,7 @@ function sceneUnits() {
   const READ: Record<string, [string, Cell, string]> = {
     個数: ['商品の数', nameCell('個'), '個数 なら、商品が何個かだと名前から言えます。'],
     税抜価格: ['1個の値段', nameCell('円(税抜)'), '税抜価格 なら、1個の値段が税抜の円だと名前から言えます。'],
-    送り直す回数: ['送り直す数', nameCell('回'), '送り直す回数 なら、メールを送り直す回数だと名前から言えます。'],
+    送り直す回数: ['送り直す数', nameCell('回'), '送り直す回数 なら、メールを何回まで送り直すかだと名前から言えます。'],
     待ち時間: ['待つ長さ', MISSING, `5 が5秒なのか、5分なのか、5${term('ms', 'ミリ秒')}なのか、名前からは分かりません。`],
   }
   let misses = 0
