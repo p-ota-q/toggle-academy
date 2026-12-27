@@ -55,7 +55,7 @@ addTerms({
 const MISSION = {
   pay: `ネットのお店で 1,800円の本を1冊買います。「支払う」を押すと、支払いの${term('request', 'リクエスト')}を${term('server', 'サーバー')}へ送り、返事の${term('response', 'レスポンス')}を待ちます。`,
   again: '画面には「もう一度お試しください」と出ています。もう一度「支払う」を押すと、請求はどうなるでしょうか？',
-  server: 'サーバーの側から見てみます。左は返事が来ずにもう一度押した人、右は友だちの分も買おうともう1冊買った人です。',
+  server: 'サーバーの側から見てみます。上は返事が来ずにもう一度押した人、下は友だちの分も買おうともう1冊買った人です。',
   key: `アプリが買い物1回ごとに${term('key', '受付番号')}を作り、リクエストに付けて送るようにしました。送り直すときは同じ番号を付けます。`,
   button: '押したらすぐに「支払う」を押せなくするアプリもあります。受付番号は付けていません。',
   buttonKey: '今度は、ボタンを押せなくしたうえで、受付番号も付けて送ります。',
@@ -67,8 +67,8 @@ const MISSION = {
 steadyText(mission, Object.values(MISSION))
 
 const ASK = {
-  server: 'どの決まりなら、左は1回、右は2回の請求になるでしょうか？',
-  key: '左のサーバーに、5207 がもう一度届きました。どうしますか？',
+  server: '上は1回、下は2回の請求になる決まりは？',
+  key: '上に届いた 5207 の2回目を、どうしますか？',
   button: 'これで2回払いは防げるでしょうか？',
   op: 'このリクエストが2回届いたら、どうなるでしょうか？',
 }
@@ -135,25 +135,26 @@ class Lane {
     this.el.className = 'lane'
     this.el.setAttribute('aria-label', setup.story ?? 'あなたのスマホとサーバー')
     this.el.innerHTML = `
-      <p class="want">${setup.want}冊のつもり</p>
-      <div class="phone">
-        <p class="ph-what">本1冊 <span class="nb">${yen(1800)}</span></p>
-        <p class="ph-state"><b></b><small></small></p>
-        <p class="ph-tags"><span class="ph-key" hidden></span><span class="ph-auto">自動の再試行</span></p>
-      </div>
-      <div class="wire" aria-hidden="true">
-        <span class="track go"></span><span class="track back"></span>
-        <span class="slip req" data-at="top"></span>
-        <span class="slip res" data-at="bottom"></span>
-        <span class="cut">✕ 途切れた</span>
-      </div>
-      <div class="server">
-        <p class="sv-title">サーバーに届いたもの</p>
-        <ol class="rows"></ol>
-        <p class="memo" hidden><span class="memo-title">控え</span><span class="memo-list"></span></p>
-        <p class="total">請求 <b class="nb"></b></p>
-      </div>
-      <p class="judge"></p>`
+      <p class="lane-head"><span class="want">${setup.want}冊のつもり</span><span class="judge"></span></p>
+      <div class="lane-body">
+        <div class="phone">
+          <p class="ph-label">スマホ</p>
+          <p class="ph-state"><b></b><small></small></p>
+          <p class="ph-tags"><span class="ph-key" hidden></span><span class="ph-auto">自動の再試行</span></p>
+        </div>
+        <div class="wire" aria-hidden="true">
+          <span class="track go"></span><span class="track back"></span>
+          <span class="track-name go">リクエスト</span><span class="track-name back">レスポンス</span>
+          <span class="slip req" data-at="start"></span>
+          <span class="slip res" data-at="end"></span>
+          <span class="cut">✕ 途切れた</span>
+        </div>
+        <div class="server">
+          <p class="sv-head"><span class="sv-title">サーバー</span><span class="total">請求 <b class="nb"></b></span></p>
+          <ol class="rows" aria-label="サーバーに届いたリクエスト"></ol>
+          <p class="memo" hidden><span class="memo-title">控え</span><span class="memo-list"></span></p>
+        </div>
+      </div>`
     this.reset()
   }
 
@@ -200,7 +201,9 @@ class Lane {
     if (!row) {
       row = document.createElement('li')
       row.className = 'row'
-      row.innerHTML = `<span class="no" aria-hidden="true">${NUMBERS[i]}</span><span class="what">${req.key ? `<span class="nb kno">${req.key}</span> ` : ''}本1冊 <span class="nb">${yen(req.price)}</span></span><span class="act"></span>`
+      // 受付番号があるときは、番号で見分けるので、届いた順の印の代わりに番号を出す
+      const head = req.key ? `<span class="nb kno">${req.key}</span>` : `<span class="no">${NUMBERS[i]}</span>`
+      row.innerHTML = `${head}<span class="what">本1冊 <span class="nb">${yen(req.price)}</span></span><span class="act"></span>`
       rows.append(row)
     }
     const tag = $('.act', row)
@@ -263,11 +266,11 @@ class Lane {
     this.part('.cut').classList.remove('on')
     this.phone('busy')
     const slip = this.part('.req')
-    this.place(slip, 'top')
-    slip.innerHTML = `リクエスト${req.key ? ` <span class="nb">${req.key}</span>` : ''}`
+    this.place(slip, 'start')
+    slip.textContent = req.key ?? ''
     slip.classList.add('on')
     if (!(await sleep(beat() * 0.5, alive))) return false
-    slip.dataset.at = 'bottom'
+    slip.dataset.at = 'end'
     if (!(await sleep(beat(), alive))) return false
     slip.classList.remove('on')
     return true
@@ -290,12 +293,12 @@ class Lane {
     if (!(await sleep(beat(), alive))) return false
     row.classList.remove('fresh')
     const res = this.part('.res')
-    this.place(res, 'bottom')
+    this.place(res, 'end')
     res.textContent = h.reply === 'done' ? '完了' : 'エラー'
     res.classList.toggle('error', h.reply === 'error')
     res.classList.add('on')
     if (!(await sleep(beat() * 0.4, alive))) return false
-    res.dataset.at = lost ? 'mid' : 'top'
+    res.dataset.at = lost ? 'mid' : 'start'
     if (!(await sleep(beat(), alive))) return false
     res.classList.remove('on')
     if (lost) {
@@ -329,7 +332,7 @@ class Lane {
   }
 }
 
-/** 列を並べる。1つなら幅いっぱい、2つなら左右に並べて比べる */
+/** 列を並べる。2つのときは上下に重ねて、サーバーに届いた行を見比べる */
 function laneSet(setups: { story?: string; want: number }[]) {
   lanes.hidden = false
   lanes.classList.toggle('two', setups.length > 1)
@@ -356,7 +359,7 @@ function scenePay(alive: Alive) {
     lane.verdictBy('done')
     say(
       right
-        ? `${verdict(true)}サーバーには、2回目も新しい支払いのリクエストに見えました。画面の「完了」は1回なのに、請求は2回です(${term('double', '二重決済')})。`
+        ? `${verdict(true)}サーバーには、2回目も新しい支払いのリクエストに見えました。1冊のつもりが2回の請求になる${term('double', '二重決済')}です。`
         : `${verdict(false)}サーバーには、さっきの続きだとは分かりません。2回目も新しい支払いとして請求しました。`,
     )
     const go = { label: 'サーバーの側から見る', run: () => flow.next() }
@@ -408,8 +411,8 @@ function sceneServer(alive: Alive) {
     misses += 1
     say(
       rule === 'every'
-        ? `${verdict(false)}右は合っていますが、左は1冊のつもりで2回払いになりました。`
-        : `${verdict(false)}左は合っていますが、右は2冊買ったつもりなのに、2冊目の請求が抜けました。`,
+        ? `${verdict(false)}下は合っていますが、上は1冊のつもりで2回払いになりました。`
+        : `${verdict(false)}上は合っていますが、下は2冊買ったつもりなのに、2冊目の請求が抜けました。`,
     )
     options()
   }
@@ -421,11 +424,12 @@ function sceneServer(alive: Alive) {
       for (const lane of [left, right]) $(`.row:nth-child(${i + 1})`, lane.el).classList.add('same')
       if (!(await sleep(beat(), alive))) return
     }
-    left.judge('中身は右と同じ', true)
-    right.judge('中身は左と同じ', true)
+    left.judge('中身は下と同じ', true)
+    right.judge('中身は上と同じ', true)
     say(
-      `${reveal ? '答えは「中身だけでは決められない」です。' : verdict(true)}左も右も、サーバーに届いたのは同じ中身のリクエストです。中身を見るだけでは、送り直しか新しい買い物かを見分けられません。`,
+      `${reveal ? '答えは「中身だけでは決められない」です。' : verdict(true)}上も下も、サーバーに届いたのは同じ中身のリクエストです。中身を見るだけでは、送り直しか新しい買い物かを見分けられません。`,
     )
+    ask('')
     setControls({ label: '受付番号を付けて送る', run: () => flow.next() })
   }
   options()
@@ -473,6 +477,7 @@ function sceneKey(alive: Alive) {
     left.verdictBy(h.reply)
     const ok = rule === 'keyReplay'
     say(`${reveal ? '答えは「請求せず、前の結果を返す」です。' : verdict(ok)}${WHY[rule]}`)
+    if (ok) ask('')
     if (ok) setControls({ label: 'ボタンを押せなくすれば？', run: () => flow.next() })
     else {
       misses += 1
@@ -519,7 +524,7 @@ function opScene(index: 0 | 1 | 2) {
   const text = [MISSION.op0, MISSION.op1, MISSION.op2][index]
   const why = [
     '足すたびに増えるので、2回届くと 500 になります。冪等ではないので、送り直しに備えて受付番号が要ります。',
-    '2回目も「ゆう」にするだけなので、1回のときと同じです。冪等です。',
+    '2回目も「ゆう」にするだけなので、データは変わりません。冪等です。',
     '1回目で取り消し済みになり、2回目では何も変わりません。冪等です。',
   ][index]
   return (alive: Alive) => {
@@ -557,6 +562,7 @@ function opScene(index: 0 | 1 | 2) {
       }
       const right = same === op.idempotent
       say(`${verdict(right)}${why}`)
+      ask('')
       const go = { label: index < 2 ? '次のリクエスト' : 'まとめ', run: () => flow.next() }
       setControls(...(right ? [go] : [{ label: 'もう一度選ぶ', style: 'quiet', run: () => flow.go(flow.index) }, go]))
     }

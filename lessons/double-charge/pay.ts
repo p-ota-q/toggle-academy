@@ -96,7 +96,7 @@ export interface Op {
 export const OPS: Op[] = [
   { ask: 'ポイントに 100 を足す', label: 'ポイント', start: '300', apply: (v) => String(Number(v) + 100), idempotent: false },
   { ask: '表示名を「ゆう」にする', label: '表示名', start: 'ゆき', apply: () => 'ゆう', idempotent: true },
-  { ask: '注文12 を取り消す', label: '注文12', start: '受付中', apply: () => '取り消し済み', idempotent: true },
+  { ask: '注文12を取り消す', label: '注文12', start: '受付中', apply: () => '取り消し済み', idempotent: true },
 ]
 
 /** 0回、1回、2回届いたあとの値 */
