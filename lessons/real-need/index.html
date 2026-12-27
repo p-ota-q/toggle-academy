@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efe9df">
+<title>頼まれた「CSV 出力ボタン」。本当に困っていたのは別のこと | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>頼まれたボタン</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上は、頼んだ人の言葉と、頼まれた物(作る物)。下は、頼んだ人の仕事。作る人から見えないところは灰色にする -->
+  <figure class="board" id="board" hidden>
+    <section class="thing" aria-label="頼まれた物">
+      <div class="note" id="note">
+        <p class="note-title" id="note-title"></p>
+        <p class="bubble" id="bubble" aria-live="polite"></p>
+      </div>
+      <div class="sketch" id="sketch"></div>
+    </section>
+    <section class="work" aria-label="頼んだ人の仕事">
+      <p class="work-head"><span class="work-title" id="work-title"></span><span class="total" id="total"></span></p>
+      <ol class="steps" id="steps"></ol>
+      <p class="goal" id="goal"></p>
+    </section>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「それができたら、次に何をしますか。今は、どうしていますか？」</q>
+    <p>頼まれた物は、困りごとを解くための1つの案です。作る前に、頼んだ人の仕事をその前とあとまでたどると、作る物が本当に満たすこと(要件)が見えてきます。困りごとと、何ができたら解決かを聞いて決めることを、<span id="teigi"></span>といいます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>頼む人は、自分が思いつく解決の形で頼むことがよくあります。作る側に何ができるかを、知らないことが多いからです。頼まれた形(要望)は、捨てるものではありません。困りごとを知るいちばんの手がかりです。CSV のボタンがほかの用事で役に立つこともあるので、要件が分かってから作るかどうかを決めます。</li>
+        <li>会社や本によって、要望、要求、要件の分け方や呼び方は少しずつ違います。共通しているのは、頼む人が言ったことをそのまま作る物の決まりにせず、困りごとと目的から決め直して、頼んだ人と作る人で確かめ合うことです。</li>
+        <li>「なぜですか」をくり返して聞くやり方もありますが、問い詰めているように聞こえることがあります。「次に何をしますか」「今は、どうしていますか」は、相手の仕事を一緒にたどる聞き方で、答えも具体的になります。できれば、実際の作業を横で見せてもらうと、話に出なかった手間まで分かります。</li>
+        <li>メールで合計を届ける案にも、決めることが残っています。取り消した注文を合計に入れるか、週の区切りを何曜日にするか、上司のほかにだれに届けるか、などです。作る前に、頼んだ人と上司に案を見せて確かめます。</li>
+        <li>要件定義では、作る物が何をするかのほかに、速さ、安全、使える時間なども決めます。これらは非機能要件と呼ばれます。</li>
+        <li>頼む側になったときは、ほしい物と一緒に「それで何をするか」「今はどうしているか」を伝えると、早く話がまとまります。AI に作ってもらうときも同じで、頼んだ物だけを伝えると、その物が作られます。</li>
+        <li>このレッスンの会社、人、時間は、どれも架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
