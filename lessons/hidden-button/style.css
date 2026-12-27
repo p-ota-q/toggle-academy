@@ -10,7 +10,7 @@ code { font-family: inherit; }
 /* ---- 絵: スマホ ---- */
 .stage { margin: .5rem 0 0; }
 .phones { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; }
-.phone { overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: #fff; transition: opacity .25s; }
+.phone { display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: #fff; transition: opacity .25s; }
 .owner { padding: .05rem .3rem; color: #fff; font-size: .74rem; font-weight: 700; text-align: center; line-height: 1.6; }
 #phone-admin .owner { background: var(--admin); }
 #phone-member .owner { background: var(--member); }
@@ -25,7 +25,8 @@ code { font-family: inherit; }
 @keyframes arrive { from { translate: 0 6px; opacity: .3; } }
 
 /* 画面の裏で動く、配られた JS */
-.js { min-height: 3.3rem; padding: .2rem .35rem .3rem; background: var(--ink); color: #e9ecf3; }
+/* 開いても閉じても同じ高さにして、下のサーバーが動かないようにする。2台の高さがそろうように、残りを埋める */
+.js { flex: 1; min-height: 3.5rem; padding: .2rem .35rem .3rem; background: var(--ink); color: #e9ecf3; }
 .js-title { font-size: .66rem; font-weight: 700; color: #aab1c0; line-height: 1.4; }
 .js-closed { display: grid; place-items: center; min-height: 2.05rem; border: 1.5px dashed #6b7385; border-radius: 6px; color: #aab1c0; font-size: .7rem; }
 .js-line { display: block; padding: 0 .25rem; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; font-size: .68rem; line-height: 1.5; transition: background-color .25s, color .25s; }
@@ -128,7 +129,5 @@ code { font-family: inherit; }
   .mission { line-height: 1.4; }
   .board { min-height: calc(3 * 1.25rem + .3rem + .4rem); padding-block: .2rem; }
   .post { min-height: 1.25rem; }
-  .js { min-height: 3rem; }
-  .js-closed { min-height: 1.75rem; }
   .code .line { line-height: 1.4; }
 }
