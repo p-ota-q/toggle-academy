@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3ece2">
+<title>画面の値段を、1円に書きかえた。1円で、買えますか | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>画面の値段と、注文の金額</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上が2台のスマホ(届いた画面の写し)、下がお店のサーバー。サーバーに見えるのは、届いた注文と、自分の DB だけ。
+       だいだいはスマホから届いた値(送る人が書ける)、緑はお店の DB の値。どの場面でも同じ色にする -->
+  <figure class="stage" id="stage">
+    <div class="phones" id="phones">
+      <section class="phone" id="phone-me">
+        <p class="owner">あなたのスマホ</p>
+        <div class="screen" id="screen-me"></div>
+      </section>
+      <section class="phone" id="phone-other">
+        <p class="owner">ほかのお客さんのスマホ</p>
+        <div class="screen" id="screen-other"></div>
+      </section>
+    </div>
+    <p class="lane" id="lane"></p>
+    <section class="server" id="server">
+      <p class="server-title">お店のサーバー</p>
+      <div class="server-body">
+        <div class="db" id="db"></div>
+        <div class="inbox" id="inbox"></div>
+      </div>
+      <div class="calc" id="calc"></div>
+    </section>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「送られてきた値段を、そのまま使っていませんか？」</q>
+    <p>画面に出ている値段は、サーバーから届いてスマホの中にできた写しです。だれでも書きかえられますが、変わるのはその人の画面だけなので、書きかえられること自体は脆弱性(穴)ではありません。危ないのは、サーバーが届いた値段や割引額をそのまま使って金額を決めることです。金額は、サーバーが自分の DB にある値で計算し直します。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>開発者ツールで変えられるのは、ブラウザが HTML から組み立てた画面(DOM)です。サイトのサーバーにあるファイルや DB は変わりません。更新すると、届き直した材料で画面を組み立て直すので、書きかえは消えます。</li>
+        <li>書きかえられるのは画面の文字だけではありません。ページのスクリプトが持っている値、画面に出さない入力欄(<code>type="hidden"</code>)、Cookie なども、利用する人の手元にあるものは、すべて書きかえられます。</li>
+        <li>注文のリクエストは、画面を通さずに作って送ることもできます。開発者ツールを開けなくする工夫をしても、守りにはなりません。サーバーは、届いたリクエストがどの画面から来たかを確かめられないからです。</li>
+        <li>セキュリティの手引きでも、同じことがくり返し言われています。OWASP の入力検証の手引きは、画面側の確かめは回避できるので、サーバー側で確かめるよう書いています。弱点の一覧の CWE にも、サーバーでするべき守りを画面側に任せている(CWE-602)、書きかえられないはずと思った値を外から変えられる(CWE-472)という項目があります。</li>
+        <li>商品や個数のように、お客さんが選んでよいものは注文から使います。そのときも、売っている商品か、1個以上か、在庫があるかは、サーバーで確かめます(X32)。</li>
+        <li>注文に値段を書かず、商品と個数だけを送る作りにすると、届いた値段をうっかり使うこともなくなります。画面に出す合計も、サーバーが計算して返した金額を出します。</li>
+        <li>割引、クーポン、送料、ポイントも、金額を決める値です。クーポンは番号だけを受け取り、使えるか、いくら引くか、期限や使える回数は、サーバーが DB で決めます。</li>
+        <li>このレッスンのコードは、仕組みが分かるように日本語で書いています。本物のコードはプログラムの言葉で書き、たとえば注文の値段は <code>order.price</code> のような名前になります。</li>
+        <li>書きかえた画面をスクリーンショットにすると、本物と見分けがつきません。画面の写真は、値段や残高の証拠になりません(L14)。</li>
+        <li>自分の画面を書きかえて見るだけなら、自分の手元で起きることです。ただし、書きかえた値段の注文を本当のお店に送ることは、たとえ通ってしまっても、してはいけません。法律にふれることがあります。確かめるのは、自分で作ったものか、確かめてよいと許しをもらったものだけにします。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
