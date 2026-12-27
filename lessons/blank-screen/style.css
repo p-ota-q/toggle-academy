@@ -28,7 +28,8 @@ h1 { font-size: 1rem; }
 .fake { justify-self: start; padding: .1rem .45rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; white-space: nowrap; transition: background-color .25s, box-shadow .25s; }
 .fake.hl { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--hl); }
 .fake.pressed { background: var(--hl); }
-.lane.darker .fake { background: #000; }
+.fake.soft { background: #5d6678; }
+.lane.darker .fake.soft { background: #0b0e16; box-shadow: 0 0 0 2px #0b0e16; }
 /* 読み込み中の、形だけの灰色の枠。ゆっくり濃さが変わる(動きを減らすと止まる) */
 .skeleton { display: grid; gap: .3rem; }
 .skeleton i { height: .65rem; border-radius: 4px; background: #dfe3ea; animation: breathe 1.6s ease-in-out infinite; }
@@ -83,9 +84,11 @@ h1 { font-size: 1rem; }
 .controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 46px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; text-wrap: balance; display: grid; place-items: center; }
 .controls .choice { flex: 1 1 100%; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .controls .pick { flex: 1 1 0; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.controls .choice.picked, .controls .pick.picked { background: var(--ink); color: #fff; }
+/* 選んだ答えは、次へ進むボタンと見分けられるように、薄い色と太い枠にする */
+.controls .choice.picked, .controls .pick.picked { background: #c8d3ec; color: var(--ink); box-shadow: inset 0 0 0 3.5px var(--ink); }
 .controls .quiet { flex: 1 1 100%; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .controls .go { flex: 1 1 100%; }
+.controls .half { flex: 1 1 0; }
 .controls button:disabled { opacity: .55; }
 
 /* 背の低い画面でも、スマホの絵と操作が同時に見えるようにする(W26) */

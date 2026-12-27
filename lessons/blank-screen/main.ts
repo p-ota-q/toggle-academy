@@ -97,15 +97,28 @@ const say = (html: string) => {
 /** 何の一覧の画面か。注文履歴と、最後の場面のお気に入り */
 interface Topic {
   bar: string
-  noun: string
   items: string[]
   /** 0件のときに置く、次にできること */
   next: string
   /** 一覧の下に置くボタン(絵) */
   action?: string
+  /** 読み込み中、0件、失敗のときの文 */
+  text: { loading: string; empty: string; error: string }
 }
-const ORDERS: Topic = { bar: '注文履歴', noun: '注文', items: ITEMS, next: '買い物をする' }
-const FAVORITES: Topic = { bar: 'お気に入り', noun: 'お気に入り', items: ['水筒', '日傘', '帽子'], next: '商品を見る', action: 'カートへ' }
+const ORDERS: Topic = {
+  bar: '注文履歴',
+  items: ITEMS,
+  next: '買い物をする',
+  text: { loading: '注文を読み込んでいます', empty: 'まだ注文はありません', error: '注文を読み込めませんでした' },
+}
+// 4つ並べて狭いので、文を短くする
+const FAVORITES: Topic = {
+  bar: 'お気に入り',
+  items: ['水筒', '日傘', '帽子'],
+  next: '商品を見る',
+  action: 'カートへ',
+  text: { loading: '読み込んでいます', empty: 'まだありません', error: '読み込めませんでした' },
+}
 
 /** 画面に描かれるものを、スマホの絵の中に描く */
 function paint(screen: HTMLElement, what: Screen, topic: Topic) {
@@ -113,15 +126,15 @@ function paint(screen: HTMLElement, what: Screen, topic: Topic) {
   if (what === 'blank') screen.replaceChildren()
   else if (what === 'rows') {
     screen.replaceChildren(...topic.items.map((item) => el('p', 'row', item)))
-    if (topic.action) screen.append(el('span', 'fake', topic.action))
+    if (topic.action) screen.append(el('span', 'fake soft', topic.action))
   }
   else if (what === 'loading') {
     const bars = el('span', 'skeleton')
     bars.setAttribute('aria-hidden', 'true')
     bars.append(el('i'), el('i'), el('i'))
-    screen.replaceChildren(el('p', 'state', `${topic.noun}を読み込んでいます`), bars)
-  } else if (what === 'empty') screen.replaceChildren(el('p', 'state', `まだ${topic.noun}はありません`), el('span', 'fake', topic.next))
-  else screen.replaceChildren(el('p', 'state bad', `${topic.noun}を読み込めませんでした`), el('span', 'fake retry', 'もう一度'))
+    screen.replaceChildren(el('p', 'state', topic.text.loading), bars)
+  } else if (what === 'empty') screen.replaceChildren(el('p', 'state', topic.text.empty), el('span', 'fake', topic.next))
+  else screen.replaceChildren(el('p', 'state bad', topic.text.error), el('span', 'fake retry', 'もう一度'))
 }
 
 interface Lane {
@@ -318,7 +331,7 @@ function scenePredict(alive: Alive) {
       {
         label: 'それぞれに合った知らせが出る',
         right: false,
-        why: '知らせの文は、だれかがコードに書かないと出ません。このコードには、届いた注文を並べる行しかありません。',
+        why: '知らせの文は、だれかがコードに書かないと出ません。この画面のコードには、届いた注文を並べる行しかありません。',
         act: open,
       },
       {
@@ -442,7 +455,7 @@ function sceneError(alive: Alive) {
     const again: Reply = { at: 0.6, ok: true, items: ITEMS }
     if (!(await run(alive, [{ lane, reply: again, design: { ...AFTER_LOADING, failed: 'error' } }], 1))) return
     setControls({ label: '3人の画面へ', run: () => flow.next(), style: 'go' })
-    say('2回目は、サーバーから注文3件が届きました。')
+    say('2回目は、サーバーが立ち直っていて、注文の一覧が届きました。')
   }
   const options: Option[] = [
     {
@@ -470,8 +483,8 @@ function sceneError(alive: Alive) {
     },
   ]
   quiz(alive, options, () => [
-    { label: '画面の「もう一度」を押す', run: () => void retry(), style: 'quiet' },
-    { label: '3人の画面へ', run: () => flow.next(), style: 'go' },
+    { label: '画面の「もう一度」を押す', run: () => void retry(), style: 'quiet half' },
+    { label: '3人の画面へ', run: () => flow.next(), style: 'go half' },
   ])
 }
 
