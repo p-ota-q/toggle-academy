@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e3ebf0">
+<title>社員証で入れることと、金庫を開けてよいことは違う | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>入口と、奥の扉</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 入口から奥の部屋まで。人が歩き、通った場所で確かめたことが下の欄に残る -->
+  <figure class="plan" id="plan" hidden>
+    <p class="span" id="span"></p>
+    <div class="track" id="track">
+      <div class="spot outside" data-spot="outside"><span class="name" id="n-outside"></span></div>
+      <div class="spot gate" data-spot="gate"><span class="name" id="n-gate"></span><span class="chip" id="c-gate"></span></div>
+      <div class="spot hall" data-spot="hall"><span class="name" id="n-hall"></span></div>
+      <div class="spot door a" data-spot="door-a"><span class="chip" id="c-door-a"></span></div>
+      <div class="spot door b" data-spot="door-b"><span class="chip" id="c-door-b"></span></div>
+      <div class="spot room a" data-spot="room-a" id="room-a"><span class="icon" id="i-room-a" aria-hidden="true"></span><span class="name" id="n-room-a"></span></div>
+      <div class="spot room b" data-spot="room-b" id="room-b"><span class="icon" id="i-room-b" aria-hidden="true"></span><span class="name" id="n-room-b"></span></div>
+    </div>
+    <figcaption class="ledger">
+      <p class="ledger-title" id="ledger-title"></p>
+      <dl>
+        <div class="row" id="row-gate"><dt id="l-gate"></dt><dd id="d-gate"></dd></div>
+        <div class="row" id="row-door"><dt id="l-door"></dt><dd id="d-door"></dd></div>
+      </dl>
+    </figcaption>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「だれかを確かめる所と、してよいかを確かめる所は、それぞれどこですか？」</q>
+    <p id="ending-text"></p>
+    <dl class="map" aria-label="建物とアプリの対応">
+      <div><dt>入口の社員証</dt><dd id="map-gate"></dd></div>
+      <div><dt>金庫の扉の名簿</dt><dd>機能ごとに、サーバーが「この人が、これをしてよいか」を確かめるところ</dd></div>
+      <div><dt>名乗っただけの名前</dt><dd>頼みの中に書いてあるだけの名前や番号。送る人が自由に書きかえられる</dd></div>
+    </dl>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>英語では、認証を authentication、認可を authorization と言います。どちらも短く auth と書かれることがあり、取りちがえやすい言葉です。</li>
+        <li>パスワードを確かめるのは、ログインのときの1回だけです。そのあとの頼みには、ログインのときにサーバーが渡した番号札(セッション)が付いてきます。サーバーは頼みのたびに、それでだれかを調べます。この絵で、2回目の頼みも入口を通っているのはそのためです。</li>
+        <li>Web では断るときの返事の番号も分かれています。だれか分からないときは 401、だれかは分かったが、してはいけないときは 403 です(HTTP の決まり、RFC 9110)。401 の名前は Unauthorized ですが、意味は「認証が済んでいない」です。</li>
+        <li>してよいことは、人ごとではなく「経理」「管理者」のような役割ごとに決めることが多いです。ロールによるアクセス制御(RBAC)と呼ばれます。</li>
+        <li>画面のボタンを隠しても、サーバーで確かめていなければ、頼み方を知っている人は直接頼めます。ボタンを隠すことと、断ることは違います。</li>
+        <li>この絵では、確かめる場所を入口と扉の2か所だけにしました。実際のアプリでは、1つの画面を開くだけでも、いくつもの頼みがサーバーに届きます。してよいかは、その頼みごとに確かめます。</li>
+        <li>扉ごとにカードをかざす建物も、カードでだれかを読み取り、扉ごとの名簿でしてよいかを決めています。仕組みはアプリと同じです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

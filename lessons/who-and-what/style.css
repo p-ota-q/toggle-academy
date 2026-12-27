@@ -1,0 +1,97 @@
+/* 色の意味: 歩く人ごとに色を決める(新人は青、経理はむらさき、外の人は茶)。確かめて通したら緑の ✓、止めたら赤の ✗ */
+:root { --bg: #e3ebf0; --ink: #172633; --newbie: #1857b8; --accounting: #6b2fa8; --outsider: #8a4b00; --ok: #0f7b3e; --bad: #c4122f; --line: #8a9aa6; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.02rem; line-height: 1.5; }
+
+/* ---- 入口から奥の部屋まで ---- */
+.plan { margin: .5rem 0 0; padding: .4rem .5rem .5rem; border-radius: 16px; background: #fff; }
+/* 入口から奥までを囲む線と、その名前(建物の中、サーバー) */
+.span { margin: 0 0 .15rem 15%; padding-top: .05rem; border-top: 2px solid var(--line); color: #4a5a66; font-size: .72rem; font-weight: 700; line-height: 1.3; text-align: center; }
+.track { position: relative; display: grid; grid-template-columns: 15% 21% 11% 19% 34%; grid-template-rows: 56px 56px; }
+.spot { position: relative; display: grid; justify-items: center; align-content: end; padding-bottom: 4px; }
+.outside { grid-column: 1; grid-row: 1 / 3; }
+.gate { grid-column: 2; grid-row: 1 / 3; }
+.hall { grid-column: 3; grid-row: 1 / 3; background: #eef2f5; }
+.door.a, .room.a { grid-row: 1; }
+.door.b, .room.b { grid-row: 2; }
+.door { grid-column: 4; }
+.room { grid-column: 5; justify-items: end; align-content: center; gap: 1px; padding: 0 .2rem 0 0; border: 2px solid #c9d3da; border-radius: 10px; margin: 2px 0; transition: border-color .3s, background-color .3s; }
+.name { color: #3c4b57; font-size: .72rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+/* 入口は縦の壁で描き、まん中のすき間を人が通る。扉は細い線 */
+.gate::before, .gate::after, .door::before { content: ""; position: absolute; left: 50%; width: 4px; translate: -50% 0; border-radius: 2px; background: var(--ink); }
+.gate::before { top: 14px; height: 18px; }
+.gate::after { top: 62px; height: 20px; }
+.door::before { top: 6px; bottom: 26px; background: #6f7f8b; }
+.gate .name { position: absolute; top: -2px; left: 50%; translate: -50% 0; padding: 0 .2rem; background: #fff; }
+/* 確かめること(社員証、名簿など)の札 */
+.chip { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; padding: 0 .25rem; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font-size: .68rem; font-weight: 800; line-height: 1.45; text-align: center; transition: background-color .3s, border-color .3s, color .3s; }
+.chip .part { white-space: nowrap; }
+.chip.none { border-style: dashed; border-color: var(--line); color: #5b6a75; font-weight: 600; }
+.chip.pass { border-color: var(--ok); background: #e2f5ea; color: var(--ok); }
+.chip.fail { border-color: var(--bad); background: #fde6ea; color: var(--bad); }
+.chip.set { box-shadow: 0 0 0 3px #ffe48a; }
+.mark { position: absolute; top: -9px; right: -9px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; color: #fff; font-size: .62rem; line-height: 1; }
+.chip.pass .mark { background: var(--ok); }
+.chip.fail .mark { background: var(--bad); }
+/* 部屋。開いたら、開けた人の色の枠になる */
+.icon { display: block; width: 30px; height: 26px; }
+.icon svg { display: block; width: 100%; height: 100%; }
+.room .name { font-size: .7rem; }
+.room.open { border-color: var(--who); background: color-mix(in srgb, var(--who) 10%, #fff); }
+.room .shut { display: inline; }
+.room .opened { display: none; }
+.room.open .shut { display: none; }
+.room.open .opened { display: inline; }
+
+/* 歩く人 */
+.walker { position: absolute; top: 0; left: 0; z-index: 3; display: grid; place-items: center; min-width: 2.6rem; height: 22px; padding: 0 .35rem; margin: -11px 0 0 0; border-radius: 99px; background: var(--who); color: #fff; font-size: .72rem; font-weight: 800; line-height: 1; white-space: nowrap; translate: var(--x, 0) var(--y, 0); transition: translate .55s ease-in-out, opacity .25s; }
+.walker.lead { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #f2b705; }
+.walker.stopped { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--bad); }
+/* 止められた人には、角に ✗ を付けたままにする(あとから別の人が同じ扉を通っても、止められたことが分かる) */
+.walker.stopped::after { content: "✗"; position: absolute; top: -9px; right: -9px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--bad); color: #fff; font-size: .62rem; }
+.walker.gone { opacity: 0; }
+
+/* この人について確かめたこと */
+.ledger { margin-top: .35rem; padding-top: .3rem; border-top: 1.5px dashed #c9d3da; font-size: .8rem; line-height: 1.45; }
+.ledger-title { font-size: .72rem; font-weight: 700; color: #4a5a66; }
+.ledger dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 .5rem; margin: .1rem 0 0; }
+.row { display: contents; }
+.row dt { font-weight: 700; color: #3c4b57; }
+.row dd { margin: 0; font-weight: 700; }
+.row dd.pass { color: var(--ok); }
+.row dd.fail { color: var(--bad); }
+.row dd.none { color: #5b6a75; font-weight: 600; }
+
+/* ---- 答えの理由(変わった絵のすぐ下) ---- */
+.voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .93rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.map { margin: .8rem 0 0; font-size: .88rem; }
+.map div { display: grid; gap: .1rem; padding: .45rem 0; border-top: 1px solid #e1e7eb; }
+.map dt { font-weight: 800; }
+.map dd { margin: 0; line-height: 1.55; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 操作。本文の最後に置き、内容が長いときだけ画面の下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls button:disabled { background: #6c7a85; }
+.controls .fit { flex: 1 1 auto; }
+.controls .wide { flex: 1 1 100%; }
+.controls .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls .quiet:disabled { color: #4f5d68; box-shadow: inset 0 0 0 2px #6c7a85; }
+@media (max-height: 600px) {
+  .controls button, .controls a { min-height: 46px; }
+}
