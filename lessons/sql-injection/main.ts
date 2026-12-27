@@ -152,7 +152,8 @@ function setup(job: Job, joined = false) {
     sql.innerHTML =
       own(job.before).map((c) => charHtml(c)).join('') + '<span class="slot-empty">入力</span>' + own(job.after).map((c) => charHtml(c)).join('')
   } else sql.innerHTML = own(job.command).map((c) => charHtml(c)).join('')
-  if (job.kind === 'place') vals.innerHTML = joined ? typedChars(job.input) : '<span class="slot-empty">入力</span>'
+  // 値の段は、値を別に渡すときだけ使う。前の場面の値を残さない
+  vals.innerHTML = job.kind !== 'place' ? '' : joined ? typedChars(job.input) : '<span class="slot-empty">入力</span>'
   if (job.kind !== 'fixed') setField(job.input)
   clearResult()
   renderMembers()
