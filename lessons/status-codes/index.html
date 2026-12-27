@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef0f4">
+<title>404 と 500。最初の数字で、だれの番かが分かる | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>エラーの知らせ</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+
+  <!-- お客さんから届いた知らせ。画面はどれも同じ。下の段に、画面に出ないステータスコードを出す -->
+  <figure class="reports" id="reports" aria-label="お客さんから届いた知らせ" hidden></figure>
+
+  <!-- アプリ(頼んだ側)とサーバー。リクエストは、サーバーの中で①から④の順に確かめられ、止まったところで番号が付く -->
+  <figure class="pipe" id="pipe" aria-label="アプリとサーバーのやりとり" hidden>
+    <section class="side app" id="side-app" aria-label="頼んだ側(アプリ)">
+      <p class="side-name">頼んだ側(アプリ)</p>
+      <b class="turn-tag" id="turn-app">直す番</b>
+      <div class="screen" id="screen"></div>
+      <div class="slip req" id="req">
+        <p class="slip-title">リクエスト</p>
+        <p class="row"><span class="key">URL</span><code class="val" id="req-url"></code></p>
+        <p class="row"><span class="key">ログイン</span><span class="val" id="req-login"></span></p>
+      </div>
+      <div class="slip res" id="res">
+        <p class="slip-title">レスポンス</p>
+        <p class="status" id="res-status"></p>
+        <p class="res-note" id="res-note"></p>
+      </div>
+    </section>
+    <span class="wire" id="wire" aria-hidden="true"></span>
+    <section class="side server" id="side-server" aria-label="サーバー">
+      <p class="side-name">サーバー</p>
+      <b class="turn-tag" id="turn-server">直す番</b>
+      <ol class="gates" id="gates">
+        <li class="gate" data-gate="url"><span class="no" aria-hidden="true">1</span><span class="what"><b>URL</b><small>見つかる？</small></span><span class="mark"></span></li>
+        <li class="gate" data-gate="authn"><span class="no" aria-hidden="true">2</span><span class="what"><b>認証</b><small>だれか分かる？</small></span><span class="mark"></span></li>
+        <li class="gate" data-gate="authz"><span class="no" aria-hidden="true">3</span><span class="what"><b>認可</b><small>許している？</small></span><span class="mark"></span></li>
+        <li class="gate" data-gate="process"><span class="no" aria-hidden="true">4</span><span class="what"><b>処理</b><small>最後まで動く？</small></span><span class="mark"></span></li>
+      </ol>
+    </section>
+  </figure>
+
+  <!-- ステータスコードの最初の数字。分かったものから埋まる -->
+  <section class="digits" id="digits" aria-label="ステータスコードの最初の数字" hidden>
+    <p class="cell d2" data-digit="2"><b>2</b><span>できた</span></p>
+    <p class="cell d3" data-digit="3"><b>3</b><span>別の場所へ</span></p>
+    <p class="cell d4" data-digit="4"><b>4</b><span>頼み方の問題</span></p>
+    <p class="cell d5" data-digit="5"><b>5</b><span>サーバーの失敗</span></p>
+  </section>
+
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+
+  <section class="ending" id="ending" hidden>
+    <q>「何番が返ってきましたか。頼んだ側を調べますか、サーバーを調べますか？」</q>
+    <p>お客さんの画面が同じ「エラーが発生しました」でも、サーバーが返したステータスコードは違うことがあります。4 で始まれば頼み方を、5 で始まればサーバーを先に調べます。エラーを知らせるときは、番号も一緒に伝えると、直す人がすぐに決まります。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>ステータスコードは、HTTP の決まり(RFC 9110)で決められています。最初の数字で5つに分かれます。1 は途中の知らせ、2 は成功、3 は別の場所へ(リダイレクト)、4 は頼んだ側(クライアント)のエラー、5 はサーバーのエラーです。このレッスンでは 1 を省きました。</li>
+        <li>番号のあとの英語(Not Found など)は、人が読むための添え書きです。プログラムが見て決めるのは番号のほうで、新しい版の HTTP(HTTP/2 から)では、この添え書きは送られません。</li>
+        <li>番号は、ふつうお客さんの画面には出ません。ブラウザの開発者ツールの「ネットワーク」や、サーバーの記録(ログ)で見られます。アプリの作り方によっては、番号ごとに違う文を画面に出すこともできます。</li>
+        <li>サーバーの中の①から④の順番は、よくある作りを簡単にしたものです。サーバーによって順番は違います。たとえば、ログインしていない人には、URL があるかどうかを答える前に 401 を返す作りもあります。</li>
+        <li>401 の名前は Unauthorized(許可されていない)ですが、意味は「認証できない」、つまり「だれか分からない」です。ログインし直すと通ることがあります。403 は、だれかは分かったうえで断っているので、ログインし直しても変わりません。</li>
+        <li>見せたくないものがあること自体を隠すために、403 の代わりに 404 を返すサーバーもあります。</li>
+        <li>4 で始まる番号でも、原因がサーバーの側にあることはあります。サーバーの設定で URL を消してしまった、許す人の設定をまちがえた、などです。それでも、まずどんなリクエストを送ったかから調べると早く見つかります。</li>
+        <li>4 で始まる番号は、同じリクエストを何度送ってもふつう同じ答えになります。429(回数が多すぎる)のように、時間をおくと通るものもあります。5 で始まる番号のうち 503(いま受けられない)は、混雑や点検のように一時的なことが多く、時間をおくと通ることがあります。</li>
+        <li>3 で始まる番号には、301 のほかに 302、307、308 などがあります。ブラウザや、アプリがリクエストを送る仕組みの多くは、レスポンスに書かれた行き先へ自動で頼み直します。</li>
+        <li>502 や 504 は、間に立つサーバーが、その先のサーバーからうまくレスポンスをもらえなかったときの番号です。サーバーが何段もあるときは、どのサーバーが出した番号かを、もう一段調べます。</li>
+        <li>200 が返っていても、レスポンスの中身に「失敗しました」と書いて返す作りもあります。その場合は、番号だけでは失敗に気づけません。</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ask" id="ask"></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
