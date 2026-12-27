@@ -110,21 +110,12 @@ function renderCode(program: Program, pick?: (at: number) => void) {
       }
       // コードは、このレッスンで書いた決まった文字だけ
       src.innerHTML = l.html
-      const why = document.createElement('button')
-      why.type = 'button'
-      why.className = 'why'
-      why.hidden = true
-      why.setAttribute('aria-expanded', 'false')
-      why.innerHTML = `?<span class="visually-hidden">(${i + 1}行目の意味)</span>`
-      const note = document.createElement('p')
-      note.className = 'explain'
-      note.hidden = true
-      note.innerHTML = l.explain
-      why.onclick = () => {
-        note.hidden = !note.hidden
-        why.setAttribute('aria-expanded', String(!note.hidden))
-      }
-      li.append(count, src, why, note)
+      // 行の意味は、行の右の「?」で開く。答えたあとに押しても、理由の文は消さない
+      const explain = document.createElement('details')
+      explain.className = 'explain'
+      explain.hidden = true
+      explain.innerHTML = `<summary>?<span class="visually-hidden">(${i + 1}行目の意味)</span></summary><p>${l.explain}</p>`
+      li.append(count, src, explain)
       return li
     }),
   )
@@ -132,7 +123,7 @@ function renderCode(program: Program, pick?: (at: number) => void) {
 }
 /** 動いた行の「?」を開けるようにする */
 function openExplains(program: Program, runs: number[]) {
-  lines.forEach((l, i) => ($('.why', l).hidden = !(runs[i] > 0 || !program.lines[i].counted)))
+  lines.forEach((l, i) => ($('.explain', l).hidden = !(runs[i] > 0 || !program.lines[i].counted)))
 }
 const setCount = (at: number, n: number) => {
   $('.count', lines[at]).textContent = n ? `${n}回` : ''
