@@ -126,8 +126,8 @@ class Picture {
     box.dataset.fn = fn
     box.style.setProperty('--depth', String(depth))
     const head = el('div', 'head')
-    head.append(el('code', 'src', HEAD[fn]), explain(HEAD_EXPLAIN[fn], `関数「${fn === 'ボタン' ? '注文ボタンを押したとき' : fn}」の意味`))
-    if (fn === '払う') head.append(this.balance)
+    // 残高の札は、見出しのすぐあとに並べる(「?」の説明は、開くと見出しの下の行いっぱいに出る)
+    head.append(el('code', 'src', HEAD[fn]), ...(fn === '払う' ? [this.balance] : []), explain(HEAD_EXPLAIN[fn], `関数「${fn === 'ボタン' ? '注文ボタンを押したとき' : fn}」の意味`))
     box.append(head)
     for (const line of compile(program, fn, added).lines) {
       const row = el('div', `line ${line.kind}${line.added ? ' added' : ''}`)
@@ -191,7 +191,8 @@ class Picture {
     const x = Math.min(r.right - box.left + 6, box.width - chip.offsetWidth - 4)
     const y = t.top - box.top + Math.min(t.height, 30) / 2 - chip.offsetHeight / 2
     chip.classList.toggle('jump', jump)
-    chip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`
+    // 位置は translate で決める。出るときの拡大(scale)が、位置まで大きくずらさないように(transform で動かすと、scale が移動の量にもかかる)
+    chip.style.translate = `${Math.round(x)}px ${Math.round(y)}px`
     chip.classList.add('on')
   }
   /** 画面の幅が変わったら、例外を今いる所に置き直す */
