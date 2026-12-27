@@ -45,7 +45,7 @@ h1 { font-size: 1rem; }
 
 /* ---- DB の中 ---- */
 .db { padding: .35rem .45rem .45rem; border: 2.5px solid var(--ink); border-radius: 16px; background: #f7f6f9; }
-.db-title { font-size: .75rem; font-weight: 700; color: var(--muted); }
+.db-title { display: flex; justify-content: space-between; gap: .5rem; font-size: .75rem; font-weight: 700; color: var(--muted); }
 /* 1マスが会員1人。色は名前ごと */
 .mosaic { display: grid; grid-template-columns: repeat(40, 1fr); gap: 1px; margin-top: .25rem; padding: 3px; border-radius: 8px; background: #fff; transition: box-shadow .25s; }
 .mosaic i { aspect-ratio: 1; border-radius: 1.5px; background: #ccc; transition: background-color .35s, box-shadow .25s; }
@@ -53,7 +53,7 @@ h1 { font-size: 1rem; }
 .mosaic i.is-hit { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px var(--hit); position: relative; z-index: 2; }
 .mosaic.is-read { box-shadow: 0 0 0 3px var(--hit); }
 .mosaic i.is-empty { background: none; box-shadow: inset 0 0 0 1px #a29cb0; }
-.legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; margin-top: .15rem; font-size: .72rem; color: var(--muted); line-height: 1.5; }
+.legend { margin-top: .15rem; font-size: .72rem; color: var(--muted); line-height: 1.5; }
 .kinds { white-space: nowrap; color: var(--ink); }
 
 /* 表の一部を3行だけ大きく見せる。バックアップに替わっても、同じ高さを取る(W27) */
@@ -95,8 +95,8 @@ h1 { font-size: 1rem; }
 
 /* 背の低い画面でも、表のマスと下の操作欄が同時に見えるようにする(W26) */
 @media (max-height: 700px) {
-  .mission { font-size: .98rem; line-height: 1.45; }
-  .sql-line { min-height: 31px; }
+  .mission { font-size: .94rem; line-height: 1.45; }
+  .sql-line { min-height: 29px; }
   .wire { min-height: 24px; }
   .grid td { height: 1.65rem; }
   .lens { min-height: 7.5rem; }

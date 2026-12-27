@@ -230,8 +230,11 @@ function showBackup() {
   )
   const title = document.createElement('p')
   title.className = 'lens-title'
-  title.innerHTML = `昨夜の${term('backup')}。今日入会した2人は、まだいません`
-  lens.replaceChildren(title, mini)
+  title.innerHTML = `昨夜の${term('backup')}`
+  const note = document.createElement('p')
+  note.className = 'legend'
+  note.textContent = '空いた2マスは、今日入会した2人です'
+  lens.replaceChildren(title, mini, note)
   lens.classList.add('is-backup')
 }
 
@@ -252,6 +255,8 @@ function showDb(start: Member[]) {
 async function transmit(alive: Alive) {
   wire.hidden = false
   reply.textContent = ''
+  // 背の低い画面では、表のマスが下の操作欄の裏に隠れる。書きかわるところが見えるまで、隠れた分だけ送る(W26)
+  revealAbove(mosaic, panel)
   wire.classList.remove('going')
   void wire.offsetWidth
   wire.classList.add('going')
@@ -345,7 +350,7 @@ function sceneUndo(alive: Alive) {
   const reveal = { label: '答えを見る', style: 'quiet', run: () => right(true) }
   const choices = () =>
     setControls(
-      { label: '取り消しの命令を送る', style: 'opt', run: () => void rollback() },
+      { label: '命令で取り消す', style: 'opt', run: () => void rollback() },
       { label: '表の中から元の名前を探す', style: 'opt', run: () => void look() },
       { label: 'この表だけでは戻せない', style: 'opt', run: () => right(false) },
     )
