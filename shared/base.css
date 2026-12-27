@@ -83,4 +83,9 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragin
 .calm-toggle[aria-checked=true] i { background: #00695c; }
 .calm-toggle[aria-checked=true] i::after { left: 23px; }
 .calm-toggle:disabled { cursor: default; }
+.speed-row { display: grid; gap: .3rem; margin-top: .6rem; }
+.speed-title { margin: 0; font-size: .95rem; font-weight: 700; }
+.speed-choice { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; }
+.speed-choice button { min-height: 44px; padding: 0 .3rem; border: 2px solid #8b8794; border-radius: 10px; background: #fff; color: #1d1a26; font-size: .9rem; font-weight: 700; }
+.speed-choice button[aria-checked=true] { border-color: #00695c; background: #00695c; color: #fff; }
 .calm-note { margin: 0; font-size: .78rem; line-height: 1.5; color: #5b5866; }

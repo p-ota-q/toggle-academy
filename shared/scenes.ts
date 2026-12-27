@@ -2,6 +2,7 @@
 // 場面の関数は、入るたびに状態を一から作り直すこと。戻ったときに、前の続きが残らないようにするため。
 
 import { currentSlug, setRead } from './read.ts'
+import { pace } from './dom.ts'
 import { addSettingsMenu } from './settings.ts'
 
 /** その場面がまだ表示中か。戻る・進むで別の場面に移ると false になる */
@@ -46,4 +47,5 @@ export function createScenes(scenes: Scene[], options: { onEnter?: (index: numbe
 
 /** 待ったあと、その場面がまだ表示中なら true */
 export const sleep = (ms: number, alive: Alive) =>
-  new Promise<boolean>((done) => setTimeout(() => done(alive()), ms))
+  // 「動きの速さ」に合わせて、待ち時間をのばしたり縮めたりする(W40)
+  new Promise<boolean>((done) => setTimeout(() => done(alive()), ms * pace))

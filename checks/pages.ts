@@ -179,6 +179,7 @@ async function checkPage(file: string): Promise<string[]> {
       await checkScenes(page, file, problems)
       await pressAll(page, file, problems)
       await checkShortAndMoving(file, problems)
+      await checkSpeeds(file, problems)
     }
     // 横向きや、広い画面でもはみ出さない
     for (const size of [{ width: 844, height: 390 }, { width: 1280, height: 800 }]) {
@@ -351,6 +352,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         continue
       }
       calmTimes.set(`${file}#${i}:${k}`, (await settleTimed(page, true)).ms + 300)
+      if (k < SPEED_PRESSES) normalAfter.set(`${file}#${i}:${k}`, await reason(page))
       const shifted = await page.evaluate(() => (globalThis as any).__shift as number)
       if (shifted >= 0.25) problems.push(`${where}: 「${name}」を押したあと、並びが大きくずれます(${shifted.toFixed(2)})。画面が跳んだように見えます(W27)`)
       await shot(page, file, `scene-${i + 1}-press-${k + 1}`, `場面${i + 1}で「${name}」を押したあと`)
@@ -551,10 +553,80 @@ async function checkShortAndMoving(file: string, problems: string[]) {
       await page.reload()
       if ((await page.evaluate(() => document.documentElement.dataset.motion)) !== 'calm') problems.push(`${file}: 「動きを減らす」が、開き直すと元に戻ります。この端末に覚えます(W29)`)
     }
+    // W40: 設定に「動きの速さ」があり、選ぶと切り替わり、開き直しても覚えている
+    const speeds = page.locator('header .speed-choice [role=radio]')
+    if ((await speeds.count()) !== 3) problems.push(`${file}: 設定に「動きの速さ」(ゆっくり、ふつう、はやい)がありません(W40)`)
+    else {
+      await page.locator('header .settings-open').click()
+      await speeds.first().click()
+      await page.keyboard.press('Escape')
+      const picked = async () => page.evaluate(() => document.documentElement.dataset.speed)
+      if ((await picked()) !== 'slow' || (await speeds.first().getAttribute('aria-checked')) !== 'true') problems.push(`${file}: 「動きの速さ」で「ゆっくり」を選んでも、切り替わりません(W40)`)
+      await page.reload()
+      if ((await picked()) !== 'slow') problems.push(`${file}: 「動きの速さ」が、開き直すと元に戻ります。この端末に覚えます(W40)`)
+    }
   } catch (e) {
     problems.push(`${file}(高さ 548px): 確かめている途中で止まりました(${(e as Error).message.split('\n')[0]})`)
   }
   await context.close()
+}
+
+/** W40: 「動きの速さ」を変えても、出る結果は同じ。答えが先に出たり、絵がずれたりしない。
+ *  ゆっくりと、はやいで、場面ごとに初めの3つのボタンを押し、ふつうの速さで押したときの文と比べる */
+const SPEED_PRESSES = 3
+const normalAfter = new Map<string, string>()
+const flat = (text: string) => text.replace(/\s+/g, ' ').trim()
+/** 答えの結果として出る文(○× と理由)。動いている途中の数(試した回数など)は、時間で変わるので比べない */
+const reason = async (page: Page) => flat(await page.evaluate(() => document.querySelector<HTMLElement>('#voice')?.innerText ?? ''))
+async function checkSpeeds(file: string, problems: string[]) {
+  for (const [value, label] of [['slow', 'ゆっくり'], ['fast', 'はやい']] as const) {
+    const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference', locale: 'ja-JP' })
+    const page = await context.newPage()
+    page.setDefaultTimeout(8000)
+    try {
+      await context.route('**/*', (route) => (route.request().url().startsWith(origin) || route.request().url().startsWith('data:') ? route.continue() : route.abort()))
+      await page.addInitScript((v) => localStorage.setItem('toggle-academy:speed', v), value)
+      await page.goto(`${origin}/toggle-academy/${file}`)
+      await settle(page)
+      if ((await page.evaluate(() => document.documentElement.dataset.speed)) !== value) problems.push(`${file}: 「動きの速さ」を${label}にしても、ページに効いていません(W40)`)
+      const { count = 0 } = await scene(page)
+      let before: Awaited<ReturnType<typeof figureTop>> = null
+      for (let i = 0; i < count; i++) {
+        const where = `${file} の場面${i + 1}(速さ: ${label})`
+        await scene(page, i)
+        await settleTimed(page)
+        const top = await figureTop(page)
+        if (top && before?.key === top.key && Math.abs(top.top - before.top) > 4) problems.push(`${where}: 前の場面から進むと、絵が上下に ${Math.round(Math.abs(top.top - before.top))}px ずれます(W37、W40)`)
+        before = top
+        const total = Math.min(SPEED_PRESSES, await page.locator(CHOICES).count())
+        for (let k = 0; k < total; k++) {
+          const normal = normalAfter.get(`${file}#${i}:${k}`)
+          if (normal === undefined) continue
+          await scene(page, i)
+          await settleTimed(page)
+          const choice = page.locator(CHOICES).nth(k)
+          if (!(await choice.count())) break
+          const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20)
+          const start = await figureTop(page)
+          await choice.click()
+          // ゆっくりのときは、結果が出るまで長くかかる。理由の文がふつうの速さのときと同じになるまで、20秒まで待つ
+          let now = ''
+          for (let t = 0; t < 66; t++) {
+            await page.waitForTimeout(300)
+            now = await reason(page)
+            if (now === normal) break
+          }
+          if ((await scene(page)).index !== i) continue
+          const after = await figureTop(page)
+          if (start && after && start.key === after.key && Math.abs(after.top - start.top) > 4) problems.push(`${where}: 「${name}」を押したあと、絵が上下に ${Math.round(Math.abs(after.top - start.top))}px ずれます(W37、W40)`)
+          if (now !== normal) problems.push(`${where}: 「${name}」を押したあとの理由の文が、ふつうの速さのときと違います(「${now.slice(0, 40)}」と「${normal.slice(0, 40)}」)。速さで結果を変えません(W40)`)
+        }
+      }
+    } catch (e) {
+      problems.push(`${file}(速さ: ${label}): 確かめている途中で止まりました(${(e as Error).message.split('\n')[0]})`)
+    }
+    await context.close()
+  }
 }
 
 // ブラウザは Playwright が入れたもの。CHROMIUM_PATH か CHROME_PATH があれば、そのブラウザを使う。
