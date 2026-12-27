@@ -65,6 +65,11 @@ a { color: var(--main); display: inline-block; padding: .5rem 0; }
 .calm-toggle[aria-checked=true] i { background: var(--main); }
 .calm-toggle[aria-checked=true] i::after { left: 23px; }
 .calm-note { margin: 0; font-size: .82rem; color: var(--sub); }
+.speed-row { display: grid; gap: .3rem; margin-top: .6rem; }
+.speed-title { margin: 0; font-weight: 700; }
+.speed-choice { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.speed-choice button { min-height: 44px; padding: 0 .3rem; border: 2px solid #8b8794; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.speed-choice button[aria-checked=true] { border-color: var(--main); background: var(--main); color: #fff; }
 </style>
 </head>
 <body>
