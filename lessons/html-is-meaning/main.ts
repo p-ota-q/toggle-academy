@@ -1,4 +1,4 @@
-import { $, calm, steadyText } from '../../shared/dom.ts'
+import { $, calm, el, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -144,7 +144,8 @@ async function jump(alive: Alive) {
     speech.classList.remove('idle')
     speech.textContent = speak(heading)
     const chip = document.createElement('li')
-    chip.innerHTML = `<code>${h.tagName.toLowerCase()}</code>${heading.text}`
+    // 見出しの文字は、ページから読んだ文字なので、HTML としてではなく文字として入れる
+    chip.append(el('code', '', h.tagName.toLowerCase()), heading.text)
     chips.append(chip)
     if (!(await sleep(beat(), alive))) return false
   }
@@ -165,7 +166,7 @@ function sceneListen(alive: Alive) {
     run: async () => {
       setControls()
       if (!(await jump(alive))) return
-      say(`声の「レベル」は${term('level')}です。こうして章の名前を順に聞いて、読みたいところを探します。`)
+      say(`声の${term('level', '「レベル」')}は、何段目の章かを表します。こうして章の名前を順に聞いて、読みたいところを探します。`)
       setControls({ label: '見出しの見つけ方を見る', run: () => flow.next() })
     },
   })
@@ -203,7 +204,7 @@ function sceneRedesign(alive: Alive) {
   mission.innerHTML = MISSION.redesign
   const options: Option[] = [
     { label: '「30分でできます」', right: false, why: '文字が大きくなっても、タグは p(段落)のままなので止まりません。' },
-    { label: '前と同じ3か所', right: true, why: 'CSS で見た目を変えても、HTML のタグはそのままです。読み上げソフトは、見た目ではなくタグを見ています。' },
+    { label: '前と同じ場所', right: true, why: 'CSS で見た目を変えても、HTML のタグはそのままです。読み上げソフトは、見た目ではなくタグを見ています。' },
     { label: 'どこにも止まらない', right: false, why: '小さく見えても、タグは h1 と h2 のままなので止まります。' },
   ]
   const choose = async (o: Option) => {
