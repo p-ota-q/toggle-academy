@@ -152,7 +152,8 @@ function setup(job: Job, joined = false) {
     sql.innerHTML =
       own(job.before).map((c) => charHtml(c)).join('') + '<span class="slot-empty">入力</span>' + own(job.after).map((c) => charHtml(c)).join('')
   } else sql.innerHTML = own(job.command).map((c) => charHtml(c)).join('')
-  if (job.kind === 'place') vals.innerHTML = joined ? typedChars(job.input) : '<span class="slot-empty">入力</span>'
+  // 値の段は、値を別に渡すときだけ使う。前の場面の値を残さない
+  vals.innerHTML = job.kind !== 'place' ? '' : joined ? typedChars(job.input) : '<span class="slot-empty">入力</span>'
   if (job.kind !== 'fixed') setField(job.input)
   clearResult()
   renderMembers()
@@ -192,8 +193,11 @@ async function send(job: Job, alive: Alive, joined = false): Promise<Outcome | n
   }
   const hasUser = (r: string) => [...sql.querySelectorAll('.u')].some((e) => e.classList.contains(r))
   const danger = hasUser('r-cmd') || hasUser('r-quote')
+  // 検索欄の文字が届いていないとき(入力を使わない文)は、その札を出さない(W07)
+  const fromField = document.querySelector('#sql .u, #vals .u') !== null
   keys.innerHTML =
-    '<span class="key k-val">値</span><span class="key k-cmd">命令</span><span class="key k-user">検索欄の文字</span>' +
+    '<span class="key k-val">値</span><span class="key k-cmd">命令</span>' +
+    (fromField ? '<span class="key k-user">検索欄の文字</span>' : '') +
     (danger ? '<span class="key k-bad">命令になった</span>' : '')
   sqlWhy.innerHTML = explainReading(job, out)
   sqlExplain.hidden = false
