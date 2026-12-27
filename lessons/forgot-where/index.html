@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ece8f2">
+<title>1人の名前を直すつもりが、全員が同じ名前になった | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>名前を1つ直す SQL</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <figure class="query" id="query" hidden>
+    <figcaption class="query-title" id="query-title">送る SQL</figcaption>
+    <ol class="sql" id="sql" aria-label="SQL の1文"></ol>
+  </figure>
+  <!-- SQL を送ると、DB の返事がここに戻ってくる -->
+  <p class="wire" id="wire" hidden><span class="token" aria-hidden="true"></span><span class="reply" id="reply" aria-live="polite"></span></p>
+  <section class="db" id="db" aria-label="DB の中" hidden>
+    <p class="db-title"><span>DB の中にある、会員の表</span><b class="kinds" id="kinds"></b></p>
+    <div class="mosaic" id="mosaic" role="img"></div>
+    <p class="legend">1マスが会員1人。色は名前ごとに違います</p>
+    <div class="lens" id="lens"></div>
+  </section>
+  <!-- 答えの理由や結果は、変わった表のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この SQL で、何件が変わりますか。間違えたら戻せますか？」</q>
+    <p>UPDATE は、WHERE に合う行を全部書きかえます。WHERE がなければ、表の全部の行です。DB は「本当によいですか？」とは聞かず、一瞬で終わり、多くの場合そのまま確定します。送る前に同じ WHERE の SELECT で数えておけば、思っていた件数かどうかが分かります。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>UPDATE で WHERE を書かないと、表の全部の行が対象になります。PostgreSQL や MySQL の公式の文書にも、そう書かれています。DELETE も同じで、WHERE がなければ全部の行を消します(レッスン「『片付けておいて』と頼んだら、本番のデータが消えた」)。</li>
+        <li>送ったとたんに確定するのは、多くの DB や道具が、1文ごとに確定する設定(自動コミット)で動くからです。PostgreSQL、MySQL、SQL Server は、ふつうこの設定です。Oracle の SQL*Plus のように、自分で COMMIT するまで確定しない道具もあります。</li>
+        <li>BEGIN で始めると、COMMIT するまで確定しません。UPDATE のあとに件数や中身を確かめ、違っていれば ROLLBACK で取り消せます(トランザクション)。確定したあとは、ROLLBACK では戻せません。PostgreSQL では、BEGIN の外で ROLLBACK を送ると、注意が出るだけで何も起きません。</li>
+        <li>DB の返事は、PostgreSQL なら「UPDATE 400」、MySQL のクライアントなら「Query OK, 400 rows affected (0.02 sec)」のような形です。この絵では日本語にしました。かかった時間は、表の大きさや DB によって変わります。</li>
+        <li>数えるときは、UPDATE と同じ WHERE を、そのまま SELECT COUNT(*) に付けます。WHERE を少しでも変えると、数えた行と書きかわる行がずれます。中身も見たいときは、SELECT * で当たった行を出します。</li>
+        <li>番号のように、1行ごとに必ず違う値が入る列を、主キーといいます。名前や都道府県は、ほかの人と同じになることがあるので、1人を選ぶ条件には向きません。</li>
+        <li>MySQL のクライアントには、主キーなどを使った WHERE や LIMIT のない UPDATE と DELETE を止める設定(--safe-updates)があります。道具の設定だけに頼らず、件数を確かめる習慣のほうが、どの DB でも効きます。</li>
+        <li>バックアップから戻すと、バックアップを取ったあとの変更(この絵では、今日入会した2人)は入っていません。戻すまで、ほかの人の変更を止めることもあります(レッスン「バックアップは毎晩あった。戻せなかった」)。</li>
+        <li>このレッスンでは、表や列の名前を日本語にしました。実際には members、name のような英語の名前がよく使われます。UPDATE のようなキーワードは、大文字でも小文字でも同じです。</li>
+        <li>名前と都道府県は、ありふれた名字と名前を組み合わせた架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
