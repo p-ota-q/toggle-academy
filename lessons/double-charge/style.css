@@ -37,10 +37,10 @@ h1 { font-size: 1rem; }
 .wire { position: relative; min-height: 4.4rem; }
 .track { position: absolute; left: 0; right: 0; height: 3px; border-radius: 2px; }
 .track.go { top: calc(38% - 1.5px); background: var(--go-bg); }
-.track.back { top: calc(72% - 1.5px); background: var(--back-bg); }
-.track-name { position: absolute; left: 0; right: 0; font-size: .56rem; font-weight: 800; line-height: 1.2; text-align: center; white-space: nowrap; }
+.track.ret { top: calc(72% - 1.5px); background: var(--back-bg); }
+.track-name { position: absolute; left: 50%; translate: -50% 0; font-size: .56rem; font-weight: 800; line-height: 1.2; text-align: center; white-space: nowrap; }
 .track-name.go { top: calc(38% - 1.35rem); color: var(--go); }
-.track-name.back { top: calc(72% + .3rem); color: var(--back); }
+.track-name.ret { top: calc(72% + .3rem); color: var(--back); }
 .slip { position: absolute; left: 0; z-index: 2; min-width: 1.4rem; height: 1.1rem; padding: 0 .25rem; border-radius: 6px; font-size: .62rem; font-weight: 800; line-height: 1.1rem; text-align: center; white-space: nowrap; opacity: 0; transition: translate .45s ease-in-out, opacity .15s; }
 .slip.req { top: calc(38% - .55rem); background: var(--go); color: #fff; }
 .slip.res { top: calc(72% - .55rem); background: var(--back); color: #fff; }

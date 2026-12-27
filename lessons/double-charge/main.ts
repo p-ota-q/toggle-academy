@@ -143,8 +143,8 @@ class Lane {
           <p class="ph-tags"><span class="ph-key" hidden></span><span class="ph-auto">自動の再試行</span></p>
         </div>
         <div class="wire" aria-hidden="true">
-          <span class="track go"></span><span class="track back"></span>
-          <span class="track-name go">リクエスト</span><span class="track-name back">レスポンス</span>
+          <span class="track go"></span><span class="track ret"></span>
+          <span class="track-name go">リクエスト</span><span class="track-name ret">レスポンス</span>
           <span class="slip req" data-at="start"></span>
           <span class="slip res" data-at="end"></span>
           <span class="cut">✕ 途切れた</span>
