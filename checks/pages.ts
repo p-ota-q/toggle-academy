@@ -678,26 +678,40 @@ const voiceHidden = (page: Page) => page.evaluate(() => {
 /** W19/ボタン: 幅 360px で、ボタンの文字が3行以上に折れているか、最後の行が1文字だけのボタンの文字。言葉の補足、読み上げ用に隠した文字、絵の中の文字は見ない */
 const wraps = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main button, #controls button')].flatMap((b) => {
   if (!b.getClientRects().length || b.matches('.term, .term-note-close') || b.closest('[hidden], details:not([open]), .term-note') || getComputedStyle(b).visibility === 'hidden') return []
-  // ボタンの中を、わざと行に分けて並べたもの(札と金額を縦に並べたカードなど)は、ブロックごとに行を数える
-  const blocks = new Map<Element, { top: number; bottom: number; count: number }[]>()
+  // ボタンの中を、わざと行に分けて並べたもの(札と金額を縦に並べたカード、改行を残したコードなど)は、ブロックごと、改行ごとに行を数える
+  const blocks = new Map<string, { top: number; bottom: number; count: number }[]>()
+  // ブロックごとの番号と、そのブロックで残した改行の数(行の区切り)
+  const ids = new Map<Element, number>()
+  const parts = new Map<Element, number>()
   const blockOf = (e: Element) => {
     for (let x: Element | null = e; x && x !== b; x = x.parentElement) if (!getComputedStyle(x).display.startsWith('inline')) return x
     return b
   }
-  const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT)
+  const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT)
   const range = document.createRange()
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    // <br> で分けた行も、わざと分けた行として数える
+    if (n instanceof HTMLBRElement && n.parentElement) {
+      const block = blockOf(n.parentElement)
+      parts.set(block, (parts.get(block) ?? 0) + 1)
+    }
+    if (n.nodeType !== Node.TEXT_NODE) continue
     const parent = n.parentElement
     if (!parent || parent.closest('svg')) continue
     const p = parent.getBoundingClientRect()
     if (p.width < 4 || p.height < 4 || getComputedStyle(parent).visibility === 'hidden') continue
     const text = n.textContent ?? ''
     const block = blockOf(parent)
-    if (!blocks.has(block)) blocks.set(block, [])
-    const lines = blocks.get(block)!
+    if (!ids.has(block)) ids.set(block, ids.size)
+    // 同じブロックの中で、改行で分けたあとの行は別に数える
+    const keepsBreaks = /^(pre|pre-wrap|pre-line|break-spaces)$/.test(getComputedStyle(parent).whiteSpace)
     for (let c = 0; c < text.length; ) {
       const ch = String.fromCodePoint(text.codePointAt(c)!)
       const end = c + ch.length
+      if (ch === '\n' && keepsBreaks) parts.set(block, (parts.get(block) ?? 0) + 1)
+      const key = `${ids.get(block)}:${parts.get(block) ?? 0}`
+      if (!blocks.has(key)) blocks.set(key, [])
+      const lines = blocks.get(key)!
       if (!/\s/.test(ch)) {
         range.setStart(n, c)
         range.setEnd(n, end)
