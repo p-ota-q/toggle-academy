@@ -1,0 +1,88 @@
+/* 色の意味: だいだいは「1人目から順に見る」、青は「真ん中を開いてしぼる」。どの場面でも同じにする */
+:root { --bg: #efe7d6; --ink: #2a2118; --paper: #fffdf7; --scan: #a3410f; --scan-bg: #ffe3cf; --half: #1b5a8f; --half-bg: #dcebfa; --ok: #12784a; --bad: #c4122f; --muted: #6a5f52; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.02rem; line-height: 1.55; }
+
+/* ---- 名簿。1ページに1人。開いたページだけ名前が見える ---- */
+.book { margin: .55rem 0 0; padding: .55rem .5rem .6rem; border-radius: 16px; background: var(--paper); }
+.book-head { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.book-head b { margin-left: .3rem; padding: .05rem .5rem; border-radius: 6px; background: var(--ink); color: #fff; font-size: .95rem; }
+.pages { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; margin: .45rem 0 0; padding: 0; list-style: none; }
+.page { position: relative; display: grid; grid-template-rows: 4.6rem auto; justify-items: center; min-width: 0; }
+.page .name { display: flex; align-items: center; justify-content: flex-start; width: 100%; height: 100%; padding: .25rem 0; border: 1.5px solid #b8ab97; border-radius: 4px; background: #e6dccb; writing-mode: vertical-rl; text-orientation: upright; font-size: clamp(.68rem, 3.2vw, .9rem); font-weight: 700; line-height: 1; letter-spacing: .02em; overflow: hidden; transition: background-color .25s, border-color .25s; }
+.page .no { margin-top: 2px; font: 600 .62rem/1.2 ui-monospace, Menlo, monospace; color: var(--muted); }
+/* 開いたページは白く、今開いているページは太い枠 */
+.page.seen .name { background: #fff; border-color: #8f8270; }
+.page.now .name { border: 2.5px solid var(--ink); background: #fff6b8; translate: 0 -4px; transition: translate .2s, background-color .25s; }
+/* 二分探索で、もう探さない半分 */
+.page.out .name { border-color: #d6ccbb; background: repeating-linear-gradient(135deg, #f4efe5 0 4px, #e3d9c8 4px 6px); color: var(--muted); }
+.page.found .name { border: 2.5px solid var(--ok); background: #d7f2e2; color: var(--ok); }
+/* 外れた答えで、残してしまう半分 */
+.page.wrong .name { border: 2px dashed var(--bad); background: #ffe4e8; }
+.page.miss .name { border: 2.5px solid var(--bad); }
+
+.tally { display: grid; gap: .2rem; margin-top: .5rem; min-height: 3.4rem; align-content: start; }
+.tally .row { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding: .15rem .5rem; border-radius: 8px; font-size: .88rem; font-weight: 700; }
+.tally .row b { font: 800 .95rem/1.4 ui-monospace, Menlo, monospace; white-space: nowrap; }
+.tally .scan { background: var(--scan-bg); color: var(--scan); }
+.tally .half { background: var(--half-bg); color: var(--half); }
+.tally .random { background: #f1e6f7; color: #6b2a8a; }
+.tally .none { color: var(--muted); }
+
+/* ---- かかる時間の棒。同じ物さしで比べる ---- */
+.race { margin: .55rem 0 0; padding: .55rem .65rem .7rem; border-radius: 16px; background: var(--paper); }
+.race-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .6rem; font-size: .82rem; font-weight: 700; color: var(--muted); }
+.race-scale { white-space: nowrap; }
+.lane { margin-top: .55rem; }
+.lane-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; font-size: .92rem; }
+.lane-title small { font-size: .78rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.scan .lane-title b { color: var(--scan); }
+.half .lane-title b { color: var(--half); }
+.track { position: relative; height: 26px; margin-top: .2rem; border-radius: 6px; background: #ece4d5; box-shadow: inset 0 0 0 1.5px #cfc3b0; }
+.fill { --seg: 0px; position: absolute; inset: 0 auto 0 0; border-radius: 6px; transition: width .6s ease-out; }
+.scan .fill { background-color: var(--scan); }
+.half .fill { background-color: var(--half); }
+/* 1回ずつの区切り。白い線の間が1回分 */
+.fill { background-image: linear-gradient(to right, transparent calc(var(--seg) - 2px), rgb(255 255 255 / .85) calc(var(--seg) - 2px)); background-size: var(--seg) 100%; background-repeat: repeat-x; }
+/* 端に収まらない棒は、右の端を切って、何倍かの札を付ける */
+.track.overflow .fill { border-radius: 6px 0 0 6px; clip-path: polygon(0 0, 96% 0, 100% 25%, 96% 50%, 100% 75%, 96% 100%, 0 100%); }
+.over { position: absolute; right: 6%; top: 50%; translate: 0 -50%; padding: 0 .4rem; border-radius: 5px; background: #fff; color: var(--ink); font-size: .78rem; font-weight: 800; white-space: nowrap; }
+.over:empty { display: none; }
+.lane-out { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-top: .15rem; font-size: .85rem; }
+.lane-out .steps { color: var(--muted); font-weight: 700; white-space: nowrap; }
+.lane-out .time { font-size: 1.15rem; white-space: nowrap; }
+.scan .time { color: var(--scan); }
+.half .time { color: var(--half); }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: var(--paper); }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった名簿や棒のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .wide { flex: 1 1 100%; min-height: 46px; font-size: .9rem; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、名簿や棒と操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .96rem; line-height: 1.5; }
+  .page { grid-template-rows: 4rem auto; }
+  .lane { margin-top: .35rem; }
+  .controls button, .controls a { min-height: 46px; }
+  .controls .wide { min-height: 44px; font-size: .86rem; }
+}

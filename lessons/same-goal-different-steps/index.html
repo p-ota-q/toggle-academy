@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efe7d6">
+<title>答えは同じ。片方は3分、片方は3年 | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>同じ答えに、違う手順</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 名簿。開いたページだけ名前が見える -->
+  <figure class="book" id="book" hidden>
+    <figcaption class="book-head">探す人 <b id="book-target"></b></figcaption>
+    <ol class="pages" id="pages" aria-label="名簿"></ol>
+    <div class="tally" id="tally"></div>
+  </figure>
+  <!-- かかる時間。2つの手順を、同じ物さしの棒で比べる -->
+  <figure class="race" id="race" hidden>
+    <figcaption class="race-head"><span id="race-amount"></span><span class="race-scale" id="race-scale"></span></figcaption>
+    <div class="lane scan" id="lane-scan">
+      <p class="lane-title"><b>1人目から順に見る</b><small class="speed"></small></p>
+      <div class="track"><i class="fill"></i><span class="over"></span></div>
+      <p class="lane-out"><span class="steps"></span><b class="time"></b></p>
+    </div>
+    <div class="lane half" id="lane-half">
+      <p class="lane-title"><b>真ん中を開いてしぼる</b><small class="speed"></small></p>
+      <div class="track"><i class="fill"></i><span class="over"></span></div>
+      <p class="lane-out"><span class="steps"></span><b class="time"></b></p>
+    </div>
+  </figure>
+  <!-- 答えの理由や結果は、変わった名簿や棒のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「量が100倍になっても、その手順で終わりますか？」</q>
+    <p>同じ答えにたどり着く手順(アルゴリズム)は、ふつういくつもあります。試すときの少ない量では、どれも一瞬で終わるので差が見えません。人数に比例して時間が伸びる手順は、量が100倍になると時間も100倍になり、機械を速くしても追いつけなくなります。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>量が増えたときに、手順の回数や時間がどう伸びるかを「計算量」といいます。1人目から順に見る手順(線形探索)は人数に比例して伸び、O(n) と書きます。真ん中を開いてしぼる手順(二分探索)は、人数が2倍になっても1回増えるだけで、O(log n) と書きます。</li>
+        <li>このレッスンの回数と時間は、いちばん後ろの人を探すとき(いちばん時間がかかるとき)で数え、休まずに続けたとして計算しました。探す人が名簿のどこにいるかが決まっていなければ、1人目から見る手順は、平均するとその半分ほどです。それでも、人数が100倍になれば時間も100倍になることは変わりません。</li>
+        <li>1回にかかる時間(1秒と7秒、機械の1秒に1万人)は、仕組みを見せるために決めた数です。本物のコンピューターでは1回がずっと短く、二分探索の1回が線形探索の7倍かかるとは限りません。それでも、量が増えたときの伸び方の違いは同じです。</li>
+        <li>真ん中を開いてしぼる手順が使えるのは、名簿があいうえお順に並んでいるからです。並んでいない名簿では、前か後ろかを決められないので、正しい答えが出ません。並べ直すのにも時間がかかります。</li>
+        <li>アルゴリズムと呼ぶには、ふつう、限りのある回数で必ず終わること、どの1歩もはっきり決まっていること、入力に対して正しい答えを出すことが求められます。「適当に開く」手順は、どこを開くかが決まっておらず、いない人を探すと終わりません。</li>
+        <li>データベースが大きな表から速く探せるのも、探す列をあらかじめ並べておき、全部を見ずに範囲をしぼれるようにしているからです(インデックス)。</li>
+        <li>棒の長さは、場面ごとに決めた物さし(端から端までの時間)で描いています。収まらない棒は、その何倍になるかを札で示しました。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
