@@ -118,7 +118,7 @@ function drawPhone(who: Who, page: Page | null, look: PhoneLook = {}) {
   const tag = page.edited ? '<span class="tag">書きかえた</span>' : ''
   const foot =
     look.done !== undefined
-      ? `<span class="done${look.done < DB.price[ITEM] ? ' bad' : ''}">${look.done}円で注文できました</span>`
+      ? `<span class="done${look.done < DB.price[ITEM] ? ' bad' : ''}">${look.done}円で注文済み</span>`
       : who === 'me'
         ? '<span class="buy">買う</span>'
         : ''

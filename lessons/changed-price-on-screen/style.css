@@ -87,6 +87,8 @@ code { font-family: inherit; }
 .stage.check .calc { margin-top: .25rem; padding-bottom: .2rem; }
 .stage.check .card { margin-top: .2rem; padding: .15rem .35rem; }
 .stage.check .result { line-height: 1.5; }
+.stage.check .calc > .box-title { min-height: 28px; padding-right: 2rem; }
+.stage.check .explain summary { width: 28px; height: 28px; top: 0; }
 
 /* ---- まとめ ---- */
 .ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
