@@ -172,15 +172,16 @@ function say(html: string) {
   revealAbove(voice, panel)
 }
 
-/** 場面の始めの状態。戻ったときも、答えを選び直したときも、ここから作り直す */
-function setup(w: Partial<World>, layout: 'picture' | 'ending' = 'picture') {
+/** 場面の始めの状態。戻ったときも、答えを選び直したときも、ここから作り直す。
+ *  答えを選び直すときは keep にして、答えのボタンを残す(動いているあいだ、ボタンが消えて並びが跳ばないように) */
+function setup(w: Partial<World>, layout: 'picture' | 'ending' = 'picture', keep = false) {
   closeTerms()
   trip.replaceChildren()
   world = { ...blank(), ...w }
   wasCovered = world.covered
   render()
   say('')
-  controls.replaceChildren()
+  if (!keep) controls.replaceChildren()
   document.body.dataset.layout = layout
   sceneBox.hidden = layout === 'ending'
   ending.hidden = layout !== 'ending'
@@ -235,7 +236,7 @@ const flow = createScenes([
       1,
       async (i, shown) => {
         const how = HOW[i]
-        setup(start())
+        setup(start(), 'picture', true)
         mission.innerHTML = MISSION.get
         const step = calm ? 250 : 650
         if (how === 'buy') {
@@ -248,7 +249,8 @@ const flow = createScenes([
           update({ phone: 'wait' })
           if (!(await sleep(step, alive))) return false
           update({ phone: 'fail' })
-          if (!(await sleep(step, alive))) return false
+          // 開店の日に、予約ページが開かないところを、少し長く見せる
+          if (!(await sleep(calm ? 400 : 1200, alive))) return false
           update({ time: `${ARRIVE_DAY}日後 届いた`, lines: ['機械が届いた', 'これから設置'], note: '' })
         } else {
           update({ time: '1分後', lines: ['地域 東京', 'サーバー 1台', '準備しています'] })
@@ -286,7 +288,7 @@ const flow = createScenes([
       1,
       async (i, shown) => {
         const place = PLACES[i]
-        setup(start())
+        setup(start(), 'picture', true)
         mission.innerHTML = MISSION.region
         if (place !== DEFAULT_PLACE) {
           update({ lines: [`地域 ${PLACE_NAME[place]}`, '名簿の置き場所', 'まだありません'], place })
@@ -317,7 +319,7 @@ const flow = createScenes([
       '予約ページは、どうなるでしょう？',
       1,
       async (i, shown) => {
-        setup(start())
+        setup(start(), 'picture', true)
         mission.innerHTML = MISSION.outage
         // 停電すると、建物の中の機械は、ほかの人の分も全部止まる
         update({ ...blackout(world), glow: '' })
@@ -347,7 +349,7 @@ const flow = createScenes([
       2,
       async (i, shown) => {
         const how = STOPS[i]
-        setup(start())
+        setup(start(), 'picture', true)
         mission.innerHTML = MISSION.idle
         if (how === 'close') update({ closed: true, glow: '' })
         if (how === 'return') update({ mine: 'returned', lines: ['地域 東京', 'サーバー なし', '返しました'], glow: '' })
