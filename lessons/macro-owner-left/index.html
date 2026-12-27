@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e6efe4">
+<title>作った人が異動した日から、だれも直せない Excel | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>請求書を作るマクロ</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="office" id="office" aria-label="チームと請求書のようす">
+    <div class="when">
+      <b class="when-label" id="when"></b>
+      <p class="log" id="log" aria-live="polite"></p>
+    </div>
+    <ol class="months" id="months" aria-hidden="true"></ol>
+    <div class="stage" id="stage"></div>
+    <table class="who" id="who">
+      <caption class="visually-hidden">だれが何をできるか</caption>
+      <thead><tr><td></td></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="load" id="load">
+      <span class="load-label">マクロが止まったら、手で作ると</span>
+      <span class="track" aria-hidden="true"><i class="fill" id="fill"></i><i class="deadline" id="deadline" hidden></i></span>
+      <b class="load-days" id="days"></b>
+    </div>
+  </section>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「これが止まったら、だれが直しますか。手でやる方法は残っていますか？」</q>
+    <p>マクロは仕事を何倍も速くします。そのぶん頼られて、止まったときに戻ってくる手作業も大きくなります。作った日に、何をするものか、どこを直すか、止まったら手でどうするかを書いておけば、作った人がいなくても直せます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンの会社、人、通数、日数は架空のものです。1通を手で作ると約36分、1日8時間として数えています。</li>
+        <li>マクロは、Excel の操作を記録したり、VBA というプログラムの言葉で書いたりして作ります。マクロの入ったファイルは、ふつう .xlsm という形で保存します。</li>
+        <li>やり方を1人しか知らない状態を「属人化」と呼びます。マクロに限らず、手作業の仕事でも起きます。マクロそのものが悪いのではなく、だれも直せない形で頼り続けることが危ないのです。</li>
+        <li>税率のように変わることのある値は、コードの中に直接書かず、表のマスや設定の場所に出しておくと、コードを読めない人でも変えられます。このレッスンの「直し方を書いて残す」には、税率を「設定」シートに出しておくことも含めています。</li>
+        <li>メモは書いて終わりではありません。年に1回くらい、メモのとおりに直したり、手で1通作ったりして、メモが古くなっていないか確かめます。2人目に中の読み方を教えておくと、さらに安心です。</li>
+        <li>手でやる手順が残っていても、量が増えると締め日に間に合わないことがあります。止まったときに何日かかるかも、ときどき見直します。</li>
+        <li>VBA のプロジェクトには、中を見られないようにパスワードをかけられます。パスワードを知る人がいなくなると、だれも中を見られず、直せません。</li>
+        <li>バックアップは、ファイルが消えたり壊れたりしたときに戻すためのものです。中身は取ったときのままなので、直し方は入っていません。</li>
+        <li>Excel には、マクロを動かさないようにする設定があります。会社の決まりでマクロが止められる日もあるので、税率の変更のほかにも、止まる理由はあります。</li>
+        <li>実際の税率の変更は、ふつう何か月も前に知らされます。それでも、直せる人がいなければ間に合いません。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
