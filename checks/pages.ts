@@ -93,6 +93,11 @@ async function look(page: Page, where: string, problems: string[]) {
     return folded || spilled ? [text.slice(0, 20)] : []
   }))
   for (const t of new Set(broken)) problems.push(`${where}: 「${t}」が、札の中で折り返すか、はみ出しています(W19)`)
+  // W40: 見えている「動きの速さ」のボタンは、指で押せる大きさ(高さ 44px 以上)で、選んだものが色で分かる
+  const speedButtons = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.speed-choice [role=radio]')].filter((b) => b.offsetParent).map((b) => ({ h: b.getBoundingClientRect().height, on: b.getAttribute('aria-checked') === 'true', bg: getComputedStyle(b).backgroundColor })))
+  if (speedButtons.some((b) => b.h < 44)) problems.push(`${where}: 「動きの速さ」のボタンが小さすぎます(高さ 44px 未満)。このページの CSS に、ボタンの形がありません(W40)`)
+  const picked = speedButtons.find((b) => b.on)
+  if (picked && speedButtons.some((b) => !b.on && b.bg === picked.bg)) problems.push(`${where}: 「動きの速さ」で選んでいるボタンが、ほかと見分けられません(W40)`)
 }
 const scene = (page: Page, to?: number) =>
   page.evaluate((to) => {
