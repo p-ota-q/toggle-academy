@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef1f6">
+<title>管理者のボタンを隠した。でも、頼めば消せた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>削除のボタンと、サーバー</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上が2台のスマホ。どちらも、画面(掲示板)と、その裏で動く配られた JS を描く。
+       下がサーバー。サーバーに見えるのは、届いたリクエストと、サーバーが持っている表だけ -->
+  <figure class="stage" id="stage">
+    <div class="phones" id="phones">
+      <section class="phone" id="phone-admin">
+        <p class="owner">管理者のスマホ</p>
+        <ul class="board" id="board-admin"></ul>
+        <div class="js" id="js-admin"></div>
+      </section>
+      <section class="phone" id="phone-member">
+        <p class="owner">会員のスマホ</p>
+        <ul class="board" id="board-member"></ul>
+        <div class="js" id="js-member"></div>
+      </section>
+      <p class="blind" id="blind" hidden>サーバーからは、どちらの画面も見えません</p>
+    </div>
+    <p class="lane" id="lane"></p>
+    <section class="server" id="server">
+      <p class="server-title">サーバー</p>
+      <div class="inbox" id="inbox"></div>
+      <div class="code" id="code"></div>
+      <p class="accounts" id="accounts"></p>
+    </section>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「ボタンを隠した人が直接頼んだら、サーバーは断りますか？」</q>
+    <p>ボタンを隠すと、その画面から押せなくなるだけです。画面を動かす JS は全員に配られ、同じリクエストはだれでも送れます。断るのはサーバーの仕事です。リクエストが届くたびに、ログインしているアカウントがそれをしてよいかを、サーバーが自分の持っている表で確かめます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>してよくない操作のボタンを画面に出さないのは、使いやすさのために良いことです。やめる必要はありません。守りは、それとは別にサーバーに置きます。</li>
+        <li>ほとんどの人は、ボタンのない操作を試しません。それでも、試す人が1人いれば起きます。ボタンを隠したことは、守りに数えずに作ります。</li>
+        <li>確かめるのは、ボタンのある操作だけではありません。見る、変える、消す、書き出すなど、サーバーが受け付ける全部のリクエストで、届くたびに確かめます。</li>
+        <li>管理者用の JS を分けて、会員には配らない作りもあります。それでも、リクエストの形は推測したり、ほかから知ったりできるので、守りにはなりません。JS を読みにくく書きかえる(難読化)のも同じです。</li>
+        <li>ログインしているかを確かめるのが認証、その操作をしてよいかを確かめるのが認可です。会員もログインはしているので、認証だけでは削除を断れません。</li>
+        <li>このレッスンでは、ログインを「アカウント7」のように書きました。本物では、ログインしたときにサーバーが発行した、推測できない長い文字列が Cookie に入って届き、サーバーはそれでアカウントを調べます。役割は、リクエストに書かれた値や、利用する人が書きかえられる値ではなく、サーバーの DB で調べます。</li>
+        <li>役割だけでなく、「その投稿を書いた本人か」を確かめる作りもあります。自分の投稿は消せて、他人の投稿は消せない、という決まりです(X23)。</li>
+        <li>断るときは、HTTP の 403 などを返します。あることを知られたくないものには、404 を返す作りもあります。断った記録を残しておくと、だれかが試した跡に気づけます。</li>
+        <li>セキュリティの手引きでも、同じことが言われています。OWASP Top 10(2021年版)は、アクセス制御の不備を1位に挙げ、アクセス制御は利用する人が手を出せないサーバー側のコードで行い、公開するもの以外は初めから断るように書いています。OWASP の認可の手引きも、リクエストのたびに権限を確かめるように書いています。弱点の一覧の CWE には、サーバーでするべき守りを画面側に任せている(CWE-602)、認可の確かめがない(CWE-862)という項目があります。</li>
+        <li>このレッスンのコードは、仕組みが分かるように日本語で書いています。</li>
+        <li>自分の権限を超えるリクエストを、他人のサービスに送って試してはいけません。法律にふれることがあります。確かめるのは、自分で作ったものか、確かめてよいと許しをもらったものだけにします。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
