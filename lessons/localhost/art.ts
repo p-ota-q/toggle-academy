@@ -104,16 +104,16 @@ function panel(who: 'left' | 'right', s: Side, p: Picture) {
   const glowUrl = who === 'left' && p.glow === 'left-url'
   return `<g class="device ${who}${who === 'right' && p.glow === 'right' ? ' glowing' : ''}">` +
     `<g class="frame"><rect x="${x0}" y="4" width="168" height="192" rx="14"/><text class="title left" x="${x0 + 10}" y="21">${esc(s.title)}</text></g>` +
-    (s.chip ? `<g class="chip"><rect x="${x0 + 168 - 8 - chipWidth(s.chip)}" y="9" width="${chipWidth(s.chip)}" height="17" rx="8.5"/><text x="${x0 + 168 - 8 - chipWidth(s.chip) / 2}" y="21.5">${esc(s.chip)}</text></g>` : '') +
+    (s.chip ? `<g class="chip"><rect x="${x0 + 168 - 6 - chipWidth(s.chip)}" y="9" width="${chipWidth(s.chip)}" height="17" rx="8.5"/><text x="${x0 + 168 - 6 - chipWidth(s.chip) / 2}" y="21.5">${esc(s.chip)}</text></g>` : '') +
     `<g class="browser"><rect x="${x}" y="28" width="132" height="86" rx="6"/>${urlBar(x, s.url, glowUrl)}${pageArea(x, s.page)}</g>` +
     slot(x, s.slot) +
     (s.tag ? `<g class="tag ${who}"><rect x="${x0 + 6}" y="168" width="156" height="22" rx="11"/><text x="${x0 + 84}" y="183">${tagText(s.tag)}</text></g>` : '') +
     '</g>'
 }
-/** 札の幅。日本語は1字 10px、英数字は 6px として、前後に余白を足す */
+/** 札の幅。文字は 9.5px なので、日本語は1字 9.5px、英数字は 5.5px として、前後に余白を足す */
 function chipWidth(text: string) {
-  const w = [...text].reduce((sum, ch) => sum + (/[ -~]/.test(ch) ? 6 : 10.5), 0)
-  return Math.ceil(w + 14)
+  const w = [...text].reduce((sum, ch) => sum + (/[ -~]/.test(ch) ? 5.5 : 9.5), 0)
+  return Math.ceil(w + 12)
 }
 const tagText = (tag: string) => (tag.startsWith('localhost') ? `<tspan class="lh">localhost</tspan>${esc(tag.slice(9))}` : esc(tag))
 
@@ -136,7 +136,8 @@ export function draw(p: Picture) {
       : `<path class="net" d="M180 214 V 222"/><g class="public ${p.server}"><rect x="110" y="222" width="140" height="31" rx="8"/><text class="public-name" x="180" y="235">公開用のサーバー</text><text class="public-state" x="180" y="248">${p.server === 'app' ? '買い物メモが動いています' : 'いつも動いています'}</text></g>`
   const gate = p.tunnel ? `<g class="gate"><rect x="10" y="168" width="156" height="22" rx="11"/><text x="88" y="183">トンネル(外からの入口)</text></g>` : ''
   const sleep = p.asleep ? `<g class="sleep"><rect x="6" y="28" width="164" height="166" rx="10"/><text x="88" y="106">閉じてスリープ中</text></g>` : ''
-  return net + server + panel('left', p.left, p) + (p.right ? panel('right', p.right, p) : '') + gate + sleep + trails(p.trails)
+  // トンネルの入口は PC の外側の入口なので、閉じた PC の暗さより上に描く
+  return net + server + panel('left', p.left, p) + (p.right ? panel('right', p.right, p) : '') + sleep + gate + trails(p.trails)
 }
 
 /** 読み上げのための、絵の説明 */

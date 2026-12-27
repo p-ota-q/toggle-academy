@@ -9,7 +9,7 @@ main { padding: 0; }
 .mission { padding: 0 .75rem; font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
 
 /* 背の低い画面でも、2台の機械と操作が一度に見えるようにする。上の文と操作の分を引いた高さに合わせて、絵を縮める(W26) */
-.scene { width: clamp(230px, calc((100svh - 330px) * 1.4), 100%); margin: .3rem auto 0; padding: 0 .75rem; }
+.scene { width: clamp(230px, calc((100svh - 300px) * 1.4), 100%); margin: .3rem auto 0; padding: 0 .75rem; }
 @media (max-height: 700px) {
   .mission { font-size: .95rem; }
   .voice { font-size: .9rem; }
@@ -20,10 +20,10 @@ main { padding: 0; }
 
 /* 機械の枠 */
 .frame rect { fill: #f8fafc; stroke: var(--ink); stroke-width: 2; }
-.frame .title { font-size: 12.5px; }
+.frame .title { font-size: 12px; }
 .device.glowing .frame rect { stroke: var(--glow); stroke-width: 3.5; animation: glow 1.2s ease-in-out infinite; }
 .chip rect { fill: var(--ink); }
-.chip text { fill: #fff; font-size: 10px; }
+.chip text { fill: #fff; font-size: 9.5px; }
 
 /* ブラウザ */
 .browser > rect { fill: #fff; stroke: #8796a5; stroke-width: 1.5; }
@@ -64,7 +64,7 @@ main { padding: 0; }
 .gate rect { fill: #f3ecfb; stroke: var(--phone); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .scene .gate text { font-size: 11px; }
 /* 閉じた PC。形は動かさず、暗さだけで見せる */
-.sleep rect { fill: #0e1622; opacity: .8; }
+.sleep rect { fill: #0e1622; opacity: .9; }
 .scene .sleep text { fill: #fff; font-size: 13px; }
 
 /* 頼みが通った道。だれの頼みかで色を分ける(W06) */
@@ -84,7 +84,7 @@ main { padding: 0; }
 @keyframes glow { 50% { stroke-opacity: .25; } }
 
 /* ---- 答えの理由。変わった絵のすぐ下に、要点だけを出す(W34) ---- */
-.voice { position: relative; margin: .5rem .75rem 0; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice { position: relative; margin: .75rem .75rem 0; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
 .voice::before { content: ""; position: absolute; bottom: 100%; left: 50%; border: 8px solid transparent; border-bottom-color: #fff; }
 .voice:empty { display: none; }
 

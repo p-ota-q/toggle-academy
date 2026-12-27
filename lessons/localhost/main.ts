@@ -268,7 +268,7 @@ const flow = createScenes([
     mission.innerHTML = MISSION.send
     const REASON = [
       `URL の文字は届きましたが、アプリは届いていません。友だちのスマホは localhost を自分自身と読み、その中に開発サーバーはありませんでした。`,
-      `友だちのスマホは localhost を自分自身と読みました。その中の 3000番で待っているプログラムはないので、「${term('refused', '接続が拒否されました')}」と出ました。`,
+      `友だちのスマホは localhost を自分自身と読みました。その中の 3000番で待っているプログラムはないので、${term('refused', '接続が拒否されました')}。`,
     ]
     quiz(['同じページが見える', 'つながらない'], '友だちのスマホでは？', 1, async (i, shown) => {
       setup({ ...start(), glow: '' }, 'picture', true)
