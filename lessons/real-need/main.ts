@@ -281,7 +281,7 @@ class Work {
 /** 作業の行を、ひと目で全部見せる(場面の始めの状態を作るため) */
 function showAll(work: Work, job: Job) {
   job.steps.forEach((s, i) => work.set(i, s))
-  work.goalShown = true
+  work.showGoal()
   work.showTotal()
 }
 
@@ -311,6 +311,8 @@ function hearing(
     request: string
     questions: Question[]
     need: Reveals[]
+    /** true なら、need のどれか1つが見えれば先へ進める。○ の答えのあと、先へ進めないままにしないため */
+    any?: boolean
     reveal: string
     next: string
   },
@@ -322,7 +324,7 @@ function hearing(
   const seen = new Set<Reveals>()
   let misses = 0
   let busy = false
-  const done = () => setup.need.every((r) => seen.has(r))
+  const done = () => (setup.any ? setup.need.some((r) => seen.has(r)) : setup.need.every((r) => seen.has(r)))
 
   const buttons = () =>
     setControls(
@@ -369,6 +371,7 @@ function hearing(
     busy = true
     say('')
     setControls()
+    // 答えを見るときは、正解の質問を全部聞く(どれか1つで進める場面でも、全部を見せる)
     for (const q of setup.questions.filter((q) => setup.need.includes(q.reveals))) if (!(await apply(q))) return
     busy = false
     say(setup.reveal)
@@ -511,9 +514,10 @@ function sceneAnother(alive: Alive) {
     job: SIGNUPS,
     sketch: { kind: 'print', caption: '頼まれた物' },
     request: SAY.print,
-    need: ['after'],
+    need: ['before', 'after'],
+    any: true,
     next: 'まとめ',
-    reveal: '答えは「印刷したら、次に何をしますか？」でした。印刷の先には、1人ずつの電話が待っていました。',
+    reveal: '答えは「今は、どうしていますか？」と「印刷したら、次に何をしますか？」でした。印刷の先には、1人ずつの電話が待っていました。',
     questions: [
       { label: '1日に何枚くらい印刷しますか？', answer: SAY.count, reveals: 'nothing', refine: 'count', why: blind },
       {
