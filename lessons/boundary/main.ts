@@ -66,7 +66,7 @@ const MISSION = {
   try: `送料の決まりを、${term('if')} を使ってコードにしました。4,000円と6,000円の買い物で${term('run')}して、決まりどおりか確かめましょう。`,
   edge: `今度は決まりの境目、ちょうど5,000円で実行します。2行目の ${term('gt', '<code>5000 &gt; 5000</code>')} は「はい」と「いいえ」のどちらでしょうか？`,
   zoom: 'コードを全部の金額で実行して、決まりと並べました。4,000円と6,000円の2回では、なぜ気づけなかったのでしょうか？',
-  fix: `2行目の${term('cmp')}と数を直して、「5,000円以上」にします。正しいのはどれか、4,999円、5,000円、5,001円で試します。`,
+  fix: `2行目の${term('cmp')}と数を直して「5,000円以上」にします。どれが正しいか、境目とその両どなりの金額で試します。`,
   hidden: '別の決まりで書いたコードです。中は見えません。決まりどおりかを3回だけ試せるなら、どの個数で試しますか？',
   ending: '数の決まりを見たら、こう聞いてみてください。',
 }
@@ -180,6 +180,8 @@ class Ruler {
   code: Lane
   private lens: HTMLElement | null = null
   private col: HTMLElement | null = null
+  /** 試した値。目盛りの数字に印を付ける */
+  private tried = new Set<number>()
   constructor(view: View) {
     this.view = view
     this.rule = new Lane($('#lane-rule'))
@@ -199,8 +201,11 @@ class Ruler {
     ticks.replaceChildren(
       ...view.ticks.map((v) => {
         const s = document.createElement('span')
+        const x = at(view, v + 0.5)
         s.textContent = view.from >= 100 ? yen(v) : String(v)
-        s.style.left = `${at(view, v + 0.5)}%`
+        s.style.left = `${x}%`
+        // はしの数字は、数直線の外にはみ出さないように寄せる
+        s.className = `${x < 3 ? 'start' : x > 97 ? 'end' : ''}${this.tried.has(v) ? ' tried' : ''}`
         return s
       }),
     )
@@ -212,16 +217,22 @@ class Ruler {
     node.style.left = `${at(this.view, from)}%`
     node.style.width = `${(to + 1 - from) * unit(this.view)}%`
   }
-  /** 今試している値の列を光らせる。null で消す */
+  /** 今試している値の列を光らせる。null で消す。試した値は、目盛りの数字に印を残す */
   point(v: number | null) {
     this.col?.remove()
     this.col = null
     if (v === null) return
+    this.mark(v)
     this.col = document.createElement('i')
     this.col.className = 'col'
     this.col.dataset.v = String(v)
     over.append(this.col)
     this.place(this.col, v, v)
+  }
+  /** 試した値として、目盛りの数字に印を付ける */
+  mark(v: number) {
+    this.tried.add(v)
+    this.layout()
   }
   /** 次に「拡大する」で大きく見せる範囲を囲む。null で消す */
   zoomTo(next: View | null) {
@@ -243,7 +254,7 @@ type Prog = 'fee' | 'order'
 const kindFee = (fee: number): Kind => (fee === 0 ? 'yes' : 'no')
 const kindOrder = (a: Answer): Kind => (a === '受付' ? 'yes' : 'no')
 const feeText = (fee: number) => (fee === 0 ? '無料' : `${fee}円`)
-const opHtml = (op: string) => op.replace('>', '&gt;')
+const opHtml = (op: string) => op.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 interface CodeView {
   cond: Cond
@@ -264,9 +275,33 @@ function codeLines(prog: Prog, s: CodeView) {
     ? ['<span class="kw">let</span> shipping = 500', `<span class="kw">if</span> (${left} ${cond}) {`, '  shipping = 0', '}']
     : ['<span class="kw">let</span> result = <span class="str">"受付"</span>', `<span class="kw">if</span> (${left} ${cond}) {`, '  result = <span class="str">"お断り"</span>', '}']
 }
+/** 行ごとの「?」で開く、その行の意味(W15) */
+function explains(prog: Prog, s: CodeView) {
+  const how = s.slot
+    ? 'どう比べるかを、下のボタンで選びます。'
+    : `${s.cond.op === '>' ? `${s.cond.n} より大きい` : `${s.cond.n} 以上(${s.cond.n} より大きいか、等しい)`}かを比べます。`
+  return prog === 'fee'
+    ? [
+        '送料の変数 shipping を作って、まず 500 を入れます。',
+        `合計 total が ${how}「はい」のときだけ、3行目へ進みます。`,
+        'shipping を 0 にします。送料が無料になります。',
+        'if の { } の終わりです。',
+      ]
+    : [
+        '結果の変数 result を作って、まず「受付」を入れます。',
+        `個数 count が ${how}「はい」のときだけ、3行目へ進みます。`,
+        'result を「お断り」にします。',
+        'if の { } の終わりです。',
+      ]
+}
 function drawCode(prog: Prog, s: CodeView) {
+  const notes = explains(prog, s)
   code.innerHTML = codeLines(prog, s)
-    .map((html) => `<li class="line"><code class="src">${html}</code><span class="note"></span></li>`)
+    .map(
+      (html, i) =>
+        `<li class="line"><code class="src">${html}</code><span class="note"></span>` +
+        `<details class="explain"><summary aria-label="${i + 1}行目の意味">?</summary><p>${notes[i]}</p></details></li>`,
+    )
     .join('')
 }
 const lineAt = (i: number) => code.querySelectorAll<HTMLElement>('.line')[i]
@@ -364,6 +399,7 @@ function feeStage(view: View) {
 /** 試した値の答えを、拡大していない数直線に札で置く */
 function pinFee(r: Ruler, v: number, fee: number) {
   const expect = ruleFee(v)
+  r.mark(v)
   r.rule.chip(v, kindFee(expect), feeText(expect), false)
   r.code.chip(v, kindFee(fee), feeText(fee), fee !== expect)
   r.layout()
