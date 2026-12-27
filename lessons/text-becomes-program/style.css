@@ -1,6 +1,6 @@
 /* 色の意味: 青は「アプリを作った人が書いた文字」、だいだいは「名前の欄に書かれた文字」(どちらも絵の中だけの色で、ブラウザには届かない)。
    黒い札はブラウザがタグとして読んだところ、むらさきは文字参照、赤は動いた命令。どの場面でも同じにする */
-:root { --bg: #f3ecdf; --ink: #1f2430; --app: #1d5fbf; --user: #c2410c; --plain: #a9a294; --ref: #5b33a6; --ref-bg: #efe7ff; --bad: #c4122f; --bad-bg: #ffe9ec; --ok: #12784a; --ok-bg: #e3f5ea; --now: #fff1a8; }
+:root { --bg: #f3ecdf; --ink: #1f2430; --app: #1d5fbf; --user: #a8360b; --plain: #a9a294; --ref: #5b33a6; --ref-bg: #efe7ff; --bad: #c4122f; --bad-bg: #ffe9ec; --ok: #12784a; --ok-bg: #e3f5ea; --now: #fff1a8; }
 body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
 header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
 header { display: flex; align-items: center; gap: .75rem; }
@@ -61,7 +61,8 @@ h1 { font-size: 1rem; }
 .from, .out, .mixer { padding: .35rem .5rem .4rem; border: 2.5px solid #c9c2b4; border-radius: 12px; background: #fff; transition: border-color .25s, background-color .25s, opacity .25s; }
 .from-title, .out-title { font-size: .75rem; font-weight: 700; color: #4f4a40; }
 .mini { display: flex; flex-wrap: wrap; margin-top: .15rem; }
-.mini .ch { font-size: .74rem; border-bottom-width: 3px; }
+.unit { display: inline-flex; white-space: nowrap; }
+.mini .ch { font-size: .7rem; border-bottom-width: 3px; }
 .mini .ch.program { font-size: .66rem; }
 .from.on { border-color: var(--ink); }
 .from.blocked { border-color: var(--bad); background: var(--bad-bg); }
@@ -85,9 +86,13 @@ h1 { font-size: 1rem; }
 /* ---- 6. 一覧のページを作るコードと、その画面 ---- */
 .maker { margin-top: .5rem; }
 .code { margin: 0; padding: .3rem; list-style: none; background: #fff; border-radius: 14px; counter-reset: line; }
-.line { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: 36px; padding: .1rem 2.4rem .1rem 1.6rem; border-radius: 8px; }
+.line { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: 36px; padding: .1rem .2rem .1rem 1.6rem; border-radius: 8px; }
+/* 行の「?」は答えたあとに出る。そのときだけ右を空ける */
+.line:has(.explain) { padding-right: 2.4rem; }
 .line::before { counter-increment: line; content: counter(line); position: absolute; left: .25rem; top: .5rem; width: 1rem; color: #5d574c; font: 600 .72rem/1.5 ui-monospace, Menlo, monospace; text-align: right; }
-.src { white-space: pre-wrap; font-size: clamp(.74rem, 3.4vw, .9rem); line-height: 1.5; font-weight: 600; }
+.src { white-space: pre-wrap; font-size: clamp(.72rem, 3.3vw, .9rem); line-height: 1.5; font-weight: 600; }
+/* 文字列や関数の名前の途中では折り返さない */
+.src .str, .src .fn { white-space: pre; }
 .src .str { color: #8a3b0a; }
 .src .fn { padding: 0 .15em; border-radius: 4px; background: var(--ok-bg); color: var(--ok); }
 .pick { display: block; width: 100%; min-height: 34px; padding: .15rem .35rem; border: 2px dashed #b5ad9d; border-radius: 8px; background: #fff; text-align: left; }
@@ -99,7 +104,8 @@ h1 { font-size: 1rem; }
 .explain[open] summary { background: var(--ink); color: #fff; }
 .explain p { margin: .25rem 0 .2rem; padding-top: .3rem; border-top: 1.5px dashed rgb(31 36 48 / .3); line-height: 1.55; font-weight: 500; }
 
-.page { margin-top: .5rem; padding: .3rem .6rem .5rem; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; transition: border-color .25s, background-color .25s; }
+.code { margin-top: .5rem; }
+.page { padding: .3rem .6rem .5rem; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; transition: border-color .25s, background-color .25s; }
 .page-title { font-size: .72rem; font-weight: 700; color: #4f4a40; }
 .page h2 { font-size: 1rem; }
 .page p { font-size: .9rem; }

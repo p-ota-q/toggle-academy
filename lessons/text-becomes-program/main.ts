@@ -188,7 +188,7 @@ function predict(alive: Alive, setup: { name: Name; escaped?: boolean; options: 
     drawScreen(render(segs))
     answered = true
     buttons()
-    say(`${verdict(o.right)}${o.why}`)
+    say(o.why)
   }
   buttons()
 }
@@ -235,8 +235,13 @@ type RouteResult = 'ran' | 'safe' | 'blocked' | 'none'
 function sceneWhere(alive: Alive) {
   routes.hidden = false
   const bad = scriptName()
+  // タグの途中で折り返さないよう、ブラウザが読むまとまりごとに並べる(色は、だれが書いたか)
   const mini = (target: HTMLElement, list: Ch[]) => {
-    target.replaceChildren(...list.map(charEl))
+    target.replaceChildren(...read(list).map((s) => {
+      const seg = el('span', 'unit')
+      seg.append(...s.chars.map(charEl))
+      return seg
+    }))
   }
   routes.querySelectorAll<HTMLElement>('[data-name]').forEach((m) => mini(m, bad.chars))
   const parts = {
