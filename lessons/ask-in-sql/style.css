@@ -1,0 +1,132 @@
+/* 色の意味: 緑は「どの表か」、青は「どの行か」、紫は「どの列か」。だいだいは DB の中の本物を書きかえたところ、赤は消したところ。どの場面でも同じにする */
+:root {
+  --bg: #e4ece6; --ink: #1b2a33; --muted: #56616b;
+  --t: #17703f; --t-bg: #d8f1e1;
+  --r: #1a56b0; --r-bg: #dce8fb;
+  --c: #7438a8; --c-bg: #efe3fa;
+  --w: #b23c06; --w-bg: #ffe0cc;
+  --x: #c4122f; --x-bg: #ffe1e6;
+  --now: #fff1a8;
+  --row: 1.8rem;
+}
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.02rem; line-height: 1.5; }
+/* 日本語の頼みのかたまりに、SQL のかたまりと同じ色の線を引く */
+.k-table, .k-rows, .k-cols { padding: 0 .1em; border-radius: 4px; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.k-table { background: var(--t-bg); text-decoration-color: var(--t); }
+.k-rows { background: var(--r-bg); text-decoration-color: var(--r); }
+.k-cols { background: var(--c-bg); text-decoration-color: var(--c); }
+
+/* ---- 送る SQL ---- */
+.query { margin: .5rem 0 0; padding: .3rem .35rem .35rem; border-radius: 14px; background: #fff; }
+.query-title { padding: 0 .35rem; font-size: .75rem; font-weight: 700; color: var(--muted); }
+/* 2行の文も3行の文も、同じ高さにして、下の表が場面ごとに上下しないようにする(W37) */
+.sql { display: grid; align-content: start; min-height: calc(3 * 36px + 2px); margin: 0; padding: 0; list-style: none; }
+.clause { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .4rem; min-height: 36px; padding: .15rem 2.6rem .15rem .45rem; border-radius: 9px; box-shadow: inset 4px 0 0 transparent; transition: background-color .2s, box-shadow .2s; }
+.src { white-space: pre-wrap; font-size: clamp(.84rem, 3.9vw, .98rem); line-height: 1.5; font-weight: 600; }
+.kw { color: #5a2a96; font-weight: 800; }
+.clause.now { background: var(--now); }
+.role { display: none; padding: 0 .45em; border-radius: 99px; font-size: .74rem; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+.clause.lit .role { display: inline-block; }
+.clause.lit[data-role=table] { box-shadow: inset 4px 0 0 var(--t); }
+.clause.lit[data-role=table] .role { background: var(--t-bg); color: var(--t); }
+.clause.lit[data-role=rows] { box-shadow: inset 4px 0 0 var(--r); }
+.clause.lit[data-role=rows] .role { background: var(--r-bg); color: var(--r); }
+.clause.lit[data-role=cols] { box-shadow: inset 4px 0 0 var(--c); }
+.clause.lit[data-role=cols] .role { background: var(--c-bg); color: var(--c); }
+.clause.lit[data-role=values] { box-shadow: inset 4px 0 0 var(--w); }
+.clause.lit[data-role=values] .role { background: var(--w-bg); color: var(--w); }
+/* かたまりの意味。送ったあとに、右の「?」で開く */
+.explain { flex-basis: 100%; font-size: .82rem; }
+.explain summary { position: absolute; top: 1px; right: 2px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain[open] summary { background: var(--ink); color: #fff; }
+.explain p { margin: .2rem 0 .15rem; padding-top: .25rem; border-top: 1.5px dashed rgb(27 42 51 / .3); line-height: 1.55; font-weight: 500; }
+
+/* ---- DB の中 ---- */
+.db { margin-top: .5rem; padding: .35rem .45rem .45rem; border: 2.5px solid var(--ink); border-radius: 16px; background: #f6f7f5; }
+.db-title { font-size: .75rem; font-weight: 700; color: var(--muted); }
+.tabs { display: flex; gap: .35rem; margin-top: .2rem; }
+.tab { padding: .05rem .6rem; border: 2px solid #b9c1c7; border-bottom: 0; border-radius: 8px 8px 0 0; background: #e9ecee; color: var(--muted); font-size: .8rem; font-weight: 700; white-space: nowrap; transition: background-color .2s, border-color .2s, color .2s; }
+.tab.on { border-color: var(--ink); background: #fff; color: var(--ink); }
+.tab.on.picked { border-color: var(--t); background: var(--t-bg); color: var(--t); }
+/* 行が足されても、消えても、表の外の並びが動かないように、6行分の高さを取っておく(W27) */
+.sheet { min-height: calc(7 * var(--row) + 6px); border: 2px solid var(--ink); border-radius: 0 8px 8px 8px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.sheet.picked { border-color: var(--t); box-shadow: 0 0 0 2px var(--t-bg); }
+
+.grid { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .86rem; }
+.grid th, .grid td { height: var(--row); padding: 0 .35rem; border-bottom: 1px solid #dde1e4; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color .2s, color .2s, box-shadow .2s; }
+.grid th { background: #eef1f3; font-size: .76rem; color: #3f4b54; }
+.grid td[data-col=番号], .grid td[data-col=ポイント], .grid td[data-col=会員番号] { font-variant-numeric: tabular-nums; }
+/* DB が条件を確かめている行のマス */
+.grid th.cond { background: var(--r-bg); color: var(--r); }
+.grid td.checking { background: var(--now); box-shadow: inset 0 0 0 2px var(--r); }
+/* 条件に合った行は青、合わなかった行は灰色 */
+.grid tr.hit td { background: var(--r-bg); }
+.grid tr.hit td:first-child { box-shadow: inset 4px 0 0 var(--r); }
+.grid tr.miss td { color: var(--muted); background: #f3f4f5; }
+/* 選んだ列は紫。合った行の、選んだ列のマスが、返す値か書きかえる値 */
+.grid th.col { background: var(--c-bg); color: var(--c); }
+.grid tr.hit td.col { background: var(--c-bg); box-shadow: inset 0 0 0 2px var(--c); font-weight: 800; }
+.grid tr.miss td.col { background: #f0ebf5; }
+/* DB の中の本物を書きかえたマス */
+.grid tr.hit td.written { background: var(--w-bg); box-shadow: inset 0 0 0 2px var(--w); color: var(--ink); }
+.grid td .old { color: #5f4a3f; font-size: .78rem; font-weight: 700; text-decoration-color: var(--w); text-decoration-thickness: 2px; }
+.grid td .new { color: var(--w); }
+/* 足した行と、消える行 */
+.grid tr.added td { background: var(--w-bg); font-weight: 700; animation: appear .45s ease-out; }
+.grid tr.added td:first-child { box-shadow: inset 4px 0 0 var(--w); }
+.grid tr.removed td { height: var(--row); padding: 0 .5rem; border: 2px dashed var(--x); background: #fff; color: var(--x); font-size: .78rem; font-weight: 800; text-align: center; }
+.grid tr.gone td { background: var(--x-bg); color: var(--x); text-decoration: line-through; text-decoration-thickness: 2px; animation: fade .55s ease-in forwards; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes fade { to { opacity: .35; } }
+
+/* ---- 返ってきたもの ---- */
+.reply { position: relative; margin-top: 1.15rem; padding: .4rem .6rem .5rem; border-radius: 12px; background: #fff; animation: appear .4s ease-out; }
+.reply.copy { box-shadow: inset 0 0 0 2px var(--c); }
+.reply.note { box-shadow: inset 0 0 0 2px var(--w); }
+.reply::before { content: "↓"; position: absolute; top: -1.1rem; left: 1.2rem; font-weight: 900; color: var(--ink); line-height: 1; }
+.reply-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.reply .count { font-size: .8rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.reply .count.big { font-size: 1rem; color: var(--w); }
+.grid.small { margin-top: .15rem; font-size: .9rem; }
+.grid.small th, .grid.small td { height: 1.6rem; }
+.grid.small td { background: var(--c-bg); font-weight: 700; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(返ってきたもののすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; text-wrap: balance; }
+/* 答えは2つずつ並べる。3つ横に並べると、文字が3行に折れる */
+.controls .answer { flex: 1 1 40%; font-size: .95rem; }
+.controls .answer.chosen:disabled { box-shadow: inset 0 0 0 3px var(--now); }
+.controls button:disabled { cursor: default; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、SQL と表と、下の操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  :root { --row: 1.6rem; }
+  .mission { font-size: .96rem; }
+  .sql { min-height: calc(3 * 32px + 2px); }
+  .clause { min-height: 32px; padding-block: .05rem; }
+  .src { font-size: clamp(.8rem, 3.7vw, .92rem); }
+  .grid { font-size: .82rem; }
+  .controls button, .controls a { min-height: 46px; }
+}
