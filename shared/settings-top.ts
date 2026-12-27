@@ -1,4 +1,4 @@
 // トップページの設定。ページの中に、そのまま置く
-import { calmSwitch } from './settings.ts'
+import { calmSwitch, speedChoice } from './settings.ts'
 
-document.querySelector('#settings')?.append(calmSwitch())
+document.querySelector('#settings')?.append(calmSwitch(), speedChoice())

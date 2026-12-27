@@ -1,7 +1,7 @@
 // 絵: 左に値の箱、まん中に画面を描く係(React では部品の関数)、右にスマホの画面。上にコード。
 // 何が起きるかは model.ts が決め、ここは出来事を1つずつ見せるだけ。
 // 動きを減らしているときは、動かさずに、すぐ結果の形にする(色の変化だけ残す)。待ち時間は長くしない(W31)
-import { calm } from '../../shared/dom.ts'
+import { calm, pace } from '../../shared/dom.ts'
 import type { Alive } from '../../shared/scenes.ts'
 import { createWorld, type Beat, type Mode, type World } from './model.ts'
 
@@ -61,7 +61,7 @@ function tween(ms: number, step: (t: number) => void, alive: Alive) {
 }
 /** 止まって見せる間。動きを減らしているときは、ほとんど待たない */
 const hold = (ms: number, alive: Alive) =>
-  new Promise<boolean>((done) => setTimeout(() => done(alive()), calm ? 30 : ms))
+  new Promise<boolean>((done) => setTimeout(() => done(alive()), calm ? 30 : ms * pace))
 const between = (from: Point, to: Point, t: number): Point => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t]
 
 const codeHtml = (setup: Setup) => setup.blocks
@@ -192,7 +192,7 @@ export class Stage {
     g.classList.remove('flash')
     void g.getBoundingClientRect()
     g.classList.add('flash')
-    setTimeout(() => g.classList.remove('flash'), 700)
+    setTimeout(() => g.classList.remove('flash'), 700 * pace)
   }
 
   private showScreen() {

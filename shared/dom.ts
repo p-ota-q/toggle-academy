@@ -36,7 +36,64 @@ export function setCalm(on: boolean) {
   applyCalm()
 }
 
-export const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, calm ? Math.min(ms, 250) : ms))
+/* ---- 動きの速さ(W40) ----
+ * 動きが速くて追いつけない人のために、「ゆっくり」「ふつう」「はやい」を選べる。この端末に覚え、どのページでも同じになる。
+ * 速さは、待ち時間(sleep、wait)と、CSS や element.animate() の動きの両方に効く。結果そのもの(何が出るか)は変えない */
+export type Speed = 'slow' | 'normal' | 'fast'
+const SPEED_KEY = 'toggle-academy:speed'
+const PACES: Record<Speed, number> = { slow: 1.6, normal: 1, fast: 0.6 }
+export const SPEEDS: { value: Speed; label: string }[] = [
+  { value: 'slow', label: 'ゆっくり' },
+  { value: 'normal', label: 'ふつう' },
+  { value: 'fast', label: 'はやい' },
+]
+let speedPicked: Speed = (() => {
+  try {
+    const v = localStorage.getItem(SPEED_KEY)
+    return v === 'slow' || v === 'fast' ? v : 'normal'
+  } catch {
+    return 'normal'
+  }
+})()
+/** 今の速さ */
+export const speed = () => speedPicked
+/** 待ち時間にかける倍率。ゆっくりは長く、はやいは短くなる。使うたびに見る */
+export let pace = PACES[speedPicked]
+/** 動いている途中の動きにも、新しい速さを効かせる */
+const retime = (animations: Animation[]) => {
+  for (const a of animations) a.playbackRate = 1 / pace
+}
+function applySpeed() {
+  pace = PACES[speedPicked]
+  document.documentElement.dataset.speed = speedPicked
+  retime(document.getAnimations())
+}
+/** 「動きの速さ」で切り替える。この端末に覚える */
+export function setSpeed(value: Speed) {
+  speedPicked = value
+  try {
+    localStorage.setItem(SPEED_KEY, value)
+  } catch {
+    // 覚えられなくても、今のページでは切り替える
+  }
+  applySpeed()
+}
+// CSS の動き(animation、transition)が始まるたびに、速さを合わせる
+for (const type of ['animationstart', 'transitionrun'])
+  document.addEventListener(type, (e) => {
+    const target = e.target as Element | null
+    if (target?.getAnimations) retime(target.getAnimations())
+  }, true)
+// JavaScript の element.animate() にも、速さを合わせる
+const animate = Element.prototype.animate
+Element.prototype.animate = function (this: Element, ...args: Parameters<Element['animate']>) {
+  const a = animate.apply(this, args)
+  a.playbackRate = 1 / pace
+  return a
+}
+applySpeed()
+
+export const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, (calm ? Math.min(ms, 250) : ms) * pace))
 
 export const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
   const e = document.createElement(tag)

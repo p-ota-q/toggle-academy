@@ -1,4 +1,4 @@
-import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
+import { $, calm, pace, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, type Alive } from '../../shared/scenes.ts'
 import { verdict } from '../../shared/verdict.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
@@ -203,7 +203,7 @@ const fresh = (alive: Alive): Live => {
   const my = ++token
   return () => alive() && my === token
 }
-const pause = (ms: number, live: Live) => new Promise<boolean>((done) => setTimeout(() => done(live()), ms))
+const pause = (ms: number, live: Live) => new Promise<boolean>((done) => setTimeout(() => done(live()), ms * pace))
 
 const LANE = (i: number) => wire.children[i % wire.children.length] as HTMLElement
 const SHORT: Record<string, string> = { css: '見た目', js: '動き', html: 'HTML', img: '絵' }
