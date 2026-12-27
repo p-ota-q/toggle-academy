@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e3edf7">
+<title>クラウドは、雲の中ではなく、だれかの建物の中 | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>クラウドで借りた1台</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <div class="scene" id="scene">
+    <svg id="picture" viewBox="0 0 360 214" role="img" aria-label="">
+      <g id="art"></g>
+      <!-- 停電のとき、建物の中を暗くする。描き直しても消えないように、別の層にしておく -->
+      <g id="dark"><rect x="168" y="50" width="184" height="112" rx="5"/></g>
+      <!-- 設定の画面からは、建物は見えず、雲の絵(クラウド)にしか見えない。借りると雲が晴れて、中の建物が見える -->
+      <g id="cover" aria-hidden="true">
+        <g class="puff">
+          <circle cx="206" cy="100" r="42"/><circle cx="262" cy="80" r="52"/><circle cx="318" cy="104" r="38"/><rect x="162" y="106" width="196" height="92" rx="40"/>
+        </g>
+        <g class="puff top">
+          <circle cx="206" cy="100" r="42"/><circle cx="262" cy="80" r="52"/><circle cx="318" cy="104" r="38"/><rect x="162" y="106" width="196" height="92" rx="40"/>
+        </g>
+        <text x="260" y="136">クラウド</text>
+      </g>
+      <g id="trip"></g>
+    </svg>
+  </div>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden></section>
+  <details id="more" hidden><summary>もう少し詳しく</summary><ul>
+    <li>このレッスンの会社、パン屋、料金、日数は、どれも架空のものです。実際のクラウドの料金は、借りる機械の大きさ、地域、借り方で大きく変わります。</li>
+    <li>クラウドで借りる「1台」は、多くの場合、1台の機械の中を区切った一部です(仮想マシン)。区切りどうしは分けられていて、ほかの人の中身は見えません。機械を1台まるごと借りる方法もあります。</li>
+    <li>借りるときに選べるのは、ふつうは国や地域(リージョン)までです。その地域の中のどの建物の、どの機械に入るかは、クラウドの会社が決めます。名簿のような情報は、選んだ地域の外へ勝手には移されないと説明されていることが多いですが、サービスによって違うので、それぞれの説明を確かめます。データを置く国によって、その国の法律がかかわることもあります。</li>
+    <li>データセンターには、予備の電源や、機械を冷やす仕組みが何重にも用意されていて、建物ごと止まることはめったにありません。それでも、停電や冷房の故障、火事で止まったことはあります。多くのクラウドは、1つの地域に、離れたデータセンターをいくつか持っています。2つ以上に分けて置くと、1つが止まっても続けられますが、その分の料金がかかります。</li>
+    <li>止め方によっては、料金が残ります。たとえば、借りた1台を「停止」しても、データを入れておくディスクの料金はかかり続けることがあります。返す(削除する)と、中のデータも消えるので、要るものは先に取り出しておきます。</li>
+    <li>使う分だけ借りられるのは、すぐに始めたいときや、使う量が変わるときに向いています。同じ量を何年も使い続けるなら、自分で買って置くほうが安いこともあります。</li>
+    <li>「クラウド」という名前は、昔から図の中でインターネットの向こう側を雲の絵で描いてきたことから来た、と言われています。</li>
+  </ul></details>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+:root { --bg: #e3edf7; --ink: #14263d; --mine: #e8590c; --other: #8ea3bf; --ask: #1565c0; --answer: #0b7a3e; --glow: #f59f00; --sea: #2b7bd0; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 27rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+main { padding: 0; }
+/* 文の場所の高さは、main.ts の steadyText で、いちばん長い文に合わせる。行の数が変わっても、下の絵が跳ばない(W37) */
+.mission { padding: 0 .75rem; font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+
+/* 背の低い画面でも、PC と建物と操作が一度に見えるようにする。上の文、理由の文、操作の分を引いた高さに合わせて、絵を縮める(W26) */
+.scene { width: clamp(240px, calc((100svh - 350px) * 1.68), 100%); margin: .3rem auto 0; }
+@media (max-height: 700px) {
+  .mission { font-size: .95rem; }
+  .voice { font-size: .9rem; }
+}
+.scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scene text { font: 700 10px/1 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; }
+.scene text.left { text-anchor: start; }
+.label.small text { font-size: 9px; }
+
+/* 線。PC とスマホから、建物の入口へ */
+.wire { fill: none; stroke: #7d8ba0; stroke-width: 2.5; stroke-dasharray: 4 4; transition: stroke .15s; }
+.sea { fill: none; stroke: var(--sea); stroke-width: 2.5; }
+#wires[data-flash=ask] .wire { stroke: var(--ask); }
+#wires[data-flash=answer] .wire { stroke: var(--answer); }
+#wires[data-flash=roster] .wire { stroke: var(--mine); }
+.dot.ask { fill: var(--ask); }
+.dot.answer { fill: var(--answer); }
+.dot.roster { fill: #fff; stroke: var(--mine); stroke-width: 2; }
+
+/* データセンター */
+.house rect { fill: #dfe6ef; stroke: var(--ink); stroke-width: 2; }
+.rack { fill: #34465e; }
+.machine { fill: #1f2d40; }
+.cell { transition: fill .3s; }
+.cell.other { fill: var(--other); }
+.cell.free { fill: #fff; stroke: #c3ccd8; stroke-width: 1; }
+.cell.mine { fill: var(--mine); }
+.legend .cell.free { stroke: #7d8ba0; }
+.legend text { font-size: 9px; }
+.roster rect { fill: #fff; }
+.roster path { stroke: var(--mine); stroke-width: 1.2; }
+.place rect { fill: var(--ink); }
+.place text { fill: #fff; }
+.power .cable { fill: none; stroke: #f2b705; stroke-width: 3; }
+.power .bolt { fill: #f2b705; stroke: var(--ink); stroke-width: 1; }
+.power.off .cable { stroke: #7d8ba0; stroke-dasharray: 3 4; }
+.power.off .bolt { fill: #b5bfcc; }
+.outage { animation: appear .3s; }
+.outage rect { fill: #c4122f; }
+.outage text { fill: #fff; font-size: 11px; }
+/* 停電すると、建物の中が暗くなる。形は動かさず、濃さだけ変える */
+#dark rect { fill: #0b1320; opacity: 0; transition: opacity .5s; pointer-events: none; }
+#dark.on rect { opacity: .62; }
+
+/* 雲が晴れた瞬間、建物は濃さだけでゆっくり現れる */
+.building.reveal { animation: appear .9s ease-in; }
+
+/* クラウドの絵。借りると晴れて、中の建物が見える(濃さだけを変える) */
+#cover { transition: opacity .9s ease-in; }
+#cover.gone { opacity: 0; }
+#cover .puff { fill: #fff; stroke: #9fb2c9; stroke-width: 5; }
+#cover .puff.top { stroke: none; }
+#cover text { font-size: 20px; fill: #5b7391; }
+
+/* あなたの PC。設定の画面 */
+.pc .body { fill: var(--ink); }
+.pc-screen rect { fill: #fff; }
+.pc-screen .mark { fill: #ffe8a3; }
+.pc-screen text { font-size: 9px; }
+.pc-screen.closed > rect { fill: #2e3a4b; }
+.pc-screen text.off { fill: #c3ccd8; }
+
+/* お客さんのスマホ */
+.phone .body { fill: var(--ink); }
+.phone .screen { fill: #aab6c4; }
+.phone .screen.page, .phone .screen.wait, .phone .screen.fail { fill: #fff; }
+.phone .bar { fill: var(--mine); }
+.phone text { font-size: 9px; }
+.phone .x { font-size: 16px; fill: #c4122f; }
+
+.time rect { fill: var(--ink); }
+.time text { fill: #fff; font-size: 11px; }
+.note rect { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.note text { font-size: 10px; }
+
+/* 今のボタンで動くものを光らせる */
+.glow rect { fill: none; stroke: var(--glow); stroke-width: 3.5; animation: glow 1.2s ease-in-out infinite; }
+@keyframes glow { 50% { stroke-opacity: .2; } }
+@keyframes appear { from { opacity: 0; } }
+
+/* ---- 答えの理由。変わった絵のすぐ下に、要点だけを出す(W34) ---- */
+.voice { position: relative; margin: .5rem .75rem 0; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 70%; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin-top: .4rem; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
+.controls .ask { flex-basis: 100%; margin: 0; font-weight: 700; }
+.controls button, .controls a { flex: 1 1 40%; min-height: 48px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: .9rem; font-weight: 700; padding: .3rem .5rem; line-height: 1.3; text-decoration: none; display: grid; place-items: center; text-align: center; }
+.controls .wide { flex: 2 1 55%; }
+.controls .quiet { flex: 1 1 25%; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls [aria-pressed=true] { box-shadow: 0 0 0 3px var(--glow); }
+.controls button:disabled { opacity: .45; cursor: default; }
+
+.ending { margin: .25rem .75rem 0; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+.ending li { margin-top: .35rem; line-height: 1.6; }
+details { margin: 1rem .75rem; padding: 0 1rem .5rem; border-radius: 14px; background: #fff; font-size: .92rem; line-height: 1.6; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
+details ul { margin: 0; padding-left: 1.2rem; }
+details li { margin-bottom: .5rem; }
+/* 「答えを見る」で出した答えの札。正解・不正解(shared/verdict.ts)とは別の色にする */
+.answer-tag { display: inline-block; margin-right: .4em; padding: 0 .55em; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 800; white-space: nowrap; }
