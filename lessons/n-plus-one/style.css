@@ -10,10 +10,10 @@ h1 { font-size: 1rem; }
 /* ---- コード。左に、その行が動いた回数 ---- */
 .stage { margin-top: .5rem; }
 .code { margin: 0; padding: .3rem .35rem; list-style: none; background: #fff; border-radius: 14px; }
-.line { position: relative; min-height: 30px; padding: .15rem 2rem .15rem 3.55rem; border-radius: 8px; transition: background-color .2s; }
-.count { position: absolute; left: .4rem; top: .2rem; width: 2.9rem; padding: 0 .2rem; border-radius: 99px; font: 700 .72rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; white-space: nowrap; color: var(--ink); }
+.line { position: relative; min-height: 30px; padding: .15rem 1.85rem .15rem 2.95rem; border-radius: 8px; transition: background-color .2s; }
+.count { position: absolute; left: .3rem; top: .2rem; width: 2.5rem; padding: 0 .1rem; border-radius: 99px; font: 700 .68rem/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; white-space: nowrap; color: var(--ink); }
 .line.ran .count { background: #f3eee6; box-shadow: inset 0 0 0 1.5px #b9ae9f; }
-.src { display: inline; white-space: pre-wrap; font-size: clamp(.74rem, 3.4vw, .9rem); line-height: 1.6; font-weight: 600; }
+.src { display: inline; white-space: pre-wrap; font-size: clamp(.72rem, 3.3vw, .9rem); line-height: 1.6; font-weight: 600; }
 .line.now { background: var(--line-now); }
 .kw { color: #7b2d8e; }
 .call { color: #0b5a8a; }
@@ -22,7 +22,7 @@ h1 { font-size: 1rem; }
 .line[data-tone=loop] { box-shadow: inset 4px 0 0 var(--loop); }
 .line[data-tone=batch] { box-shadow: inset 4px 0 0 var(--batch); }
 /* 探す場面: コードの行そのものを押して答える */
-.pick { margin: 0; padding: .05rem .25rem; border: 2px dashed rgb(42 33 24 / .45); border-radius: 7px; background: #fff; color: inherit; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
+.pick { margin: 0 0 0 -.25rem; padding: .05rem .15rem; border: 2px dashed rgb(42 33 24 / .45); border-radius: 7px; background: #fff; color: inherit; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
 .pick:disabled { opacity: 1; }
 .line.picked .pick { border-style: solid; border-color: var(--ink); background: var(--line-now); }
 /* 行の意味。動いた行の右の「?」で開く */
@@ -49,14 +49,14 @@ h1 { font-size: 1rem; }
 .cell.batch { background: var(--batch); }
 .cell.gray { background: var(--gray); }
 .cells.picking .cell { opacity: .25; }
-.cells.picking .cell.lit { opacity: 1; background: var(--loop); }
+.cells.picking .cell.lit { opacity: 1; background: var(--ink); }
 @starting-style { .cell { opacity: 0; } }
 .legend { margin-top: .3rem; font-size: .75rem; line-height: 1.5; color: #5c5145; }
 
 /* ---- まとめ ---- */
 .ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
 .ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
-.ending p { margin-top: .6rem; }
+.ending p { margin-top: .6rem; text-wrap: pretty; }
 .ending details { margin-top: .8rem; font-size: .88rem; }
 .ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
 .ending li { margin-top: .4rem; line-height: 1.6; }
@@ -80,9 +80,16 @@ h1 { font-size: 1rem; }
 /* 背の低い画面でも、コードとマスが、下の操作欄の上に収まるようにする(W26) */
 @media (max-height: 700px) {
   .mission { font-size: 1rem; }
-  .line { min-height: 26px; padding-block: .05rem; }
-  .count { top: .1rem; }
-  .src { line-height: 1.5; }
-  .stat-value { font-size: 1.15rem; }
+  .stage { margin-top: .35rem; }
+  .line { min-height: 24px; padding-block: 0; }
+  .count { top: .05rem; }
+  .src { line-height: 1.45; }
+  .explain summary { width: 26px; height: 26px; top: 0; }
+  .trips { margin-top: .35rem; padding-block: .35rem .3rem; }
+  .stat-name { font-size: .72rem; }
+  .stat-value { font-size: 1.1rem; line-height: 1.25; }
+  .page-state { min-height: 1.2em; font-size: .74rem; }
+  .cells { margin-top: .2rem; }
+  .legend { margin-top: .2rem; font-size: .72rem; line-height: 1.4; }
   .controls button, .controls a { min-height: 44px; }
 }

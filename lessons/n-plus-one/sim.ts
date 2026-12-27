@@ -127,13 +127,13 @@ export const together: Program = {
 export const stock: Program = {
   lines: [
     {
-      html: `${kw('const')} 商品一覧 = ${kw('await')} ${call('db.商品.全部()')}`,
+      html: `${kw('const')} 一覧 = ${kw('await')} ${call('db.商品.全部()')}`,
       explain: '商品の表を、まとめて DB に頼みます。何件あっても1回です。',
       counted: true,
       tone: 'first',
     },
     {
-      html: `${kw('for')} (${kw('const')} 商品 ${kw('of')} 商品一覧) {`,
+      html: `${kw('for')} (${kw('const')} 商品 ${kw('of')} 一覧) {`,
       explain: 'for そのものは、どこにも聞きに行きません。中の行を商品の数だけくり返します。',
       counted: false,
     },
@@ -150,7 +150,7 @@ export const stock: Program = {
     },
     { html: '}', explain: 'くり返しの終わりです。', counted: false },
     {
-      html: `${call('画面に出す')}(商品一覧)`,
+      html: `${call('画面に出す')}(一覧)`,
       explain: '全部の商品の在庫がそろってから、ページを出します。',
       counted: true,
     },

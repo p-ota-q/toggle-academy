@@ -6,6 +6,7 @@ import { TRIP_MS, oneByOne, seconds, stock, tally, together, type Program, type 
 
 const mission = $('#mission')
 const stage = $('#stage')
+const trips = $('#trips')
 const code = $('#code')
 const tripName = $('#trip-name')
 const tripCount = $('#trip-count')
@@ -168,6 +169,8 @@ async function openPage(program: Program, n: number, alive: Alive, gray = false)
   lines.forEach((_, i) => setCount(i, 0))
   pageState.textContent = '読み込み中'
   pageState.className = 'page-state loading'
+  // 背の低い画面では、マスが下の操作欄に隠れることがある。マスの枠が見えるところまで、隠れた分だけ送る(W26)
+  revealAbove(trips, panel, { keepTop: true })
   let batch = 0
   for (let k = 0; k < steps.length; k++) {
     const s = steps[k]
