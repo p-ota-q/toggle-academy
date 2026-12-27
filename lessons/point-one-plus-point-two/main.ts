@@ -444,9 +444,9 @@ function sceneFix(alive: Alive) {
     else setControls(again(), { label: '答えを見る', run: () => void choose('ml', true) })
   }
   setControls(
-    { label: '表示の桁をふやす', run: () => void choose('wide') },
-    { label: '0.10 と書く', run: () => void choose('tenth') },
-    { label: 'mL の整数で数える', run: () => void choose('ml') },
+    { label: '表示の桁をふやす', style: 'three', run: () => void choose('wide') },
+    { label: '0.10 と書く', style: 'three', run: () => void choose('tenth') },
+    { label: 'mL の整数で数える', style: 'three', run: () => void choose('ml') },
   )
 }
 
