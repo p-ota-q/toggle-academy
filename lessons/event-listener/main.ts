@@ -400,6 +400,8 @@ interface Choice {
   label: string
   right: boolean
   why: string
+  /** 文字が長いので、1段を広く使う */
+  wide?: boolean
 }
 /** 予想してから、開いたときから最後までを通して見る */
 function predict(o: { kind: AppKind; lines: Line[]; mission: keyof typeof MISSION; choices: Choice[]; answer: string; steps: (s: Stage) => Promise<boolean>; next: string; changed?: boolean }) {
@@ -410,7 +412,7 @@ function predict(o: { kind: AppKind; lines: Line[]; mission: keyof typeof MISSIO
   let solved = false
   const options = () =>
     setControls(
-      ...o.choices.map((c) => ({ label: c.label, style: 'choice', run: () => void pick(c) })),
+      ...o.choices.map((c) => ({ label: c.label, style: c.wide ? 'choice wide' : 'choice', run: () => void pick(c) })),
       ...(missed && !solved ? [{ label: '答えを見る', style: 'quiet', run: () => void pick(null) }] : []),
       ...(solved ? [{ label: o.next, style: 'next', run: () => flow.next() }] : []),
     )
@@ -464,7 +466,7 @@ const flow = createScenes(
         choices: [
           { label: '開いたときだけ', right: false, why: `個数を変えたときにも動きました。個数の欄の ${term('input')} に「計算」を登録してあるからです。` },
           { label: '変えたときだけ', right: false, why: 'ページを開いたときにも動きました。最後の行の「計算()」が、その場で呼んでいるからです。' },
-          { label: '開いたときと、変えたとき', right: true, why: `開いたときは最後の行の「計算()」が呼び、個数を変えたときは ${term('input')} のイベントでブラウザが呼びました。` },
+          { label: '開いたときと、変えたとき', right: true, wide: true, why: `開いたときは最後の行の「計算()」が呼び、個数を変えたときは ${term('input')} のイベントでブラウザが呼びました。` },
         ],
       }),
     () => {

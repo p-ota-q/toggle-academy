@@ -103,7 +103,7 @@ details[open] > .row .q { background: var(--ink); color: #fff; }
 .controls button { text-wrap: balance; }
 /* 答えは3つまで横に並べる。文字が長くても2行までに収まり、最後の行が1文字だけにならない。次の場面へのボタンは、1段を広く使う */
 .controls button.choice { flex: 1 1 28%; font-size: .92rem; }
-.controls button.next { flex-basis: 100%; }
+.controls button.next, .controls button.wide { flex-basis: 100%; }
 .controls button.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .controls button:disabled { opacity: .45; cursor: default; }
 
