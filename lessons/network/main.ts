@@ -1,4 +1,4 @@
-import { $, calm, steadyText } from '../../shared/dom.ts'
+import { $, calm, pace, steadyText } from '../../shared/dom.ts'
 import { clearHints } from '../../shared/hint.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -199,7 +199,8 @@ function refresh() {
 
 let last = performance.now()
 function frame(now: number) {
-  const seconds = Math.min(0.05, (now - last) / 1000)
+  // 「動きの速さ」に合わせて、線が伸びる速さや、攻撃者が扉を試す速さも変える(W40)
+  const seconds = Math.min(0.05, (now - last) / 1000) / pace
   last = now
   const time = now / 1000
   for (const v of visitors) v.ray.draw(seconds, 330, time)

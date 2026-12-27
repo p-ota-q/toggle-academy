@@ -93,11 +93,12 @@ async function look(page: Page, where: string, problems: string[]) {
     return folded || spilled ? [text.slice(0, 20)] : []
   }))
   for (const t of new Set(broken)) problems.push(`${where}: 「${t}」が、札の中で折り返すか、はみ出しています(W19)`)
-  // W40: 見えている「動きの速さ」のボタンは、指で押せる大きさ(高さ 44px 以上)で、選んだものが色で分かる
-  const speedButtons = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.speed-choice [role=radio]')].filter((b) => b.offsetParent).map((b) => ({ h: b.getBoundingClientRect().height, on: b.getAttribute('aria-checked') === 'true', bg: getComputedStyle(b).backgroundColor })))
-  if (speedButtons.some((b) => b.h < 44)) problems.push(`${where}: 「動きの速さ」のボタンが小さすぎます(高さ 44px 未満)。このページの CSS に、ボタンの形がありません(W40)`)
-  const picked = speedButtons.find((b) => b.on)
-  if (picked && speedButtons.some((b) => !b.on && b.bg === picked.bg)) problems.push(`${where}: 「動きの速さ」で選んでいるボタンが、ほかと見分けられません(W40)`)
+  // W40: 見えている「動きの速さ」のスライダーは、指でつかめる高さ(44px 以上)で、両はしにカメとウサギの絵がある
+  const sliders = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.speed-line')].filter((l) => l.offsetParent).map((l) => ({ h: l.querySelector('.speed-slider')?.getBoundingClientRect().height ?? 0, ends: l.querySelectorAll('.speed-end svg').length })))
+  for (const s of sliders) {
+    if (s.h < 44) problems.push(`${where}: 「動きの速さ」のスライダーが、指でつかむには低すぎます(高さ 44px 未満)。このページの CSS に、スライダーの形がありません(W40)`)
+    if (s.ends !== 2) problems.push(`${where}: 「動きの速さ」のスライダーの両はしに、カメとウサギの絵がありません(W40)`)
+  }
 }
 const scene = (page: Page, to?: number) =>
   page.evaluate((to) => {
@@ -558,17 +559,20 @@ async function checkShortAndMoving(file: string, problems: string[]) {
       await page.reload()
       if ((await page.evaluate(() => document.documentElement.dataset.motion)) !== 'calm') problems.push(`${file}: 「動きを減らす」が、開き直すと元に戻ります。この端末に覚えます(W29)`)
     }
-    // W40: 設定に「動きの速さ」があり、選ぶと切り替わり、開き直しても覚えている
-    const speeds = page.locator('header .speed-choice [role=radio]')
-    if ((await speeds.count()) !== 3) problems.push(`${file}: 設定に「動きの速さ」(ゆっくり、ふつう、はやい)がありません(W40)`)
+    // W40: 設定に「動きの速さ」のスライダーがあり、背の低い画面でも全部見え、いちばん遅くでき、開き直しても覚えている
+    const slider = page.locator('header .speed-slider')
+    if ((await slider.count()) !== 1) problems.push(`${file}: 設定に「動きの速さ」のスライダーがありません(W40)`)
     else {
       await page.locator('header .settings-open').click()
-      await speeds.first().click()
+      const box = await slider.boundingBox()
+      if (!box || box.y < 0 || box.y + box.height > 548) problems.push(`${file}: 設定を開いても、「動きの速さ」のスライダーが画面からはみ出します(高さ 548px)(W40)`)
+      await slider.focus()
+      await page.keyboard.press('Home')
       await page.keyboard.press('Escape')
-      const picked = async () => page.evaluate(() => document.documentElement.dataset.speed)
-      if ((await picked()) !== 'slow' || (await speeds.first().getAttribute('aria-checked')) !== 'true') problems.push(`${file}: 「動きの速さ」で「ゆっくり」を選んでも、切り替わりません(W40)`)
+      const paceNow = async () => Number(await page.evaluate(() => document.documentElement.dataset.pace))
+      if (!((await paceNow()) > 2.5)) problems.push(`${file}: 「動きの速さ」をいちばん左(カメ)にしても、待ち時間がふつうの 2.5倍より長くなりません。今のゆっくりより、はっきり遅くできるようにします(W40)`)
       await page.reload()
-      if ((await picked()) !== 'slow') problems.push(`${file}: 「動きの速さ」が、開き直すと元に戻ります。この端末に覚えます(W40)`)
+      if (!((await paceNow()) > 2.5)) problems.push(`${file}: 「動きの速さ」が、開き直すと元に戻ります。この端末に覚えます(W40)`)
     }
   } catch (e) {
     problems.push(`${file}(高さ 548px): 確かめている途中で止まりました(${(e as Error).message.split('\n')[0]})`)
@@ -577,23 +581,23 @@ async function checkShortAndMoving(file: string, problems: string[]) {
 }
 
 /** W40: 「動きの速さ」を変えても、出る結果は同じ。答えが先に出たり、絵がずれたりしない。
- *  ゆっくりと、はやいで、場面ごとに初めの3つのボタンを押し、ふつうの速さで押したときの文と比べる */
+ *  スライダーのいちばん遅い端(カメ)と、いちばん速い端(ウサギ)で、場面ごとに初めの3つのボタンを押し、ふつうの速さで押したときの文と比べる */
 const SPEED_PRESSES = 3
 const normalAfter = new Map<string, string>()
 const flat = (text: string) => text.replace(/\s+/g, ' ').trim()
 /** 答えの結果として出る文(○× と理由)。動いている途中の数(試した回数など)は、時間で変わるので比べない */
 const reason = async (page: Page) => flat(await page.evaluate(() => document.querySelector<HTMLElement>('#voice')?.innerText ?? ''))
 async function checkSpeeds(file: string, problems: string[]) {
-  for (const [value, label] of [['slow', 'ゆっくり'], ['fast', 'はやい']] as const) {
+  for (const [value, label] of [['-1.6', 'いちばん遅い'], ['1', 'いちばん速い']] as const) {
     const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference', locale: 'ja-JP' })
     const page = await context.newPage()
     page.setDefaultTimeout(8000)
     try {
       await context.route('**/*', (route) => (route.request().url().startsWith(origin) || route.request().url().startsWith('data:') ? route.continue() : route.abort()))
-      await page.addInitScript((v) => localStorage.setItem('toggle-academy:speed', v), value)
+      await page.addInitScript((v) => localStorage.setItem('toggle-academy:pace', v), value)
       await page.goto(`${origin}/toggle-academy/${file}`)
       await settle(page)
-      if ((await page.evaluate(() => document.documentElement.dataset.speed)) !== value) problems.push(`${file}: 「動きの速さ」を${label}にしても、ページに効いていません(W40)`)
+      if ((await page.evaluate(() => document.documentElement.dataset.pace)) !== (2 ** -Number(value)).toFixed(2)) problems.push(`${file}: 「動きの速さ」を${label}にしても、ページに効いていません(W40)`)
       const { count = 0 } = await scene(page)
       let before: Awaited<ReturnType<typeof figureTop>> = null
       for (let i = 0; i < count; i++) {
@@ -614,9 +618,9 @@ async function checkSpeeds(file: string, problems: string[]) {
           const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20)
           const start = await figureTop(page)
           await choice.click()
-          // ゆっくりのときは、結果が出るまで長くかかる。理由の文がふつうの速さのときと同じになるまで、20秒まで待つ
+          // ゆっくりのときは、いちばん遅いときは、結果が出るまでふつうの約3倍かかる。理由の文がふつうの速さのときと同じになるまで、30秒まで待つ
           let now = ''
-          for (let t = 0; t < 66; t++) {
+          for (let t = 0; t < 100; t++) {
             await page.waitForTimeout(300)
             now = await reason(page)
             if (now === normal) break

@@ -27,7 +27,7 @@ docs/direction.md の「見せ方の決め方」の順に、自分の言葉で�
 
 - 置き場所は issue の「置き場所」のフォルダ。そのフォルダだけを変える
 - 場面は `shared/scenes.ts`、○× は `shared/verdict.ts`、言葉の補足は `shared/terms.ts` を使う
-- 動きは、原因と結果を見せるのに要る分だけにする。JavaScript で動かすところは `shared/dom.ts` の `calm` を使うたびに見て、動きを減らしているときは止めるか、すぐに結果の形にする。待ち時間を長くして動きを減らすことはしない(W31)。待ち時間は `shared/scenes.ts` の `sleep` か `shared/dom.ts` の `wait` で待つ。「動きの速さ」(W40)が自動で効く。自分で `setTimeout` を書くときは、時間に `pace` をかける。CSS の動きは、`shared/base.css` が止める
+- 動きは、原因と結果を見せるのに要る分だけにする。JavaScript で動かすところは `shared/dom.ts` の `calm` を使うたびに見て、動きを減らしているときは止めるか、すぐに結果の形にする。待ち時間を長くして動きを減らすことはしない(W31)。待ち時間は `shared/scenes.ts` の `sleep` か `shared/dom.ts` の `wait` で待つ。「動きの速さ」(W40)が自動で効く。自分で時間を数えて動かすとき(`setTimeout`、`performance.now()`、`requestAnimationFrame` の時刻)は、時間に `pace` をかける。CSS の動きは、`shared/base.css` が止める
 - 文章は docs/direction.md の基準6のとおり、自然な日本語で書く。むずかしい言葉を無理に言いかえず、そのまま使って補足を開けるようにする(W36)。文の途中で `<br>` を入れない。改行は画面の幅に任せる(W33)。読点は息つぎと読み違えを防ぐところだけ(W38)。絵の札や見出しは、本当の仕組みの名前で正しく言う(W39)
 - 理由の文が下の操作欄の裏に隠れるときは、`shared/dom.ts` の `revealAbove(理由の文, 操作欄)` で、隠れた分だけ送る
 - ○× と理由は `#voice` に、要点の1文(多くても2文)だけ出す。`#voice` は本文(`main`)の中の、変わった行や箱のすぐ下に置く。下の操作欄には置かない(W34)。CI は `#mission`、`#voice`、`#controls` の文で、押してから結果が出るまでを測る
