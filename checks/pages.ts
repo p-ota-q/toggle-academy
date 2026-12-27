@@ -180,13 +180,14 @@ async function checkPage(file: string): Promise<string[]> {
     await page.goto(`${origin}/toggle-academy/${file}`)
     await settle(page)
     await look(page, file, problems)
-    if (!file.startsWith('lessons/')) for (const t of await wraps(page)) problems.push(`${file}: ボタン「${t.text}」の文字が、幅 360px で${t.how}。文を短くするか、ボタンの幅を広げます(W19)`)
+    if (!file.startsWith('lessons/')) await checkWraps(page, file, file, problems)
     if (file.startsWith('reading/')) await checkReading(page, file, problems)
     if (file.startsWith('lessons/')) {
       await checkScenes(page, file, problems)
       await pressAll(page, file, problems)
       await checkShortAndMoving(file, problems)
       await checkSpeeds(file, problems)
+      console.log(`  ${file}: 答えのあと、理由の文と下に貼りついた操作欄を ${voiceMeasured.get(file) ?? 0} 回測った(W34、W26)`)
     }
     // 横向きや、広い画面でもはみ出さない
     for (const size of [{ width: 844, height: 390 }, { width: 1280, height: 800 }]) {
@@ -235,7 +236,7 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
     if (!now.trim()) problems.push(`${where}: 何をする場面かの文も、操作もありません`)
     await look(page, where, problems)
     const slug = file.split('/')[1]
-    if (!pending(slug, 'W19/ボタン')) for (const t of await wraps(page)) problems.push(`${where}: ボタン「${t.text}」の文字が、幅 360px で${t.how}。文を短くするか、ボタンの幅を広げます(W19)`)
+    await checkWraps(page, file, where, problems)
     // 基準2: 主な操作は親指の届く下に、押しやすい大きさで
     const buttons = await page.locator('#controls button:visible, #controls a:visible').evaluateAll((all) => all.map((b) => {
       const r = b.getBoundingClientRect()
@@ -383,7 +384,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       if (start && after && start.key === after.key && Math.abs(after.top - start.top) > 4 && !pending(file.split('/')[1], 'W37'))
         problems.push(`${where}: 「${name}」を押したあと、絵(${start.key})が上下に ${Math.round(Math.abs(after.top - start.top))}px ずれます。上の文の場所の高さをそろえます(W37)`)
       if (!pending(file.split('/')[1], 'W34')) for (const t of await bottomText(page)) problems.push(`${where}: 「${name}」を押したあと、画面の下に貼りついた欄に、説明の文があります(「${t}」)。理由や結果は、変わった行や箱のそばに要点の1文だけ出します(W34)`)
-      await afterChecks(page, file, i, count, `「${name}」`, was, problems)
+      const stuck = await afterChecks(page, file, i, count, `「${name}」`, was, problems)
       const wrong = page.locator('.verdict.wrong:visible')
       if (!right[i] && !(await wrong.count()) && (await page.locator('.verdict:visible').count())) right[i] = { label, after: await seen(page) }
       if (await wrong.count()) {
@@ -401,6 +402,14 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         await page.waitForTimeout(150)
         if (await verdict.evaluate((v) => v.isConnected && (v as HTMLElement).offsetParent !== null)) problems.push(`${where}: 「${name}」のあとに別の答えを押しても、前の ○× が残っています(W13)`)
       }
+      // W02/先へ: ○ のあとすぐには道がなかった。入り直して同じ答えを押し、残りのボタンを押して確かめる
+      if (stuck) {
+        await scene(page, i)
+        await settle(page)
+        await page.locator(CHOICES).nth(k).click()
+        await settleTimed(page, true)
+        if ((await scene(page)).index === i && !(await findsWayForward(page, i))) problems.push(stuckMessage(where, `「${name}」`))
+      }
       // 押したあとに新しく出たボタン(次へ、答えを見る、もう一度、拡大、次の行へ など)を、上限まで続けて押していく
       pressed += await pressDeeper(page, file, i, k, name, count, budget, problems)
     }
@@ -411,7 +420,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
     if (now && prev && shows(prev.after, now.label) && !shows(entered[i - 1], now.label))
       problems.push(`${file} の場面${i}: 正解を押したあとに、次の場面${i + 1}の答え「${now.label}」が先に見えています。問う前に答えを見せません(W32)`)
   }
-  console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した`)
+  console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した(答えのあとに続けて押したのも含む)`)
 }
 
 /** 画面で読める文(本文と、○× の理由) */
@@ -565,7 +574,10 @@ async function pressDeeper(page: Page, file: string, i: number, k: number, first
           if (!(await page.locator(CHOICES).count()) && !pending(slug, 'W23/奥')) problems.push(`${where}: ${label}で不正解のあと、もう一度選べるボタンがありません(W23)`)
         }
         if (!pending(slug, 'W34/奥')) for (const t of await bottomText(page)) problems.push(`${where}: ${label}を押したあと、画面の下に貼りついた欄に、説明の文があります(「${t}」)。理由や結果は、変わった行や箱のそばに要点の1文だけ出します(W34)`)
-        await afterChecks(page, file, i, count, label, was, problems)
+        if (await afterChecks(page, file, i, count, label, was, problems)) {
+          if (!(await findsWayForward(page, i))) problems.push(stuckMessage(where, label))
+          break // 残りを押して、画面が変わったので、この道はここまで
+        }
       }
       const key = await stateKey(page)
       if (visited.has(key)) break // 前に見た画面に戻った
@@ -589,15 +601,54 @@ async function afterChecks(page: Page, file: string, i: number, count: number, l
   const slug = file.split('/')[1]
   const where = `${file} の場面${i + 1}`
   const voice = await reason(page)
-  if (voice && voice !== was.voice && !pending(slug, 'W34/隠れる')) {
-    const hidden = await voiceHidden(page)
-    if (hidden !== null) problems.push(`${where}: ${label}を押したあと、理由の文の下の端が、下に貼りついた操作欄に ${hidden}px 隠れています。理由の文を、操作欄の上に見えるところまで出します(shared/dom.ts の revealAbove)(W34、W26)`)
-  }
-  if (i < count - 1 && !was.right && (await page.locator('.verdict.right:visible').count()) && !pending(slug, 'W02/先へ')) {
-    if (!(await wayForward(page, i, was.names))) problems.push(`${where}: ${label}で ○ 正解が出たのに、先へ進むボタンも、次の場面への道も出ません(W02)`)
-  }
-  if (!pending(slug, 'W19/ボタン')) for (const t of await wraps(page)) problems.push(`${where}: ${label}を押したあと、ボタン「${t.text}」の文字が、幅 360px で${t.how}。文を短くするか、ボタンの幅を広げます(W19)`)
+  if (voice && voice !== was.voice && !pending(slug, 'W34/隠れる')) await checkVoice(page, file, `${where}: ${label}を押したあと`, problems)
+  await checkWraps(page, file, `${where}で${label}を押したあと`, problems)
+  // ○ が出たのに、すぐには先へ進む道がない。続けて答える問い(全部見つける、何回か選ぶ)もあるので、呼んだ側が、残りを押して確かめる
+  return i < count - 1 && !was.right && (await page.locator('.verdict.right:visible').count()) > 0 && !pending(slug, 'W02/先へ') && !(await wayForward(page, i, was.names))
 }
+/** 理由の文が操作欄に隠れていれば止める。測った回数は、確認の記録に出す(測れていることを見るため) */
+const voiceMeasured = new Map<string, number>()
+async function checkVoice(page: Page, file: string, where: string, problems: string[]) {
+  const { measured, hidden } = await voiceHidden(page)
+  if (measured) voiceMeasured.set(file, (voiceMeasured.get(file) ?? 0) + 1)
+  if (hidden !== null) problems.push(`${where}、理由の文の下の端が、下に貼りついた操作欄に ${hidden}px 隠れています。理由の文を、操作欄の上に見えるところまで出します(shared/dom.ts の revealAbove)(W34、W26)`)
+}
+/** W19/ボタン。同じボタンは、レッスンごとに1回だけ書く */
+const wrapSeen = new Set<string>()
+async function checkWraps(page: Page, file: string, where: string, problems: string[]) {
+  if (file.startsWith('lessons/') && pending(file.split('/')[1], 'W19/ボタン')) return
+  for (const t of await wraps(page)) {
+    if (wrapSeen.has(`${file}\n${t.text}`)) continue
+    wrapSeen.add(`${file}\n${t.text}`)
+    problems.push(`${where}: ボタン「${t.text}」の文字が、幅 360px で${t.how}。文を短くするか、ボタンの幅を広げます(W19)`)
+  }
+}
+/** ○ のあと、すぐには先へ進む道がないとき、まだ押していないボタンを順に押して、先へ進む道が出るかを見る(全部見つける問い、何回か続けて選ぶ問いのため)。
+ *  押したボタンには印を付け、同じボタンは押し直さない(作り直されたボタンは、また押す)。FOLLOW_LIMIT 回押しても出なければ、行き止まり */
+const FOLLOW_LIMIT = 16
+async function findsWayForward(page: Page, i: number) {
+  await page.evaluate(() => document.querySelectorAll('[data-followed]').forEach((e) => e.removeAttribute('data-followed')))
+  for (let t = 0; t < FOLLOW_LIMIT; t++) {
+    const all = page.locator(CHOICES)
+    const index = await all.evaluateAll((els) => els.findIndex((e) => !e.hasAttribute('data-followed')))
+    if (index < 0) return false
+    const names = await choiceNames(page)
+    const button = all.nth(index)
+    await button.evaluate((e) => e.setAttribute('data-followed', ''))
+    const before = await shape(page)
+    await button.click()
+    let moved = false
+    for (let w = 0; w < 10 && !moved; w++) {
+      await page.waitForTimeout(300)
+      moved = (await shape(page)) !== before
+    }
+    if (!moved) continue
+    await settleTimed(page, true)
+    if (await wayForward(page, i, names)) return true
+  }
+  return false
+}
+const stuckMessage = (where: string, label: string) => `${where}: ${label}で ○ 正解が出たのに、先へ進むボタンも、次の場面への道も出ません。残りのボタンを${FOLLOW_LIMIT}回まで押しても出ませんでした(W02)`
 /** ○ のあと、先へ進む道があるか。次の場面へ進んだ、押す前になかったボタンが出た、先へ進む名前のボタンかリンクがある、のどれか。少し遅れて出るものも待つ */
 async function wayForward(page: Page, i: number, before: string[]) {
   for (let t = 0; t < 12; t++) {
@@ -611,22 +662,28 @@ async function wayForward(page: Page, i: number, before: string[]) {
 /** W34/W26: 理由の文(#voice)の下の端が、下に貼りついた操作欄の上の端より下にあれば、隠れている高さ(px)。隠れていなければ null。
  *  欄が貼りついていない(内容が画面に収まり、欄が続けて置かれている)ときは重ならない。答えたあとに欄が高くなっても、そのときの高さで測る */
 const voiceHidden = (page: Page) => page.evaluate(() => {
+  const none = { measured: false, hidden: null as number | null }
   const voice = document.querySelector<HTMLElement>('#voice')
-  if (!voice || !voice.innerText.trim() || !voice.getClientRects().length || voice.closest('dialog')) return null
+  if (!voice || !voice.innerText.trim() || !voice.getClientRects().length || voice.closest('dialog')) return none
   let bar = document.querySelector<HTMLElement>('#controls')
   while (bar && !(['sticky', 'fixed'].includes(getComputedStyle(bar).position) && getComputedStyle(bar).bottom !== 'auto')) bar = bar.parentElement
-  if (!bar || bar.contains(voice) || !bar.getClientRects().length) return null
+  if (!bar || bar.contains(voice) || !bar.getClientRects().length) return none
   const v = voice.getBoundingClientRect()
   const b = bar.getBoundingClientRect()
   // 欄より下に、隠れずに見えている(欄のあとに続けて置いた)ときは、隠れていない
-  if (v.top >= b.bottom - 1 && v.bottom <= innerHeight + 1) return null
+  if (v.top >= b.bottom - 1 && v.bottom <= innerHeight + 1) return { measured: true, hidden: null }
   const hidden = Math.round(v.bottom - b.top)
-  return hidden > 4 ? hidden : null
+  return { measured: true, hidden: hidden > 4 ? hidden : null }
 })
 /** W19/ボタン: 幅 360px で、ボタンの文字が3行以上に折れているか、最後の行が1文字だけのボタンの文字。言葉の補足、読み上げ用に隠した文字、絵の中の文字は見ない */
 const wraps = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main button, #controls button')].flatMap((b) => {
   if (!b.getClientRects().length || b.matches('.term, .term-note-close') || b.closest('[hidden], details:not([open]), .term-note') || getComputedStyle(b).visibility === 'hidden') return []
-  const lines: { top: number; bottom: number; count: number }[] = []
+  // ボタンの中を、わざと行に分けて並べたもの(札と金額を縦に並べたカードなど)は、ブロックごとに行を数える
+  const blocks = new Map<Element, { top: number; bottom: number; count: number }[]>()
+  const blockOf = (e: Element) => {
+    for (let x: Element | null = e; x && x !== b; x = x.parentElement) if (!getComputedStyle(x).display.startsWith('inline')) return x
+    return b
+  }
   const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT)
   const range = document.createRange()
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -635,6 +692,9 @@ const wraps = (page: Page) => page.evaluate(() => [...document.querySelectorAll<
     const p = parent.getBoundingClientRect()
     if (p.width < 4 || p.height < 4 || getComputedStyle(parent).visibility === 'hidden') continue
     const text = n.textContent ?? ''
+    const block = blockOf(parent)
+    if (!blocks.has(block)) blocks.set(block, [])
+    const lines = blocks.get(block)!
     for (let c = 0; c < text.length; ) {
       const ch = String.fromCodePoint(text.codePointAt(c)!)
       const end = c + ch.length
@@ -652,10 +712,12 @@ const wraps = (page: Page) => page.evaluate(() => [...document.querySelectorAll<
       c = end
     }
   }
-  lines.sort((a, b) => a.top - b.top)
   const text = (b.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 20) || b.getAttribute('aria-label') || ''
-  if (lines.length >= 3) return [{ text, how: `${lines.length}行に折れています` }]
-  if (lines.length === 2 && lines[1].count === 1) return [{ text, how: '2行に折れ、最後の行が1文字だけです' }]
+  for (const lines of blocks.values()) {
+    lines.sort((x, y) => x.top - y.top)
+    if (lines.length >= 3) return [{ text, how: `${lines.length}行に折れています` }]
+    if (lines.length === 2 && lines[1].count === 1) return [{ text, how: '2行に折れ、最後の行が1文字だけです' }]
+  }
   return []
 }))
 
@@ -710,10 +772,7 @@ async function checkShortAndMoving(file: string, problems: string[]) {
         compare(`${file}#${i}:${k}`, `${file} の場面${i + 1}「${name}」`, (await settleTimed(page, true)).ms + early)
         // W34/W26: 背の低い画面で、答えたあとに操作欄が高くなっても、理由の文が欄に隠れない
         const voice = await reason(page)
-        if (voice && voice !== voiceBefore && (await scene(page)).index === i && !pending(file.split('/')[1], 'W34/隠れる')) {
-          const hidden = await voiceHidden(page)
-          if (hidden !== null) problems.push(`${where}: 「${name}」を押したあと、理由の文の下の端が、下に貼りついた操作欄に ${hidden}px 隠れています。理由の文を、操作欄の上に見えるところまで出します(shared/dom.ts の revealAbove)(W34、W26)`)
-        }
+        if (voice && voice !== voiceBefore && (await scene(page)).index === i && !pending(file.split('/')[1], 'W34/隠れる')) await checkVoice(page, file, `${where}: 「${name}」を押したあと`, problems)
       }
       await scene(page, i)
       await settle(page)
