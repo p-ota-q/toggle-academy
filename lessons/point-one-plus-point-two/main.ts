@@ -159,7 +159,7 @@ function machine(fix: Fix) {
         cup.classList.add('pouring')
         setLevel(e.liters)
         if (e.liters - 0.3 > 1e-9) {
-          deviceTag.textContent = 'あふれた'
+          deviceTag.innerHTML = '<span>あふれた</span>'
           deviceTag.className = 'device-tag bad'
         }
         if (!(await sleep(beat(480 * quick), alive))) return false
@@ -170,13 +170,14 @@ function machine(fix: Fix) {
         if (!(await sleep(beat(360 * quick), alive))) return false
       } else {
         now(null)
-        deviceTag.textContent = '電源を切りました'
+        // 止まらないので、ここで電源を切る(あふれたことは残す)
+        deviceTag.innerHTML = '<span>あふれた</span><span>電源を切った</span>'
         deviceTag.className = 'device-tag bad'
       }
     }
     if (stopped) {
       now(null)
-      deviceTag.textContent = '0.3 L で止まった'
+      deviceTag.textContent = '止まった'
       deviceTag.className = 'device-tag ok'
     }
     return true
@@ -405,12 +406,14 @@ function sceneClose(alive: Alive) {
       if (!(await sleep(beat(450), alive))) return
       const dot = mark('sum fresh', offset(sum), '足した答え<small>目盛りの真ん中</small>', cut(sum, 20, ''))
       if (!(await sleep(beat(900), alive))) return
-      // 目盛りの上にしか置けないので、隣の目盛りへ
-      dot.querySelector('code')!.textContent = ''
-      dot.querySelector('.tag')!.textContent = ''
-      dot.style.top = y(offset(exact(0.1 + 0.2)))
+      // 目盛りの上にしか置けないので、隣の目盛りへ移す。真ん中だった場所は、薄く残す
+      dot.classList.add('ghost')
+      const lift = document.createElement('i')
+      lift.className = 'lift'
+      lift.style.top = y(offset(exact(0.1 + 0.2)))
+      lift.style.height = `calc(${y(offset(sum))} - ${y(offset(exact(0.1 + 0.2)))})`
+      scale.append(lift)
       if (!(await sleep(beat(500), alive))) return
-      dot.remove()
       $('.tag', upper).innerHTML = '<b class="s">0.1 + 0.2 の答え</b>'
       lower.classList.add('bad')
       say('0.1 も 0.2 も少し大きく置かれていたので、足した答えは 0.3 と書いた数の隣の目盛りに置かれました。違う目盛りなので、<code>===</code> で比べると「違う」になります。')
@@ -457,7 +460,7 @@ function sceneMoney(alive: Alive) {
   const exactSum = $('#sum-exact')
   const rowFloat = $('#row-float')
   const rowInt = $('#row-int')
-  count.textContent = '0 回'
+  count.textContent = '0回'
   float.textContent = '0.00 円'
   exactSum.textContent = '0.00 円'
   rowFloat.className = 'ledger-row'
@@ -491,7 +494,7 @@ function sceneMoney(alive: Alive) {
     run: async () => {
       setControls()
       for (const { times: n, sum } of SUMS) {
-        count.textContent = `${times(n)} 回`
+        count.textContent = `${times(n)}回`
         float.textContent = `${yen(sum)} 円`
         exactSum.textContent = `${yen(n / 10)} 円`
         rowFloat.classList.toggle('bad', yen(sum) !== yen(n / 10))
