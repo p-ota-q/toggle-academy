@@ -49,6 +49,10 @@ addTerms({
     title: '認可',
     body: '<p>そのアカウントに、その操作をしてよい権限があるかを確かめることです。認証のあとに、サーバーで確かめます。</p>',
   },
+  obfuscate: {
+    title: '難読化',
+    body: '<p>プログラムの名前や形を、人が読みにくいように書きかえることです。動きは変わらないので、送るリクエストも同じです。</p>',
+  },
   forbidden: {
     title: '403',
     body: '<p>HTTP の答えの番号の1つで、「あなたにはその操作は許されていません」という意味です。サーバーがリクエストを断るときに返します。</p>',
@@ -59,7 +63,7 @@ addTerms({
 const MISSION = {
   admin: `サークルの掲示板アプリです。削除のボタンは、管理者の画面にだけ出ます。管理者が「傘の忘れ物」を削除します。`,
   shipped: `会員の画面には、削除のボタンがありません。会員のスマホに、削除の${term('request')}の送り方は届いているでしょうか？`,
-  direct: `会員がボタンを使わずに、手元の${term('js')}で「会費のお知らせ」の削除を頼みます。${term('server')}はどうするでしょうか？`,
+  direct: `会員がボタンを使わずに、手元の${term('js', 'JS')}で「会費のお知らせ」の削除を頼みます。${term('server')}はどうするでしょうか？`,
   seat: 'サーバーに見えるのは、届いたリクエストだけです。会員からのリクエストだけを断るには、どこを見ればよいでしょうか？',
   fix: '会員からの削除のリクエストを、断れるように直します。どうすればよいでしょうか？',
   check: '会員から、役割欄に「管理者」と書いた削除のリクエストが届きました。断れるのは、どのコードでしょうか？',
@@ -175,7 +179,7 @@ function drawInbox(slips: Slip[]) {
           cell('account', 'アカウント', String(req.account), lit) +
           (req.role ? cell('role', '役割', req.role, lit) : '')
         const mark = stamp ? `<span class="stamp ${stamp}">${stamp === 'deleted' ? '消した' : '断った'}</span>` : ''
-        return `<div class="slip${fresh ? ' fresh' : ''}"><p class="slip-title">削除</p><div class="cells">${rows}</div>${tag ? `<span class="slip-tag${tag === '管理者' ? ' admin' : tag === '会員' ? ' member' : ''}">${tag}</span>` : ''}${mark}</div>`
+        return `<div class="slip${fresh ? ' fresh' : ''}"><p class="slip-title">削除</p><p class="cells">${rows}</p>${tag ? `<span class="slip-tag${tag === '管理者' ? ' admin' : tag === '会員' ? ' member' : ''}">${tag}</span>` : ''}${mark}</div>`
       })
       .join('') +
     '</div>'
@@ -211,7 +215,7 @@ function drawAccounts(lit: number[] = []) {
   accounts.innerHTML =
     `<span class="box-title">アカウントの表</span>` +
     Object.entries(ACCOUNTS)
-      .map(([id, role]) => `<span class="acct${lit.includes(Number(id)) ? ' lit' : ''}">アカウント${id}<b>${role}</b></span>`)
+      .map(([id, role]) => `<span class="acct${lit.includes(Number(id)) ? ' lit' : ''}">${id}<b>${role}</b></span>`)
       .join('')
 }
 
@@ -307,8 +311,6 @@ function ask(alive: Alive, options: Option[], next: string, setup: () => void) {
   let solved = false
   let misses = 0
   const right = options.find((o) => o.right)!
-  // 長い答えは、1つずつ段に並べる(W19)
-  controls.classList.toggle('long', options.some((o) => o.label.length > 9))
   const show = () =>
     setControls(
       ...options.map((o) => ({ label: o.label, style: o.style ?? '', disabled: busy, run: () => void pick(o) })),
@@ -352,7 +354,7 @@ function sceneAdmin(alive: Alive) {
       // ボタンを押すと、画面の裏の JS の送る行が動く。管理者の JS を、ここで初めて開いて見せる
       const r = await send({ who: 'admin', req: adminReq, rule: 'none', posts: POSTS, js: { admin: 'open', member: 'closed' }, pressed: true }, alive)
       if (!r) return
-      say(`ボタンは、${term('js')}が${term('request')}を送るきっかけです。投稿を消したのは、${term('server')}です。`)
+      say(`ボタンは、${term('js', 'JS')}が${term('request')}を送るきっかけです。投稿を消したのは、${term('server')}です。`)
       setControls({ label: '会員の画面を見る', style: 'go', run: () => flow.next() })
     },
   })
@@ -431,17 +433,17 @@ function sceneSeat(alive: Alive) {
     alive,
     [
       {
-        label: 'ボタンを押したか',
+        label: '押したボタン',
         right: false,
         run: missing('ボタンの欄なし', 'リクエストには、ボタンを押したかは書いてありません。どちらも同じ形で届きます。'),
       },
       {
-        label: 'どの画面からか',
+        label: '送った画面',
         right: false,
         run: missing('同じアプリから', '会員も同じアプリのページを開いて送ったので、どの画面からかでは見分けられません。'),
       },
       {
-        label: 'だれのログインか',
+        label: 'アカウント',
         right: true,
         run: async (a) => {
           drawInbox(slips(() => ({ lit: ['account'] })))
@@ -474,17 +476,17 @@ function sceneFix(alive: Alive) {
     alive,
     [
       {
-        label: '会員には送り方を配らない',
+        label: '送り方を配らない',
         right: false,
         run: changeJs('gone', '自分で作った同じリクエスト', '送り方を配らなくても、同じ形のリクエストは作れます。サーバーは消しました。'),
       },
       {
-        label: '送り方を読みにくく書きかえる',
+        label: 'JS を難読化',
         right: false,
-        run: changeJs('scrambled', '削除のリクエスト', '読みにくくしても、JS は同じリクエストを送ります。サーバーは消しました。'),
+        run: changeJs('scrambled', '削除のリクエスト', `${term('obfuscate')}しても、JS は同じリクエストを送ります。サーバーは消しました。`),
       },
       {
-        label: 'サーバーで管理者か確かめる',
+        label: 'サーバーで確かめる',
         right: true,
         run: async (a) => {
           drawCode('table', [1], true)
@@ -549,7 +551,6 @@ const flow = createScenes([sceneAdmin, sceneShipped, sceneDirect, sceneSeat, sce
     closeTerms()
     voice.textContent = ''
     setControls()
-    controls.classList.remove('long')
     stage.hidden = false
     ending.hidden = true
   },

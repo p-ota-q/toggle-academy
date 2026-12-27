@@ -55,13 +55,13 @@ code { font-family: inherit; }
 /* サーバーの名前は、「届いたリクエスト」と同じ行の右に置き、高さを取らない */
 .server-title { position: absolute; top: .3rem; right: .5rem; padding: 0 .4rem; border-radius: 6px; background: var(--ink); color: #fff; font-size: .74rem; font-weight: 800; line-height: 1.6; }
 .box-title { font-size: .7rem; font-weight: 700; color: var(--muted); line-height: 1.5; }
-.inbox { min-height: calc(1.05rem + 2 * 1.15rem + 1.6rem); }
+.inbox { min-height: calc(1.05rem + 1.15rem + 1.1rem + .6rem); }
 .inbox .empty { font-size: .74rem; color: var(--muted); }
 .slips { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .35rem; }
 .slip { position: relative; padding: .15rem .35rem .25rem; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; }
 .slip.fresh { animation: arrive .45s ease-out; }
 .slip-title { font-size: .7rem; font-weight: 800; line-height: 1.5; }
-.cells { display: grid; justify-items: start; gap: .1rem; }
+.cells { display: flex; flex-wrap: wrap; gap: .1rem .25rem; }
 .cell { display: inline-flex; gap: .25rem; padding: 0 .3rem; border-radius: 5px; background: #f2f4f8; font-size: .72rem; line-height: 1.55; white-space: nowrap; transition: background-color .25s, box-shadow .25s; }
 .cell.lit { background: #fff3c2; box-shadow: inset 0 0 0 2px var(--ink); }
 .slip-tag { position: absolute; top: .15rem; right: .3rem; padding: 0 .45em; border-radius: 5px; background: #fff3c2; box-shadow: inset 0 0 0 1.5px var(--ink); font-size: .7rem; font-weight: 800; line-height: 1.6; white-space: nowrap; }
@@ -116,8 +116,6 @@ code { font-family: inherit; }
 .controls .go { flex-basis: 100%; background: var(--ok); }
 /* 答えを見る、次へは、答えのボタンの下の段に置く。答えのボタンの幅を変えないため */
 .controls .quiet { flex-basis: 100%; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-/* 長い答えは1つずつ段に並べる */
-.controls.long button:not(.go):not(.quiet) { flex-basis: 100%; }
 
 /* 背の低い画面でも、スマホとサーバーが、下の操作欄の上になるべく収まるようにする(W26) */
 @media (max-height: 700px) {
