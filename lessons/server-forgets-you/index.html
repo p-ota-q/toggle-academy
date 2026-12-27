@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e4ebf1">
+<title>サーバーは、1ページごとにあなたを忘れる | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>ログイン中のしるし</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 2台のスマホと、1台のサーバー。サーバーに見えるのは、届いたリクエストに書いてあることと、自分の表だけ -->
+  <figure class="stage" id="stage">
+    <div class="phones">
+      <section class="phone yuki" id="phone-yuki">
+        <p class="owner">ユキさんのスマホ</p>
+        <div class="screen" id="screen-yuki"></div>
+        <p class="jar" id="jar-yuki"></p>
+      </section>
+      <section class="phone other" id="phone-other">
+        <p class="owner">別の人のスマホ</p>
+        <div class="screen" id="screen-other"></div>
+        <p class="jar" id="jar-other"></p>
+      </section>
+    </div>
+    <div class="net" aria-hidden="true">
+      <span class="way" id="way-yuki"></span>
+      <span class="net-name">インターネット</span>
+      <span class="way" id="way-other"></span>
+    </div>
+    <section class="server" id="server">
+      <p class="server-title">サーバー</p>
+      <div class="table" id="table" hidden></div>
+      <p class="desk-title">届いたリクエスト</p>
+      <div class="desk" id="desk"></div>
+      <p class="decide" id="decide"></p>
+    </section>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「ログイン中だと、何を見て判断していますか。それを他人が持ったら？」</q>
+    <p>Web のリクエストは1回ずつ別々で、サーバーは前のリクエストとのつながりを知りません。ログインのあとは、ブラウザが Cookie にしまったセッションIDを毎回送り、サーバーはそれを表で引いてだれかを決めます。期限が切れれば通らなくなり、写されれば、パスワードを知らない人でも本人として通ります。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>HTTP は、1つ1つのリクエストを前のリクエストと関係なく扱う決まりで、ステートレス(状態を持たない)と呼ばれます。HTTP の決まりの文書(RFC 9110)にも、そう書かれています。</li>
+        <li>サーバーは、届いたリクエストを記録(ログ)に残すことはできます。ただ、次のリクエストが同じ人からだと結びつける手がかりは、リクエストの中に書いてあることしかありません。</li>
+        <li>サーバーには、リクエストを送ってきた住所(IP アドレス)も見えます。ただ、同じ Wi-Fi や同じ携帯電話の会社を使う人どうしは同じ住所に見えることがあり、移動すると変わるので、人を見分ける決め手にはなりません。</li>
+        <li>本物のセッションIDは、このレッスンの6文字よりずっと長い、推測できない乱数です。短いと、当てずっぽうで他人の番号を当てられてしまいます。</li>
+        <li>Cookie の名前(ここでは session)は、サイトごとに違います。Cookie のしくみは RFC 6265 という文書で決められています。</li>
+        <li>期限の決め方はサービスによって違います。このレッスンのように使わない時間で切るほか、ログインしてからの時間で切ったり、ブラウザを閉じたら消える Cookie にしたりします。ログアウトのボタンは、ふつうサーバーの表からその番号を消します。</li>
+        <li>番号を写されにくくするしくみもあります。Cookie に HttpOnly を付けるとページのスクリプトから読めなくなり(X07)、Secure を付けると暗号化された通信(HTTPS)でだけ送られます。SameSite は、よそのサイトから来たリクエストにも Cookie を付けるかを決めます(X08)。ログインのたびに番号を作り直し、大事な操作の前にはパスワードをもう一度聞くサービスもあります。</li>
+        <li>番号を表に書かず、中身と署名を書いた札(JWT など)を渡すやり方もあります。その場合も、札を持っている人が本人として通る点は同じです。</li>
+        <li>このレッスンでは、リクエストの行を一部だけ見せています。本物のリクエストには、ほかにも多くの行(ヘッダー)があります。ログインの名前とパスワードは、ヘッダーの下の本文に入って送られます。</li>
+        <li>番号が写される道には、たとえば、共用のパソコンにログインしたまま離れる、番号の入ったアドレスや画面を人に見せる、ページに入りこんだ悪いスクリプトに読まれる(X07)、といったものがあります。</li>
+        <li>表を1台のサーバーの中だけに置くと、サーバーを2台に増やしたとき、もう1台はその番号を知りません(O39)。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
