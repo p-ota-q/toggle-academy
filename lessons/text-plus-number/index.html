@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ecefe3">
+<title>1個に1個足したら、11個になった | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>文字列の 1 と、数値の 1</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="stage" id="stage" aria-label="お店の画面とコード" hidden>
+    <!-- お客さんが見る画面。数は、文字列か数値かが見えない、ふつうの形で出す -->
+    <div class="shop" id="shop">
+      <p class="shop-title">カート</p>
+      <div class="item">
+        <span class="item-name">消しゴム<small>1個 120円</small></span>
+        <span class="stepper">
+          <span class="key" id="key-minus" aria-hidden="true">−</span>
+          <span class="qty" id="qty" role="img"></span>
+          <span class="key" id="key-plus" aria-hidden="true">＋</span>
+        </span>
+        <span class="sub" id="sub"></span>
+      </div>
+    </div>
+    <ol class="log" id="log" aria-label="試した記録" hidden></ol>
+    <ol class="code" id="code" aria-label="コード" hidden></ol>
+    <div class="works" id="works" hidden>
+      <div class="shelf">
+        <p class="bench-title">変数</p>
+        <div class="box" id="box">
+          <span class="label">count</span>
+          <span class="val" id="box-val"></span>
+        </div>
+      </div>
+      <div class="bench" id="bench" aria-live="polite">
+        <p class="bench-title" id="bench-title">= の右側</p>
+        <div class="expr" id="expr"></div>
+      </div>
+    </div>
+  </section>
+  <!-- 答えの理由や結果は、変わった行や値のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この値は、文字列ですか、数値ですか。どこで変えていますか？」</q>
+    <p>画面の入力欄から取り出した値は、数字に見えても文字列です。JavaScript の <code>+</code> は、片方が文字列だと足し算をせずにつなぎます。<code>-</code> は数値に変えてから計算するので、引き算だけを試すと正しく動いて見えます。入力欄から取り出したところで数値に変えているかを確かめると、この食い違いを防げます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンのコードは JavaScript です。<code>input</code> は画面の数の入力欄で、<code>value</code> はその中身です。入力欄を探してくる行(<code>document.querySelector</code> など)は省きました。</li>
+        <li>入力欄の <code>value</code> は、数字しか打てない <code>type="number"</code> の欄でも文字列です。数値で受け取りたいときは <code>Number( )</code> で変えるか、<code>type="number"</code> の欄なら <code>valueAsNumber</code> を使います。</li>
+        <li><code>+</code> は、両側のどちらかが文字列なら、もう片方も文字列に変えてつなぎます。<code>-</code>、<code>*</code>、<code>/</code> は、両側を数値に変えてから計算します。11個のときに小計が 1,320円 と出たのは、<code>120 * "11"</code> の <code>*</code> が <code>"11"</code> を数値の 11 に変えたからです。画面の数と小計は合っているので、おかしいと気づきにくくなります。</li>
+        <li><code>Number("")</code> は 0、<code>Number("abc")</code> や <code>Number("3個")</code> は <code>NaN</code>(数値として読めなかったことを表す特別な値)になります。空の欄や数字でない文字が来たときにどうするかも、決めておく必要があります。</li>
+        <li>文字列と数値を <code>+</code> してもエラーにならないのは、JavaScript の決まりです。たとえば Python では <code>"1" + 1</code> はエラーで止まります。どうなるかは言語によって違います。</li>
+        <li>TypeScript では、<code>input.value</code> の型が <code>string</code>(文字列)だと分かります。<code>let count: number = input.value</code> のように型を書くと、その行がエラーになり、変える場所に気づけます。ただし、文字列と数値の <code>+</code> は TypeScript でも書けるので、型を書いていないと、このレッスンのコードはエラーになりません。</li>
+        <li>TypeScript では、直したコードの3行目(数値を入力欄に入れる行)もエラーになり、<code>String(count)</code> のように文字列に戻して入れるよう求められます。JavaScript では、入れたときに自動で文字列になります。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ask" id="ask" hidden></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
