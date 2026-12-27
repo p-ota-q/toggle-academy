@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efe6d6">
+<title>data2 と tmp。中に何が入っているか、言えますか | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>名前で、中身が分かるか</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="stage" id="stage" aria-label="コードと、分かっていること" hidden>
+    <div class="file">
+      <p class="file-head"><span id="file-name"></span><span class="traced" id="traced"></span></p>
+      <ol class="code" id="code" aria-label="コード"></ol>
+    </div>
+    <table class="known" id="known">
+      <caption>分かっていること</caption>
+      <thead><tr><th scope="col">名前</th><th scope="col">何が</th><th scope="col">単位</th><th scope="col">中身</th></tr></thead>
+      <tbody id="known-rows"></tbody>
+    </table>
+    <div class="mail" id="mail" aria-label="お客さんに届くメール" hidden></div>
+  </section>
+  <!-- 答えの理由や結果は、変わったコードや表やメールのすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この名前には、何が、どの単位で入っていますか？」</q>
+    <p>名前は、機械にとってはただの目印です。<code>data2</code> でも、<code>税込合計</code> でも、同じように動きます。困るのは読む人で、名前で分からなければ、値を入れた行までたどるしかありません。たどらずに思いこむと、税込の金額にもう一度税を足すような間違いが、エラーも出ずに通ります。</p>
+    <p>名前に「税込」や「秒」が書いてあれば、使い方を間違えたその行で、読む人が気づけます。答えられない名前を見つけたら、中身が分かる名前に直してもらいましょう。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンのコードは JavaScript です。変数の名前には、日本語も使えます。実際のコードでは、<code>totalIncludingTax</code>(税込の合計)のような英語の名前がよく使われます。考え方は同じです。</li>
+        <li>変数の名前を全部の場所で同じように変えても、動きは変わりません。プログラムを小さくして配る道具(minifier)は、関数の中の名前を <code>a</code> や <code>b</code> のような短いものに自動で変えてしまうほどです。ただし、ほかの名前とぶつかる名前や、<code>let</code> のように決まった意味を持つ言葉(予約語)には変えられません。</li>
+        <li>名前を1か所だけ変えて、ほかの場所を変え忘れると、その名前の変数が見つからずにエラーで止まります。名前を変えるときは、エディターの「名前の変更」の機能を使うと、使っている場所を全部まとめて変えられます。</li>
+        <li>エディターには、名前から、値を入れた行へ飛ぶ機能(定義へ移動)もあります。たどる手間は減りますが、読むたびにたどることは変わりません。名前で分かれば、たどる必要がありません。</li>
+        <li>値を入れた行にコメントで「税込」と書いても、コメントは使う行には付いてきません。名前は、使う行のどこにでも付いてきます。</li>
+        <li><code>tmp</code>(temporary、一時的)は、すぐに使い終わる変数によく付ける名前です。2、3行の中で使い終わるなら困りませんが、離れた場所で使うなら中身の分かる名前にします。長すぎる名前も読みにくいので、何がどの単位かが分かる、いちばん短い名前を選びます。</li>
+        <li>消費税の標準の税率は10%で、食品などには8%の軽減税率があります。このレッスンでは、すべて10%として計算しました。</li>
+        <li>小数の計算には、小さな誤差が出ることがあります。このレッスンの数は、JavaScript で計算してもちょうどの数になるものを選びました。実際のお店では、1円未満の端数をどうするか(切り捨てなど)も決めておきます。</li>
+        <li>待ち時間の単位は、使う道具で違います。たとえば JavaScript で一定の時間を待ってから処理を動かす <code>setTimeout</code> は、ミリ秒で数えます。<code>5</code> を渡すと、5秒ではなく0.005秒ほどで動きます。</li>
+        <li>3行目から44行目は、画面に出すコードや在庫を減らすコードなどがある、という設定で、中身は省きました。実際のコードでは、値を入れた行が別のファイルにあることもよくあります。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
