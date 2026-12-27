@@ -12,6 +12,7 @@ const field = $('#field')
 const result = $('#result')
 const code = $('#code')
 const lines = $('#lines')
+const sent = $('.sent')
 const sql = $('#sql')
 const valLane = $('#val-lane')
 const vals = $('#vals')
@@ -74,7 +75,7 @@ const MISSION = {
   apostrophe: `ken's という名前の会員もいます。検索欄に ken's と書いてさがすと、どうなるでしょうか？`,
   crafted: `今度はだれかが、検索欄にこう書きました。${term('or', 'OR')} は「または」という意味です。DB が返すのはだれでしょうか？`,
   placed: `直し方です。値の場所を ${term('placeholder', '?')} にした文と検索欄の文字を、別々に DB に渡します。同じ文字だと、だれが返るでしょうか？`,
-  find: `別の画面のコードです。検索欄に同じ文字が書かれたとき、入力を命令の文に${term('join', 'つないで')}いるのはどの行でしょうか？行をタップして答えてください。`,
+  find: `別の画面のコードです。入力を命令の文に${term('join', 'つないで')}いるのはどの行でしょうか？タップして答えてください。`,
   ending: 'コードを書けなくても、これは聞けます。',
 }
 steadyText(mission, Object.values(MISSION))
@@ -173,7 +174,8 @@ async function send(job: Job, alive: Alive, joined = false): Promise<Outcome | n
     document.querySelectorAll('#sql .u, #vals .u').forEach((e) => e.classList.add('arrive'))
     if (!(await sleep(beat(), alive))) return null
   }
-  // 2. DB が左から読み、どこが命令でどこが値かを決める
+  // 2. DB が左から読み、どこが命令でどこが値かを決める。背の低い画面では、読むところが操作欄の裏に隠れないように送る(W26)
+  revealAbove(sent, panel)
   const out = job.kind === 'place' ? runSql(chars, [job.input]) : runSql(chars)
   const spans = [...sql.querySelectorAll<HTMLElement>('.ch')]
   if (calm) spans.forEach((s, i) => s.classList.add(READ_CLASS[out.reading[i]]))

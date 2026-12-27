@@ -129,7 +129,12 @@ h1 { font-size: 1rem; }
 /* 背の低い画面でも、読み方と表が、下の操作欄の上に収まるようにする(W26) */
 @media (max-height: 700px) {
   .mission { font-size: .96rem; }
-  .stage { gap: .3rem; }
-  .result { min-height: 3rem; }
+  .stage { gap: .3rem; margin-top: .3rem; }
+  .stage figure { padding-block: .2rem .35rem; }
+  .field { min-height: 32px; }
+  .result { min-height: 2.9rem; margin-top: .2rem; }
+  .code { min-height: 3.3rem; }
+  .src { font-size: clamp(.74rem, 3.4vw, .82rem); line-height: 1.45; }
+  .sent { margin-top: .25rem; padding-top: .2rem; }
   .controls button, .controls a { min-height: 46px; }
 }
