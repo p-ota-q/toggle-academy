@@ -36,9 +36,9 @@ h1 { font-size: 1rem; }
 .mail svg { width: 30px; height: 20px; margin-bottom: .1rem; color: var(--auto); }
 .mail b { white-space: nowrap; }
 /* 質問で決まった、作る物の細かいところ */
-.tag { position: absolute; top: .3rem; right: .35rem; padding: .05rem .35rem; border-radius: 4px; background: #ffe066; color: #3a2e00; font-size: .68rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 2px rgb(0 0 0 / .2); rotate: 3deg; }
+.tag { position: absolute; left: .3rem; bottom: 1.75rem; padding: .05rem .35rem; border-radius: 4px; background: #ffe066; color: #3a2e00; font-size: .68rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 2px rgb(0 0 0 / .2); rotate: 3deg; }
 .stamp { position: absolute; top: .3rem; right: .4rem; padding: 0 .35rem; border: 2px solid var(--ok); border-radius: 6px; background: #fff; color: var(--ok); font-size: .72rem; font-weight: 800; }
-.paper { position: absolute; left: .85rem; bottom: .8rem; width: 15px; height: 21px; border: 1.5px solid #5f5a55; border-radius: 2px; background: #fff; transition: width .3s, height .3s; }
+.paper { position: absolute; left: .35rem; bottom: .3rem; width: 15px; height: 21px; border: 1.5px solid #5f5a55; border-radius: 2px; background: #fff repeating-linear-gradient(#fff 0 3px, #b9b3ac 3px 4px) content-box; padding: 3px; transition: width .3s, height .3s; }
 .paper.wide { width: 21px; height: 15px; }
 /* 今の操作で変わったところだけを光らせる */
 .sketch .fresh { outline: 3px solid #f59f00; outline-offset: 1px; animation: pop .45s ease-out; }
@@ -80,7 +80,7 @@ h1 { font-size: 1rem; }
 .g-time { font-size: .9rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .goal.fog { background: var(--fog); box-shadow: none; }
 .goal.fog .g-label, .goal.fog .g-time { color: var(--fog-ink); font-size: .78rem; font-weight: 500; }
-.goal.fog .g-flag { visibility: hidden; }
+.goal.fog .g-flag svg { color: var(--fog-ink); }
 .goal.auto { background: var(--auto-bg); box-shadow: inset 0 0 0 2px var(--auto); }
 .goal.auto .g-time { color: var(--auto); }
 

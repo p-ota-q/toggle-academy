@@ -1,4 +1,4 @@
-import { $, calm, steadyText } from '../../shared/dom.ts'
+import { $, calm, revealAbove, steadyText } from '../../shared/dom.ts'
 import { createScenes, sleep, type Alive } from '../../shared/scenes.ts'
 import { addTerms, closeTerms, term } from '../../shared/terms.ts'
 import { verdict } from '../../shared/verdict.ts'
@@ -16,6 +16,7 @@ const totalEl = $('#total')
 const voice = $('#voice')
 const controls = $('#controls')
 const ending = $('#ending')
+const panel = $('.panel')
 
 /* ---- 待ち時間 ----
  * 動きを減らしているときは、作業が1つずつ出る間を短くする(待ち時間を長くして動きを減らさない。W31)。
@@ -94,7 +95,8 @@ function setControls(...actions: Action[]) {
 const say = (html: string) => {
   closeTerms()
   voice.innerHTML = html
-  if (html) requestAnimationFrame(() => voice.textContent && voice.scrollIntoView({ block: 'nearest', behavior: scroll() }))
+  // 下に貼りついた操作の裏に隠れたときだけ、隠れた分だけ送る(W27)。このあとに操作のボタンが変わるので、描く直前に測る
+  if (html) revealAbove(voice, panel)
 }
 
 /* ---------- 上: 頼んだ人の言葉と、頼まれた物 ---------- */
@@ -135,8 +137,9 @@ function drawSketch(s: SketchState) {
     html = frame(
       `<div class="mini ${s.built ? 'built' : 'draft'}${glow('built')}"><p class="mini-title">注文の一覧</p>` +
         `<p class="mini-head${s.cols ? ` on${glow('cols')}` : ''}">${s.cols ? '<span>日付</span><span>担当者</span><span>金額</span>' : ''}</p>` +
-        `${rows(2)}<span class="mini-btn">CSV で出す</span></div>` +
+        `${rows(2)}<span class="mini-btn">CSV で出す</span>` +
         (s.due ? `<span class="tag${glow('due')}">来月の頭まで</span>` : '') +
+        '</div>' +
         (s.built ? `<span class="stamp${glow('built')}">できた</span>` : ''),
     )
   if (s.kind === 'totals')
@@ -149,9 +152,10 @@ function drawSketch(s: SketchState) {
     html = frame(`<div class="mail${glow('all')}">${ENVELOPE}<p><b>月曜 9:00</b></p><p>上司へ</p><p>担当者ごとの合計</p></div>`)
   if (s.kind === 'print')
     html = frame(
-      `<div class="mini draft"><p class="mini-title">申し込みの一覧</p><p class="mini-head"></p>${rows(2)}<span class="mini-btn">印刷する</span></div>` +
+      `<div class="mini draft"><p class="mini-title">申し込みの一覧</p><p class="mini-head"></p>${rows(2)}<span class="mini-btn">印刷する</span>` +
         `<span class="paper${s.wide ? ` wide${glow('wide')}` : ''}" aria-hidden="true"></span>` +
-        (s.count ? `<span class="tag${glow('count')}">1日20枚くらい</span>` : ''),
+        (s.count ? `<span class="tag${glow('count')}">1日20枚くらい</span>` : '') +
+        '</div>',
     )
   sketch.innerHTML = html
 }
@@ -460,14 +464,15 @@ function sceneDecide(alive: Alive) {
   let misses = 0
   let busy = false
   const options: { plan: Plan; label: string; why: string }[] = [
-    { plan: 'csv', label: '頼まれたとおり、CSV で出すボタン', why: '写す30分が5分になっただけで、並べ替えと合計とメールは毎週残ります。' },
-    { plan: 'mail', label: '毎週月曜の朝、合計をメールで上司に届ける', why: '頼んだ人の手作業がなくなり、上司は月曜の9時に合計を読めます。作る前に、この案を頼んだ人と上司に見せて確かめます。' },
-    { plan: 'totals', label: '担当者ごとの合計を、画面に出す', why: '並べ替えと合計はなくなりましたが、メールに写して送る作業が毎週残ります。' },
+    { plan: 'csv', label: '頼まれたとおり、CSV のボタン', why: '写す30分が5分になっただけで、並べ替えと合計とメールは毎週残ります。' },
+    { plan: 'mail', label: '合計を毎週メールで上司に届ける', why: '頼んだ人の手作業がなくなり、上司は月曜の9時に合計を読めます。作る前に、この案を頼んだ人と上司に見せて確かめます。' },
+    { plan: 'totals', label: '担当者ごとの合計を画面に出す', why: '並べ替えと合計はなくなりましたが、メールに写して送る作業が毎週残ります。' },
   ]
   const buttons = (solved: boolean) =>
     setControls(
-      ...options.map((o) => ({ label: o.label, run: () => void choose(o.plan), style: 'wide' })),
-      ...(solved ? [{ label: '別の頼みごとで聞く', run: () => flow.next(), style: 'wide go' }] : misses ? [{ label: '答えを見る', run: () => void choose('mail', true), style: 'wide quiet' }] : []),
+      // 3つの案と、答えを見る(または次へ)を2つずつ並べ、操作の欄が絵をふさがないようにする(W26)
+      ...options.map((o) => ({ label: o.label, run: () => void choose(o.plan), style: 'q' })),
+      ...(solved ? [{ label: '別の頼みごとで聞く', run: () => flow.next(), style: 'q go' }] : misses ? [{ label: '答えを見る', run: () => void choose('mail', true), style: 'q quiet' }] : []),
     )
   async function choose(plan: Plan, reveal = false) {
     if (busy) return
@@ -491,7 +496,7 @@ function sceneDecide(alive: Alive) {
     const right = plan === 'mail'
     if (!right) misses += 1
     const o = options.find((x) => x.plan === plan)!
-    say(`${reveal ? '答えは「毎週月曜の朝、合計をメールで上司に届ける」でした。' : verdict(right)}${o.why}`)
+    say(`${reveal ? '答えは「合計を毎週メールで上司に届ける」でした。' : verdict(right)}${o.why}`)
     buttons(right)
   }
   buttons(false)
