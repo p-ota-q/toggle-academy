@@ -67,7 +67,7 @@ addTerms({
 
 /** 場面ごとの、何をするかの文。全部を先に渡して、文の場所の高さをそろえる。行数が変わっても、下の絵が動かない(W37) */
 const MISSION = {
-  hook: `お店の予約アプリで、お客さん2人から「エラーが出た」と知らせが届きました。どちらも同じ画面です。アプリの担当か${term('server')}の担当に調べてもらいます。`,
+  hook: `予約アプリのお客さん2人から、同じ画面の「エラーが出た」という知らせが届きました。アプリか${term('server')}の担当に調べてもらいます。`,
   base: `アプリが${term('request')}を送ると、サーバーは①から④の順に確かめて、${term('response')}を返します。予約の一覧を頼んでみましょう。`,
   moved: `予約の一覧の ${term('url')} は、先月 /bookings から /reservations に変わりました。古い版のアプリは、前の URL で頼みます。`,
   notFound: '新しい版のアプリで予約の一覧を頼むと、404 が返ってきました。どうすれば一覧が届くでしょうか？',
@@ -120,6 +120,13 @@ function learn(count: number, fresh = false) {
 const GOOD: Request = { url: '/reservations', login: true }
 const OK: Server = { broken: false }
 const first = (code: number) => String(code).slice(0, 1)
+/** ステータスコード。最初の数字だけを、別の印にして目立たせる */
+function codeOf(code: number) {
+  const b = el('b', 'code')
+  b.dataset.first = first(code)
+  b.append(el('span', 'd1', first(code)), document.createTextNode(String(code).slice(1)))
+  return b
+}
 
 function showReq(req: Request, changed?: 'url' | 'login' | 'fix') {
   if (changed === 'fix') {
@@ -157,9 +164,7 @@ function showRes(r: Response | null, note = '') {
     resNote.textContent = ''
     return
   }
-  const code = el('b', 'code', String(r.code))
-  code.dataset.first = first(r.code)
-  resStatus.replaceChildren(code, el('span', 'phrase', r.phrase))
+  resStatus.replaceChildren(codeOf(r.code), el('span', 'phrase', r.phrase))
   resNote.textContent = note
   // 新しく届いたことが分かるように、紙を右から入れる(動きを減らしているときは色だけ)
   resSlip.classList.remove('arrive')
@@ -238,9 +243,7 @@ function drawReports(list: Report[], covered: boolean) {
       const did = el('p', 'did')
       did.append(el('span', 'no', `${i + 1}件目`), el('span', '', r.did))
       const head = el('p', `head${covered ? ' covered' : ''}`)
-      const code = el('b', 'code', String(r.code))
-      code.dataset.first = first(r.code)
-      head.append(code, el('span', 'phrase', r.phrase))
+      head.append(codeOf(r.code), el('span', 'phrase', r.phrase))
       card.append(did, el('p', 'scr', 'エラーが発生しました'), head, el('b', 'badge'))
       return card
     }),
@@ -260,12 +263,12 @@ function sceneHook(alive: Alive) {
   const two = REPORTS.slice(0, 2)
   drawReports(two, true)
   mission.innerHTML = MISSION.hook
-  ask.textContent = 'だれに調べてもらいますか？'
+  ask.textContent = '2件とも、だれに調べてもらいますか？'
   let misses = 0
   const options = () =>
     setControls(
-      { label: '2件ともアプリの担当へ', run: () => void both('client') },
-      { label: '2件ともサーバーの担当へ', run: () => void both('server') },
+      { label: 'アプリの担当へ', run: () => void both('client') },
+      { label: 'サーバーの担当へ', run: () => void both('server') },
       { label: '画面だけでは決められない', run: () => void reveal(true), style: 'wide' },
       ...(misses ? [{ label: '答えを見る', style: 'quiet', run: () => void reveal(false) }] : []),
     )

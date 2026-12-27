@@ -77,7 +77,7 @@ export interface Report {
 export const REPORTS: Report[] = [
   {
     id: 'a',
-    did: '予約の一覧を開いた',
+    did: '一覧を開いた',
     code: 404,
     phrase: 'Not Found',
     cause: 'client',
@@ -86,7 +86,7 @@ export const REPORTS: Report[] = [
   },
   {
     id: 'b',
-    did: '予約の一覧を開いた',
+    did: '一覧を開いた',
     code: 500,
     phrase: 'Internal Server Error',
     cause: 'server',
@@ -95,7 +95,7 @@ export const REPORTS: Report[] = [
   },
   {
     id: 'c',
-    did: '売上のボタンを押した',
+    did: '売上を開いた',
     code: 403,
     phrase: 'Forbidden',
     cause: 'client',
