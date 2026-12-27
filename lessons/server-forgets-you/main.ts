@@ -90,7 +90,7 @@ const SCREENS: Record<Screen, [string, string]> = {
   login: ['ログイン', '名前とパスワード'],
   welcome: ['ようこそ、ユキさん', 'ログインしました'],
   mypage: ['ユキさんのマイページ', '注文の記録 3件'],
-  again: ['ログインしてください', 'もう一度、名前とパスワード'],
+  again: ['ログインしてください', '名前とパスワード'],
 }
 function screen(who: Who, s: Screen, note?: string) {
   const box = $(`#screen-${who}`)
@@ -390,6 +390,10 @@ function sceneSession(alive: Alive) {
   const openBoth = async () => {
     setControls({ label: '2台ともマイページを開く', disabled: true, run: () => {} })
     say('')
+    // ログインのときの光を消す。ここから光るのは、このボタンで動くもの(ブラウザが付けた Cookie)だけ
+    drawTable(s)
+    jar('yuki', SID)
+    decide.textContent = ''
     if (!(await arrive(reqs, alive, true))) return
     mission.textContent = MISSION.which2
     ask(
@@ -430,9 +434,9 @@ function sceneExpire(alive: Alive) {
   let s = signedIn()
   mission.textContent = MISSION.expire
   const run = (why: string) => async (a: Alive) => {
-    // 30分を、10分ずつ進める
+    // 30分を、10分ずつ進める。押したらすぐ1回目を進める
     for (let m = 0; m < 3; m++) {
-      if (!(await sleep(beat(), a))) return null
+      if (m && !(await sleep(beat(), a))) return null
       const gone = pass(s, 10)
       if (gone.length) {
         s.table = gone // 消える前の行を、期限切れとして一度だけ見せる
@@ -443,7 +447,7 @@ function sceneExpire(alive: Alive) {
     if (!(await sleep(beat(), a))) return null
     drawTable(s)
     const r = send('yuki', SID, 'GET', '/mypage')
-    if (!(await arrive([r], a))) return null
+    if (!(await arrive([r], a, true))) return null
     if (!(await sleep(beat(), a))) return null
     const reply = handle(s, r)
     decide.textContent = reply.decide
@@ -475,7 +479,7 @@ function sceneStolen(alive: Alive) {
   mission.textContent = MISSION.stolen
   const run = (why: string) => async (a: Alive) => {
     const r = send('other', SID, 'GET', '/mypage')
-    const slips = await arrive([r], a)
+    const slips = await arrive([r], a, true)
     if (!slips) return null
     if (!(await sleep(beat(), a))) return null
     const reply = handle(s, r)
