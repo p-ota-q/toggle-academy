@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f1e9dc">
+<title>写真をどんどん大きくすると、四角になる | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>写真を大きくすると</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+
+  <!-- 1〜2. 写真を大きくして見る。指で広げるときと同じように、目の位置を動かさずに大きくする -->
+  <figure class="photo" id="photo" hidden>
+    <div class="frame" id="frame">
+      <canvas id="zoom" role="img" aria-label="猫の写真"></canvas>
+      <canvas class="thumb" id="thumb" aria-hidden="true"></canvas>
+      <b class="badge" id="badge">×1</b>
+    </div>
+    <figcaption class="tally" id="tally"><span>写真全体の画素</span> <b>横 320 × 縦 240 = 76,800 個</b></figcaption>
+  </figure>
+
+  <!-- 3. 縦横2倍の画素で撮り直す。目のあたりを、同じ大きさで並べる -->
+  <figure class="pair" id="pair" hidden>
+    <div class="shot" id="shot-a">
+      <p class="shot-title">横 320 × 縦 240</p>
+      <div class="shot-view"><canvas id="crop-a" role="img" aria-label="今の写真の、目のあたり"></canvas></div>
+      <p class="stat"><span>画素</span> <b id="count-a">76,800 個</b></p>
+      <div class="bar"><i id="bar-a"></i></div>
+      <p class="stat"><span class="raw-name">色の記録</span> <b id="size-a">約 230 KB</b></p>
+    </div>
+    <div class="shot" id="shot-b">
+      <p class="shot-title">横 640 × 縦 480</p>
+      <div class="shot-view"><canvas id="crop-b" role="img" aria-label="撮り直す前"></canvas><span class="waiting" id="waiting">撮る前</span></div>
+      <p class="stat"><span>画素</span> <b id="count-b">? 個</b></p>
+      <div class="bar"><i id="bar-b"></i></div>
+      <p class="stat"><span class="raw-name">色の記録</span> <b id="size-b">? KB</b></p>
+    </div>
+  </figure>
+
+  <!-- 4. 使う場所の点と比べる。同じルーペで、使ったときの目のあたりを見る -->
+  <figure class="use" id="use" hidden>
+    <div class="loupe"><canvas id="loupe" role="img" aria-label="写真そのままの、目のあたり"></canvas></div>
+    <dl class="facts">
+      <dt>使う場所</dt>
+      <dd id="place">写真そのまま</dd>
+      <dt>画素1つの広がり</dt>
+      <dd id="spread">点1つ分</dd>
+    </dl>
+  </figure>
+
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+
+  <section class="ending" id="ending" hidden>
+    <q>「この写真の画素は、縦横いくつですか。使う大きさに足りますか？」</q>
+    <p id="ending-text"></p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンの猫は、四角が早く見えるように小さく作った架空の画像です。スマホのカメラで撮った写真は、横 4,000 × 縦 3,000(1,200万画素)前後のものが多く、四角が見えるまでには、もっと大きくする必要があります。</li>
+        <li>画素は、本当は「その場所の色」という値です。1色の四角として並べて見せるのは、いちばんそのままの見せ方です。写真のアプリの多くは、大きくするときに四角のあいだの色を計算で作り、なめらかにつないで見せます(補間)。そのため、四角ではなく、ぼやけて見えることがあります。どちらでも、写っていなかった細かさは出てきません。</li>
+        <li>カメラの部品も、1つの画素に届いた光をまとめて1つの値にします。このレッスンの猫も、マスの中の何か所かの色を平均して1つの画素にしています。縦横2倍の画素で撮った写真の目のあたりが細かく見えたのは、このためです。</li>
+        <li>色の記録の量は、1つの画素に赤、緑、青を 1 バイトずつ、合わせて 3 バイトとして数えました。JPEG などで保存すると、見た目を保ちながら縮めるので、実際のファイルはもっと小さく、ちょうど4倍にもなりません。それでも、画素が多いほど重くなります。</li>
+        <li>スマホの画面の画素も、1インチに 300 点で印刷した点も、0.1mm より小さいものが多く、手に持って見る距離では1つ1つを見分けにくい細かさです。だから、写真の画素1つが点1つに収まれば、四角は目立ちません。ルーペの中は、使う場所の点1つを、この画面の点1つにして見せています。</li>
+        <li>印刷では、1インチ(2.54cm)に 300 点くらいがよく目安にされます。遠くから見る大きなポスターは、もっと少なくても目立ちません。</li>
+        <li>「解像度」は、「横 320 × 縦 240」のように画素の数で言うことも、「1インチに 300 点」のように長さあたりの数で言うこともあります。どちらの意味かを確かめると、話がかみ合います。</li>
+        <li>画面の1つの画素は、さらに赤、緑、青の小さな灯りに分かれています。</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
