@@ -1,0 +1,127 @@
+/* 色の意味: 青はリクエスト(行き)、緑はレスポンス(帰り)、だいだいは請求、赤は途切れや払いすぎ。どの場面でも同じにする */
+:root { --bg: #e4efe9; --ink: #17302a; --go: #1857b8; --go-bg: #dce8ff; --back: #0f7448; --back-bg: #d9f2e4; --pay: #a8430a; --pay-bg: #ffe3cc; --bad: #c4122f; --same: #fff0a0; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+.nb { white-space: nowrap; }
+
+/* ---- スマホとサーバーの列。左がスマホ、まん中が通信、右がサーバー。2つの場合は上下に重ねる ---- */
+.lanes { display: grid; gap: .4rem; margin: .5rem 0 0; }
+.lane { display: grid; gap: .2rem; padding: .3rem .4rem .4rem; border-radius: 14px; background: #fff; }
+.lane-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .5rem; min-height: 1.4em; }
+.want { padding: 0 .5em; border-radius: 99px; background: var(--bg); font-size: .76rem; font-weight: 800; white-space: nowrap; }
+.judge { font-size: .76rem; font-weight: 800; line-height: 1.4; color: var(--back); }
+.judge.bad { color: var(--bad); }
+.lane-body { display: grid; grid-template-columns: 4.8rem 3.8rem minmax(0, 1fr); gap: 0 .2rem; align-items: stretch; }
+
+.phone { display: grid; align-content: start; justify-items: center; gap: .1rem; padding: .2rem .15rem .3rem; border: 2.5px solid var(--ink); border-radius: 12px; background: #f6f9f8; text-align: center; }
+.ph-label { font-size: .62rem; font-weight: 700; color: #3b524b; }
+.ph-state { display: grid; justify-items: center; line-height: 1.3; }
+.ph-state b { padding: .1rem .3rem; border-radius: 7px; background: var(--ink); color: #fff; font-size: .7rem; white-space: nowrap; transition: background-color .25s; }
+.ph-state small { font-size: .6rem; font-weight: 700; line-height: 1.35; color: #3b524b; }
+.ph-state small:empty { display: none; }
+.ph-state[data-state=busy] b { background: #5c6f69; }
+.ph-state[data-state=error] b, .ph-state[data-state=fail] b { background: var(--bad); }
+.ph-state[data-state=done] b { background: var(--back); }
+.ph-state[data-state=error] small { color: var(--bad); }
+.ph-tags { display: grid; justify-items: center; gap: .1rem; font-size: .6rem; font-weight: 800; line-height: 1.35; }
+.ph-tags:not(:has(:not([hidden]):not(.ph-auto), .ph-auto.on)) { display: none; }
+.ph-key { padding: 0 .3em; border-radius: 5px; background: var(--go-bg); color: var(--go); }
+.ph-auto { padding: 0 .3em; border-radius: 5px; }
+.ph-auto:not(.on) { display: none; }
+.ph-auto.on { background: var(--go); color: #fff; }
+
+/* 行きは上の道を右へ、帰りは下の道を左へ */
+.wire { position: relative; min-height: 4.4rem; }
+.track { position: absolute; left: 0; right: 0; height: 3px; border-radius: 2px; }
+.track.go { top: calc(34% - 1.5px); background: var(--go-bg); }
+.track.ret { top: calc(64% - 1.5px); background: var(--back-bg); }
+.track-name { position: absolute; left: 50%; translate: -50% 0; font-size: .56rem; font-weight: 800; line-height: 1.2; text-align: center; white-space: nowrap; }
+.track-name.go { top: calc(34% - 1.3rem); color: var(--go); }
+.track-name.ret { top: calc(64% + .7rem); color: var(--back); }
+.slip { position: absolute; left: 0; z-index: 2; min-width: 1.4rem; height: 1.1rem; padding: 0 .25rem; border-radius: 6px; font-size: .62rem; font-weight: 800; line-height: 1.1rem; text-align: center; white-space: nowrap; opacity: 0; transition: translate .45s ease-in-out, opacity .15s; }
+.slip.req { top: calc(34% - .55rem); background: var(--go); color: #fff; }
+.slip.res { top: calc(64% - .55rem); background: var(--back); color: #fff; }
+.slip.res.error { background: var(--bad); }
+.slip.on { opacity: 1; }
+.slip[data-at=start] { translate: 0 0; }
+.slip[data-at=mid] { translate: calc(1.9rem - 50%) 0; }
+.slip[data-at=end] { translate: calc(3.8rem - 100%) 0; }
+.slip.warp { transition: none !important; }
+.cut { position: absolute; top: calc(64% - .6rem); left: 50%; z-index: 3; translate: -50% 0; padding: 0 .2em; border-radius: 5px; background: #fff; color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); font-size: .6rem; font-weight: 800; line-height: 1.2rem; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.cut.on { opacity: 1; }
+
+.server { display: grid; align-content: start; gap: .15rem; padding: .2rem .3rem .3rem; border: 2.5px solid var(--ink); border-radius: 10px; }
+.sv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 .4rem; }
+.sv-title { font-size: .66rem; font-weight: 700; color: #3b524b; }
+.total { font-size: .76rem; font-weight: 800; color: var(--pay); }
+.total b { display: inline-block; }
+.total b.up { animation: up .5s ease-out; }
+@keyframes up { from { scale: 1.35; } }
+/* 2件ぶんの高さを取っておく。届くたびに下の絵が動かないように */
+.rows { display: grid; align-content: start; gap: .12rem; min-height: 2.6rem; margin: 0; padding: 0; list-style: none; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .3rem; padding: 0 .25rem; border-radius: 6px; background: #f2f5f4; font-size: .7rem; font-weight: 700; line-height: 1.6; transition: background-color .25s; }
+.row .kno { padding: 0 .25em; border-radius: 4px; background: var(--go-bg); color: var(--go); line-height: 1.4; }
+.row .act:empty { display: none; }
+.row .act { padding: 0 .3em; border-radius: 5px; font-size: .64rem; line-height: 1.45; white-space: nowrap; }
+.row .act[data-act=charged] { background: var(--pay-bg); color: var(--pay); }
+.row .act[data-act=skipped], .row .act[data-act=replayed] { background: var(--back-bg); color: var(--back); }
+.row .act[data-act=refused] { background: #ffe0e5; color: var(--bad); }
+.row .act[data-act=pending] { background: var(--ink); color: #fff; }
+.row.fresh { background: #fff4d6; }
+.row.same { background: var(--same); box-shadow: inset 0 0 0 2px #b99300; }
+.memo { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .3rem; font-size: .64rem; font-weight: 700; }
+.memo-title { padding: 0 .3em; border-radius: 5px; background: #eef1f0; }
+.memo-item { padding: 0 .3em; border-radius: 5px; transition: background-color .25s; }
+.memo-item.used { background: var(--back); color: #fff; }
+
+/* ---- 冪等かどうか ---- */
+.ops { display: grid; gap: .45rem; margin: .6rem 0 0; padding: .7rem; border-radius: 16px; background: #fff; }
+.op-label { display: block; font-size: .72rem; font-weight: 700; color: #3b524b; }
+.op-req { padding: .35rem .6rem; border-radius: 10px; background: var(--go-bg); color: var(--go); transition: background-color .25s, box-shadow .25s; }
+.op-req b { font-size: 1.05rem; }
+.op-req.hit { background: var(--go); color: #fff; }
+.op-req.hit .op-label { color: #fff; }
+.op-data { padding: .35rem .6rem; border: 2.5px solid var(--ink); border-radius: 10px; }
+.op-data b { font-size: 1.15rem; transition: color .25s; }
+.op-data b.changed { color: var(--pay); }
+/* 2回分の高さを取っておく */
+.op-log { display: grid; gap: .25rem; min-height: 4.2rem; margin: 0; padding: 0; list-style: none; }
+.op-log li { padding: .1rem .5rem; border-radius: 8px; background: #f2f5f4; font-size: .88rem; animation: drop .35s ease-out; }
+.op-log li > span:first-child { white-space: nowrap; font-size: .78rem; color: #3b524b; }
+.op-log li.changed b { color: var(--pay); }
+.op-log b .nb { font-size: 1rem; }
+.op-log li small { font-weight: 700; color: var(--back); }
+@keyframes drop { from { translate: 0 -6px; opacity: 0; } }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった絵のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 40%; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls button:disabled { background: #6f817b; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls .quiet:disabled { background: none; color: #56635f; }
+
+/* 背の低い画面でも、スマホとサーバーが、下の操作欄の上に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .98rem; line-height: 1.45; }
+  .lanes { margin-top: .35rem; gap: .3rem; }
+  .lane { padding-block: .2rem .3rem; }
+  .controls button, .controls a { min-height: 46px; }
+}
