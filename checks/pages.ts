@@ -180,12 +180,14 @@ async function checkPage(file: string): Promise<string[]> {
     await page.goto(`${origin}/toggle-academy/${file}`)
     await settle(page)
     await look(page, file, problems)
+    if (!file.startsWith('lessons/')) await checkWraps(page, file, file, problems)
     if (file.startsWith('reading/')) await checkReading(page, file, problems)
     if (file.startsWith('lessons/')) {
       await checkScenes(page, file, problems)
       await pressAll(page, file, problems)
       await checkShortAndMoving(file, problems)
       await checkSpeeds(file, problems)
+      console.log(`  ${file}: 答えのあと、理由の文と下に貼りついた操作欄を ${voiceMeasured.get(file) ?? 0} 回測った(W34、W26)`)
     }
     // 横向きや、広い画面でもはみ出さない
     for (const size of [{ width: 844, height: 390 }, { width: 1280, height: 800 }]) {
@@ -233,6 +235,8 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
     await shot(page, file, `scene-${i + 1}`, `場面${i + 1}に入ったところ(動きを減らす)`)
     if (!now.trim()) problems.push(`${where}: 何をする場面かの文も、操作もありません`)
     await look(page, where, problems)
+    const slug = file.split('/')[1]
+    await checkWraps(page, file, where, problems)
     // 基準2: 主な操作は親指の届く下に、押しやすい大きさで
     const buttons = await page.locator('#controls button:visible, #controls a:visible').evaluateAll((all) => all.map((b) => {
       const r = b.getBoundingClientRect()
@@ -243,7 +247,6 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
       if (b.middle < 0.3) problems.push(`${where}: 「${b.name}」が画面の上のほうにあります。指が届きにくいので、上から3割より下に置きます(W20)`)
       if (b.bottom > 1) problems.push(`${where}: 「${b.name}」が画面の下に隠れています(基準2)`)
     }
-    const slug = file.split('/')[1]
     if (!pending(slug, 'W34')) for (const t of await bottomText(page)) problems.push(`${where}: 画面の下に貼りついた欄に、説明の文があります(「${t}」)。理由や結果は、変わった行や箱のそばに要点の1文だけ出します(W34)`)
     const gap = await contentGap(page)
     if (!pending(slug, 'W35') && gap !== null && gap > 48) problems.push(`${where}: 主な操作が、内容から ${Math.round(gap)}px 離れています。見ている絵やコードのすぐ下に続けて置きます(W35)`)
@@ -333,6 +336,8 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       await term.click().catch(() => {})
     }
     const total = Math.min(8, await page.locator(CHOICES).count())
+    // 答えのあとに続けて押す回数の上限は、場面ごと
+    const budget = { left: PRESS_LIMIT }
     for (let k = 0; k < total; k++) {
       await scene(page, i)
       await settle(page)
@@ -344,6 +349,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       const start = await figureTop(page)
       const before = await shape(page)
       const beforeMain = await shape(page, 'main')
+      const was = await afterState(page)
       await page.evaluate(() => ((globalThis as any).__shift = 0))
       await choice.click()
       pressed += 1
@@ -378,6 +384,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
       if (start && after && start.key === after.key && Math.abs(after.top - start.top) > 4 && !pending(file.split('/')[1], 'W37'))
         problems.push(`${where}: 「${name}」を押したあと、絵(${start.key})が上下に ${Math.round(Math.abs(after.top - start.top))}px ずれます。上の文の場所の高さをそろえます(W37)`)
       if (!pending(file.split('/')[1], 'W34')) for (const t of await bottomText(page)) problems.push(`${where}: 「${name}」を押したあと、画面の下に貼りついた欄に、説明の文があります(「${t}」)。理由や結果は、変わった行や箱のそばに要点の1文だけ出します(W34)`)
+      const stuck = await afterChecks(page, file, i, count, `「${name}」`, was, problems)
       const wrong = page.locator('.verdict.wrong:visible')
       if (!right[i] && !(await wrong.count()) && (await page.locator('.verdict:visible').count())) right[i] = { label, after: await seen(page) }
       if (await wrong.count()) {
@@ -395,8 +402,16 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         await page.waitForTimeout(150)
         if (await verdict.evaluate((v) => v.isConnected && (v as HTMLElement).offsetParent !== null)) problems.push(`${where}: 「${name}」のあとに別の答えを押しても、前の ○× が残っています(W13)`)
       }
-      // 押したあとに新しく出たボタン(次へ、答えを見る、もう一度 など)も、1段だけ押す
-      pressed += await pressNext(page, file, i, k, name, problems)
+      // W02/先へ: ○ のあとすぐには道がなかった。入り直して同じ答えを押し、残りのボタンを押して確かめる
+      if (stuck) {
+        await scene(page, i)
+        await settle(page)
+        await page.locator(CHOICES).nth(k).click()
+        await settleTimed(page, true)
+        if ((await scene(page)).index === i && !(await findsWayForward(page, i))) problems.push(stuckMessage(where, `「${name}」`))
+      }
+      // 押したあとに新しく出たボタン(次へ、答えを見る、もう一度、拡大、次の行へ など)を、上限まで続けて押していく
+      pressed += await pressDeeper(page, file, i, k, name, count, budget, problems)
     }
   }
   for (let i = 1; i < count; i++) {
@@ -405,7 +420,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
     if (now && prev && shows(prev.after, now.label) && !shows(entered[i - 1], now.label))
       problems.push(`${file} の場面${i}: 正解を押したあとに、次の場面${i + 1}の答え「${now.label}」が先に見えています。問う前に答えを見せません(W32)`)
   }
-  console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した`)
+  console.log(`  ${file}: ${count} 場面で、ボタンを ${pressed} 回押した(答えのあとに続けて押したのも含む)`)
 }
 
 /** 画面で読める文(本文と、○× の理由) */
@@ -421,67 +436,304 @@ function shows(text: string, label: string) {
   return new RegExp(`(?<![0-9０-９,])${esc}(?![0-9０-９])`).test(text.replace(/\s+/g, ''))
 }
 
-const FRESH = CHOICES.split(', ').map((s) => `${s}:not([data-pressed-before])`).join(', ')
 const choiceNames = (page: Page, which = CHOICES) => page.locator(which).evaluateAll((all) => all.map((b) => (b.textContent ?? '').trim().replace(/\s+/g, ' ') || b.getAttribute('aria-label') || ''))
 
-/** 場面 i で k 番目を押したあとに、新しく出たボタンを1つずつ押す。押すたびに場面に入り直し、k 番目を押してから押す。
- *  W10(押したら動く)、W11 と W23(不正解でも動き、選び直せる)、W24(「答えを見る」で動く)を、答えのあとのボタンでも見る */
-async function pressNext(page: Page, file: string, i: number, k: number, first: string, problems: string[]) {
+/** 答えのあとに出たボタンを、どこまで押していくか。同じ画面に戻ったり、同じボタンを押し続けたりして、終わらなくならないように上限を決める */
+const PRESS_LIMIT = 20 // 1つの場面で、答えのあとに押す回数
+const DEPTH_LIMIT = 8 // 1つの道で、続けて押す回数
+const REPEAT_LIMIT = 5 // 同じ名前のボタン(拡大、次の行へ など)を、続けて押す回数
+const BRANCHES = 3 // 答えのすぐあとに出たボタンのうち、それぞれ場面に入り直して押す数
+
+type Spot = { x: number; y: number; width: number; height: number }
+type Seen = { name: string; fresh: boolean; x: number; y: number }
+type Next = { index: number; name: string; kind: 'new' | 'changed' | 'repeat' }
+/** 押せるボタンの一覧。fresh は、押す前に印を付けたあとで、新しく作られたもの */
+const buttonsNow = (page: Page) => page.locator(CHOICES).evaluateAll((all) => all.map((b) => {
+  const r = b.getBoundingClientRect()
+  return { name: (b.textContent ?? '').trim().replace(/\s+/g, ' ') || b.getAttribute('aria-label') || '', fresh: !b.hasAttribute('data-pressed-before'), x: r.x + r.width / 2, y: r.y + r.height / 2 }
+}))
+/** 押す前に、今あるボタンに印を付ける */
+const markButtons = (page: Page) => page.locator(CHOICES).evaluateAll((all) => all.forEach((b) => b.setAttribute('data-pressed-before', '')))
+/** 画面の状態の目印。同じ状態に戻ったら、そこで押すのをやめる */
+const stateKey = (page: Page) => page.evaluate(() => {
+  const s = document.body.innerHTML.replace(/ data-pressed-before=""/g, '')
+  let h = 0
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0
+  return `${s.length}:${h}`
+})
+/** 押したあとに、次に押すボタン。
+ *  1. 押す前になかった名前のボタン(新しく出たもの)。押したボタンと同じ場所に出たもの、文字が変わったものは changed
+ *  2. 押したのと同じ名前のボタン(拡大、次の行へ など、何度も押す操作)。○× が出た答えは、くり返さない */
+function nextButtons(now: Seen[], before: string[], pressed: { name: string; spot: Spot | null; repeat: boolean }, repeats: number) {
+  const out: Next[] = []
+  const names = new Set<string>()
+  now.forEach((b, index) => {
+    if (!b.name || before.includes(b.name) || names.has(b.name)) return
+    names.add(b.name)
+    const s = pressed.spot
+    const at = s !== null && Math.abs(b.x - (s.x + s.width / 2)) < s.width / 2 && Math.abs(b.y - (s.y + s.height / 2)) < s.height / 2
+    out.push({ index, name: b.name, kind: b.fresh && !at ? 'new' : 'changed' })
+  })
+  out.sort((a, b) => Number(a.kind !== 'new') - Number(b.kind !== 'new'))
+  const again = now.findIndex((b) => b.name === pressed.name)
+  if (pressed.repeat && repeats < REPEAT_LIMIT && again >= 0) out.push({ index: again, name: pressed.name, kind: 'repeat' })
+  return out
+}
+/** 押したあとの文と絵が落ち着くまで待つ(絵だけが変わる操作用)。1.2秒変わらなければ、長くても6秒 */
+async function settleShape(page: Page) {
+  let before = ''
+  let still = 0
+  for (let t = 0; t < 30 && still < 6; t++) {
+    await page.waitForTimeout(200)
+    const now = `${await stateKey(page)}\n${await words(page)}`
+    still = now === before ? still + 1 : 0
+    before = now
+  }
+}
+
+/** 場面 i で k 番目を押したあとに出たボタンを、続けて押していく。答えのすぐあとに出たボタンは BRANCHES 個まで、それぞれ場面に入り直して押す。
+ *  その先は、新しく出たボタン、同じ名前のボタン(何度も押す操作)の順に1つずつ押し、同じ画面に戻ったら、次の場面へ進んだら、上限に来たらやめる。
+ *  押すたびに、W10(押したら動く)、W11 と W23(不正解でも動き、選び直せる)、W21 と W26(窓)、W34、理由の文が隠れない、○ のあと先へ進める、ボタンの文字の折れを見る */
+async function pressDeeper(page: Page, file: string, i: number, k: number, first: string, count: number, budget: { left: number }, problems: string[]) {
+  const slug = file.split('/')[1]
   const where = `${file} の場面${i + 1}`
-  let names: string[] = []
-  let spot: { x: number; y: number; width: number; height: number } | null = null
+  /** 場面に入り直して、k 番目を押す */
   const enter = async () => {
     await scene(page, i)
     await settle(page)
-    // 押す前からあったボタンに印を付ける。答えたあとに文字が変わっただけのボタンは、新しいボタンに数えない
-    // 押し直しで作り直された同じ名前のボタンも、新しいボタンに数えない
-    await page.locator(CHOICES).evaluateAll((all) => all.forEach((b) => b.setAttribute('data-pressed-before', '')))
-    names = await choiceNames(page)
+    await markButtons(page)
+    const before = await buttonsNow(page)
     const choice = page.locator(CHOICES).nth(k)
-    if (!(await choice.count())) return false
-    spot = await choice.boundingBox()
+    if (!(await choice.count())) return null
+    const spot = await choice.boundingBox()
+    const verdicts = await page.locator('.verdict:visible').count()
     await choice.click()
     await settleTimed(page, true)
-    return (await scene(page)).index === i
+    if ((await scene(page)).index !== i || (await page.locator('dialog[open]').count())) return null
+    const repeat = (await page.locator('.verdict:visible').count()) <= verdicts
+    return { names: before.map((b) => b.name), pressed: { name: before[k]?.name ?? first, spot, repeat } }
   }
-  if (!(await enter())) return 0
-  // 押した答えが、文字を変えて同じ場所に作り直されたものも、新しいボタンに数えない
-  const found = await page.locator(FRESH).evaluateAll((all) => all.map((b) => { const r = b.getBoundingClientRect(); return { name: (b.textContent ?? '').trim().replace(/\s+/g, ' ') || b.getAttribute('aria-label') || '', x: r.x + r.width / 2, y: r.y + r.height / 2 } }))
-  const same = (f: { x: number; y: number }) => spot !== null && Math.abs(f.x - (spot.x + spot.width / 2)) < spot.width / 2 && Math.abs(f.y - (spot.y + spot.height / 2)) < spot.height / 2
-  const fresh = [...new Set(found.filter((f) => f.name && !names.includes(f.name) && !same(f)).map((f) => f.name))].slice(0, 3)
+  const start = await enter()
+  if (!start) return 0
+  const firstNext = nextButtons(await buttonsNow(page), start.names, start.pressed, 0)
+  const branches = Math.min(BRANCHES, firstNext.length)
   let pressed = 0
-  for (let j = 0; j < fresh.length; j++) {
+  // 押しても文が変わらなかった名前。くり返して押すときは、絵が落ち着くのだけを待つ
+  const quiet = new Set<string>()
+  for (let j = 0; j < branches && budget.left > 0; j++) {
     if (j > 0 && !(await enter())) break
-    const next = page.locator(FRESH).filter({ hasText: fresh[j] }).first()
-    if (!(await next.count())) continue
-    const shapeBefore = await shape(page)
-    const mainBefore = await shape(page, 'main')
-    await next.click()
-    pressed += 1
-    let moved = false
-    for (let t = 0; t < 10 && !moved; t++) {
-      await page.waitForTimeout(300)
-      moved = (await shape(page)) !== shapeBefore
-    }
-    const label = `「${first}」のあとの「${fresh[j].slice(0, 20)}」`
-    if (!moved) {
-      problems.push(`${where}: ${label}を押しても、3秒たっても何も変わりません。止まったように見えます(W10)`)
-      continue
-    }
-    await settleTimed(page, true)
-    await shot(page, file, `scene-${i + 1}-press-${k + 1}-then-${j + 1}`, `場面${i + 1}で「${first}」のあと、「${fresh[j].slice(0, 20)}」を押したあと`)
-    if ((await scene(page)).index !== i) continue
-    if (await page.locator('dialog[open]').count()) {
-      await page.keyboard.press('Escape')
-      continue
-    }
-    if (await page.locator('.verdict.wrong:visible').count()) {
-      if ((await shape(page, 'main')) === mainBefore) problems.push(`${where}: ${label}は不正解ですが、絵の中が何も変わりません(W11)`)
-      if (!(await page.locator(CHOICES).count())) problems.push(`${where}: ${label}で不正解のあと、もう一度選べるボタンがありません(W23)`)
+    let target: Next | undefined = j === 0 ? firstNext[0] : nextButtons(await buttonsNow(page), start.names, start.pressed, 0)[j]
+    const visited = new Set([await stateKey(page)])
+    const path = [first]
+    let repeats = 0
+    for (let depth = 0; target && depth < DEPTH_LIMIT && budget.left > 0; depth++) {
+      repeats = target.kind === 'repeat' ? repeats + 1 : 0
+      await markButtons(page)
+      const before = await buttonsNow(page)
+      const choice = page.locator(CHOICES).nth(target.index)
+      if (!(await choice.count())) break
+      const spot = await choice.boundingBox()
+      const bodyBefore = await shape(page)
+      const mainBefore = await shape(page, 'main')
+      const wordsBefore = await words(page)
+      const was = await afterState(page)
+      await choice.click()
+      budget.left -= 1
+      pressed += 1
+      path.push(target.name.slice(0, 20))
+      const label = path.map((p) => `「${p}」`).join('のあとの')
+      const shotName = `scene-${i + 1}-press-${k + 1}-then-${j + 1}${depth ? `-${depth + 1}` : ''}`
+      let moved = false
+      for (let t = 0; t < 10 && !moved; t++) {
+        await page.waitForTimeout(300)
+        moved = (await shape(page)) !== bodyBefore
+      }
+      if (!moved) {
+        // 新しく出たボタンが動かないのは止まって見える。同じボタンの押し直しや、文字が変わっただけのボタンは、動かなくてもよい
+        if (target.kind === 'new' && !pending(slug, 'W10/奥')) problems.push(`${where}: ${label}を押しても、3秒たっても何も変わりません。止まったように見えます(W10)`)
+        break
+      }
+      if (target.kind === 'repeat' && quiet.has(target.name)) await settleShape(page)
+      else {
+        await settleTimed(page, true)
+        if ((await words(page)) === wordsBefore) quiet.add(target.name)
+      }
+      await shot(page, file, shotName, `場面${i + 1}で${label}を押したあと`)
+      if ((await scene(page)).index !== i) break // 次の場面へ進んだ
+      const dialog = await page.locator('dialog[open]').evaluateAll((all) => all.map((d) => { const r = d.getBoundingClientRect(); return { middle: (r.top + r.height / 2) / innerHeight, fits: r.top >= -1 && r.bottom <= innerHeight + 1 } }))
+      for (const d of dialog) {
+        if (Math.abs(d.middle - 0.5) > 0.15 && !pending(slug, 'W21/奥')) problems.push(`${where}: ${label}で開く窓が、画面のまん中から外れています(W21)`)
+        if (!d.fits && !pending(slug, 'W26/奥')) problems.push(`${where}: ${label}で開く窓が、画面の高さに収まりません(W26)`)
+      }
+      if (dialog.length) {
+        await page.keyboard.press('Escape')
+        await settle(page)
+      } else {
+        if (await page.locator('.verdict.wrong:visible').count()) {
+          if ((await shape(page, 'main')) === mainBefore && !pending(slug, 'W11/奥')) problems.push(`${where}: ${label}は不正解ですが、絵の中が何も変わりません(W11)`)
+          if (!(await page.locator(CHOICES).count()) && !pending(slug, 'W23/奥')) problems.push(`${where}: ${label}で不正解のあと、もう一度選べるボタンがありません(W23)`)
+        }
+        if (!pending(slug, 'W34/奥')) for (const t of await bottomText(page)) problems.push(`${where}: ${label}を押したあと、画面の下に貼りついた欄に、説明の文があります(「${t}」)。理由や結果は、変わった行や箱のそばに要点の1文だけ出します(W34)`)
+        if (await afterChecks(page, file, i, count, label, was, problems)) {
+          if (!(await findsWayForward(page, i))) problems.push(stuckMessage(where, label))
+          break // 残りを押して、画面が変わったので、この道はここまで
+        }
+      }
+      const key = await stateKey(page)
+      if (visited.has(key)) break // 前に見た画面に戻った
+      visited.add(key)
+      const repeat: boolean = target.kind === 'repeat' || !(await page.locator('.verdict:visible').count()) || was.verdicts >= (await page.locator('.verdict:visible').count())
+      target = nextButtons(await buttonsNow(page), before.map((b) => b.name), { name: target.name, spot, repeat }, repeats)[0]
     }
   }
   return pressed
 }
+
+/** 押す前の様子。押したあとに、何が新しく出たかを比べる */
+async function afterState(page: Page) {
+  return { names: await choiceNames(page), voice: await reason(page), right: await page.locator('.verdict.right:visible').count(), verdicts: await page.locator('.verdict:visible').count() }
+}
+/** 先へ進むボタンらしい名前 */
+const FORWARD = /次|進む|先へ|続き|つぎ|まとめ|→|▶/
+/** 押したあとに、どの深さでも見ること(幅 360px)。
+ *  W34/隠れる: 理由の文が、下に貼りついた操作欄に隠れない。W02/先へ: ○ のあと、先へ進める。W19/ボタン: ボタンの文字が変に折れない */
+async function afterChecks(page: Page, file: string, i: number, count: number, label: string, was: Awaited<ReturnType<typeof afterState>>, problems: string[]) {
+  const slug = file.split('/')[1]
+  const where = `${file} の場面${i + 1}`
+  const voice = await reason(page)
+  if (voice && voice !== was.voice && !pending(slug, 'W34/隠れる')) await checkVoice(page, file, `${where}: ${label}を押したあと`, problems)
+  await checkWraps(page, file, `${where}で${label}を押したあと`, problems)
+  // ○ が出たのに、すぐには先へ進む道がない。続けて答える問い(全部見つける、何回か選ぶ)もあるので、呼んだ側が、残りを押して確かめる
+  return i < count - 1 && !was.right && (await page.locator('.verdict.right:visible').count()) > 0 && !pending(slug, 'W02/先へ') && !(await wayForward(page, i, was.names))
+}
+/** 理由の文が操作欄に隠れていれば止める。測った回数は、確認の記録に出す(測れていることを見るため) */
+const voiceMeasured = new Map<string, number>()
+async function checkVoice(page: Page, file: string, where: string, problems: string[]) {
+  const { measured, hidden } = await voiceHidden(page)
+  if (measured) voiceMeasured.set(file, (voiceMeasured.get(file) ?? 0) + 1)
+  if (hidden !== null) problems.push(`${where}、理由の文の下の端が、下に貼りついた操作欄に ${hidden}px 隠れています。理由の文を、操作欄の上に見えるところまで出します(shared/dom.ts の revealAbove)(W34、W26)`)
+}
+/** W19/ボタン。同じボタンは、レッスンごとに1回だけ書く */
+const wrapSeen = new Set<string>()
+async function checkWraps(page: Page, file: string, where: string, problems: string[]) {
+  if (file.startsWith('lessons/') && pending(file.split('/')[1], 'W19/ボタン')) return
+  for (const t of await wraps(page)) {
+    if (wrapSeen.has(`${file}\n${t.text}`)) continue
+    wrapSeen.add(`${file}\n${t.text}`)
+    problems.push(`${where}: ボタン「${t.text}」の文字が、幅 360px で${t.how}。文を短くするか、ボタンの幅を広げます(W19)`)
+  }
+}
+/** ○ のあと、すぐには先へ進む道がないとき、まだ押していないボタンを順に押して、先へ進む道が出るかを見る(全部見つける問い、何回か続けて選ぶ問いのため)。
+ *  押したボタンには印を付け、同じボタンは押し直さない(作り直されたボタンは、また押す)。FOLLOW_LIMIT 回押しても出なければ、行き止まり */
+const FOLLOW_LIMIT = 16
+async function findsWayForward(page: Page, i: number) {
+  await page.evaluate(() => document.querySelectorAll('[data-followed]').forEach((e) => e.removeAttribute('data-followed')))
+  for (let t = 0; t < FOLLOW_LIMIT; t++) {
+    const all = page.locator(CHOICES)
+    const index = await all.evaluateAll((els) => els.findIndex((e) => !e.hasAttribute('data-followed')))
+    if (index < 0) return false
+    const names = await choiceNames(page)
+    const button = all.nth(index)
+    await button.evaluate((e) => e.setAttribute('data-followed', ''))
+    const before = await shape(page)
+    await button.click()
+    let moved = false
+    for (let w = 0; w < 10 && !moved; w++) {
+      await page.waitForTimeout(300)
+      moved = (await shape(page)) !== before
+    }
+    if (!moved) continue
+    await settleTimed(page, true)
+    if (await wayForward(page, i, names)) return true
+  }
+  return false
+}
+const stuckMessage = (where: string, label: string) => `${where}: ${label}で ○ 正解が出たのに、先へ進むボタンも、次の場面への道も出ません。残りのボタンを${FOLLOW_LIMIT}回まで押しても出ませんでした(W02)`
+/** ○ のあと、先へ進む道があるか。次の場面へ進んだ、押す前になかったボタンが出た、先へ進む名前のボタンかリンクがある、のどれか。少し遅れて出るものも待つ */
+async function wayForward(page: Page, i: number, before: string[]) {
+  for (let t = 0; t < 12; t++) {
+    if ((await scene(page)).index !== i) return true
+    const names = await choiceNames(page)
+    if (names.some((n) => n && (!before.includes(n) || FORWARD.test(n))) || (await page.locator('#controls a:visible').count())) return true
+    await page.waitForTimeout(250)
+  }
+  return false
+}
+/** W34/W26: 理由の文(#voice)の下の端が、下に貼りついた操作欄の上の端より下にあれば、隠れている高さ(px)。隠れていなければ null。
+ *  欄が貼りついていない(内容が画面に収まり、欄が続けて置かれている)ときは重ならない。答えたあとに欄が高くなっても、そのときの高さで測る */
+const voiceHidden = (page: Page) => page.evaluate(() => {
+  const none = { measured: false, hidden: null as number | null }
+  const voice = document.querySelector<HTMLElement>('#voice')
+  if (!voice || !voice.innerText.trim() || !voice.getClientRects().length || voice.closest('dialog')) return none
+  let bar = document.querySelector<HTMLElement>('#controls')
+  while (bar && !(['sticky', 'fixed'].includes(getComputedStyle(bar).position) && getComputedStyle(bar).bottom !== 'auto')) bar = bar.parentElement
+  if (!bar || bar.contains(voice) || !bar.getClientRects().length) return none
+  const v = voice.getBoundingClientRect()
+  const b = bar.getBoundingClientRect()
+  // 欄より下に、隠れずに見えている(欄のあとに続けて置いた)ときは、隠れていない
+  if (v.top >= b.bottom - 1 && v.bottom <= innerHeight + 1) return { measured: true, hidden: null }
+  const hidden = Math.round(v.bottom - b.top)
+  return { measured: true, hidden: hidden > 4 ? hidden : null }
+})
+/** W19/ボタン: 幅 360px で、ボタンの文字が3行以上に折れているか、最後の行が1文字だけのボタンの文字。言葉の補足、読み上げ用に隠した文字、絵の中の文字は見ない */
+const wraps = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main button, #controls button')].flatMap((b) => {
+  if (!b.getClientRects().length || b.matches('.term, .term-note-close') || b.closest('[hidden], details:not([open]), .term-note') || getComputedStyle(b).visibility === 'hidden') return []
+  // ボタンの中を、わざと行に分けて並べたもの(札と金額を縦に並べたカード、改行を残したコードなど)は、ブロックごと、改行ごとに行を数える
+  const blocks = new Map<string, { top: number; bottom: number; count: number }[]>()
+  // ブロックごとの番号と、そのブロックで残した改行の数(行の区切り)
+  const ids = new Map<Element, number>()
+  const parts = new Map<Element, number>()
+  const blockOf = (e: Element) => {
+    for (let x: Element | null = e; x && x !== b; x = x.parentElement) if (!getComputedStyle(x).display.startsWith('inline')) return x
+    return b
+  }
+  const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT)
+  const range = document.createRange()
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    // <br> で分けた行も、わざと分けた行として数える
+    if (n instanceof HTMLBRElement && n.parentElement) {
+      const block = blockOf(n.parentElement)
+      parts.set(block, (parts.get(block) ?? 0) + 1)
+    }
+    if (n.nodeType !== Node.TEXT_NODE) continue
+    const parent = n.parentElement
+    if (!parent || parent.closest('svg')) continue
+    const p = parent.getBoundingClientRect()
+    if (p.width < 4 || p.height < 4 || getComputedStyle(parent).visibility === 'hidden') continue
+    const text = n.textContent ?? ''
+    const block = blockOf(parent)
+    if (!ids.has(block)) ids.set(block, ids.size)
+    // 同じブロックの中で、改行で分けたあとの行は別に数える
+    const keepsBreaks = /^(pre|pre-wrap|pre-line|break-spaces)$/.test(getComputedStyle(parent).whiteSpace)
+    for (let c = 0; c < text.length; ) {
+      const ch = String.fromCodePoint(text.codePointAt(c)!)
+      const end = c + ch.length
+      if (ch === '\n' && keepsBreaks) parts.set(block, (parts.get(block) ?? 0) + 1)
+      const key = `${ids.get(block)}:${parts.get(block) ?? 0}`
+      if (!blocks.has(key)) blocks.set(key, [])
+      const lines = blocks.get(key)!
+      if (!/\s/.test(ch)) {
+        range.setStart(n, c)
+        range.setEnd(n, end)
+        const r = [...range.getClientRects()].find((x) => x.width > 0)
+        if (r) {
+          const middle = (r.top + r.bottom) / 2
+          const line = lines.find((l) => middle >= l.top && middle <= l.bottom)
+          if (line) line.count += 1
+          else lines.push({ top: r.top, bottom: r.bottom, count: 1 })
+        }
+      }
+      c = end
+    }
+  }
+  const text = (b.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 20) || b.getAttribute('aria-label') || ''
+  for (const lines of blocks.values()) {
+    lines.sort((x, y) => x.top - y.top)
+    if (lines.length >= 3) return [{ text, how: `${lines.length}行に折れています` }]
+    if (lines.length === 2 && lines[1].count === 1) return [{ text, how: '2行に折れ、最後の行が1文字だけです' }]
+  }
+  return []
+}))
 
 /** 背の低いスマホ(ブラウザのバーが出た状態)で、ふつうの動きのまま見る(W26、W28、W29) */
 async function checkShortAndMoving(file: string, problems: string[]) {
@@ -515,6 +767,7 @@ async function checkShortAndMoving(file: string, problems: string[]) {
       await scene(page, i)
       compare(`${file}#${i}`, `${file} の場面${i + 1}`, (await settleTimed(page)).ms)
       const total = Math.min(8, await page.locator(CHOICES).count())
+      let moving = false
       for (let k = 0; k < total; k++) {
         if (!calmTimes.has(`${file}#${i}:${k}`)) continue
         await scene(page, i)
@@ -522,9 +775,18 @@ async function checkShortAndMoving(file: string, problems: string[]) {
         const choice = page.locator(CHOICES).nth(k)
         if (!(await choice.count())) break
         const name = (await choice.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20)
+        const voiceBefore = await reason(page)
+        const clicked = Date.now()
         await choice.click()
-        await page.waitForTimeout(300)
-        compare(`${file}#${i}:${k}`, `${file} の場面${i + 1}「${name}」`, (await settleTimed(page, true)).ms + 300)
+        // ふつうの動きで、押してから約0.5秒後の画面を、場面ごとに1枚撮る。動いている途中の絵を目で見るため(CI の画面のほかは、動きを減らして撮っている)
+        await page.waitForTimeout(moving ? 300 : 500)
+        if (!moving) await shot(page, file, `moving-scene-${i + 1}`, `場面${i + 1}で「${name}」を押して約0.5秒後(背の低い画面、ふつうの動き)`)
+        moving = true
+        const early = Date.now() - clicked
+        compare(`${file}#${i}:${k}`, `${file} の場面${i + 1}「${name}」`, (await settleTimed(page, true)).ms + early)
+        // W34/W26: 背の低い画面で、答えたあとに操作欄が高くなっても、理由の文が欄に隠れない
+        const voice = await reason(page)
+        if (voice && voice !== voiceBefore && (await scene(page)).index === i && !pending(file.split('/')[1], 'W34/隠れる')) await checkVoice(page, file, `${where}: 「${name}」を押したあと`, problems)
       }
       await scene(page, i)
       await settle(page)
