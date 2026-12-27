@@ -170,7 +170,7 @@ function drawInbox(order: Order | null, look: { lit?: string[]; fresh?: boolean 
 /** コードの1行。「注文の」はだいだい、「DBの」は緑。計算に使った値を光らせる */
 const lineHtml = (line: Part[], lit: Token[] = []) =>
   line
-    .map((p) => (typeof p === 'string' ? p : `<span class="tok ${p.from}${lit.includes(p) ? ' lit' : ''}">${p.name}</span>`))
+    .map((p) => (typeof p === 'string' ? p : `<span class="tok from-${p.from}${lit.includes(p) ? ' lit' : ''}">${p.name}</span>`))
     .join('')
 
 const EXPLAIN =
@@ -185,7 +185,7 @@ function drawCalc(rule: Rule | null, result?: Result, lit: Token[] = []) {
   calc.className = 'calc'
   const code = rule
     ? CODE[rule].map((l) => `<code class="line">${lineHtml(l, lit)}</code>`).join('')
-    : `<code class="line">合計 = <span class="tok blank">？</span> × <span class="tok order">注文の個数</span></code>`
+    : `<code class="line">合計 = <span class="tok blank">？</span> × <span class="tok from-order">注文の個数</span></code>`
   calc.innerHTML = `<p class="box-title">金額を決めるコード</p>${EXPLAIN}${code}${result ? resultHtml(result) : ''}`
 }
 
@@ -221,6 +221,7 @@ interface State {
 function draw(s: State) {
   phones.hidden = false
   lane.hidden = false
+  stage.classList.remove('check')
   drawPhone('me', s.me, { done: s.done })
   drawPhone('other', s.other)
   drawLane('')
@@ -474,6 +475,7 @@ function sceneCheck(alive: Alive) {
     draw({ me: null, other: null, dbOpen: true, coupon: true, order: TAMPERED })
     phones.hidden = true
     lane.hidden = true
+    stage.classList.add('check')
     drawCards()
   }
   start()
