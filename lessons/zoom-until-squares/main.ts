@@ -281,9 +281,17 @@ function quiz(alive: Alive, setup: { options: Option[]; play(o: Option, live: Al
 /* ---------- 場面 ---------- */
 
 /** 1. 猫の目をどんどん大きくすると、四角が見えてくる */
+/** 写真全体の画素の数の札。出していないあいだは、読み上げにも出さない */
+const showTally = (on: boolean) => {
+  tally.classList.toggle('off', !on)
+  tally.classList.toggle('lit', on)
+  if (on) tally.removeAttribute('aria-hidden')
+  else tally.setAttribute('aria-hidden', 'true')
+}
+
 function sceneZoom(alive: Alive) {
   photoFig.hidden = false
-  tally.classList.add('off')
+  showTally(false)
   mission.textContent = MISSION.zoom
   showLook({ zoom: 1, ring: true })
   quiz(alive, {
@@ -302,8 +310,7 @@ function sceneZoom(alive: Alive) {
 /** 2. 四角は、大きくする前からあった。小さいと、目には隣どうしが混ざって見える */
 function sceneBefore(alive: Alive) {
   photoFig.hidden = false
-  tally.classList.add('off')
-  tally.classList.remove('lit')
+  showTally(false)
   mission.innerHTML = MISSION.before
   showLook({ zoom: 16, mark: SPOT })
   quiz(alive, {
@@ -312,13 +319,12 @@ function sceneBefore(alive: Alive) {
       { label: '大きくする前から、小さな四角だった', right: true, style: 'row', why: '四角は最初から同じ 76,800 個で、大きくすると1つ1つが大きく映るだけです。小さいと、目には隣どうしの色が混ざって、なめらかに見えます。' },
     ],
     reset: () => {
-      tally.classList.add('off')
+      showTally(false)
       showLook({ zoom: 16, mark: SPOT })
     },
     play: async (_o, live) => {
       // 小さくしていくあいだも、写真全体の画素の数は変わらない
-      tally.classList.remove('off')
-      tally.classList.add('lit')
+      showTally(true)
       if (!(await pause(300, live))) return false
       return zoomTo(16, 1, { mark: SPOT }, live)
     },
@@ -361,7 +367,12 @@ function sceneDouble(alive: Alive) {
     b.setAttribute('aria-label', '撮り直す前')
     $('#count-b').textContent = '? 個'
     $('#size-b').textContent = '? KB'
-    $('#bar-b').style.width = '0'
+    // 戻すときは、バーが縮む動きを見せない(減ったように見えるため)
+    const bar = $('#bar-b')
+    bar.style.transition = 'none'
+    bar.style.width = '0'
+    void bar.offsetWidth
+    bar.style.transition = ''
     pairFig.querySelectorAll('.stat').forEach((s) => s.classList.remove('lit'))
     draw()
   }
@@ -369,9 +380,9 @@ function sceneDouble(alive: Alive) {
   reset()
   quiz(alive, {
     options: [
-      { label: '2倍', right: false, why: '横だけでなく縦も2倍なので、四角1つの場所に 2 × 2 で4つ並びます。画素も色の記録も4倍です。' },
+      { label: '2倍', right: false, why: '横だけでなく縦も2倍なので、四角1つの場所に <span class="nobreak">2 × 2</span> で4つ並びます。画素も色の記録も4倍です。' },
       { label: '4倍', right: true, why: '縦も横も2倍なので、四角1つがあった場所に4つ並びます。画素の数も、色の記録の量も4倍です。' },
-      { label: '8倍', right: false, why: '2 × 2 で4倍です。四角1つがあった場所に、4つ並びました。' },
+      { label: '8倍', right: false, why: '<span class="nobreak">2 × 2</span> で4倍です。四角1つがあった場所に、4つ並びました。' },
     ],
     reset,
     play: async (_o, live) => {
@@ -440,6 +451,8 @@ function sceneUse(alive: Alive) {
       if (!(await pause(150, live))) return false
       chosen = u
       place.textContent = u.place
+      // 広がりは、ルーペが変わってから出す。前の値を残さない(W07)
+      spreadText.textContent = ''
       loupe.classList.add('new')
       loupe.setAttribute('aria-label', `${u.place}で見た、目のあたり`)
       draw()
