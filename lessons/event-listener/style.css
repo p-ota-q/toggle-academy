@@ -1,0 +1,129 @@
+/* 色の意味: 行の左の番号の色は「いつ動いたか」。1 は青(ページを開いたとき)、2 は紫、3 はだいだい。どの場面でも同じにする */
+:root { --bg: #f3e6cf; --ink: #2a1f12; --paper: #fff; --dim: #5a5043; --m1: #1d5cb8; --m2: #6b3cae; --m3: #a8420a; --now: #ffe36e; --call: #e3efff; --ok: #12784a; --bad: #c4122f; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1rem; line-height: 1.5; }
+.mission code, .voice code, .ending code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
+
+.stage { margin-top: .45rem; }
+
+/* ---- 画面(人に見えるもの) ---- */
+.screen { position: relative; padding: .2rem .55rem .45rem; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--paper); transition: background-color .3s; }
+.screen-title { font-size: .7rem; font-weight: 700; color: var(--dim); line-height: 1.5; }
+.closed-note { position: absolute; inset: 1.3rem 0 .3rem; display: none; place-items: center; color: var(--dim); font-size: .85rem; font-weight: 700; }
+.screen.closed { background: #e9e2d6; }
+.screen.closed .closed-note { display: grid; }
+.screen.closed .screen-row { visibility: hidden; }
+.screen-row { display: flex; align-items: stretch; gap: .5rem; }
+.field { position: relative; flex: 1 1 auto; min-width: 0; display: grid; padding: .05rem .5rem .15rem; border: 1.5px solid #8d8170; border-radius: 8px; transition: box-shadow .2s; }
+.field.num { flex: 0 1 6rem; }
+.field small, .out small { font-size: .68rem; font-weight: 700; line-height: 1.3; color: var(--dim); }
+.field-text { min-height: 1.6em; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.field-text.empty { color: var(--dim); font-size: .82rem; font-weight: 500; }
+.out { flex: 1 1 auto; display: grid; align-content: start; min-width: 0; padding: .05rem .2rem; }
+.out span { font-weight: 700; white-space: nowrap; }
+#out { display: inline-block; min-width: 2.5em; font-size: 1.05rem; text-align: right; }
+.fake-button { position: relative; flex: none; display: grid; place-items: center; min-width: 4.2rem; padding: 0 .8rem; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 800; transition: box-shadow .2s; }
+/* イベントが起きた要素。動かさずに、まわりを光らせる */
+.fake-button.fired, .field.fired { box-shadow: 0 0 0 3px var(--now), 0 0 0 5.5px var(--ink); }
+.burst { position: absolute; z-index: 2; right: -.2rem; bottom: calc(100% + 4px); padding: 0 .45em; border-radius: 6px; background: var(--now); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); font: 800 .75rem/1.6 ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; animation: pop .3s ease-out; }
+.burst:empty { display: none; }
+@keyframes pop { from { opacity: 0; translate: 0 4px; } }
+
+/* ---- ブラウザが覚えていること(要素に登録されたイベントリスナー) ---- */
+.listeners { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .5rem; margin: 0 .5rem; padding: .2rem .6rem .25rem; border: 2px dashed #8d8170; border-top: 0; border-radius: 0 0 12px 12px; background: #faf5ec; font-size: .76rem; line-height: 1.5; transition: background-color .25s, border-color .25s; }
+.lt { font-weight: 700; color: var(--dim); }
+.lv { font: 800 .85rem/1.5 ui-monospace, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; white-space: nowrap; color: var(--dim); }
+.listeners.has .lv { color: var(--ink); }
+.listeners.new { background: var(--now); }
+.listeners.hit { border-style: solid; border-color: var(--ok); background: #e2f5ea; }
+.listeners.miss { border-style: solid; border-color: var(--bad); background: #fde8ec; }
+.listeners.miss .lv { color: var(--bad); }
+
+/* ---- いつのことか ---- */
+.moments { display: flex; gap: .3rem; margin: .45rem 0 .3rem; padding: 0; list-style: none; }
+.moments li { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: .25rem; min-width: 0; min-height: 26px; padding: 0 .3rem; border-radius: 99px; background: rgb(255 255 255 / .5); font-size: clamp(.66rem, 3vw, .8rem); font-weight: 700; white-space: nowrap; transition: background-color .2s; }
+.moments li.next { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+.moments li.now { background: var(--now); }
+.m { flex: none; display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; color: #fff; font: 800 .7rem/1 system-ui, sans-serif; font-style: normal; }
+.m1 { background: var(--m1); }
+.m2 { background: var(--m2); }
+.m3 { background: var(--m3); }
+
+/* ---- コード。行の左に、その行が動いたときの番号が残る ---- */
+.code { margin: 0; padding: .3rem; list-style: none; border-radius: 12px; background: var(--paper); transition: background-color .3s; }
+/* 上からの実行が終わって、どの行も動いていないとき */
+.code.idle { background: #ebe4d8; }
+/* 動いている行へ送るとき、下に貼りついた操作欄の裏に隠れないように、下に余白を取る(W26) */
+.line { border-radius: 7px; transition: background-color .2s; scroll-margin: 3.5rem 0 11rem; }
+.line.now { background: var(--now); }
+.line.in-call:not(.now) { background: var(--call); }
+.line.added { box-shadow: inset 3px 0 0 var(--ink); }
+.row { display: flex; align-items: center; gap: .3rem; min-height: 30px; padding: 1px .2rem; list-style: none; }
+summary.row { cursor: pointer; }
+summary.row::-webkit-details-marker { display: none; }
+.gut { flex: none; display: flex; align-items: center; gap: 1px; width: 2.2rem; }
+.gut .m { width: 1rem; height: 1rem; font-size: .64rem; }
+.gut small { font: 800 .62rem/1 system-ui, sans-serif; }
+/* 長い行は、空白のところで折り返し、続きは少し下げる */
+.src { flex: 1; min-width: 0; padding-left: 2ch; text-indent: -2ch; white-space: pre-wrap; word-break: keep-all; font-size: clamp(.74rem, 3.5vw, .86rem); font-weight: 600; line-height: 1.45; }
+.src .arg { display: inline-block; text-indent: 0; }
+.kw { color: #6b2fa8; }
+.str { color: #7a4a00; }
+.src mark { padding: 0 .15em; border-radius: 4px; color: var(--ink); font-weight: 800; }
+.src mark.pass { background: var(--call); box-shadow: inset 0 0 0 2px var(--m1); }
+.src mark.call { background: #ffdcc4; box-shadow: inset 0 0 0 2px var(--m3); }
+.src mark.gave { background: #fde8ec; box-shadow: inset 0 0 0 2px var(--bad); }
+.stamp { flex: none; padding: 0 .4em; border-radius: 99px; background: #eef4ff; color: var(--m1); box-shadow: inset 0 0 0 1.5px var(--m1); font: 700 .68rem/1.6 system-ui, sans-serif; white-space: nowrap; }
+.q { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid currentColor; border-radius: 50%; font: 800 .75rem/1 system-ui, sans-serif; }
+details[open] > .row .q { background: var(--ink); color: #fff; }
+.explain { margin: .1rem .3rem .35rem 2.5rem; padding-top: .25rem; border-top: 1.5px dashed rgb(42 31 18 / .35); font: 500 .8rem/1.55 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+
+.end { margin: .2rem 0 0; color: var(--dim); font-size: .74rem; font-weight: 700; text-align: center; visibility: hidden; }
+.end.shown { visibility: visible; }
+.vars { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: .3rem 0 0; font-size: .8rem; visibility: hidden; }
+.vars.shown { visibility: visible; }
+.var-name { padding: 0 .4em; border-radius: 5px; background: var(--ink); color: #fff; font: 700 .74rem/1.7 ui-monospace, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
+.arr { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; font-weight: 700; }
+.item { padding: 0 .35em; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper); font-weight: 700; white-space: nowrap; quotes: "\"" "\""; }
+.item.blank { quotes: none; border-color: var(--bad); color: var(--bad); }
+.more { font-size: .75rem; color: var(--dim); white-space: nowrap; }
+
+/* ---- 答えの理由。動いたコードのすぐ下に、要点だけ(W34) ---- */
+.voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: var(--paper); font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: var(--paper); }
+.voice:empty { display: none; }
+
+/* ---- 操作。コードのすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.ask:empty { display: none; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 5.5rem; min-height: 50px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls button { text-wrap: balance; }
+/* 答えは3つまで横に並べる。文字が長くても2行までに収まり、最後の行が1文字だけにならない。次の場面へのボタンは、1段を広く使う */
+.controls button.choice { flex: 1 1 28%; font-size: .92rem; }
+.controls button.next, .controls button.wide { flex-basis: 100%; }
+.controls button.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls button:disabled { opacity: .45; cursor: default; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .5rem; padding: 1.1rem; border-radius: 16px; background: var(--paper); }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; line-height: 1.6; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
+.ending ul { margin: 0; padding-left: 1.2rem; }
+.ending li { margin-top: .4rem; }
+
+/* 背の低い画面でも、画面とコードが、下の操作欄の上に収まるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .95rem; line-height: 1.45; }
+  .stage { margin-top: .3rem; }
+  .moments { margin: .3rem 0 .2rem; }
+  .row { min-height: 27px; }
+  .src { line-height: 1.35; }
+  .voice { margin-top: .45rem; padding-block: .4rem; font-size: .9rem; }
+  .controls button, .controls a { min-height: 46px; }
+}
