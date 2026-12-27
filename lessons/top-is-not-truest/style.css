@@ -1,0 +1,133 @@
+:root {
+  --bg: #eef0e6; --ink: #1f2a24; --sub: #4d5560; --card: #fff; --focus: #b8461b; --mark: #ffc928; --bad: #c4122f; --ok: #0f7b3e;
+  --words: #2f6fd6; --links: #d97a00; --easy: #1f8f55; --fresh: #8a55c4;
+}
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 27rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .6rem; }
+h1 { font-size: .95rem; line-height: 1.4; }
+main { padding: 0; }
+/* 文の場所の高さは、main.ts の steadyText で、このレッスンでいちばん長い文に合わせる(W37) */
+.mission { padding: 0 .75rem; font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+
+/* ---- 検索の結果 ---- */
+.search { margin: .45rem .75rem 0; }
+.query { display: flex; align-items: center; gap: .4rem; padding: .3rem .4rem .3rem .8rem; border: 2px solid var(--ink); border-radius: 99px; background: #fff; font-weight: 700; font-size: .92rem; }
+.query-box { flex: 1; white-space: nowrap; }
+.lens { position: relative; width: 22px; height: 22px; flex: none; }
+.lens::before { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border: 3px solid var(--ink); border-radius: 50%; }
+.lens::after { content: ""; position: absolute; left: 14px; top: 15px; width: 7px; height: 3px; background: var(--ink); rotate: 45deg; transform-origin: left center; }
+
+/* 点の見方。点を見せるまでは、場所だけ取っておく(出ても下の結果が動かないように。W37) */
+.legend { display: flex; flex-wrap: wrap; gap: .1rem .6rem; margin: .35rem 0 .25rem; font-size: .72rem; font-weight: 700; line-height: 1.6; visibility: hidden; }
+.search.scored .legend { visibility: visible; }
+.key { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.sw.words, .seg.words { background: var(--words); }
+.sw.links, .seg.links { background: var(--links); }
+.sw.easy, .seg.easy { background: var(--easy); }
+.sw.fresh, .seg.fresh { background: var(--fresh); }
+.sw.truth { border: 2px dashed var(--sub); background: #fff; }
+
+.results { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.result { position: relative; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); column-gap: .45rem; padding: .3rem .5rem .35rem .4rem; border: 2px solid transparent; border-radius: 12px; background: var(--card); visibility: hidden; }
+.search.searched .result { visibility: visible; }
+/* 検索したときだけ、上から順に出す */
+.result.fresh { animation: appear .4s both; }
+.result.fresh:nth-child(2) { animation-delay: .08s; }
+.result.fresh:nth-child(3) { animation-delay: .16s; }
+.result.fresh:nth-child(4) { animation-delay: .24s; }
+@keyframes appear { from { opacity: 0; } }
+.result .place { grid-row: 1 / span 4; align-self: center; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: .85rem; font-weight: 800; }
+.result .site, .result .title, .result .snippet, .result .score { grid-column: 2; }
+.site { display: block; color: var(--sub); font-size: .7rem; line-height: 1.4; }
+.title { display: block; font-size: .9rem; line-height: 1.35; color: #1a3f8f; }
+.snippet { display: block; margin-top: .1rem; padding: 0 .2rem; border-radius: 4px; font-size: .78rem; line-height: 1.45; }
+.snippet.doubt { box-shadow: inset 0 0 0 2px var(--mark); background: #fff6d6; }
+.snippet.fixed { box-shadow: inset 0 0 0 2px var(--ok); background: #e3f4e9; animation: appear .5s; }
+.result.focus { border-color: var(--focus); }
+
+/* 点の棒。点を見せるまでは隠し、場所だけ取っておく */
+.score { display: flex; align-items: center; gap: .35rem; margin-top: .2rem; visibility: hidden; }
+.search.scored .score { visibility: visible; }
+.bar { flex: 1; display: flex; gap: 1px; height: 12px; border-radius: 3px; background: #e7e9e2; overflow: hidden; }
+.seg { display: block; height: 100%; }
+.seg.grew { box-shadow: inset 0 0 0 2px var(--mark); }
+.sum { flex: none; min-width: 2.6em; font-size: .78rem; font-weight: 800; text-align: right; white-space: nowrap; }
+.truth { flex: none; padding: 0 .3rem; border: 2px dashed var(--sub); border-radius: 5px; color: var(--sub); font-size: .66rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.search.truth-mark .truth { border-color: var(--bad); background: #ffe1e6; color: var(--bad); }
+.result.checked .bar { animation: check .9s; }
+@keyframes check { 30% { box-shadow: 0 0 0 3px var(--mark); } }
+
+/* ---- 開いたページ(場面4)。手がかりを探すこと自体が学びなので、ページの中を直接タップする ---- */
+.opened { margin: .45rem .75rem 0; }
+.phone { padding: .4rem .55rem .5rem; border: 3px solid var(--ink); border-radius: 16px; background: #fff; }
+.page-site { margin: 0 0 .2rem; padding-bottom: .2rem; border-bottom: 1px solid #d9dcd2; font-size: .78rem; font-weight: 800; }
+.page-body { display: grid; gap: .3rem; justify-items: start; }
+.part { display: block; width: 100%; min-height: 36px; margin: 0; padding: .25rem .4rem; border: 0; border-bottom: 2px solid #9aa8c4; border-radius: 6px 6px 0 0; background: none; color: inherit; font: inherit; font-size: .85rem; line-height: 1.45; text-align: left; }
+.part.headline { font-size: 1rem; font-weight: 800; }
+.part.review { background: #f4f1ea; }
+.part.buy { width: auto; justify-self: center; padding: .3rem 1rem; border: 0; border-radius: 99px; background: #e8f0ff; box-shadow: inset 0 0 0 2px #1a3f8f; color: #1a3f8f; font-weight: 800; }
+.part.owner { margin-top: .4rem; min-height: 30px; color: var(--sub); font-size: .68rem; }
+.part.clue { background: #ffe1e6; border-bottom-color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+.part.plain { background: #e9ecf1; border-bottom-color: #576072; }
+.found { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: .4rem 0 0; }
+.found div { padding: .25rem .5rem; border-radius: 10px; background: #fff; }
+.found dt { color: var(--sub); font-size: .7rem; font-weight: 700; }
+.found dd { margin: 0; min-height: 1.4em; font-size: .85rem; font-weight: 800; line-height: 1.4; }
+.found.done div { box-shadow: inset 0 0 0 2px var(--bad); }
+
+/* ---- 2つの検索(場面5) ---- */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin: .45rem .75rem 0; }
+.case { display: grid; align-content: start; gap: .3rem; padding: .4rem .45rem; border-radius: 12px; background: #fff; }
+.mini-query { padding: .15rem .5rem; border: 2px solid var(--ink); border-radius: 99px; font-size: .78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-top { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: .3rem; align-items: start; }
+.mini-top .place { display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: .75rem; font-weight: 800; }
+.mini-top .title { font-size: .82rem; }
+.risk { display: grid; gap: .05rem; padding: .3rem .4rem; border-radius: 8px; font-size: .82rem; font-weight: 800; line-height: 1.4; visibility: hidden; }
+.risk span { font-size: .68rem; font-weight: 700; }
+.risk.shown { visibility: visible; animation: appear .4s; }
+.risk.bad { background: #ffe1e6; color: var(--bad); }
+.risk.ok { background: #e3f4e9; color: var(--ok); }
+
+/* ---- 答えの理由(変わった結果やページのすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin: .7rem .75rem 0; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .92rem; line-height: 1.6; scroll-margin-bottom: 9rem; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+.answer-tag { display: inline-block; margin-right: .4em; padding: 0 .55em; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 800; white-space: nowrap; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin-top: .4rem; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
+.controls .ask { flex-basis: 100%; margin: 0; }
+.controls button, .controls a { flex: 1 1 28%; min-height: 50px; padding: .3rem .4rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: .86rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls .wide { flex: 1 1 100%; }
+.controls .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls [aria-pressed=true] { box-shadow: 0 0 0 3px var(--mark); }
+/* 済ませた書き方の工夫は、もう押せない。押したことが分かるように印を付ける */
+.controls button:disabled { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--easy); }
+.controls button:disabled { position: relative; }
+.controls button:disabled::before { content: "✓"; position: absolute; top: .15rem; left: .45rem; color: var(--easy); font-weight: 800; }
+
+/* ---- まとめと、開いて読むもの ---- */
+.ending { margin: .25rem .75rem 0; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending ul { margin: .6rem 0 0; padding-left: 1.2rem; }
+.ending li { margin-top: .35rem; line-height: 1.6; }
+details { margin: .75rem .75rem 0; padding: 0 1rem .5rem; border-radius: 14px; background: #fff; font-size: .92rem; line-height: 1.6; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; }
+details ul { margin: 0; padding-left: 1.2rem; }
+details li { margin-bottom: .5rem; }
+
+/* 背の低い画面(ブラウザのバーが出た状態など)でも、結果と操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .95rem; }
+  .query { padding-block: .15rem; font-size: .86rem; }
+  .legend { margin: .25rem 0 .2rem; }
+  .result { padding-block: .2rem .25rem; }
+  .title { font-size: .85rem; }
+  .part { min-height: 32px; font-size: .8rem; padding-block: .15rem; }
+  .part.headline { font-size: .92rem; }
+  .voice { margin-top: .55rem; padding: .4rem .65rem; font-size: .86rem; line-height: 1.5; }
+  .controls button, .controls a { min-height: 46px; }
+}
