@@ -464,7 +464,7 @@ const flow = createScenes(
         next: 'まとめへ',
         steps: async (s) => (await s.open(alive)) && (await s.change(alive, '2')) && (await s.fire(alive, 2)),
         choices: [
-          { label: '開いたときだけ', right: false, why: `個数を変えたときにも動きました。個数の欄の ${term('input')} に「計算」を登録してあるからです。` },
+          { label: '開いたときだけ', right: false, why: `個数を変えたときにも動きました。個数の欄の ${term('input')} のイベントに「計算」を登録してあるからです。` },
           { label: '変えたときだけ', right: false, why: 'ページを開いたときにも動きました。最後の行の「計算()」が、その場で呼んでいるからです。' },
           { label: '開いたときと、変えたとき', right: true, wide: true, why: `開いたときは最後の行の「計算()」が呼び、個数を変えたときは ${term('input')} のイベントでブラウザが呼びました。` },
         ],

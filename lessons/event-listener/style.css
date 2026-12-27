@@ -56,7 +56,8 @@ h1 { font-size: 1rem; }
 .code { margin: 0; padding: .3rem; list-style: none; border-radius: 12px; background: var(--paper); transition: background-color .3s; }
 /* 上からの実行が終わって、どの行も動いていないとき */
 .code.idle { background: #ebe4d8; }
-.line { border-radius: 7px; transition: background-color .2s; }
+/* 動いている行へ送るとき、下に貼りついた操作欄の裏に隠れないように、下に余白を取る(W26) */
+.line { border-radius: 7px; transition: background-color .2s; scroll-margin: 3.5rem 0 11rem; }
 .line.now { background: var(--now); }
 .line.in-call:not(.now) { background: var(--call); }
 .line.added { box-shadow: inset 3px 0 0 var(--ink); }
