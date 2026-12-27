@@ -67,11 +67,11 @@ const MISSION = {
   order: 'ケーキ屋の注文画面です。焼き菓子はもう0個ですが、さらに1つ減らしてみます。',
   orderSend: `${term('check')}が止めました。このまま、ケーキ1個の${term('request', '注文のリクエスト')}を${term('server')}へ送ります。`,
   orderDone: `サーバーは、値段を${term('db')}から、個数をリクエストから取って計算しました。`,
-  direct: `${term('request')}は、お店の画面がなくても${term('tool', '道具')}で作って送れます。焼き菓子を −3 個にして送ると、サーバーはどうするでしょうか？`,
+  direct: `${term('request')}は、画面がなくても${term('tool', '道具')}で作れます。焼き菓子 −3 個で送ると、サーバーはどうするでしょうか？`,
   where: '画面には「0〜5個」のチェックがありました。このチェックは、どこで動いていたでしょうか？',
   fix: 'どちらから届いた注文でも −3 個を止めるには、どこを直せばよいでしょうか？',
-  keep: 'サーバーで個数を確かめるようにしました。では、画面の「0〜5個」のチェックはどうしますか？',
-  birthday: '誕生日ケーキの画面には、チェックが3つあります。サーバーのコードと見比べて、画面を通さずに送るとすり抜けるものを選んでください。',
+  keep: 'サーバーで個数を確かめるようにしました。画面の「0〜5個」のチェックは、どうしますか？',
+  birthday: '誕生日ケーキの画面には、チェックが3つあります。画面を通さずに送ったとき、サーバーで止まらないのはどれでしょうか？',
   ending: '作る人や AI に、これを聞いてみてください。',
 }
 steadyText(mission, Object.values(MISSION))
@@ -111,6 +111,8 @@ const say = (html: string) => {
 type Tone = '' | 'ok' | 'bad' | 'wait'
 interface Status {
   text: string
+  /** 2つ目の部分(金額など)。道具の狭い枠では、次の行に出す */
+  sub?: string
   tone?: Tone
 }
 /** 画面のチェックの見た目。pass は通った、block は止めた、skip は通っていない、lit は指さし、off は消した */
@@ -126,8 +128,16 @@ interface ShopPhone {
 const BUY = '<span class="buy">注文する</span>'
 function drawStatus(box: HTMLElement, status: Status | null | undefined, idle: string) {
   box.className = `status${status?.tone ? ` ${status.tone}` : ''}`
-  if (status) box.textContent = status.text
-  else box.innerHTML = idle
+  if (!status) {
+    box.innerHTML = idle
+    return
+  }
+  const parts = [status.text, status.sub].filter((t): t is string => !!t).map((t) => {
+    const span = document.createElement('span')
+    span.textContent = t
+    return span
+  })
+  box.replaceChildren(...parts)
 }
 const RANGE = `画面のチェック ${MIN}〜${MAX}個`
 const GUARD_TEXT: Record<GuardLook, string> = {
@@ -195,7 +205,7 @@ function drawLane(box: HTMLElement, look: LaneLook) {
     look === 'go'
       ? '<span class="pill">リクエスト ↓</span>'
       : look === 'back'
-        ? '<span class="pill back">返事 ↑</span>'
+        ? '<span class="pill reply">返事 ↑</span>'
         : look === 'lit'
           ? '<span class="pill lit">運ぶだけ</span>'
           : '<span class="arrow" aria-hidden="true">↓</span>'
@@ -210,10 +220,9 @@ interface Row {
   /** 場所だけ取っておく、空の行 */
   slot?: boolean
 }
-/** コードは4行の高さを取っておく。確かめる行があとから足されても、下が動かない */
+/** コードを描く。確かめる行があとから足される場面では、その行の場所を空けておく(下が動かない) */
 function drawCode(rows: Row[]) {
-  code.classList.remove('picked')
-  const filled: Row[] = [...rows, ...Array.from({ length: Math.max(0, 4 - rows.length) }, (): Row => ({ html: '', slot: true }))]
+  const filled = rows
   code.innerHTML = filled
     .map((r) => (r.slot ? `<li class="slot${r.state ? ` ${r.state}` : ''}"${r.html ? '' : ' aria-hidden="true"'}>${r.html || '&nbsp;'}</li>` : `<li class="${r.state ?? ''}">${r.html}</li>`))
     .join('')
@@ -226,9 +235,12 @@ const CHECK_TEXT: Record<Exclude<ServerCheck, 'none'>, string> = {
 }
 
 /** ケーキ屋のサーバーのコード。届いたリクエストがあれば、その値を入れて見せる */
+/** 確かめる行の場所を空けておく場面か(場面3、4)。shop() が決める */
+let slotted = false
 function shopRows4(check: ServerCheck, opts: { r?: Result; upto?: number; checkState?: RowState; missing?: boolean } = {}): Row[] {
   const { r, upto = r ? 3 : 0, checkState = '' } = opts
-  const head: Row = check === 'none' ? { html: opts.missing ? '個数を確かめる行はない' : '', slot: true, state: opts.missing ? 'miss' : '' } : { html: CHECK_TEXT[check], state: checkState }
+  const head: Row[] =
+    check !== 'none' ? [{ html: CHECK_TEXT[check], state: checkState }] : slotted ? [{ html: opts.missing ? '個数を確かめる行はない' : '', slot: true, state: opts.missing ? 'miss' : '' }] : []
   const lines: Row[] = ITEMS.map((item, k) => {
     const l = r?.lines[k]
     return l && k < upto
@@ -236,7 +248,7 @@ function shopRows4(check: ServerCheck, opts: { r?: Result; upto?: number; checkS
       : { html: `${NAME[item]} ${G('値段')} × ${O('個数')}` }
   })
   const totalRow: Row = r?.total != null && upto >= 3 ? { html: `合計 <b>${yen(r.total)}</b> で受け付ける`, state: 'now' } : { html: '合計で受け付ける' }
-  return [head, ...lines, totalRow]
+  return [...head, ...lines, totalRow]
 }
 
 interface DbLook {
@@ -262,8 +274,8 @@ const laneOf = (from: From) => (from === 'phone' ? lanePhone : laneTool)
 async function send(from: From, req: Request, check: ServerCheck, alive: Alive): Promise<Result | null> {
   const r = serve(req, check)
   drawStatus(statusBox(from), { text: '送っています', tone: 'wait' }, '')
-  // 道具から送ったリクエストは、スマホの画面のチェックを通らない
-  if (from === 'tool') guard.classList.add('skip')
+  // 道具から送ったリクエストは、スマホの画面のチェックを通らない(画面がその場で止めたときは、止めた印を残す)
+  if (from === 'tool' && !guard.classList.contains('block')) guard.classList.add('skip')
   drawLane(laneOf(from), 'go')
   server.classList.add('busy')
   if (!(await sleep(beat(), alive))) return null
@@ -273,7 +285,7 @@ async function send(from: From, req: Request, check: ServerCheck, alive: Alive):
     drawCode(shopRows4(check, { checkState: r.ok ? 'pass' : 'stop' }))
     if (!r.ok) {
       drawLane(laneOf(from), 'back')
-      drawStatus(statusBox(from), { text: '断られました(400)', tone: 'bad' }, '')
+      drawStatus(statusBox(from), { text: '断られました', sub: '(400)', tone: 'bad' }, '')
       server.classList.remove('busy')
       return r
     }
@@ -285,7 +297,7 @@ async function send(from: From, req: Request, check: ServerCheck, alive: Alive):
   }
   drawShopDb({ stock: r.stock })
   drawLane(laneOf(from), 'back')
-  drawStatus(statusBox(from), { text: `受け付けました ${yen(r.total ?? 0)}`, tone: 'ok' }, '')
+  drawStatus(statusBox(from), { text: '受け付けました', sub: yen(r.total ?? 0), tone: 'ok' }, '')
   server.classList.remove('busy')
   return r
 }
@@ -321,7 +333,7 @@ async function sendCake(c: Cake, alive: Alive): Promise<boolean> {
     drawCode(rows)
     if (stop) {
       drawLane(laneTool, 'back')
-      drawStatus(toolStatus, { text: '断られました(400)', tone: 'bad' }, '')
+      drawStatus(toolStatus, { text: '断られました', sub: '(400)', tone: 'bad' }, '')
       server.classList.remove('busy')
       return true
     }
@@ -335,7 +347,7 @@ async function sendCake(c: Cake, alive: Alive): Promise<boolean> {
   rows[k + 1] = { html: `<b>${yen(r.total ?? 0)}</b> で受け付ける`, state: 'now' }
   drawCode(rows)
   drawLane(laneTool, 'back')
-  drawStatus(toolStatus, { text: `受け付けました ${yen(r.total ?? 0)}`, tone: 'ok' }, '')
+  drawStatus(toolStatus, { text: '受け付けました', sub: yen(r.total ?? 0), tone: 'ok' }, '')
   server.classList.remove('busy')
   return true
 }
@@ -382,7 +394,8 @@ function choose(alive: Alive, options: Option[], next: string, setup: () => void
 
 const START: Counts = { cake: 1, cookie: 0 }
 /** ケーキ屋の絵を、始めの状態で描く */
-function shop(opts: { tool: boolean; check?: ServerCheck; look?: GuardLook }) {
+function shop(opts: { tool: boolean; check?: ServerCheck; look?: GuardLook; slot?: boolean }) {
+  slotted = opts.slot ?? false
   stage.hidden = false
   ending.hidden = true
   server.classList.remove('busy', 'picked')
@@ -397,11 +410,11 @@ function shop(opts: { tool: boolean; check?: ServerCheck; look?: GuardLook }) {
 
 /** 道具から −3 個を送り、受け付けたあとの絵(場面3は、ここから始める) */
 function afterDirect() {
-  shop({ tool: true, look: 'skip' })
+  shop({ tool: true, look: 'skip', slot: true })
   const r = serve(DIRECT, 'none')
-  drawCode(shopRows4('none', { r }).map((row, k) => (k === 3 ? { ...row, state: 'done' } : row)))
+  drawCode(shopRows4('none', { r }).map((row, k, all) => (k === all.length - 1 ? { ...row, state: 'done' } : row)))
   drawShopDb({ stock: r.stock })
-  drawStatus(toolStatus, { text: `受け付けました ${yen(r.total ?? 0)}`, tone: 'ok' }, '')
+  drawStatus(toolStatus, { text: '受け付けました', sub: yen(r.total ?? 0), tone: 'ok' }, '')
 }
 
 /* ---------- 場面 ---------- */
@@ -443,7 +456,7 @@ function sceneDirect(alive: Alive) {
   choose(
     alive,
     [
-      { label: '画面のチェックで止まる', right: false, run: run('道具から送ったリクエストは、スマホの画面を通りません。画面のチェックは一度も動かず、そのまま受け付けられました。') },
+      { label: '画面が止める', right: false, run: run('道具から送ったリクエストは、スマホの画面を通りません。画面のチェックは一度も動きませんでした。') },
       { label: 'サーバーが断る', right: false, run: run('このサーバーは個数を確かめていないので、−3 もそのまま計算に使いました。') },
       { label: 'そのまま受け付ける', right: true, run: run('サーバーは届いた −3 個で計算しました。3,600円のケーキが1,800円で売れ、焼き菓子の在庫は13個に増えました。') },
     ],
@@ -467,22 +480,22 @@ function sceneWhere(alive: Alive) {
     alive,
     [
       {
-        label: 'お客さんのスマホの中',
+        label: 'お客さんのスマホ',
         right: true,
         run: async (a) => (await reveal(a) ? right : null),
       },
       {
-        label: 'お店のサーバーの中',
+        label: 'お店のサーバー',
         right: false,
         run: async (a) => {
           const r = serve(DIRECT, 'none')
           server.classList.add('picked')
-          drawCode(shopRows4('none', { r, missing: true }).map((row, k) => (k === 3 ? { ...row, state: 'done' } : row)))
+          drawCode(shopRows4('none', { r, missing: true }).map((row, k, all) => (k === all.length - 1 ? { ...row, state: 'done' } : row)))
           return (await reveal(a)) ? 'サーバーのコードには、個数を確かめる行がありません。チェックはスマホの中にありました。' : null
         },
       },
       {
-        label: 'スマホとサーバーの間',
+        label: 'その間の通り道',
         right: false,
         run: async (a) => {
           road.classList.add('picked')
@@ -499,7 +512,7 @@ function sceneWhere(alive: Alive) {
 
 /** 4. どこを直せば、どちらから届いても止められるか */
 function sceneFix(alive: Alive) {
-  const start = () => shop({ tool: true })
+  const start = () => shop({ tool: true, slot: true })
   start()
   mission.textContent = MISSION.fix
   say('')
@@ -516,7 +529,7 @@ function sceneFix(alive: Alive) {
         },
       },
       {
-        label: 'お店の画面からの注文だけ受け付ける',
+        label: '画面からの注文だけ通す',
         right: false,
         run: async (a) => {
           drawCode(shopRows4('from'))
@@ -526,7 +539,7 @@ function sceneFix(alive: Alive) {
         },
       },
       {
-        label: 'サーバーで届いた個数を確かめる',
+        label: 'サーバーで個数を確かめる',
         right: true,
         run: async (a) => {
           drawCode(shopRows4('counts'))
@@ -550,7 +563,7 @@ function sceneKeep(alive: Alive) {
     alive,
     [
       {
-        label: '画面のチェックを消す',
+        label: '消す',
         right: false,
         run: async (a) => {
           drawShopPhone({ counts: START, look: 'off' })
@@ -564,7 +577,7 @@ function sceneKeep(alive: Alive) {
         },
       },
       {
-        label: '画面のチェックを残す',
+        label: '残す',
         right: true,
         run: async (a) => {
           drawShopPhone({ counts: START, look: 'block', changed: 'cookie', status: { text: `${MIN}個より少なくはできません`, tone: 'bad' } })
