@@ -1,0 +1,129 @@
+/* 色の意味: 青緑は1人目の佐藤 恵さん、紫は2人目の佐藤 恵さん(実際に頼んだ人)。赤は、頼んだ本人ではない人へのつながり。どの場面でも同じにする */
+:root { --bg: #e6edf4; --ink: #1b2433; --first: #0b7268; --first-bg: #d5f0ec; --second: #6a3fc0; --second-bg: #ebe2fb; --bad: #c4122f; --hit: #ffe066; --chg: #ffd2b8; --muted: #4f5a6b; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.02rem; line-height: 1.5; }
+
+/* ---- 店の DB(時の帯と、2つの表) ---- */
+.shop { margin: .5rem 0 0; padding: .45rem .5rem .4rem; border-radius: 16px; background: #fff; }
+
+/* 時の帯。4月から12月へ。今の月を濃く、まだ来ていない月を薄い色にする */
+.timeline { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 .35rem; padding: 0; list-style: none; text-align: center; }
+.timeline::before { content: ""; position: absolute; top: .72rem; left: 12%; right: 12%; height: 2px; background: #c3ccd8; }
+.timeline li { position: relative; display: grid; justify-items: center; gap: 0; }
+.timeline b { position: relative; display: inline-flex; align-items: center; gap: .15rem; padding: 0 .45rem; border-radius: 99px; background: #eef2f7; font-size: .8rem; line-height: 1.45rem; white-space: nowrap; transition: background-color .3s, color .3s; }
+.timeline li.is-now b { background: var(--ink); color: #fff; }
+.timeline li.is-later b, .timeline li.is-later .tl-event { color: #5d6675; }
+.tl-event { font-size: .68rem; line-height: 1.3; white-space: nowrap; color: var(--ink); }
+.tl-mark { position: absolute; top: -.1rem; right: calc(50% - 2.3rem); display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; font-size: .68rem; font-weight: 800; font-style: normal; line-height: 1; color: #fff; }
+.tl-mark:empty { display: none; }
+.tl-mark.is-ok { background: #0f7b3e; }
+.tl-mark.is-bad { background: var(--bad); }
+
+/* 2つの表と、そのあいだの線 */
+.tables { position: relative; display: grid; grid-template-columns: minmax(0, 42fr) 30px minmax(0, 58fr); align-items: start; }
+.orders { grid-column: 1; }
+.members { grid-column: 3; }
+.wires { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tbl-title { margin-bottom: .15rem; font-size: .72rem; font-weight: 700; color: var(--muted); }
+
+.order-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 4px; margin-top: -4px; font-size: .78rem; }
+.order-table thead th { padding: 0 .25rem; font-size: .66rem; font-weight: 700; color: var(--muted); text-align: left; }
+.o-row th, .o-row td { height: 3.05rem; padding: .15rem .25rem; background: #f3f5f9; vertical-align: middle; transition: background-color .3s, opacity .3s; }
+.o-row th { border-left: 5px solid var(--first); border-radius: 8px 0 0 8px; font-size: .88rem; text-align: left; }
+.o-row td { border-radius: 0 8px 8px 0; }
+.o-row.who-second th { border-left-color: var(--second); }
+.o-row.is-absent { visibility: hidden; }
+.o-row.is-new th, .o-row.is-new td { animation: arrive .5s ease-out; }
+.o-row.is-asked th, .o-row.is-asked td { background: #fff4c2; }
+.key { display: inline-block; max-width: 100%; padding: .05rem .25rem; border-radius: 5px; font-weight: 700; line-height: 1.3; transition: background-color .3s, box-shadow .3s; }
+.key .part { display: block; white-space: nowrap; }
+.key.is-email { font: 700 .7rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: normal; }
+.key.is-blank { color: var(--muted); font-size: 1rem; }
+.o-key.is-seek .key { background: var(--hit); box-shadow: 0 0 0 2px #c79a00; }
+
+/* 会員の表。1枚が1行 */
+.member-list { display: grid; gap: 6px; }
+.member-card { position: relative; padding: .25rem .4rem .3rem .45rem; border-left: 5px solid var(--first); border-radius: 8px; background: #f3f5f9; font-size: .76rem; line-height: 1.38; transition: opacity .3s; }
+.member-card.who-second { border-left-color: var(--second); }
+.member-card.is-absent { visibility: hidden; }
+.member-card.is-new { animation: arrive .5s ease-out; }
+@keyframes arrive { from { opacity: 0; translate: 10px 0; } }
+.member-card p { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.m-top { display: flex; align-items: center; gap: .3rem; }
+.m-num { flex: none; padding: 0 .3rem; border-radius: 5px; background: var(--ink); color: #fff; font-size: .7rem; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+.who-second .m-num { background: var(--ink); }
+.pk-tag { flex: none; padding: 0 .25rem; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--ink); font-size: .62rem; font-weight: 800; line-height: 1.4; }
+.m-name { font-size: .86rem; }
+.m-email { font: 600 .7rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+[data-field] { border-radius: 4px; transition: background-color .3s, box-shadow .3s; }
+[data-field].is-key { box-shadow: 0 2px 0 var(--ink); }
+[data-field].is-changed { background: var(--chg); }
+[data-field].is-hit { background: var(--hit); }
+.m-page { display: flex; align-items: center; gap: .25rem; margin-top: .15rem; padding-top: .15rem; border-top: 1.5px dashed #c3ccd8; font-size: .7rem; color: var(--muted); }
+.m-page svg { flex: none; width: 9px; height: 12px; }
+.m-page-title { flex: none; font-weight: 700; }
+.m-items { display: flex; gap: 3px; }
+.m-none { color: var(--muted); }
+.item-chip { padding: 0 .3rem; border-radius: 99px; background: var(--first); color: #fff; font-size: .72rem; font-weight: 800; line-height: 1.45; white-space: nowrap; }
+.item-chip.who-second { background: var(--second); }
+.item-chip.is-other { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--bad); }
+
+/* 線。本人へは本人の色、別の人へは赤の破線、見つからないときは途中で切れた線と × */
+.wire { fill: none; stroke-width: 2.6; stroke-linecap: round; opacity: 0; transition: opacity .35s; }
+.wire.is-on, .wire-x.is-on { opacity: 1; }
+.wire.is-right.who-first { stroke: var(--first); }
+.wire.is-right.who-second { stroke: var(--second); }
+.wire.is-wrong { stroke: var(--bad); stroke-dasharray: 5 4; }
+.wire.is-none { stroke: var(--bad); }
+.wire-x { fill: var(--bad); font: 800 15px/1 system-ui, sans-serif; opacity: 0; transition: opacity .35s; }
+
+/* 線の色の見方 */
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; margin-top: .3rem; font-size: .68rem; color: var(--muted); }
+.lg { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; }
+.lg i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--first); border-image: linear-gradient(90deg, var(--first) 50%, var(--second) 50%) 1; }
+.lg i.lg-wrong { border-image: none; }
+.lg i.lg-wrong { border-top: 3px dashed var(--bad); }
+.lg i.lg-none { width: auto; height: auto; border: 0; color: var(--bad); font-style: normal; font-weight: 800; font-size: .85rem; line-height: 1; }
+.wire-help { margin-left: auto; }
+.wire-help summary { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); color: var(--ink); font-size: .85rem; font-weight: 800; list-style: none; cursor: pointer; }
+.wire-help summary::-webkit-details-marker { display: none; }
+.wire-help[open] summary { background: var(--ink); color: #fff; }
+.wire-help[open] { flex-basis: 100%; margin-left: 0; }
+.wire-help p { margin-top: .3rem; padding: .4rem .5rem; border-radius: 8px; background: var(--bg); color: var(--ink); font-size: .82rem; line-height: 1.6; }
+
+/* ---- 答えの理由(変わった表のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .65rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+.ending code { padding: 0 .15em; border-radius: 4px; background: #eef3f8; font-weight: 700; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .45rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; text-wrap: balance; display: grid; place-items: center; }
+.controls button:disabled { opacity: 1; background: #5d6675; }
+.controls .more { flex: 1 1 100%; min-height: 46px; }
+.controls .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls .quiet:disabled { background: none; color: #5d6675; box-shadow: inset 0 0 0 2px #5d6675; }
+
+/* 背の低い画面でも、2つの表が、下の操作欄の上に収まるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .95rem; line-height: 1.45; }
+  .shop { margin-top: .35rem; padding-top: .35rem; }
+  .o-row th, .o-row td { height: 2.8rem; }
+  .member-card { line-height: 1.3; }
+  .controls button, .controls a { min-height: 46px; }
+  .controls .more { min-height: 44px; }
+}
