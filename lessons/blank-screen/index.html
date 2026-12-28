@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#d9dee8">
+<title>「まだ」「0件」「失敗」が、同じ真っ白な画面だった | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>注文履歴の画面</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上の時計が、画面を開いてからの時間。スマホの絵がお客さんに見えるもの、下の札がサーバーから届いたレスポンス -->
+  <section class="stage" id="stage" aria-label="画面と、サーバーのレスポンス" hidden>
+    <p class="clock" id="clock"></p>
+    <div class="lanes" id="lanes"></div>
+    <ol class="code" id="code" aria-label="画面のコード" hidden></ol>
+  </section>
+  <!-- 答えの理由や結果は、変わった画面のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「読み込み中、0件、失敗のときは、どう見えますか？」</q>
+    <p>画面は、データが届いて中身があるときだけではありません。届くまでの読み込み中、届いたけれど0件のとき、失敗したときの画面も、だれかが決めてコードに書かないと出ません。作った人の手元ではすぐに届いて中身もあるので、決めていないことに気づきにくいのです。</p>
+    <p>読み込み中の表示を<button type="button" class="term" data-term="loading" aria-expanded="false">ローディング</button>、0件のときの画面を<button type="button" class="term" data-term="emptystate" aria-expanded="false">エンプティステート</button>、失敗したときの動きを決めることを<button type="button" class="term" data-term="errorhandling" aria-expanded="false">エラー処理</button>と呼びます。画面の案が、うまくいったときの1枚だけなら、残りの3つの<button type="button" class="term" data-term="state" aria-expanded="false">状態</button>をどう見せるかを聞いてください。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンのコードは JavaScript です。<code>注文を取ってくる()</code> は、サーバーに注文の一覧を頼み、失敗したらエラーを投げる関数として書いたものです。</li>
+        <li>ブラウザの <code>fetch</code> は、サーバーが 500 や 503 のような失敗の番号を返しても、それだけではエラーになりません。<code>response.ok</code> を見て、失敗として扱う書き方が要ります(MDN)。</li>
+        <li>失敗を受け止めるコード(<code>try...catch</code> など)がないと、エラーは開発者ツールのコンソールに出るだけで、お客さんの画面には何も出ません。</li>
+        <li>React では、一覧の始めの値を空の配列にしておく書き方がよくあります。そのまま「0件なら『まだ注文はありません』と出す」と書くと、届く前にも「ありません」が出ます。このレッスンで、届く前に「まだ注文はありません」を選んだときと同じずれです。読み込み中かどうかは、別の状態として持ちます。</li>
+        <li>React では、画面を描く途中でエラーが起き、それを受け止める仕組み(Error Boundary)がないと、画面全体が消えます。画面が真っ白になる原因は、このレッスンのほかにもあります。</li>
+        <li>データを取ってくるライブラリの多くは、読み込み中か、失敗したかを教えてくれます。それでも、そのとき画面に何を出すかは、自分で決めて書きます。Vue でも同じです。</li>
+        <li>すぐ届くことが多い画面で読み込み中の表示をすぐに出すと、一瞬だけ見えてちらつきます。少し待ってから出す、形だけの灰色の枠(スケルトン)を出す、などの工夫があります。</li>
+        <li>作った人の手元でも、ブラウザの開発者ツールで通信を遅くしたり、特定の通信を止めたりして、読み込み中や失敗の画面を確かめられます。0件は、試しのデータを空にして確かめます。</li>
+        <li>失敗の画面には、もう一度ためすボタンのほかに、どうすればよいか(時間をおく、問い合わせ先など)を短く書きます。0件の画面には、次にできること(買い物を始めるなど)を置きます。</li>
+        <li>状態はこの4つだけとは限りません。一部だけ届いた、古い内容を出している、見る権限がない、なども、画面を決めておく状態です。</li>
+        <li>このレッスンでは、届くまでの時間を「電波が弱い人は3.5秒」のように決めて見せています。実際の時間は、電波、サーバーの混み具合、データの量で変わります。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている画面のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
