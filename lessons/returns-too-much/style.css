@@ -88,7 +88,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino San
 .side-name { font-weight: 800; }
 .side-head code { padding: 0 .3em; border-radius: 5px; background: #fff; font-size: .7rem; font-weight: 700; transition: background-color .3s; }
 .side.lit .side-head code { background: var(--lit); }
-.sides + .lane + .server { margin-top: 0; }
+.stage > .server:first-child { margin-bottom: .35rem; }
+/* 列を足すと札が2段になる。始めから2段分の高さを取り、下のカードが動かないようにする */
+.stage > .server:first-child .table { align-content: start; min-height: 2.9rem; }
 
 /* ---- 場面5: 2つのコード ---- */
 .codes { display: grid; gap: .3rem; margin-bottom: .4rem; }

@@ -340,13 +340,13 @@ function sceneFix(alive: Alive) {
   ask(
     alive,
     [
-      { label: '画面で出さない', right: false, run: fix('screen', '画面はもともと名前しか出していません。レスポンスには、変わらず全部入っています。') },
+      { label: '画面で隠す', right: false, run: fix('screen', '画面はもともと名前しか出していません。レスポンスには、変わらず全部入っています。') },
       {
-        label: '通信を暗号化する',
+        label: '暗号化する',
         right: false,
         run: fix('https', `${term('https')}は、途中で盗み見られないようにするものです。届いたブラウザでは元に戻るので、開発者ツールで読めます。`),
       },
-      { label: 'サーバーで名前だけ返す', right: true, run: fix('server', 'サーバーが名前の列だけを選んで返すので、住所や電話番号はブラウザに届きません。') },
+      { label: 'サーバーで選ぶ', right: true, run: fix('server', 'サーバーが名前の列だけを選んで返すので、住所や電話番号はブラウザに届きません。') },
     ],
     '次へ',
     start,
@@ -359,9 +359,9 @@ function sceneColumn(alive: Alive) {
     '<div class="sides">' +
     `<section class="side" id="side-all"><p class="side-head"><span class="side-name">直す前</span><code>SELECT * FROM 会員 …</code></p>${browserHTML().replace(' id="browser"', '').replace(' id="reviews"', '')}</section>` +
     `<section class="side" id="side-name"><p class="side-head"><span class="side-name">直したあと</span><code>SELECT 名前 FROM 会員 …</code></p>${browserHTML().replace(' id="browser"', '').replace(' id="reviews"', '')}</section>` +
-    '</div>' +
-    laneHTML +
-    serverHTML(false)
+    '</div>'
+  // 会員の表を上に置く。列を足すのが最初に起きることで、背の低い画面でも見えるように
+  stage.insertAdjacentHTML('afterbegin', serverHTML(false))
   const sideAll = $('#side-all')
   const sideName = $('#side-name')
   const listAll = $('.reviews', sideAll)
@@ -377,7 +377,6 @@ function sceneColumn(alive: Alive) {
     drawCards(listName, first(respond('name')), { dev: true })
     sideAll.classList.remove('lit')
     sideName.classList.remove('lit')
-    drawLane('')
     drawTable(COLUMNS)
   }
   start()
@@ -386,24 +385,21 @@ function sceneColumn(alive: Alive) {
   const add = (why: string) => async (a: Alive) => {
     drawTable(cols, { freshCol: ADDED })
     if (!(await sleep(beat(), a))) return null
-    // どちらのサーバーでも、ページを開き直す。届いたカードは、まず画面の形で描かれる
+    // どちらのサーバーでも、ページを開き直す(サーバーのコードが光る)。届いたカードは、まず画面の形で描かれる
     for (const b of browsers) {
       b.classList.remove('dev')
       $('.bar-title', b).textContent = 'パン屋の口コミ'
     }
-    drawLane('down', 'どちらのページも開き直す')
-    if (!(await sleep(beat(), a))) return null
+    if (!(await sleep(beat() / 2, a))) return null
     drawTable(cols, { read: true })
     sideAll.classList.add('lit')
     sideName.classList.add('lit')
-    drawLane('up', 'レスポンス')
     if (!(await sleep(beat(), a))) return null
     drawCards(listAll, first(respond('all', cols)), { fresh: true, freshCol: ADDED })
     drawCards(listName, first(respond('name', cols)), { fresh: true })
     sideAll.classList.remove('lit')
     sideName.classList.remove('lit')
     drawTable(cols)
-    drawLane('')
     if (!(await sleep(beat() * 1.5, a))) return null
     for (const b of browsers) if (!(await devtools(b, true, a))) return null
     return why
