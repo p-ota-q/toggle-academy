@@ -130,7 +130,7 @@ function drawPhone(look: PhoneLook) {
     .map((r) => {
       const other = r.owner !== null && r.owner !== look.me
       if (!other) return rowHtml(r)
-      return look.hideOthers ? rowHtml(r, ' other hid', '届いた') : rowHtml(r, ' other')
+      return look.hideOthers ? rowHtml(r, ' other hid') : rowHtml(r, ' other')
     })
     .join('')
 }
@@ -175,10 +175,10 @@ function drawSlip(s: SlipLook) {
   slip.innerHTML =
     `<div class="slip-title">${term('request')}</div>` +
     field('table', '表', s.req.table) +
-    field('key', term('apikey', '鍵'), `7f3a9c…${s.publicKey ? '<small>(公開用)</small>' : ''}`) +
+    field('key', term('apikey', '鍵'), `7f3a9c…${s.publicKey ? '<small>公開用</small>' : ''}`) +
     field('login', term('token', 'ログイン'), s.req.login ? NAME[s.req.login] : 'なし') +
     (s.struck
-      ? field('where', term('where', '条件'), '<s>持ち主 = …</s><small>消した</small>', ' struck')
+      ? field('where', term('where', '条件'), '<s>持ち主 = …</s><span class="visually-hidden">(消した)</span>', ' struck')
       : field('where', term('where', '条件'), where))
 }
 
@@ -189,7 +189,7 @@ function drawBand(dir: '' | 'down' | 'up') {
   band.innerHTML =
     `<span class="no-server">${term('server')}(作っていない)</span>` +
     `<span class="flow f-down" aria-hidden="${dir !== 'down'}">↓ リクエスト</span>` +
-    `<span class="flow f-up" aria-hidden="${dir !== 'up'}">↑ 返ってきた行</span>`
+    `<span class="flow f-up" aria-hidden="${dir !== 'up'}">↑ 行が返る</span>`
 }
 
 /* ---------- 絵: DB ---------- */
@@ -215,7 +215,7 @@ function drawDb(t: Table, fate?: Answer['fate'], opts: { ruleLit?: boolean; pend
 function drawTables(tables: Table[], picked?: string, fate?: Answer['fate']) {
   db.className = 'db many'
   db.innerHTML =
-    '<p class="db-title">クラウドの DB</p>' +
+    '<p class="db-title">クラウドの DB<span>表と、行ごとの決まり</span></p>' +
     tables
       .map((t) => {
         const on = picked === t.name
@@ -225,7 +225,8 @@ function drawTables(tables: Table[], picked?: string, fate?: Answer['fate']) {
             return `<span class="dot${fateClass(f)}">${r.owner ? NAME[r.owner] : '全員向け'}</span>`
           })
           .join('')
-        return `<div class="tcard${on ? ' picked' : ''}"><p class="thead">表「${t.name}」</p>${ruleHtml(t)}<p class="dots">${dots}</p></div>`
+        const state = t.enabled ? '<span class="state on">有効</span>' : '<span class="state off">無効</span>'
+        return `<div class="tcard${on ? ' picked' : ''}"><p class="thead">表「${t.name}」</p><p class="tpolicy">${state}<span>${POLICY_TEXT[t.policy]}</span></p><p class="dots">${dots}</p></div>`
       })
       .join('')
 }
@@ -242,6 +243,8 @@ interface Send {
   tables?: Table[]
   /** DB の決まりを、書き方ではなく、したいことで見せる */
   ruleText?: string
+  /** 鍵が公開用だと、もう分かっている(場面2のあと) */
+  publicKey?: boolean
 }
 /** リクエストが DB に届き、DB が行を選んで返し、スマホに出るまで。場面を離れたら null */
 async function send(s: Send, alive: Alive): Promise<Answer | null> {
@@ -250,13 +253,13 @@ async function send(s: Send, alive: Alive): Promise<Answer | null> {
   // 前の結果は、新しいリクエストを送る前に消す(W07、W13)
   drawPhone({ me: s.me, rows: null, hideOthers: s.hideOthers })
   drawStore()
-  drawSlip({ req: s.req, struck: s.struck, publicKey: true, sent: true })
+  drawSlip({ req: s.req, struck: s.struck, publicKey: s.publicKey ?? true, sent: true })
   if (!(await sleep(beat() / 2, alive))) return null
   drawBand('down')
   if (!(await sleep(beat(), alive))) return null
   // DB が、決まりと条件で行を選ぶ
   drawStore(a.fate)
-  drawSlip({ req: s.req, struck: s.struck, publicKey: true })
+  drawSlip({ req: s.req, struck: s.struck, publicKey: s.publicKey ?? true })
   if (!(await sleep(beat() * 1.3, alive))) return null
   drawBand('up')
   if (!(await sleep(beat(), alive))) return null
@@ -319,7 +322,7 @@ function sceneOpen(alive: Alive) {
     label,
     run: async () => {
       hold(label)
-      const a = await send({ me: 'you', table: spending(false, 'none'), req: mine }, alive)
+      const a = await send({ me: 'you', table: spending(false, 'none'), req: mine, publicKey: false }, alive)
       if (!a) return
       say(`DB には全員の行がありますが、${term('where', '条件')}に合うあなたの2行だけが返りました。`)
       setControls({ label: '次へ', style: 'go', run: () => flow.next() })
@@ -340,7 +343,7 @@ function sceneKey(alive: Alive) {
   const deliver = (why: string) => async (a: Alive) => {
     const got: Visitor[] = []
     drawBand('up')
-    band.querySelector('.f-up')!.textContent = '↑ 画面のコード(鍵入り)'
+    band.querySelector('.f-up')!.textContent = '↑ 画面のコードと鍵'
     for (const v of VISITORS) {
       if (!(await sleep(beat() / 1.5, a))) return null
       got.push(v.id)

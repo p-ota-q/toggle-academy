@@ -8,22 +8,22 @@ h1 { font-size: 1rem; }
 
 /* ---- 絵 ---- */
 .stage { margin: .45rem 0 0; }
-.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem; }
+.top { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: .4rem; }
 
 /* スマホ。届いた行が増えても下の絵が動かないように、4行分の高さを取っておく */
-.phone { display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: #fff; transition: box-shadow .25s; }
+.phone { position: relative; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 1.45rem; border: 2px solid var(--ink); border-radius: 14px; background: #fff; transition: box-shadow .25s; }
 .phone.lit { box-shadow: 0 0 0 3px var(--lit), 0 0 0 4.5px var(--ink); }
 .owner { padding: .05rem .3rem; background: var(--ink); color: #fff; font-size: .74rem; font-weight: 700; text-align: center; line-height: 1.6; }
 .stage[data-me=you] .owner { background: var(--you); }
 .stage[data-me=a] .owner { background: var(--a); }
-.screen-rule { margin: .2rem .3rem 0; padding: .05rem .3rem; border-radius: 6px; background: #fff3c2; box-shadow: inset 0 0 0 1.5px #b08a00; font-size: .66rem; font-weight: 700; line-height: 1.4; }
-.list { display: grid; align-content: start; gap: .15rem; min-height: calc(4 * 1.5rem + 3 * .15rem + .5rem); margin: 0; padding: .25rem .3rem; list-style: none; }
+.screen-rule { position: absolute; left: .3rem; right: .3rem; bottom: .25rem; margin: 0; padding: .05rem .3rem; border-radius: 6px; background: #fff3c2; box-shadow: inset 0 0 0 1.5px #b08a00; font-size: .66rem; font-weight: 700; line-height: 1.4; }
+.list { display: grid; align-content: start; gap: .15rem; min-height: calc(4 * 1.4rem + 3 * .15rem + .5rem); margin: 0; padding: .25rem .3rem; list-style: none; }
 .list.fresh { animation: arrive .4s ease-out; }
 @keyframes arrive { from { translate: 0 -6px; opacity: .3; } }
 .list .empty { align-self: center; padding: .6rem .2rem; color: var(--muted); font-size: .74rem; text-align: center; }
 
 /* 行。スマホでも DB でも同じ形にする */
-.row { display: flex; align-items: center; gap: .25rem; min-height: 1.5rem; padding: 0 .25rem; border-radius: 6px; background: #f1f4f3; font-size: .74rem; line-height: 1.3; transition: background-color .25s, box-shadow .25s, opacity .25s; }
+.row { display: flex; align-items: center; gap: .25rem; min-height: 1.4rem; padding: 0 .25rem; border-radius: 6px; background: #f1f4f3; font-size: .74rem; line-height: 1.3; transition: background-color .25s, box-shadow .25s, opacity .25s; }
 .row .text { flex: 1; min-width: 0; }
 .row .note { flex: none; white-space: nowrap; font-size: .72rem; }
 .row .tag { flex: none; padding: 0 .3em; border-radius: 4px; font-size: .62rem; font-weight: 700; white-space: nowrap; }
@@ -50,19 +50,18 @@ h1 { font-size: 1rem; }
 .slip { display: grid; align-content: start; gap: .12rem; padding: .25rem .4rem .35rem; border: 2px solid var(--ink); border-radius: 10px; background: #fffdf4; transition: box-shadow .25s; }
 .slip.sent { box-shadow: 0 0 0 3px var(--lit), 0 0 0 4.5px var(--ink); }
 .slip-title { font-size: .74rem; font-weight: 800; }
-.field { display: flex; align-items: center; gap: .3rem; min-height: 1.6rem; padding: 0 .2rem; border-radius: 5px; font-size: .74rem; line-height: 1.35; transition: background-color .25s; }
-.field .k { flex: none; width: 3.9em; color: var(--muted); font-size: .68rem; font-weight: 700; }
-.field .v { min-width: 0; font-weight: 700; }
-.field .v small { margin-left: .2em; font-size: .62rem; font-weight: 700; color: var(--muted); }
+.field { display: flex; align-items: center; gap: .25rem; min-height: 1.6rem; padding: 0 .2rem; border-radius: 5px; font-size: .74rem; line-height: 1.35; transition: background-color .25s; }
+.field .k { flex: none; min-width: 2.2em; color: var(--muted); font-size: .68rem; font-weight: 700; white-space: nowrap; }
+.field .v { min-width: 0; font-weight: 700; white-space: nowrap; }
+.field .v small { margin-left: .3em; padding: 0 .3em; border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; font-size: .6rem; font-weight: 700; color: var(--muted); }
 .field.lit { background: #fff1a8; box-shadow: inset 0 0 0 1.5px #b08a00; }
 .field.struck .v s { color: var(--muted); text-decoration-thickness: 2px; text-decoration-color: var(--bad); }
-.field.struck .v small { color: var(--bad); }
 .slip .term { display: inline-flex; align-items: center; min-height: 24px; font-size: inherit; }
 .field .k { line-height: 1.2; }
 
 /* サーバーを置くはずだった場所。何も確かめずに、そのまま通る */
-.band { display: flex; align-items: center; gap: .4rem; min-height: 2.1rem; margin: .35rem 0; padding: .15rem .5rem; border: 2px dashed rgb(23 38 42 / .4); border-radius: 10px; font-size: .74rem; }
-.no-server { flex: 1; min-width: 0; color: var(--muted); font-weight: 700; }
+.band { display: flex; align-items: center; gap: .3rem; min-height: 2rem; margin: .3rem 0; padding: .1rem .45rem; border: 2px dashed rgb(23 38 42 / .4); border-radius: 10px; font-size: .74rem; }
+.no-server { flex: 1; min-width: 0; color: var(--muted); font-weight: 700; white-space: nowrap; }
 .flow { flex: none; padding: 0 .35em; border-radius: 5px; color: var(--muted); font-weight: 500; white-space: nowrap; transition: color .2s, background-color .2s; }
 .band.down .f-down, .band.up .f-up { color: var(--ink); font-weight: 800; background: var(--lit); }
 .band.down .f-down { animation: drop .5s ease-out; }
@@ -71,7 +70,7 @@ h1 { font-size: 1rem; }
 @keyframes rise { from { translate: 0 6px; } }
 
 /* DB。全員の行が入っている */
-.db { min-height: 10.4rem; padding: .3rem .4rem .4rem; border: 2px solid var(--ink); border-radius: 14px; background: #fff; }
+.db { min-height: 9.8rem; padding: .3rem .4rem .4rem; border: 2px solid var(--ink); border-radius: 14px; background: #fff; }
 .db-title { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-size: .78rem; font-weight: 800; }
 .db-title span { font-size: .72rem; font-weight: 700; color: var(--muted); }
 .rows { display: grid; gap: .15rem; margin: .2rem 0 0; padding: 0; list-style: none; }
@@ -91,13 +90,17 @@ h1 { font-size: 1rem; }
 .rule.pending b { color: var(--muted); }
 .rule.lit { box-shadow: 0 0 0 3px var(--lit), 0 0 0 4.5px var(--ink); }
 
-/* 表を足した場面 */
-.db.many { display: grid; align-content: start; gap: .25rem; }
-.tcard { padding: .15rem .35rem .25rem; border-radius: 9px; box-shadow: inset 0 0 0 1.5px rgb(23 38 42 / .25); transition: box-shadow .25s; }
+/* 表を足した場面。3つの表を横に並べて見比べる */
+.db.many { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: .3rem; }
+.db.many .db-title { grid-column: 1 / -1; }
+.tcard { display: grid; align-content: start; gap: .2rem; padding: .2rem .3rem .3rem; border-radius: 9px; box-shadow: inset 0 0 0 1.5px rgb(23 38 42 / .25); transition: box-shadow .25s; }
 .tcard.picked { box-shadow: 0 0 0 3px var(--lit), 0 0 0 4.5px var(--ink); }
-.thead { font-size: .74rem; font-weight: 800; }
-.tcard .rule { margin-top: .1rem; padding-block: .05rem; }
-.dots { display: flex; flex-wrap: wrap; gap: .2rem; margin-top: .2rem; }
+.thead { font-size: .72rem; font-weight: 800; white-space: nowrap; }
+.tpolicy { display: grid; gap: .1rem; justify-items: start; font-size: .66rem; font-weight: 700; line-height: 1.35; }
+.state { padding: 0 .4em; border-radius: 4px; color: #fff; font-size: .64rem; line-height: 1.6; }
+.state.on { background: var(--ok); }
+.state.off { background: var(--bad); }
+.dots { display: flex; flex-wrap: wrap; gap: .2rem; }
 .dot { padding: 0 .35em; border-radius: 4px; background: #f1f4f3; box-shadow: inset 0 0 0 1px rgb(23 38 42 / .3); font-size: .64rem; font-weight: 700; line-height: 1.6; white-space: nowrap; transition: background-color .25s, opacity .25s; }
 .dot.fate-sent { background: #fff1a8; box-shadow: inset 0 0 0 1.5px #b08a00; }
 .dot.fate-rule { background: #e2f3e8; box-shadow: inset 0 0 0 1.5px var(--ok); }
@@ -133,7 +136,8 @@ h1 { font-size: 1rem; }
   .list { min-height: calc(4 * 1.3rem + 3 * .15rem + .5rem); }
   .slip { gap: .05rem; }
   .visitor { min-height: 1.6rem; }
-  .band { min-height: 1.8rem; margin: .25rem 0; }
+  .band { min-height: 1.7rem; margin: .2rem 0; }
+  .phone { padding-bottom: 1.3rem; }
   .db { min-height: 9.4rem; }
   .controls button, .controls a { min-height: 44px; }
   .voice { margin-top: .45rem; padding-block: .4rem; font-size: .9rem; }
