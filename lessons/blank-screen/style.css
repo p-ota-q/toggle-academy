@@ -61,7 +61,7 @@ h1 { font-size: 1rem; }
 .explain summary { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
 .explain summary::-webkit-details-marker { display: none; }
 .explain[open] summary { background: var(--ink); color: #fff; }
-.explain p { margin: .25rem 0 .2rem; padding-top: .3rem; border-top: 1.5px dashed rgb(27 33 48 / .3); line-height: 1.55; font-weight: 500; }
+.explain > p { margin: .25rem 0 .2rem; padding-top: .3rem; border-top: 1.5px dashed rgb(27 33 48 / .3); line-height: 1.55; font-weight: 500; }
 
 /* ---- まとめ ---- */
 .ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
