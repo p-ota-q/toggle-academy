@@ -197,7 +197,8 @@ interface Run {
   /** at 秒に、お客さんが思うこと */
   thought?: { at: number; text: string }
 }
-const STEP = 0.25
+// 時計は0.2秒ずつ進める(0.25秒ずつだと、小数1けたの表示が 0.3、0.5、0.8 とふぞろいになる)
+const STEP = 0.2
 async function run(alive: Alive, runs: Run[], until: number) {
   const draw = (t: number) => {
     clockView.innerHTML = `開いてから <b>${clock(t)}</b>`
