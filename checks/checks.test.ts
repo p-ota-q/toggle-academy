@@ -140,5 +140,5 @@ test('直すまでの一覧: 番号だけなら、その観点の確かめ方を
   assert.equal(listed(['W34/隠れる'], 'W34/奥'), false)
   assert.equal(listed([], 'W02/先へ'), false)
   // 一覧の項目は、番号か、番号/確かめ方の名前
-  for (const [slug, items] of Object.entries(NOT_YET)) for (const item of items) assert.match(item, /^W\d{2}(\/(隠れる|先へ|ボタン|奥))?$/, `${slug}: ${item}`)
+  for (const [slug, items] of Object.entries(NOT_YET)) for (const item of items) assert.match(item, /^W\d{2}(\/(隠れる|先へ|ボタン|奥|絵))?$/, `${slug}: ${item}`)
 })

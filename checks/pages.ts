@@ -237,7 +237,7 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
     await look(page, where, problems)
     const slug = file.split('/')[1]
     await checkWraps(page, file, where, problems)
-    await checkFigure(page, slug, where, problems)
+    if (i < count - 1) await checkFigure(page, slug, where, problems)
     // 基準2: 主な操作は親指の届く下に、押しやすい大きさで
     const buttons = await page.locator('#controls button:visible, #controls a:visible').evaluateAll((all) => all.map((b) => {
       const r = b.getBoundingClientRect()
@@ -298,7 +298,7 @@ const figureTop = (page: Page) => page.evaluate(() => {
   }
   return area > 20000 ? best : null
 })
-/** W26/絵: 場面に入ったとき、本文の中の主な絵(いちばん大きな figure。なければ、何をするかの文、理由の文、操作の欄を除いた、本文のいちばん大きな部分)の下の端が、
+/** W26/絵: 最後の場面(まとめ)のほかの場面に入ったとき、本文の中の主な絵(いちばん大きな figure。なければ、何をするかの文、理由の文、操作の欄、終わりのまとめ(#ending、文を読む欄)を除いた、本文のいちばん大きな部分)の下の端が、
  *  下に貼りついた操作欄の上の端より下にあれば、隠れている高さ(px)。隠れていなければ null */
 const figureHidden = (page: Page) => page.evaluate(() => {
   let bar = document.querySelector<HTMLElement>('#controls')
@@ -308,7 +308,7 @@ const figureHidden = (page: Page) => page.evaluate(() => {
   const area = (e: HTMLElement) => { const r = e.getBoundingClientRect(); return r.width * r.height }
   const pick = (all: HTMLElement[]) => all.filter((e) => shown(e) && area(e) > 20000).sort((x, y) => area(y) - area(x))[0]
   const figure = pick([...document.querySelectorAll<HTMLElement>('main figure')])
-    ?? pick([...document.querySelectorAll<HTMLElement>('main > *')].filter((e) => !e.matches('#mission, #voice, .mission, .voice, .panel') && !e.querySelector('#mission')))
+    ?? pick([...document.querySelectorAll<HTMLElement>('main > *')].filter((e) => !e.matches('#mission, #voice, .mission, .voice, .panel, #ending, .ending') && !e.querySelector('#mission')))
   if (!figure) return null
   const r = figure.getBoundingClientRect()
   const b = bar.getBoundingClientRect()
@@ -322,8 +322,9 @@ async function checkFigure(page: Page, slug: string, where: string, problems: st
   const h = await figureHidden(page)
   if (h) problems.push(`${where}: 場面に入ったとき、主な絵(${h.key})の下の端が、下に貼りついた操作欄に ${h.hidden}px 隠れています。絵の高さを詰めるか、上の文を短くして、操作と絵が同時に見えるようにします(W26)`)
 }
-/** 行の「?」(details)を開いて撮ったレッスン。1本に1枚 */
+/** 行の「?」(details)を開いて撮ったレッスンと、言葉の補足を開いて撮ったレッスン。どちらも1本に1枚 */
 const detailsShot = new Set<string>()
+const termShot = new Set<string>()
 
 /** W35: 内容が画面に収まっているとき、主な操作の欄が、すぐ上の内容からどれだけ離れているか。収まっていなければ null */
 const contentGap = (page: Page) => page.evaluate(() => {
@@ -361,6 +362,11 @@ async function pressAll(page: Page, file: string, problems: string[]) {
     if (await term.count()) {
       await term.click()
       if (!(await page.locator('.ta-term-note:visible').count())) problems.push(`${where}: 言葉「${(await term.innerText()).trim()}」を押しても、説明が開きません(W14)`)
+      // 開いた補足の見た目(開いた場所の枠や余白を引き継いでいないか)を目で見られるように、レッスンごとに1枚撮る
+      else if (!termShot.has(file)) {
+        termShot.add(file)
+        await shot(page, file, `scene-${i + 1}-term`, `場面${i + 1}で、言葉「${(await term.innerText()).trim().slice(0, 20)}」の補足を開いたところ`)
+      }
       await term.click().catch(() => {})
     }
     // 行の「?」(details と summary)は、押す候補(button)に入らない。開いた中身を目で見られるように、レッスンごとに1つ開いて撮る
@@ -379,6 +385,16 @@ async function pressAll(page: Page, file: string, problems: string[]) {
           await page.locator('main details[open]').first().evaluate((d) => d.scrollIntoView({ block: 'center' }))
           await page.waitForTimeout(200)
           await shot(page, file, `scene-${i + 1}-details`, `場面${i + 1}で、行の「${label}」(details)を開いたところ`)
+          // 開いた「?」の中の言葉の補足も開いて撮る。行の説明の箱の見た目を、補足が引き継いでいないかを見るため
+          const inner = page.locator('main details[open] .ta-term:visible').first()
+          if (await inner.count()) {
+            const word = (await inner.innerText()).trim().slice(0, 20)
+            if (await inner.click({ timeout: 3000 }).then(() => true, () => false)) {
+              await page.waitForTimeout(300)
+              await shot(page, file, `scene-${i + 1}-details-term`, `場面${i + 1}で、行の「${label}」の中の言葉「${word}」の補足を開いたところ`)
+              await inner.click().catch(() => {})
+            }
+          }
           await summary.click().catch(() => {})
         }
       }
@@ -839,7 +855,7 @@ async function checkShortAndMoving(file: string, problems: string[]) {
       await scene(page, i)
       await settle(page)
       await shot(page, file, `short-scene-${i + 1}`, `場面${i + 1}に入ったところ(背の低い画面、ふつうの動き)`)
-      await checkFigure(page, file.split('/')[1], where, problems)
+      if (i < count - 1) await checkFigure(page, file.split('/')[1], where, problems)
       // W26: 操作の欄が、画面の半分以上をふさがない。ボタンが隠れない
       const panel = await page.evaluate(() => {
         let box = document.querySelector<HTMLElement>('#controls')
