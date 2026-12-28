@@ -1,0 +1,106 @@
+/* 色の意味: 青は1画面目に打った分、だいだいは2回目に打った分(同じことをもう一度)。どの場面でも同じにする */
+:root { --paper: #f1ede4; --ink: #22303b; --sub: #4f5b66; --first: #2563a8; --again: #b8460b; --again-bg: #ffe6d3; --ok: #0f7b3e; --bad: #c4122f; }
+body { background: var(--paper); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 27rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; line-height: 1.35; }
+.mission { font-weight: 700; line-height: 1.5; margin-bottom: .45rem; }
+
+/* ---- お客さんのスマホ ---- */
+.device { margin: 0; }
+.phone { padding: .45rem .55rem .55rem; border: 3px solid var(--ink); border-radius: 18px; background: #fff; }
+.steps { display: flex; gap: 3px; margin: 0 0 .4rem; padding: 0; list-style: none; counter-reset: step; }
+.steps li { flex: 1 1 0; padding: .1rem 0; border-radius: 6px; background: #eceff2; color: var(--sub); font-size: .72rem; font-weight: 700; text-align: center; white-space: nowrap; counter-increment: step; transition: background-color .25s, color .25s; }
+.steps li::before { content: counter(step) " "; }
+.steps li.step-past { background: #dfe9f5; color: var(--first); }
+.steps li.step-now { background: var(--ink); color: #fff; }
+
+.form-screen { display: grid; gap: .35rem; }
+.fld { position: relative; display: grid; gap: .1rem; }
+.fld-label { font-size: .74rem; font-weight: 700; color: var(--sub); line-height: 1.3; }
+.fld-box { display: flex; align-items: center; min-height: 34px; padding: .15rem .5rem; border: 2px solid #9aa5ae; border-radius: 8px; background: #fbfcfd; font-size: .95rem; font-weight: 600; line-height: 1.35; transition: border-color .2s, background-color .2s; }
+.fld-val { overflow-wrap: anywhere; }
+/* 打っている欄。打つ場所の印(点滅はさせない) */
+.fld-box.typing, .fld.waiting .fld-box { border-color: var(--first); }
+.fld-box.typing .fld-val::after, .fld.waiting .fld-val::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -.15em; background: var(--ink); }
+.fld.waiting .fld-box { border-style: dashed; border-color: var(--again); background: var(--again-bg); }
+/* 1画面目とくらべた結果 */
+.fld.mismatch .fld-box { border-color: var(--bad); background: #fff0f2; }
+.fld.match .fld-box { border-color: var(--ok); }
+.fld-val mark.off { padding: 0 .05em; border-radius: 3px; background: var(--bad); color: #fff; }
+/* 欄の右上の小さな札 */
+.fld-tag { position: absolute; top: 0; right: 0; padding: 0 .4em; border-radius: 99px; background: #e3eefb; color: var(--first); font-size: .68rem; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+.fld-tag.ok { background: #dff3e7; color: var(--ok); }
+.fld-note { padding: .2rem .5rem; border-radius: 6px; background: #fff0f2; color: var(--bad); font-size: .8rem; font-weight: 800; }
+.fld-same { display: flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 700; }
+.fld-same .tick { display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 5px; background: var(--ok); color: #fff; font-size: .8rem; }
+.form-screen.same-pick .fld-box { border-color: #c8d0d6; background: #f1f4f6; color: var(--sub); }
+.form-screen.prefilled .fld-box { border-color: var(--first); background: #eef5fd; }
+.fld.pasted .fld-box { border-color: var(--first); }
+
+/* 打ったものを大きく見せる */
+.mail-check { padding: .4rem .5rem .45rem; border-radius: 10px; background: #f4f7fa; text-align: center; }
+.mail-check-title { font-size: .78rem; font-weight: 700; color: var(--sub); }
+.mail-parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: .2rem; }
+.mail-part { min-width: 36px; min-height: 40px; padding: 0 .3rem; border: 2px dashed #8b97a1; border-radius: 8px; background: #fff; font: 800 1.15rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; }
+.mail-part:disabled { opacity: 1; }
+.mail-part.part-ok { border-style: solid; border-color: var(--ok); color: var(--ok); }
+.mail-part.mistake { border-style: solid; border-color: var(--bad); background: var(--bad); color: #fff; }
+.mail-meant { margin-top: .2rem; color: var(--ok); font: 800 .95rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* お店の記録と、打った文字の数 */
+.record { display: grid; gap: 0; margin-top: .35rem; padding: .2rem .55rem .25rem; border-left: 4px solid var(--first); border-radius: 0 8px 8px 0; background: #fff; font-size: .85rem; line-height: 1.45; }
+.record-title { font-size: .72rem; font-weight: 700; color: var(--sub); }
+.record-addr { font-weight: 700; }
+.record-num { color: var(--first); }
+.typed { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .45rem; margin-top: .35rem; font-size: .74rem; font-weight: 700; color: var(--sub); }
+.typed-bar { display: flex; height: 12px; overflow: hidden; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1.5px #b7c0c7; }
+.typed-bar .seg { height: 100%; transition: width .15s linear; }
+.typed-bar .seg-0 { background: var(--first); }
+.typed-bar .seg-1 { background: var(--again); }
+.typed-count { min-width: 3em; color: var(--ink); font-size: .95rem; text-align: right; white-space: nowrap; }
+
+/* ---- 担当ごとの画面 ---- */
+.teams { margin: 0; }
+.team-row { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; padding-top: 1.7rem; }
+.team-card { padding: .3rem .3rem .4rem; border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; transition: background-color .25s, border-color .25s; }
+.team-card.visit { border-color: var(--first); background: #eef5fd; }
+.team-owner { font-size: .68rem; font-weight: 700; color: var(--sub); }
+.team-title { font-size: .82rem; font-weight: 800; }
+.team-fields { display: grid; gap: .45rem; margin: .3rem 0 0; padding: 0; list-style: none; }
+.team-field { position: relative; padding: .2rem .25rem; border: 1.5px solid #b7c0c7; border-radius: 6px; font-size: .72rem; font-weight: 700; line-height: 1.3; transition: background-color .25s, border-color .25s, color .25s; }
+.team-field.again { border-color: var(--again); background: var(--again-bg); color: #7a2e06; }
+.team-field .nth { position: absolute; top: -.6rem; right: -.2rem; padding: 0 .35em; border-radius: 99px; background: var(--again); color: #fff; font-size: .64rem; line-height: 1.5; white-space: nowrap; }
+.walker { position: absolute; top: 0; left: calc((100% + .35rem) / 3 * var(--at, 0)); width: calc((100% - .7rem) / 3); padding: .1rem 0; border-radius: 99px; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 800; text-align: center; transition: left .45s ease-in-out; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .5rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending ul { padding-left: 1.2rem; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+
+/* ---- 答えの理由(変わった画面のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--paper); }
+.controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .3rem .45rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: .92rem; font-weight: 700; line-height: 1.3; text-decoration: none; display: grid; place-items: center; text-align: center; text-wrap: balance; }
+.controls button.num { font: 800 1.05rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.controls button.fix { flex: 1 1 calc(50% - .25rem); font-size: .88rem; }
+.controls button.quiet { flex: 1 1 100%; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls button:disabled { opacity: .45; }
+
+/* 背の低い画面でも、スマホの画面と、下の操作が同時に見えるようにする(W26) */
+@media (max-height: 620px) {
+  .mission { font-size: .92rem; line-height: 1.45; margin-bottom: .3rem; }
+  .fld-box { min-height: 30px; font-size: .9rem; }
+  .form-screen { gap: .25rem; }
+  .voice { font-size: .88rem; }
+  .controls button, .controls a { min-height: 46px; }
+}
