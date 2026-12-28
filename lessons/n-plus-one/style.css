@@ -1,0 +1,95 @@
+/* 色の意味: 青緑は「一覧を取る1回」、だいだいは「繰り返しの中で聞いた1回」。どの場面でも同じにする */
+:root { --bg: #efe9df; --ink: #2a2118; --first: #0f6e6e; --loop: #c2410c; --batch: #3a56c4; --gray: #9b9287; --line-now: #fff0b3; --ok: #12784a; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+.voice code, .ending code, .term-note code, .explain code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: #f3eee6; }
+
+/* ---- コード。左に、その行が動いた回数 ---- */
+.stage { margin-top: .5rem; }
+.code { margin: 0; padding: .3rem .35rem; list-style: none; background: #fff; border-radius: 14px; }
+.line { position: relative; min-height: 30px; padding: .15rem 1.85rem .15rem 2.95rem; border-radius: 8px; transition: background-color .2s; }
+.count { position: absolute; left: .3rem; top: .2rem; width: 2.5rem; padding: 0 .1rem; border-radius: 99px; font: 700 .68rem/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; white-space: nowrap; color: var(--ink); }
+.line.ran .count { background: #f3eee6; box-shadow: inset 0 0 0 1.5px #b9ae9f; }
+.src { display: inline; white-space: pre-wrap; font-size: clamp(.72rem, 3.3vw, .9rem); line-height: 1.6; font-weight: 600; }
+.line.now { background: var(--line-now); }
+.kw { color: #7b2d8e; }
+.call { color: #0b5a8a; }
+/* 聞きに行く行は、左に色の印。マスと同じ色 */
+.line[data-tone=first] { box-shadow: inset 4px 0 0 var(--first); }
+.line[data-tone=loop] { box-shadow: inset 4px 0 0 var(--loop); }
+.line[data-tone=batch] { box-shadow: inset 4px 0 0 var(--batch); }
+/* 探す場面: コードの行そのものを押して答える */
+.pick { min-height: 28px; margin: 1px 0 1px -.25rem; padding: .15rem .15rem; border: 2px dashed rgb(42 33 24 / .45); border-radius: 7px; background: #fff; color: inherit; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
+.pick:disabled { opacity: 1; }
+.line.picked .pick { border-style: solid; border-color: var(--ink); background: var(--line-now); }
+/* 行の意味。動いた行の右の「?」で開く */
+.explain { font-size: .82rem; }
+.explain summary { position: absolute; top: 1px; right: 1px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain[open] summary { background: var(--ink); color: #fff; }
+.explain p { margin: .2rem 0 .15rem; padding-top: .25rem; border-top: 1.5px dashed rgb(42 33 24 / .3); line-height: 1.55; font-weight: 500; }
+
+/* ---- 問い合わせのマスと、かかった時間 ---- */
+.trips { margin: .5rem 0 0; padding: .5rem .6rem .45rem; background: #fff; border-radius: 14px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.stat { display: grid; align-content: start; }
+.stat-name { font-size: .75rem; font-weight: 700; color: #5c5145; }
+.stat-value { font: 800 1.3rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+.page-state { min-height: 1.4em; font-size: .78rem; font-weight: 700; color: #5c5145; }
+.page-state.loading { color: var(--loop); }
+.page-state.open { color: var(--ok); }
+/* 1行に25マス。多いときの5行分の高さを、最初から取っておく(マスが増えても、下の文や操作が動かない) */
+.cells { display: grid; grid-template-columns: repeat(25, 1fr); gap: 2px; align-content: start; min-height: calc(5 * (var(--cell) + 2px)); margin-top: .35rem; --cell: min(10px, calc((100vw - 3.6rem) / 25 - 2px)); }
+.cell { display: block; height: var(--cell); border-radius: 2px; transition: opacity .2s, background-color .2s; }
+.cell.first { background: var(--first); }
+.cell.loop { background: var(--loop); }
+.cell.batch { background: var(--batch); }
+.cell.gray { background: var(--gray); }
+.cells.picking .cell { opacity: .25; }
+.cells.picking .cell.lit { opacity: 1; background: var(--ink); }
+@starting-style { .cell { opacity: 0; } }
+.legend { margin-top: .3rem; font-size: .75rem; line-height: 1.5; color: #5c5145; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; text-wrap: pretty; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(マスのすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .3rem -.75rem 0; padding: .2rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .15rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 48px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; text-wrap: balance; }
+.controls .num { font: 800 1.05rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+.controls .num.picked { box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--ink); }
+.controls .next { flex-basis: 100%; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls button:disabled { opacity: .55; }
+
+/* 背の低い画面でも、コードとマスが、下の操作欄の上に収まるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; }
+  .stage { margin-top: .35rem; }
+  .line { min-height: 24px; padding-block: 0; }
+  .count { top: .05rem; }
+  .src { line-height: 1.45; }
+  .explain summary { width: 26px; height: 26px; top: 0; }
+  .trips { margin-top: .35rem; padding-block: .35rem .3rem; }
+  .stat-name { font-size: .72rem; }
+  .stat-value { font-size: 1.1rem; line-height: 1.25; }
+  .page-state { min-height: 1.2em; font-size: .74rem; }
+  .cells { margin-top: .2rem; }
+  .legend { margin-top: .2rem; font-size: .72rem; line-height: 1.4; }
+  .controls button, .controls a { min-height: 44px; }
+}
