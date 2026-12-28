@@ -1,7 +1,7 @@
 // 書いたものを、動かさずに確かめる: レッスンの作り、通信、個人や勤務先の情報、文書のリンク、Actions、部品
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { filesIn, lessonSlugs, read, report, root } from './files.ts'
+import { filesIn, lessonSlugs, publicFiles, read, report, root } from './files.ts'
 import { checkCode, checkLesson, checkLock, checkPrivacy, checkWorkflow, hasPrivateWord, markdownLinks, walkIds } from './rules.ts'
 
 const docs = ['README.md', ...filesIn('docs').filter((f) => f.endsWith('.md'))]
@@ -20,7 +20,7 @@ report('通信や、危ない書き方がない', pages.filter((f) => f.endsWith
 report('本物の宛先や、個人の情報がない', [...pages, ...docs, ...readings].flatMap((f) => checkPrivacy(f, read(f))))
 if (process.env.PRIVATE_WORDS)
   // プルリクエストの本文は、ファイルとは別に足す。本文が空のとき(main への push や週1回の確認)に、フォルダを読もうとして止まらないように
-  report('出してはいけない言葉がない', hasPrivateWord([...[...pages, ...docs, ...readings].map(read), process.env.PR_BODY ?? ''], process.env.PRIVATE_WORDS)
+  report('出してはいけない言葉がない', hasPrivateWord([...publicFiles().map(read), process.env.PR_TITLE ?? '', process.env.PR_BODY ?? ''], process.env.PRIVATE_WORDS)
     ? ['見つかりました。公開の記録に残るので、場所と言葉はここに出しません。手元で PRIVATE_WORDS の言葉を探してください'] : [])
 
 const heading = (text: string) => new Set([...text.matchAll(/^#+ (.+)$/gm)].map((m) => m[1].toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-')))

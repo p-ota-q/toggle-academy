@@ -1,7 +1,7 @@
 // 手元だけで使う: 出してはいけない言葉が、どのファイルの何行目にあるかを出す
 // 使い方: PRIVATE_WORDS='言葉1,言葉2' npm run find-private
 // 公開の記録に場所と言葉を残さないため、CI では動かさない
-import { filesIn, read } from './files.ts'
+import { publicFiles, read } from './files.ts'
 import { forPrivateCheck, privateWordList } from './rules.ts'
 
 if (process.env.CI) {
@@ -14,12 +14,7 @@ if (!words.length) {
   process.exit(1)
 }
 // checks/source.ts と同じ範囲を見る
-const files = [
-  'README.md',
-  ...filesIn('docs').filter((f) => f.endsWith('.md')),
-  'index.html',
-  ...['lessons', 'shared', 'map', 'list'].flatMap(filesIn).filter((f) => /\.(html|ts|css|svg|json)$/.test(f)),
-]
+const files = publicFiles()
 let found = 0
 for (const file of files) {
   read(file).split('\n').forEach((line, i) => {

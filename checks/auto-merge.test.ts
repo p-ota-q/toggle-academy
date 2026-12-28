@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { blockers, toStart, type Config, type Facts } from './auto-merge.ts'
+
+const config: Config = {
+  repo: 'me/repo',
+  authors: ['me'],
+  reviewer: 'ai[bot]',
+  required: ['ci.yml'],
+  protectedPaths: ['.github/', 'guard.ts'],
+  holdLabel: 'hold',
+  after: [{ workflow: 'pages.yml' }, { workflow: 'app.yml', paths: ['app/'] }],
+}
+const facts = (): Facts => ({
+  pull: {
+    number: 1,
+    title: 't',
+    draft: false,
+    user: { login: 'me' },
+    labels: [],
+    head: { sha: 'new', repo: { full_name: 'me/repo' } },
+    base: { ref: 'main', repo: { default_branch: 'main' } },
+  },
+  files: [{ filename: 'a.md' }],
+  reviews: [{ user: { login: 'ai[bot]' }, state: 'APPROVED', commit_id: 'new', submitted_at: '2026-01-02' }],
+  runs: [{ id: 1, path: '.github/workflows/ci.yml', event: 'pull_request', run_number: 1, status: 'completed', conclusion: 'success' }],
+  checks: [],
+  statuses: [],
+})
+const why = (change: (f: Facts) => void): string => {
+  const f = facts()
+  change(f)
+  return blockers(f, config).join('\n')
+}
+
+test('全部そろえばマージしてよい', () => assert.equal(why(() => undefined), ''))
+
+test('PR そのもので止める', () => {
+  assert.match(why((f) => (f.pull.draft = true)), /下書き/)
+  assert.match(why((f) => (f.pull.base.ref = 'other')), /既定のブランチ/)
+  assert.match(why((f) => (f.pull.head.repo = { full_name: 'you/repo' })), /このリポジトリ/)
+  assert.match(why((f) => (f.pull.head.repo = null)), /このリポジトリ/)
+  assert.match(why((f) => (f.pull.user = { login: 'you' })), /作者/)
+  assert.match(why((f) => f.pull.labels.push({ name: 'hold' })), /hold/)
+})
+
+test('守りの仕組みを変えたら止める。名前を変えて逃れられない', () => {
+  assert.match(why((f) => f.files.push({ filename: '.github/workflows/x.yml' })), /守りの仕組み/)
+  assert.match(why((f) => f.files.push({ filename: 'x.ts', previous_filename: 'guard.ts' })), /守りの仕組み/)
+  assert.match(why((f) => (f.files = [])), /全部は/)
+})
+
+test('レビューは、いまのコミットへの承認だけを数える', () => {
+  assert.match(why((f) => (f.reviews = [])), /承認がない/)
+  assert.match(why((f) => (f.reviews[0].state = 'COMMENTED')), /承認がない/)
+  assert.match(why((f) => (f.reviews[0].state = 'DISMISSED')), /承認がない/)
+  assert.match(why((f) => (f.reviews[0].commit_id = 'old')), /前のコミット/)
+  assert.match(why((f) => (f.reviews[0].user = { login: 'you' })), /承認がない/)
+  assert.match(why((f) => (f.reviews[0].state = 'CHANGES_REQUESTED')), /直しを求めている/)
+  // ほかの人が直しを求めていても止める
+  assert.match(why((f) => f.reviews.push({ user: { login: 'you' }, state: 'CHANGES_REQUESTED', commit_id: 'new' })), /you が直し/)
+  // 直したあとの承認は数え、そのあとのコメントは判断を変えない
+  assert.equal(
+    why((f) => {
+      f.reviews.unshift({ user: { login: 'ai[bot]' }, state: 'CHANGES_REQUESTED', commit_id: 'old', submitted_at: '2026-01-01' })
+      f.reviews.push({ user: { login: 'ai[bot]' }, state: 'COMMENTED', commit_id: 'new', submitted_at: '2026-01-03' })
+    }),
+    '',
+  )
+})
+
+test('CI は、ワークフローごとのいちばん新しい実行を見る', () => {
+  assert.match(why((f) => (f.runs = [])), /ci\.yml がまだ/)
+  assert.match(why((f) => (f.runs[0].conclusion = 'skipped')), /ci\.yml がまだ/)
+  const rerun = { id: 2, path: '.github/workflows/ci.yml', event: 'pull_request', run_number: 2, status: 'completed' }
+  assert.match(why((f) => f.runs.push({ ...rerun, conclusion: 'failure' })), /ci\.yml がまだ/)
+  assert.equal(
+    why((f) => {
+      f.runs[0].conclusion = 'failure'
+      f.runs.unshift({ ...rerun, conclusion: 'success' })
+    }),
+    '',
+  )
+  // 同じワークフローが、別のきっかけで失敗していても止める
+  assert.match(why((f) => f.runs.push({ ...rerun, event: 'push', conclusion: 'failure' })), /ci\.yml がまだ/)
+  const other = { id: 3, path: '.github/workflows/b.yml', event: 'pull_request', run_number: 1 }
+  assert.match(why((f) => f.runs.push({ ...other, status: 'in_progress', conclusion: null })), /b\.yml が動いている/)
+  assert.match(why((f) => f.runs.push({ ...other, status: 'completed', conclusion: 'cancelled' })), /b\.yml が通っていない/)
+})
+
+test('Actions のほかの確認も見る', () => {
+  const check = { name: 'CodeQL', status: 'completed', app: { slug: 'github-advanced-security' } }
+  assert.match(why((f) => f.checks.push({ ...check, conclusion: 'failure' })), /CodeQL/)
+  assert.equal(why((f) => f.checks.push({ ...check, conclusion: 'neutral' })), '')
+  assert.match(why((f) => f.statuses.push({ context: 'AI', state: 'pending' })), /AI が pending/)
+})
+
+test('マージのあとに起こすものを、変わったファイルで選ぶ', () => {
+  assert.deepEqual(toStart(['a.md'], config).map((a) => a.workflow), ['pages.yml'])
+  assert.deepEqual(toStart(['app/x.kt'], config).map((a) => a.workflow), ['pages.yml', 'app.yml'])
+})
