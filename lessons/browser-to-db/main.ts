@@ -138,9 +138,9 @@ function drawPhone(look: PhoneLook) {
 /** ページを開いた人たち。どの人のスマホにも、同じ画面のコードが届く */
 type Visitor = 'you' | 'a' | 'guest'
 const VISITORS: { id: Visitor; name: string; sub: string }[] = [
-  { id: 'you', name: 'あなた', sub: 'ログインしている' },
-  { id: 'a', name: 'Aさん', sub: 'ログインしている' },
-  { id: 'guest', name: '知らない人', sub: 'ログインしていない' },
+  { id: 'you', name: 'あなた', sub: 'ログイン中' },
+  { id: 'a', name: 'Aさん', sub: 'ログイン中' },
+  { id: 'guest', name: '知らない人', sub: 'ログインなし' },
 ]
 function drawVisitors(got: Visitor[]) {
   delete stage.dataset.me
@@ -293,6 +293,8 @@ function ask(alive: Alive, options: Option[], next: string, setup: () => void) {
     say('')
     show()
     setup()
+    // 背の低い画面では、DB が下の操作欄に隠れることがある。DB で起きることが見えるところまで送る(W26、W27)
+    revealAbove(db, panel)
     const why = await o.run(alive)
     if (why === null || !alive()) return
     busy = false
@@ -343,7 +345,7 @@ function sceneKey(alive: Alive) {
   const deliver = (why: string) => async (a: Alive) => {
     const got: Visitor[] = []
     drawBand('up')
-    band.querySelector('.f-up')!.textContent = '↑ 画面のコードと鍵'
+    band.querySelector('.f-up')!.textContent = '↑ 画面のコード'
     for (const v of VISITORS) {
       if (!(await sleep(beat() / 1.5, a))) return null
       got.push(v.id)

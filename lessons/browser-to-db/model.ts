@@ -95,7 +95,7 @@ export const ADDED: Table[] = [
   },
   {
     name: 'お知らせ',
-    rows: [{ id: 'n1', owner: null, text: '新しい機能が増えました' }],
+    rows: [{ id: 'n1', owner: null, text: 'アプリの更新' }],
     enabled: true,
     policy: 'everyone',
   },
