@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e9f0ec">
+<title>サーバーなしで作れた。だれでも全部読めた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>サーバーのない家計簿</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上がスマホと、スマホの画面のコードが書くリクエスト。まん中が、サーバーを置くはずだった場所。下がクラウドの DB。
+       スマホの側で書いたものは、スマホを持つ人が書きかえられる。DB の側の決まりは、DB だけが持っている -->
+  <figure class="stage" id="stage">
+    <div class="top term-host">
+      <section class="phone" id="phone" aria-label="スマホ">
+        <p class="owner" id="owner"></p>
+        <p class="screen-rule" id="screen-rule" hidden>画面で、ほかの人を隠す</p>
+        <ul class="list" id="list"></ul>
+      </section>
+      <section class="slip" id="slip" aria-label="リクエスト"></section>
+    </div>
+    <div class="band term-host" id="band"></div>
+    <section class="db" id="db" aria-label="クラウドの DB"></section>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「画面から直接 DB に頼めますか。行ごとの決まりは、有効になっていますか？」</q>
+    <p>画面から直接クラウドの DB を使うと、サーバーを作らずにアプリが動きます。画面に入れる鍵は全員に配られる前提のものなので、守りにはなりません。リクエストの条件も、頼む側が書きかえられます。だれがどの行を読めるかを決めるのは、DB の側の行ごとの決まりです。表ごとに、決まりが有効になっていて、持ち主だけに許しているかを確かめます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>画面のコードから直接使えるクラウドの DB や認証のサービスは、BaaS(Backend as a Service)と呼ばれます。このレッスンの仕組みは、特定のサービスの画面や操作ではなく、多くのサービスに共通する考え方を簡単にしたものです。</li>
+        <li>行ごとに読めるかを決める仕組みを、行レベルセキュリティ(Row Level Security)と呼ぶ DB があります。ルールや決まりを、表やデータの置き場所ごとに書くサービスもあります。名前は違っても、「リクエストの中身ではなく、DB の側で、ログインした人に読ませてよいかを確かめる」という点は同じです。</li>
+        <li>画面に入れる鍵は、どのアプリからのリクエストかを見分けるためのものです。サービスの文書でも、秘密ではなく画面に入れてよいものとされています。ただし、管理用の鍵(決まりを無視して全部を読み書きできる鍵)は別にあり、それは画面に入れてはいけません(X74)。</li>
+        <li>行ごとの決まりを有効にして、許す決まりを1つも書かないと、画面からはどの行も読めなくなります。表を足したら、その表にも決まりを有効にして、許す決まりを書きます。決まりが有効になっていない表に警告を出してくれるサービスもあります。</li>
+        <li>このレッスンでは「読む」だけを見せました。書く、変える、消すにも、それぞれ決まりが要ります。読む決まりだけを書くと、ほかの人の行を書きかえられることがあります。</li>
+        <li>「ログインしていれば読める」は、アカウントをだれでも作れるアプリでは、だれでも読めるのとほとんど同じです。</li>
+        <li>ログインの欄は、ログインしたときにサービスが発行した、署名の付いた文字列(トークン)です。書きかえると署名が合わなくなるので、DB は受け付けません。行ごとの決まりは、この署名を確かめたうえで、だれのリクエストかを見ます。</li>
+        <li>サーバーを置く作りでも、サーバーが DB の管理用の鍵で読むなら、サーバーのコードで持ち主を確かめる必要があります(X23)。守る場所が、DB の決まりからサーバーのコードに移るだけです。</li>
+        <li>自分の権限を超えるリクエストを、他人のサービスに送って試してはいけません。法律にふれることがあります。確かめるのは、自分で作ったものか、確かめてよいと許しをもらったものだけにします。</li>
+        <li>名前、品物、金額は、すべて架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef0ea">
+<title>口コミに書かれた文字が、読んだ人の画面で動き出した | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>口コミ欄に届いた1件</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+
+  <!-- 1〜2. 店のサーバーと、ページを開いた2人のブラウザと、口コミを書いた人のところ。頼みと返事は、そのあいだの道に出る -->
+  <figure class="stage" id="stage" hidden>
+    <div class="server" id="server">
+      <p class="part-title">店のサーバー</p>
+      <p class="stored-title">保存された口コミの本文</p>
+      <p class="stored" id="stored"></p>
+      <p class="orders">注文 128件(名前と住所つき)</p>
+      <p class="check" id="check"></p>
+    </div>
+    <div class="lanes" aria-live="polite">
+      <div class="lane" id="lane-a"></div>
+      <div class="lane" id="lane-boss"></div>
+    </div>
+    <div class="phones">
+      <div class="phone" id="phone-a" data-viewer="a"></div>
+      <div class="phone" id="phone-boss" data-viewer="boss"></div>
+    </div>
+    <div class="outs" aria-hidden="true"><i id="out-a"></i><i id="out-boss"></i></div>
+    <div class="inbox" id="inbox">
+      <p class="part-title">口コミを書いた人のところ</p>
+      <div class="got" id="got"></div>
+    </div>
+  </figure>
+
+  <!-- 3〜4. 口コミ欄を作るコードと、Aさんが開いたときの画面 -->
+  <section class="maker" id="maker" aria-label="口コミ欄を作るコードと、その画面" hidden>
+    <div class="preview" id="preview"></div>
+    <ol class="code" id="code" aria-label="口コミ欄を作るコード"></ol>
+  </section>
+
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+
+  <section class="ending" id="ending" hidden>
+    <q>「お客さんが書いたものを、HTML として入れている場所はありませんか？」</q>
+    <p>口コミの命令は、書いた人ではなく、開いた人のブラウザで、その人のログインのまま動きます。React や Vue は、ふだんは書かれたものを文字として入れます。<code>dangerouslySetInnerHTML</code> や <code>v-html</code> は、その守りを外す書き方です。お客さんが書いたものに使っていないかを聞けば、この事故は防げます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>このレッスンでは、本物のプログラムの代わりに「命令」と書いた箱を置いています。ページの中で本物のプログラムは動かしていません。命令をタグに付ける書き方も、わざと書いていません。</li>
+        <li>保存された口コミのように、一度書かれたものが、開いた人みんなの画面で動くクロスサイトスクリプティング(XSS)を、格納型といいます。書いた人がその場にいなくても、開かれるたびに動きます。</li>
+        <li>命令が動いても、開いた人の画面には、ふつうの口コミが見えているだけのことがほとんどです。開いた人は、気づけません。</li>
+        <li>ブラウザは、そのサイトへの頼みに、開いている人のログインの印(クッキーなど)を付けて送ります。ページの中で動く命令が頼んでも同じです。サーバーは、人が押したのか、命令が送らせたのかを見分けられません。サーバーで「この人に見せてよいか」を確かめていても、その人のブラウザの中で動く命令は止められません。</li>
+        <li>ログインの印をプログラムから読めないようにしておく設定(HttpOnly)もありますが、命令はその印を読まなくても、その人として頼めます。ログインの印を、ページのプログラムから読める場所に置くと、印そのものも持ち出されます(レッスン「ログインの鍵を、だれでも読める棚に置いた」)。</li>
+        <li>この絵では、店長のブラウザで動いた命令が、お客さん全員の注文を持ち出しました。管理の画面を開く人ほど多くのことができるので、そうした人が見る画面にお客さんの書いたものを出すところは、特に気をつけます。</li>
+        <li>innerHTML で入れた <code>&lt;script&gt;</code> は動かないと決められていますが、ほかのタグに付けた命令は動きます。dangerouslySetInnerHTML も v-html も、中では innerHTML と同じように HTML を入れます。</li>
+        <li>本文の改行を残したいだけなら、文字として入れたまま、CSS の <code>white-space: pre-wrap</code> で残せます。太字のような飾りを許したいときは、HTML を自由に書かせず、決まった書き方だけを許してプログラムでタグに直すか、許したタグだけを残してほかを取り除く道具を通します。これをサニタイズといいます。</li>
+        <li>React は <code>{ }</code> に入れた値を、Vue は <code>{{ }}</code> に入れた値を、文字として画面に入れます。ほかにも、守りを外す書き方はあります。リンクの行き先(href)に、お客さんが書いたものを入れるところも、気をつける場所です。</li>
+        <li>どこのプログラムなら動かしてよいかをブラウザに伝える決まり(CSP)を重ねると、命令が動いたり、外へ送ったりするのを止めやすくなります。守りの基本は、それでも、文字として入れることです。</li>
+        <li>ほかの人が書いた文字が命令として読まれる事故は、ほかにもあります。データベースへの命令に混ざるもの(レッスン「検索欄に書いた文字が、命令になった」)や、AI に読ませたページに混ざるもの(レッスン「読ませたページに、AI への命令が書いてあった」)です。</li>
+        <li>この店、口コミ、人、注文の数は、どれも架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ask" id="ask" hidden></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

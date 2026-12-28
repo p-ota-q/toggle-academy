@@ -1,0 +1,107 @@
+/* 色の意味: 青は青木さんの情報、だいだいは坂本さんの情報、緑はだれが開いても同じ中身、赤は別の人の情報が出たところ。
+   黄色の枠は、次のボタンで動くもの。うすい青は、リクエストが通っているところ。どの場面でも同じにする */
+:root { --bg: #eef0e6; --ink: #22261d; --muted: #545a4b; --a: #1f4fb8; --a-bg: #dbe6ff; --b: #a8460a; --b-bg: #fde3c6; --all: #046c4e; --all-bg: #cfeee0; --bad: #c4122f; --bad-bg: #ffe6ea; --flow: #2f6fd6; --wire: #a3a894; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+.nb { white-space: nowrap; }
+
+/* ---- 2人のスマホ ---- */
+.stage { margin: .6rem 0 0; }
+.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.phone { display: grid; align-content: start; gap: .2rem; padding: .3rem .35rem .3rem; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; transition: box-shadow .25s; }
+.phone[data-who=a] { border-color: var(--a); }
+.phone[data-who=b] { border-color: var(--b); }
+.phone.next { box-shadow: 0 0 0 3px #ffd84d, 0 0 0 5px var(--ink); }
+.owner { font-size: .7rem; font-weight: 800; line-height: 1.3; }
+.phone[data-who=a] .owner { color: var(--a); }
+.phone[data-who=b] .owner { color: var(--b); }
+.req { display: flex; flex-wrap: wrap; gap: .15rem; min-height: 1.3rem; font-size: .66rem; font-weight: 700; line-height: 1.3; }
+.part { padding: 0 .3em; border-radius: 5px; background: #eceee6; color: var(--muted); white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; transition: background-color .2s, color .2s, box-shadow .2s; }
+.part.sent { background: #e2ebfb; color: var(--ink); }
+.part.key { background: #fff1a8; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.screen { position: relative; display: grid; align-content: start; height: 3.5rem; padding: .2rem .35rem; border-radius: 8px; background: #f3f4ee; font-size: .7rem; line-height: 1.35; overflow: hidden; transition: background-color .25s, box-shadow .25s; }
+.screen:empty::before { content: "まだ開いていません"; align-self: center; color: var(--muted); font-weight: 700; text-align: center; }
+.screen[data-for=a] { background: var(--a-bg); color: #13306e; }
+.screen[data-for=b] { background: var(--b-bg); color: #6e2d06; }
+.screen[data-for=all] { background: var(--all-bg); color: #03452f; }
+/* 題名と「〇〇さんの情報」の札は1行に並べる。札が下の行に落ちると、住所が画面からはみ出して見えなくなる */
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: .15rem; min-width: 0; }
+.page-title { min-width: 0; overflow: hidden; font-size: .7rem; white-space: nowrap; }
+.whose:empty { display: none; }
+.whose { flex: none; padding: 0 .3em; border-radius: 99px; background: var(--bad); color: #fff; font-size: .56rem; font-weight: 800; white-space: nowrap; }
+.phone.leak .screen { box-shadow: inset 0 0 0 2.5px var(--bad); }
+.time { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3em; font-size: .66rem; font-weight: 700; color: var(--muted); }
+.time b { font-size: .85rem; color: var(--ink); }
+.later:empty { display: none; }
+.later { margin-right: auto; padding: 0 .35em; border-radius: 99px; background: var(--ink); color: #fff; white-space: nowrap; }
+
+/* ---- 線 ---- */
+.wires { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; height: 9px; }
+.wires.one { grid-template-columns: 1fr; }
+.wires i { justify-self: center; width: 5px; height: 100%; background: var(--wire); transition: background-color .2s; }
+.wires i.on { background: var(--flow); }
+
+/* ---- 共用のキャッシュ ---- */
+.cache { display: grid; gap: .2rem; padding: .3rem .45rem .35rem; border: 2.5px dashed var(--ink); border-radius: 12px; background: #fff; transition: background-color .25s, border-color .25s; }
+.cache.read { border-style: solid; border-color: var(--flow); background: #eef4ff; }
+.cache-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; font-size: .76rem; line-height: 1.35; }
+.place { padding: 0 .4em; border-radius: 99px; background: #eceee6; font-size: .68rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.place.changed { background: var(--ink); color: #fff; }
+/* 写しの置き場。中身が変わっても高さを変えず、下のサーバーと操作が動かないようにする(W27、W37) */
+.slot { display: grid; align-content: center; gap: .2rem; height: 3.8rem; }
+.none { justify-self: center; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.copy { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .4rem; padding: .2rem .35rem; border-radius: 8px; font-size: .72rem; font-weight: 700; line-height: 1.3; transition: box-shadow .2s; }
+.copy[data-for=a] { background: var(--a-bg); color: #13306e; }
+.copy[data-for=b] { background: var(--b-bg); color: #6e2d06; }
+.copy[data-for=all] { background: var(--all-bg); color: #03452f; }
+.copy.hit { box-shadow: inset 0 0 0 2.5px var(--flow); }
+.key-tag, .compare { display: inline-flex; align-items: baseline; gap: .3em; white-space: nowrap; }
+.key-tag small, .compare small { font-size: .62rem; color: var(--muted); }
+.key-tag code, .compare code { padding: 0 .3em; border-radius: 4px; background: #fff; color: var(--ink); font-size: .7rem; }
+.ttl { padding: 0 .35em; border-radius: 99px; background: #fff; color: var(--ink); font-size: .64rem; }
+.compare { flex-wrap: wrap; padding: 0 .35rem; font-size: .7rem; font-weight: 700; }
+.compare b { padding: 0 .4em; border-radius: 99px; color: #fff; font-size: .64rem; }
+.compare.same b { background: var(--bad); }
+.compare.differ b { background: var(--muted); }
+
+/* ---- サーバー ---- */
+.server { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; padding: .3rem .55rem; border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; font-size: .78rem; transition: background-color .25s, border-color .25s; }
+.server.read { border-color: var(--flow); background: #eef4ff; }
+.busy { font-size: .7rem; font-weight: 700; color: var(--flow); visibility: hidden; }
+.server.read .busy { visibility: visible; }
+.built { margin-left: auto; font-size: .7rem; font-weight: 700; color: var(--muted); }
+.built b { font-size: .85rem; color: var(--ink); }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった絵のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; }
+.controls button:disabled { opacity: .55; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls .full { flex: 1 1 100%; }
+
+/* 背の低い画面でも、絵と操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; }
+  .stage { margin-top: .4rem; }
+  .mission { line-height: 1.4; }
+  .cache { padding-block: .2rem .25rem; }
+  .controls button { min-height: 46px; }
+}
