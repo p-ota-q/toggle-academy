@@ -37,7 +37,7 @@ h1 { font-size: 1rem; }
 .lines .v.prod { color: var(--prod); }
 
 /* ---- 下の段: つなぎ先。まん中のすき間を線が通る ---- */
-.far { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); row-gap: 5px; margin-top: 14px; }
+.far { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); row-gap: 5px; margin-top: 14px; }
 .side-title { display: flex; align-items: center; justify-content: space-between; gap: .2rem; min-height: 1.35rem; font-size: .72rem; font-weight: 800; white-space: nowrap; }
 .side-title.dev { grid-column: 1; color: var(--dev); }
 .side-title.prod { grid-column: 3; color: var(--prod); }

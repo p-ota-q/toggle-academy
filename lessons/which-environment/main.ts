@@ -120,7 +120,7 @@ function drawWires() {
   const srv = box(server)
   const rows = { db: { dev: box(cells.db.dev), prod: box(cells.db.prod) }, mail: { dev: box(cells.mail.dev), prod: box(cells.mail.prod) } }
   const bus = (rows.db.dev.r + rows.db.prod.l) / 2
-  const wallX = rows.db.prod.l - 5
+  const wallX = rows.db.prod.l - 3
   wiresView.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`)
   // 画面と、アプリが動いているサーバーをつなぐ線
   const parts = [`<path class="link" d="M${b.r} ${b.t + 22} H${srv.l}"/>`]
@@ -131,7 +131,7 @@ function drawWires() {
     const target = rows[key][w.to]
     const x = bus + (key === 'db' ? 5 : -5) * side
     const stopped = w.to === 'prod' && wires.wall
-    const end = w.to === 'dev' ? target.r : stopped ? wallX - 4 : target.l
+    const end = w.to === 'dev' ? target.r : stopped ? wallX - 5 : target.l
     parts.push(`<path class="wire ${w.to} ${w.mode}" d="M${x} ${srv.b} V${target.cy} H${end}"/>`)
     if (w.mode === 'refused') parts.push(`<path class="cross" d="M${end - 4} ${target.cy - 5} l8 10 m0 -10 l-8 10"/>`)
   }
