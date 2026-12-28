@@ -1,0 +1,98 @@
+/* 色の意味: 青は読む、だいだいは入力、緑はセッションが続いているあいだ、赤は時間切れ。どの場面でも同じにする */
+:root {
+  --bg: #eef0e6; --ink: #1f2a24; --card: #fff;
+  --read: #3566c9; --type: #d9701a; --away: #a3a6ad; --other: #8a4fc8;
+  --life: #1f8a5b; --rest: #bfe3cf; --bad: #c4122f; --good: #0f7b3e; --warn: #b07800;
+}
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.02rem; line-height: 1.5; }
+
+/* ---- 時間の帯 ---- */
+.tr-chart { margin: .55rem 0 0; padding: .55rem .6rem .6rem; border-radius: 14px; background: var(--card); }
+.tr-setting { font-size: .8rem; line-height: 1.45; }
+.tr-setname { display: block; font-size: .7rem; font-weight: 700; color: #57605a; }
+.tr-setline { display: block; font-weight: 700; }
+.tr-setline + .tr-setline::before { content: "＋ "; color: #57605a; }
+.tr-key { display: flex; flex-wrap: wrap; gap: .05rem .7rem; margin-top: .3rem; font-size: .7rem; color: #3f4842; }
+.tr-key span { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; }
+.tr-sw { display: inline-block; width: 14px; height: 9px; border-radius: 2px; }
+.tr-k-read { background: var(--read); }
+.tr-k-type { background: var(--type); }
+.tr-k-away, .tr-k-left { background: var(--away); }
+.tr-k-other { background: var(--other); }
+.tr-k-req { width: 9px; border-radius: 50%; background: var(--ink); }
+.tr-k-life { background: linear-gradient(90deg, var(--life) 55%, var(--rest) 55%); }
+.tr-k-warn { width: 9px; height: 9px; rotate: 45deg; border-radius: 1px; background: var(--warn); }
+
+/* 目盛り。上の行に今の時刻、下の行に5分ごとの目盛り。帯と同じ幅にそろえる(左の絵の分をあける) */
+.tr-ruler { position: relative; margin: .35rem 0 0 22px; height: 2.1rem; font-size: .7rem; }
+.tr-nowtag { position: absolute; top: 0; padding: 0 .35em; border-radius: 5px; background: var(--ink); color: #fff; font-size: .72rem; line-height: 1.5; white-space: nowrap; }
+.tr-nowtag:empty { display: none; }
+.tr-ticks { position: absolute; left: 0; right: 0; bottom: 0; height: .95rem; border-bottom: 1.5px solid #9aa39d; }
+.tr-ticks span { position: absolute; bottom: 1px; line-height: 1.2; color: #4a534d; white-space: nowrap; }
+
+/* 人ごとの帯 */
+.tr-lane { margin-top: .4rem; }
+.tr-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .4rem; min-height: 1.45rem; font-size: .8rem; font-weight: 700; line-height: 1.35; }
+.tr-name { min-width: 0; }
+.tr-clock { margin-left: auto; padding: 0 .35em; border-radius: 5px; background: #fff4d6; color: #6b4a00; font-size: .72rem; white-space: nowrap; }
+.tr-badge { padding: 0 .4em; border-radius: 5px; font-size: .74rem; color: #fff; white-space: nowrap; }
+.tr-badge:empty { display: none; }
+.tr-badge.tr-good { background: var(--good); }
+.tr-badge.tr-bad { background: var(--bad); }
+.tr-row { display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 6px; margin-top: 3px; }
+.tr-row svg { width: 14px; height: 14px; color: #59625c; }
+.tr-bar { position: relative; height: 14px; border-radius: 3px; background: #eef0ee; }
+.tr-server { height: 12px; }
+.tr-seg { position: absolute; top: 0; bottom: 0; }
+.tr-read { background: var(--read); }
+.tr-type { background: var(--type); }
+.tr-away, .tr-left { background: var(--away); }
+.tr-other { background: var(--other); }
+.tr-lost { background: repeating-linear-gradient(135deg, rgb(255 255 255 / .85) 0 3px, transparent 3px 7px); box-shadow: inset 0 0 0 1.5px var(--bad); }
+.tr-life { top: 3px; bottom: 3px; background: var(--life); }
+.tr-rest { top: 3px; bottom: 3px; background: var(--rest); }
+.tr-req { position: absolute; top: 50%; width: 9px; height: 9px; translate: -50% -50%; border: 1.5px solid #fff; border-radius: 50%; background: var(--ink); }
+.tr-req.tr-auto { width: 7px; height: 7px; background: #59625c; }
+.tr-req.tr-refused { background: var(--bad); }
+.tr-mark { position: absolute; top: 50%; display: grid; place-items: center; width: 15px; height: 15px; translate: -50% -50%; border-radius: 50%; color: #fff; font-size: .62rem; font-style: normal; font-weight: 800; line-height: 1; }
+.tr-failmark, .tr-cut { background: var(--bad); }
+.tr-donemark { background: var(--good); }
+.tr-bell { position: absolute; top: -4px; width: 10px; height: 10px; translate: -50% 0; rotate: 45deg; border: 2px solid var(--warn); border-radius: 1px; background: #fff; }
+.tr-bell.tr-answered { background: var(--warn); }
+.tr-now { position: absolute; top: -3px; bottom: -3px; width: 2px; translate: -1px 0; background: var(--ink); }
+
+/* ---- 答えの理由(帯のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: var(--card); font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: var(--card); }
+.voice:empty { display: none; }
+
+/* ---- まとめ ---- */
+.tr-ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: var(--card); }
+.tr-ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.tr-ending p { margin-top: .6rem; }
+.tr-ending details { margin-top: .8rem; font-size: .88rem; }
+.tr-ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.tr-ending ul { padding-left: 1.2rem; }
+.tr-ending li { margin-top: .4rem; line-height: 1.6; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.tr-controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
+.tr-controls button, .tr-controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; text-wrap: balance; display: grid; place-items: center; }
+.tr-controls button:disabled { opacity: .55; }
+.tr-controls .tr-full, .tr-controls .tr-go, .tr-controls .tr-quiet { flex-basis: 100%; }
+.tr-controls .tr-go { background: var(--good); }
+.tr-controls .tr-quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、帯と操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: .95rem; }
+  .tr-chart { margin-top: .4rem; padding-block: .4rem .5rem; }
+  .tr-lane { margin-top: .25rem; }
+  .tr-controls { gap: .35rem; }
+  .tr-controls button, .tr-controls a { min-height: 44px; }
+}
