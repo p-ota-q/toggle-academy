@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e8ecf2">
+<title>テストのつもりが、本物のお客さんにメールを送った | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>クーポンを試しに配る</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上の段が作る人に見えるもの(開いている画面と、アプリが動くサーバー)。下の段が、設定ファイルのつなぎ先。線は、設定の行がどこへつながっているか -->
+  <section class="stage" id="stage" aria-label="アプリと、そのつなぎ先" hidden>
+    <div class="near">
+      <div class="browser" id="browser" role="group" aria-label="作る人が開いている画面">
+        <p class="banner" id="banner"></p>
+        <p class="page">クーポンのお知らせ</p>
+        <p class="status" id="status"></p>
+      </div>
+      <div class="server" id="server">
+        <p class="server-title" id="server-title"></p>
+        <p class="code-chip">コード: クーポンを配る<b class="same" id="same" hidden>同じ</b></p>
+        <div class="config">
+          <p class="config-title">設定ファイル</p>
+          <ul class="lines" id="lines"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="far" id="far">
+      <p class="side-title dev">開発環境</p>
+      <p class="side-title prod">本番環境<span class="guard" id="guard" hidden></span></p>
+      <div class="cell dev" id="dev-db">
+        <p class="cell-head"><b>開発用のDB</b><span class="n">試し3人</span></p>
+        <p class="recs" id="dev-recs"><i></i><i></i><i></i><span class="mark" id="dev-mark"></span></p>
+      </div>
+      <div class="cell prod" id="prod-db">
+        <p class="cell-head"><b>本番のDB</b><span class="n">1,204人</span></p>
+        <p class="recs" id="prod-recs"><i></i><i></i><i></i><i></i><i></i><span class="more">…</span><span class="mark" id="prod-mark"></span></p>
+      </div>
+      <div class="cell dev" id="dev-mail">
+        <p class="cell-head"><b>開発用の受信箱</b></p>
+        <p class="inbox"><span class="letters" id="dev-letters"><i></i><i></i><i></i></span><span class="count" id="dev-count"></span></p>
+      </div>
+      <div class="cell prod" id="prod-mail">
+        <p class="cell-head"><b>お客さんのスマホ</b></p>
+        <p class="inbox"><span class="phones" id="phones"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="count" id="prod-count"></span></p>
+      </div>
+      <p class="veil" id="veil" hidden>ここから先は、作る人の画面には映りません</p>
+    </div>
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+  </section>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「今つながっているのは、本番ですか、開発環境ですか？」</q>
+    <p><button type="button" class="term" data-term="prod" aria-expanded="false">本番環境</button>と<button type="button" class="term" data-term="dev" aria-expanded="false">開発環境</button>では、同じコードが動いています。違うのは、設定ファイルに書いたつなぎ先です。画面に出る「開発環境」の表示は設定の1行を出しているだけで、DB やメールの行き先は決めません。</p>
+    <p>本番に出す前に、本番とできるだけ同じ作りで最後に確かめる<button type="button" class="term" data-term="staging" aria-expanded="false">ステージング環境</button>を置くこともあります。どの環境でも、試しに動かすと聞いたら、つなぎ先を聞いてください。「間違えてつないだとき、何が止めてくれますか？」と続けて聞くと、気をつけることだけに頼っていないかが分かります。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>同じコードを、つなぎ先などの設定だけを変えて動かす考え方は、The Twelve-Factor App の「III. 設定」などで広く知られています。設定は、ファイルのほかに環境変数で渡すことも多いです。</li>
+        <li>環境の呼び方はチームによって違います。作る人のパソコンの中のローカル環境、チームで使う開発環境やテスト環境、本番の前のステージング環境、のように分けることもあります。</li>
+        <li>開発環境のメールは、本当の宛先に届けずにためておく道具や、メールを送るサービスの試し用の仕組み(サンドボックス)を使うことが多いです。決まった宛先にしか送らないようにする設定もあります。</li>
+        <li>本番を分ける方法には、本番を別のネットワークや、クラウドの別のアカウントに置く、本番の DB が本番のサーバーからの接続だけを受けるようにする、などがあります。メールを送るサービスの中には、鍵を使える場所(IP アドレス)を限れるものもあります。</li>
+        <li>本番の鍵(DB のパスワードなど)を、作る人がだれでも写せる場所に置かないことも、写し間違いを防ぎます。本番の設定は、本番のサーバーだけが読める秘密の置き場所に入れます。</li>
+        <li>バックアップは、書きかえたデータを戻すのに要ります。ただ、外に出てしまったメールや、ほかのサービスに送った知らせは戻せません。</li>
+        <li>開発環境で本物に近いデータを試したいときも、本番のデータをそのまま写すと、お客さんの個人の情報が開発環境に広がります。名前やメールアドレスを作りものに置きかえたデータを使います。</li>
+        <li>このレッスンでは、設定を「画面の表示」「つなぐDB」「メール」の3行にしています。実物の設定には、DB の住所とパスワード、メールを送るサービスの鍵など、もっと多くの行があります。</li>
+        <li>お客さんの人数やクーポンは、このレッスンのための作りものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
