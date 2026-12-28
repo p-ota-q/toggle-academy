@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef1e6">
+<title>背番号の平均。計算は、できてしまう | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>平均していい数字</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 場面ごとの絵。どの場面でも同じ場所、同じ高さに置く(W37) -->
+  <figure class="stage" id="stage"></figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「その数字は、名札、順番、差、量のどれですか。平均して、意味がありますか？」</q>
+    <p>表計算やデータベースは、数字の列ならどれでも平均を出します。その数字が何を表しているか(尺度)は、人が見て決めるしかありません。</p>
+    <table class="kinds-table">
+      <colgroup><col class="c-name"><col class="c-ex"><col class="c-ok"></colgroup>
+      <thead><tr><th scope="col">尺度</th><th scope="col">例</th><th scope="col">見るときは</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">名札<small>名義尺度</small></th><td>背番号、郵便番号</td><td>同じか違うかを数える。平均しない</td></tr>
+        <tr><th scope="row">順番<small>順序尺度</small></th><td>順位、満足度の1〜5</td><td>真ん中(中央値)や、何人が上の段かで見る</td></tr>
+        <tr><th scope="row">差<small>間隔尺度</small></th><td>セ氏の温度、西暦の年</td><td>差と平均は意味がある。何倍とは言わない</td></tr>
+        <tr><th scope="row">量<small>比例尺度</small></th><td>重さ、時間、金額</td><td>平均も、何倍かも言える</td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>この4つの分け方は、心理学者のスティーヴンズが1946年に示したものです。名義尺度と順序尺度をまとめて質的データ、間隔尺度と比例尺度をまとめて量的データと呼ぶことがあります。比例尺度は、比率尺度とも呼びます。</li>
+        <li>尺度は段になっています。下の段でできること(同じか違うか、どちらが上か)は、上の段の数字でも全部できます。</li>
+        <li>1位から5位までの順位の平均は、だれが何位でも必ず3です。最初の表の「順位の平均 3.0」は、5人について何も言っていません。</li>
+        <li>体重を kg からポンドに書きかえると、平均の数も変わります。それでも、書きかえた平均は元の平均をポンドで言いかえたものです。背番号の付け替えでは、そうなりません。</li>
+        <li>10番はエース、のように、背番号に決まりごとの意味を持たせることはあります。その意味は決まりごとから来るもので、数の大きさからは来ません。</li>
+        <li>5段階の満足度は、実際には平均されることがよくあります。そのときは、1〜5の間がどれも同じ広さだという前提を置いています。平均だけでなく、何人が何と答えたかも一緒に見ましょう。</li>
+        <li>セ氏(℃)の目盛りは、水が凍る温度を0度、沸く温度を100度として作られました(今は、ケルビンをもとに決められています)。絶対零度を0とする温度の単位はケルビン(K)で、こちらなら何倍かを言えます。</li>
+        <li>郵便番号や電話番号は、表計算やデータベースでは文字として持つのがふつうです。先頭の0が消えたり、計算されたりしないようにするためです。</li>
+        <li>データベースの SQL の AVG も、数の列ならどれでも平均を出します。どの列が平均してよい数かは、データベースの側では分かりません。</li>
+        <li>このレッスンの選手、組、画面の案は、架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
