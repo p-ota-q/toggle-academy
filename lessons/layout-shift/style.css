@@ -13,7 +13,7 @@ h1 { font-size: 1rem; }
 .bar { height: 18px; padding: 0 .4rem; border-radius: 6px 6px 0 0; background: #eef1ec; font-size: .66rem; font-weight: 700; line-height: 18px; white-space: nowrap; overflow: hidden; }
 /* 中身の高さは model.ts のブロックの高さ(px)で決まる。全部が届いたときの場所に置き、ずれは transform で見せる。
    ページ全体の並びは動かさない(このページ自体が、並びのずれを起こさないように) */
-.screen { position: relative; height: 162px; border-radius: 0 0 6px 6px; background: #fff; overflow: hidden; }
+.screen { position: relative; height: 166px; border-radius: 0 0 6px 6px; background: #fff; overflow: hidden; }
 .blk { position: absolute; left: 6px; right: 6px; clip-path: inset(-6px); display: flex; align-items: center; border-radius: 7px; font-size: .72rem; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; transition: transform .25s ease-out, clip-path .25s ease-out, background-color .2s, box-shadow .2s, color .2s; }
 .screen[data-slow] .blk { transition-duration: .8s, .8s, .2s, .2s, .2s; }
 .blk.none { visibility: hidden; clip-path: inset(-6px -6px 100% -6px); }
@@ -37,7 +37,7 @@ h1 { font-size: 1rem; }
 /* 指を下ろす場所 */
 .finger { position: absolute; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2.5px solid var(--hl); background: rgb(47 95 208 / .12); opacity: 0; pointer-events: none; transition: opacity .2s, background-color .2s; }
 .finger.on { opacity: .95; }
-.finger.down { background: rgb(47 95 208 / .5); }
+.finger.down { background: rgb(47 95 208 / .28); }
 .finger.focus { box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--hl); }
 
 .side { display: grid; align-content: start; gap: .2rem; }
@@ -47,8 +47,8 @@ h1 { font-size: 1rem; }
 .events li { display: flex; align-items: center; gap: .3rem; min-height: 1.5rem; font-size: .76rem; font-weight: 600; line-height: 1.3; visibility: hidden; transition: color .2s; }
 .events li::before { counter-increment: ev; content: counter(ev); flex: none; display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--sub); font-size: .66rem; font-weight: 800; }
 .events li.on { visibility: visible; }
-.events li.now { color: var(--hl); font-weight: 800; }
-.events li.now::before { background: var(--hl); color: #fff; box-shadow: none; }
+.events li.now { color: #1c3f94; font-weight: 800; }
+.events li.now::before { background: #1c3f94; color: #fff; box-shadow: none; }
 .outcome { min-height: 2.9em; margin-top: .2rem; padding: .2rem .35rem; border-radius: 8px; font-size: .78rem; font-weight: 800; line-height: 1.35; visibility: hidden; }
 .outcome.ok { visibility: visible; background: #e2f1e6; color: var(--ok); }
 .outcome.bad { visibility: visible; background: #f8e1e4; color: var(--bad); }
