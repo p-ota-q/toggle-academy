@@ -13,7 +13,7 @@
 </head>
 <body>
 <header>
-  <a class="back" href="../../index.html">トップへ</a>
+  <a class="ta-back" href="../../index.html">トップへ</a>
   <h1>境目の値</h1>
 </header>
 <main>
@@ -30,7 +30,7 @@
     <!-- 決まりと、コードの答えを、同じ数直線に並べる -->
     <section class="ruler" aria-label="決まりとコードの答え">
       <div class="head">
-        <p class="rule term-host" id="rule"></p>
+        <p class="rule ta-term-host" id="rule"></p>
         <p class="legend" id="legend" aria-hidden="true"></p>
       </div>
       <div class="rows">
@@ -48,7 +48,7 @@
   <p class="voice" id="voice" aria-live="polite"></p>
   <section class="ending" id="ending" hidden>
     <q>「ちょうど5,000円のときは、どちらですか？」</q>
-    <p>「5,000円以上」と「5,000円を超える」では、ちょうど5,000円の人の扱いが変わります。数の決まりを見たら、<button type="button" class="term" data-term="boundary" aria-expanded="false">境目</button>ちょうどの値がどちらに入るかを聞いてください。試すときは、境目とその両どなり(4,999円、5,000円、5,001円)を選びます。</p>
+    <p>「5,000円以上」と「5,000円を超える」では、ちょうど5,000円の人の扱いが変わります。数の決まりを見たら、<button type="button" class="ta-term" data-term="boundary" aria-expanded="false">境目</button>ちょうどの値がどちらに入るかを聞いてください。試すときは、境目とその両どなり(4,999円、5,000円、5,001円)を選びます。</p>
     <details>
       <summary>もう少し詳しく</summary>
       <ul>
@@ -66,7 +66,7 @@
   </section>
   <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
   <section class="panel" id="panel" aria-label="操作">
-    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <button type="button" id="scene-back" hidden>← 1つ前の場面</button>
     <div class="controls" id="controls"></div>
   </section>
 </main>

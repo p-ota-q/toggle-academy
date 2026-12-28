@@ -6,14 +6,14 @@ header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
 /* 文の場所の高さは、main.ts の steadyText で、このレッスンでいちばん長い文に合わせる(W37) */
 .mission { font-weight: 700; font-size: 1rem; line-height: 1.5; }
-.mission code, .voice code, .ending code, .term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
+.mission code, .voice code, .ending code, .ta-term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
 
 .stage { margin: .45rem 0 0; display: grid; gap: .4rem; }
 
 /* ---- コードと変数 ---- */
 .program { padding: .35rem .4rem .4rem; border-radius: 14px; background: var(--paper); }
 .vars { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .4rem; }
-.vars .term-note { flex-basis: 100%; margin: 0; }
+.vars .ta-term-note { flex-basis: 100%; margin: 0; }
 .vars-title { font-size: .75rem; font-weight: 700; color: var(--dim); }
 .var { display: inline-flex; align-items: baseline; gap: .25rem; padding: .05rem .45rem; border: 2px solid var(--ink); border-radius: 8px; font-size: .78rem; white-space: nowrap; }
 .var small { font-size: .7rem; color: var(--dim); }
@@ -53,7 +53,7 @@ h1 { font-size: 1rem; }
 /* ---- 数直線(決まりと、コードの答え) ---- */
 .ruler { padding: .4rem .5rem .35rem; border-radius: 14px; background: var(--paper); }
 .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .15rem .6rem; }
-.head .term-note { flex-basis: 100%; margin: .2rem 0 .3rem; }
+.head .ta-term-note { flex-basis: 100%; margin: .2rem 0 .3rem; }
 .rule { font-size: .92rem; font-weight: 700; }
 .tag { display: inline-block; margin-right: .4em; padding: 0 .45em; border-radius: 6px; background: var(--ink); color: #fff; font-size: .75rem; vertical-align: .08em; }
 .legend { display: flex; align-items: center; gap: .3rem; font-size: .74rem; font-weight: 700; white-space: nowrap; }

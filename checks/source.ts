@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { filesIn, lessonSlugs, read, report, root } from './files.ts'
-import { checkCode, checkLesson, checkLock, checkPrivacy, checkWorkflow, hasPrivateWord, markdownLinks, walkIds } from './rules.ts'
+import { checkCode, checkLesson, checkLock, checkPrivacy, checkWorkflow, hasPrivateWord, markdownLinks, taNames, walkIds } from './rules.ts'
 
 const docs = ['README.md', ...filesIn('docs').filter((f) => f.endsWith('.md'))]
 // 公開するプログラムと文。フォルダが増えたら足す
@@ -12,9 +12,11 @@ const readings = filesIn('reading').filter((f) => f.endsWith('.md'))
 const list = filesIn('docs/lesson-list')
 const listed = new Set(list.flatMap((f) => [...read(f).matchAll(/\*\*置き場所\*\*: `lessons\/([^/`]+)\/`/g)].map((m) => m[1])))
 
+// 共通の部品が使う class 名(ta- で始まる)。shared/ の CSS と、部品のプログラムが付ける名前
+const shared = new Set(filesIn('shared').filter((f) => /\.(css|ts)$/.test(f) && !f.endsWith('.test.ts')).flatMap((f) => taNames(read(f))))
 report('レッスンの作り', lessonSlugs().flatMap((slug) => {
   const files = Object.fromEntries(filesIn(`lessons/${slug}`).filter((f) => /\.(html|ts|css)$/.test(f)).map((f) => [f.slice(`lessons/${slug}/`.length), read(f)]))
-  return checkLesson({ slug, files }, listed)
+  return checkLesson({ slug, files }, listed, shared)
 }))
 report('通信や、危ない書き方がない', pages.filter((f) => f.endsWith('.ts') && !f.endsWith('.d.ts')).flatMap((f) => checkCode(f, read(f))))
 report('本物の宛先や、個人の情報がない', [...pages, ...docs, ...readings].flatMap((f) => checkPrivacy(f, read(f))))

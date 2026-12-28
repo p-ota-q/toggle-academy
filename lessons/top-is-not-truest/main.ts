@@ -100,7 +100,7 @@ interface Action { label: string; run: () => void; quiet?: boolean; wide?: boole
 /** 主な操作は、見ている結果のすぐ下に続けて置く(W35)。ask は、ボタンだけでは選ぶものが分からないときに、すぐ上に置く短い問い */
 function setControls(actions: Action[], ask = '') {
   controls.replaceChildren(
-    ...(ask ? [el('p', 'ask', ask)] : []),
+    ...(ask ? [el('p', 'ta-ask', ask)] : []),
     ...actions.map(({ label, run, quiet, wide, pressed, disabled }) => {
       const b = el('button', `${quiet ? 'quiet' : ''}${wide ? ' wide' : ''}`.trim(), label)
       b.type = 'button'

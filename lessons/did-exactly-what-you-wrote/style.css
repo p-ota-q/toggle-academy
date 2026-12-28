@@ -6,7 +6,7 @@ header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
 /* 文の場所の高さは、main.ts の steadyText で、このレッスンでいちばん長い文に合わせる(W37) */
 .mission { font-weight: 700; font-size: 1rem; line-height: 1.5; }
-.mission code, .voice code, .ending code, .term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
+.mission code, .voice code, .ending code, .ta-term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
 
 .desk { margin: .45rem 0 0; display: grid; gap: .35rem; }
 .who { font-size: .72rem; font-weight: 700; color: var(--dim); }

@@ -78,7 +78,7 @@ async function look(page: Page, where: string, problems: string[]) {
   const broken = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main *, #controls *')].flatMap((e) => {
     if ([...e.childNodes].some((n) => n.nodeType === Node.ELEMENT_NODE)) return []
     const text = e.textContent?.trim() ?? ''
-    if (!text || e.closest('.term-note, details:not([open]), [hidden]') || !e.getClientRects().length) return []
+    if (!text || e.closest('.ta-term-note, details:not([open]), [hidden]') || !e.getClientRects().length) return []
     const style = getComputedStyle(e)
     if (style.visibility === 'hidden') return []
     const range = document.createRange()
@@ -94,7 +94,7 @@ async function look(page: Page, where: string, problems: string[]) {
   }))
   for (const t of new Set(broken)) problems.push(`${where}: 「${t}」が、札の中で折り返すか、はみ出しています(W19)`)
   // W40: 見えている「動きの速さ」のスライダーは、指でつかめる高さ(44px 以上)で、両はしにカメとウサギの絵がある
-  const sliders = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.speed-line')].filter((l) => l.offsetParent).map((l) => ({ h: l.querySelector('.speed-slider')?.getBoundingClientRect().height ?? 0, ends: l.querySelectorAll('.speed-end svg').length })))
+  const sliders = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.ta-speed-line')].filter((l) => l.offsetParent).map((l) => ({ h: l.querySelector('.ta-speed-slider')?.getBoundingClientRect().height ?? 0, ends: l.querySelectorAll('.ta-speed-end svg').length })))
   for (const s of sliders) {
     if (s.h < 44) problems.push(`${where}: 「動きの速さ」のスライダーが、指でつかむには低すぎます(高さ 44px 未満)。このページの CSS に、スライダーの形がありません(W40)`)
     if (s.ends !== 2) problems.push(`${where}: 「動きの速さ」のスライダーの両はしに、カメとウサギの絵がありません(W40)`)
@@ -205,10 +205,10 @@ async function checkPage(file: string): Promise<string[]> {
 /** 読み物: 全体を1枚に撮り、ことばの補足を1つ開いても崩れないかを見る */
 async function checkReading(page: Page, file: string, problems: string[]) {
   await shot(page, file, 'page', '開いたところ(ページ全体)', true)
-  const term = page.locator('article button.term').first()
+  const term = page.locator('article button.ta-term').first()
   if (!(await term.count())) return
   await term.click()
-  if (!(await page.locator('.term-note').count())) problems.push(`${file}: ことばの補足を押しても、説明が開きません`)
+  if (!(await page.locator('.ta-term-note').count())) problems.push(`${file}: ことばの補足を押しても、説明が開きません`)
   await look(page, `${file} の、ことばの補足を開いたあと`, problems)
   await shot(page, file, 'term', `「${(await term.innerText()).slice(0, 20)}」の補足を開いたところ`)
   await term.click()
@@ -237,6 +237,7 @@ async function checkScenes(page: Page, file: string, problems: string[]) {
     await look(page, where, problems)
     const slug = file.split('/')[1]
     await checkWraps(page, file, where, problems)
+    await checkFigure(page, slug, where, problems)
     // 基準2: 主な操作は親指の届く下に、押しやすい大きさで
     const buttons = await page.locator('#controls button:visible, #controls a:visible').evaluateAll((all) => all.map((b) => {
       const r = b.getBoundingClientRect()
@@ -276,10 +277,10 @@ const bottomText = (page: Page) => page.evaluate(() => {
     if (!['sticky', 'fixed'].includes(s.position) || s.bottom === 'auto' || !bar.getClientRects().length) continue
     if (bar.querySelector('#voice')) out.push('理由の文の置き場所 #voice が、この欄の中にあります')
     const copy = bar.cloneNode(true) as HTMLElement
-    copy.querySelectorAll('[hidden], button, a, .ask, .hint, .term-note, #voice').forEach((e) => e.remove())
+    copy.querySelectorAll('[hidden], button, a, .ta-ask, .ta-hint, .ta-term-note, #voice').forEach((e) => e.remove())
     const text = copy.textContent?.replace(/\s+/g, ' ').trim() ?? ''
     if (text) out.push(text.slice(0, 30))
-    for (const ask of bar.querySelectorAll<HTMLElement>('.ask')) if ((ask.textContent?.trim().length ?? 0) > 40) out.push(ask.textContent!.trim().slice(0, 30))
+    for (const ask of bar.querySelectorAll<HTMLElement>('.ta-ask')) if ((ask.textContent?.trim().length ?? 0) > 40) out.push(ask.textContent!.trim().slice(0, 30))
   }
   return out
 })
@@ -297,6 +298,33 @@ const figureTop = (page: Page) => page.evaluate(() => {
   }
   return area > 20000 ? best : null
 })
+/** W26/絵: 場面に入ったとき、本文の中の主な絵(いちばん大きな figure。なければ、何をするかの文、理由の文、操作の欄を除いた、本文のいちばん大きな部分)の下の端が、
+ *  下に貼りついた操作欄の上の端より下にあれば、隠れている高さ(px)。隠れていなければ null */
+const figureHidden = (page: Page) => page.evaluate(() => {
+  let bar = document.querySelector<HTMLElement>('#controls')
+  while (bar && !(['sticky', 'fixed'].includes(getComputedStyle(bar).position) && getComputedStyle(bar).bottom !== 'auto')) bar = bar.parentElement
+  if (!bar || !bar.getClientRects().length) return null
+  const shown = (e: HTMLElement) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden' && !bar!.contains(e) && !e.contains(bar!) && !e.closest('dialog, [hidden], details:not([open])')
+  const area = (e: HTMLElement) => { const r = e.getBoundingClientRect(); return r.width * r.height }
+  const pick = (all: HTMLElement[]) => all.filter((e) => shown(e) && area(e) > 20000).sort((x, y) => area(y) - area(x))[0]
+  const figure = pick([...document.querySelectorAll<HTMLElement>('main figure')])
+    ?? pick([...document.querySelectorAll<HTMLElement>('main > *')].filter((e) => !e.matches('#mission, #voice, .mission, .voice, .panel') && !e.querySelector('#mission')))
+  if (!figure) return null
+  const r = figure.getBoundingClientRect()
+  const b = bar.getBoundingClientRect()
+  const hidden = Math.round(r.bottom - b.top)
+  if (hidden <= 4) return null
+  const key = figure.id ? `#${figure.id}` : `${figure.tagName.toLowerCase()}${figure.classList.length ? `.${[...figure.classList].join('.')}` : ''}`
+  return { key, hidden }
+})
+async function checkFigure(page: Page, slug: string, where: string, problems: string[]) {
+  if (pending(slug, 'W26/絵')) return
+  const h = await figureHidden(page)
+  if (h) problems.push(`${where}: 場面に入ったとき、主な絵(${h.key})の下の端が、下に貼りついた操作欄に ${h.hidden}px 隠れています。絵の高さを詰めるか、上の文を短くして、操作と絵が同時に見えるようにします(W26)`)
+}
+/** 行の「?」(details)を開いて撮ったレッスン。1本に1枚 */
+const detailsShot = new Set<string>()
+
 /** W35: 内容が画面に収まっているとき、主な操作の欄が、すぐ上の内容からどれだけ離れているか。収まっていなければ null */
 const contentGap = (page: Page) => page.evaluate(() => {
   const controls = document.querySelector<HTMLElement>('#controls')
@@ -314,7 +342,7 @@ const contentGap = (page: Page) => page.evaluate(() => {
 /** 画面の中身の目印。動いたかどうかを比べるのに使う */
 const shape = (page: Page, part = 'body') => page.evaluate((part) => document.querySelector(part)?.innerHTML ?? '', part)
 /** 押して確かめる候補。戻る、言葉の補足、ほかのページへのリンクは別に見る */
-const CHOICES = 'main button:visible:enabled:not(.term):not(.term-note-close):not(#scene-back), #controls button:visible:enabled:not(.term):not(.term-note-close)'
+const CHOICES = 'main button:visible:enabled:not(.ta-term):not(.ta-term-close):not(#scene-back), #controls button:visible:enabled:not(.ta-term):not(.ta-term-close)'
 
 /** docs/walkthrough.md のうち、機械で押して分かるもの。場面ごとに、ボタンを1つずつ押す */
 async function pressAll(page: Page, file: string, problems: string[]) {
@@ -329,11 +357,31 @@ async function pressAll(page: Page, file: string, problems: string[]) {
     await settle(page)
     entered[i] = await seen(page)
     // W14: 言葉の補足は、押すと開く
-    const term = page.locator('.term:visible').first()
+    const term = page.locator('.ta-term:visible').first()
     if (await term.count()) {
       await term.click()
-      if (!(await page.locator('.term-note:visible').count())) problems.push(`${where}: 言葉「${(await term.innerText()).trim()}」を押しても、説明が開きません(W14)`)
+      if (!(await page.locator('.ta-term-note:visible').count())) problems.push(`${where}: 言葉「${(await term.innerText()).trim()}」を押しても、説明が開きません(W14)`)
       await term.click().catch(() => {})
+    }
+    // 行の「?」(details と summary)は、押す候補(button)に入らない。開いた中身を目で見られるように、レッスンごとに1つ開いて撮る
+    if (!detailsShot.has(file)) {
+      const summary = page.locator('main details:not([open]) > summary:visible').first()
+      if (await summary.count()) {
+        detailsShot.add(file)
+        const label = (await summary.innerText().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 20) || '?'
+        // 下に貼りついた操作欄の裏にあって押せないときは、撮らずに先へ進む(撮るのが目的で、ここでは止めない)
+        const opened = await summary.click({ timeout: 3000 }).then(() => true, () => false)
+        await page.waitForTimeout(300)
+        if (!opened) detailsShot.delete(file)
+        else if (!(await page.locator('main details[open]').count())) problems.push(`${where}: 「${label}」(details の summary)を押しても、開きません(W15)`)
+        else {
+          // 開いた中身が、下に貼りついた操作欄の裏に隠れたまま撮らないように、まん中まで送る
+          await page.locator('main details[open]').first().evaluate((d) => d.scrollIntoView({ block: 'center' }))
+          await page.waitForTimeout(200)
+          await shot(page, file, `scene-${i + 1}-details`, `場面${i + 1}で、行の「${label}」(details)を開いたところ`)
+          await summary.click().catch(() => {})
+        }
+      }
     }
     const total = Math.min(8, await page.locator(CHOICES).count())
     // 答えのあとに続けて押す回数の上限は、場面ごと
@@ -385,8 +433,8 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         problems.push(`${where}: 「${name}」を押したあと、絵(${start.key})が上下に ${Math.round(Math.abs(after.top - start.top))}px ずれます。上の文の場所の高さをそろえます(W37)`)
       if (!pending(file.split('/')[1], 'W34')) for (const t of await bottomText(page)) problems.push(`${where}: 「${name}」を押したあと、画面の下に貼りついた欄に、説明の文があります(「${t}」)。理由や結果は、変わった行や箱のそばに要点の1文だけ出します(W34)`)
       const stuck = await afterChecks(page, file, i, count, `「${name}」`, was, problems)
-      const wrong = page.locator('.verdict.wrong:visible')
-      if (!right[i] && !(await wrong.count()) && (await page.locator('.verdict:visible').count())) right[i] = { label, after: await seen(page) }
+      const wrong = page.locator('.ta-verdict-wrong:visible')
+      if (!right[i] && !(await wrong.count()) && (await page.locator('.ta-verdict:visible').count())) right[i] = { label, after: await seen(page) }
       if (await wrong.count()) {
         // W11: 不正解でも、絵の中で何かが起きる
         if ((await shape(page, 'main')) === beforeMain) problems.push(`${where}: 「${name}」は不正解ですが、絵の中が何も変わりません。その答えで何が起きるかを見せます(W11)`)
@@ -394,7 +442,7 @@ async function pressAll(page: Page, file: string, problems: string[]) {
         if (!(await page.locator(CHOICES).count())) problems.push(`${where}: 「${name}」で不正解のあと、もう一度選べるボタンがありません(W23)`)
       }
       // W13: 続けて別の答えを押したら、前の ○× はすぐ消える
-      const shown = page.locator('.verdict:visible')
+      const shown = page.locator('.ta-verdict:visible')
       const verdict = (await shown.count()) ? await shown.first().elementHandle() : null
       const other = page.locator(CHOICES).nth(k === 0 ? 1 : 0)
       if (verdict && (await other.count())) {
@@ -506,11 +554,11 @@ async function pressDeeper(page: Page, file: string, i: number, k: number, first
     const choice = page.locator(CHOICES).nth(k)
     if (!(await choice.count())) return null
     const spot = await choice.boundingBox()
-    const verdicts = await page.locator('.verdict:visible').count()
+    const verdicts = await page.locator('.ta-verdict:visible').count()
     await choice.click()
     await settleTimed(page, true)
     if ((await scene(page)).index !== i || (await page.locator('dialog[open]').count())) return null
-    const repeat = (await page.locator('.verdict:visible').count()) <= verdicts
+    const repeat = (await page.locator('.ta-verdict:visible').count()) <= verdicts
     return { names: before.map((b) => b.name), pressed: { name: before[k]?.name ?? first, spot, repeat } }
   }
   const start = await enter()
@@ -569,7 +617,7 @@ async function pressDeeper(page: Page, file: string, i: number, k: number, first
         await page.keyboard.press('Escape')
         await settle(page)
       } else {
-        if (await page.locator('.verdict.wrong:visible').count()) {
+        if (await page.locator('.ta-verdict-wrong:visible').count()) {
           if ((await shape(page, 'main')) === mainBefore && !pending(slug, 'W11/奥')) problems.push(`${where}: ${label}は不正解ですが、絵の中が何も変わりません(W11)`)
           if (!(await page.locator(CHOICES).count()) && !pending(slug, 'W23/奥')) problems.push(`${where}: ${label}で不正解のあと、もう一度選べるボタンがありません(W23)`)
         }
@@ -582,7 +630,7 @@ async function pressDeeper(page: Page, file: string, i: number, k: number, first
       const key = await stateKey(page)
       if (visited.has(key)) break // 前に見た画面に戻った
       visited.add(key)
-      const repeat: boolean = target.kind === 'repeat' || !(await page.locator('.verdict:visible').count()) || was.verdicts >= (await page.locator('.verdict:visible').count())
+      const repeat: boolean = target.kind === 'repeat' || !(await page.locator('.ta-verdict:visible').count()) || was.verdicts >= (await page.locator('.ta-verdict:visible').count())
       target = nextButtons(await buttonsNow(page), before.map((b) => b.name), { name: target.name, spot, repeat }, repeats)[0]
     }
   }
@@ -591,7 +639,7 @@ async function pressDeeper(page: Page, file: string, i: number, k: number, first
 
 /** 押す前の様子。押したあとに、何が新しく出たかを比べる */
 async function afterState(page: Page) {
-  return { names: await choiceNames(page), voice: await reason(page), right: await page.locator('.verdict.right:visible').count(), verdicts: await page.locator('.verdict:visible').count() }
+  return { names: await choiceNames(page), voice: await reason(page), right: await page.locator('.ta-verdict-right:visible').count(), verdicts: await page.locator('.ta-verdict:visible').count() }
 }
 /** 先へ進むボタンらしい名前 */
 const FORWARD = /次|進む|先へ|続き|つぎ|まとめ|→|▶/
@@ -604,7 +652,7 @@ async function afterChecks(page: Page, file: string, i: number, count: number, l
   if (voice && voice !== was.voice && !pending(slug, 'W34/隠れる')) await checkVoice(page, file, `${where}: ${label}を押したあと`, problems)
   await checkWraps(page, file, `${where}で${label}を押したあと`, problems)
   // ○ が出たのに、すぐには先へ進む道がない。続けて答える問い(全部見つける、何回か選ぶ)もあるので、呼んだ側が、残りを押して確かめる
-  return i < count - 1 && !was.right && (await page.locator('.verdict.right:visible').count()) > 0 && !pending(slug, 'W02/先へ') && !(await wayForward(page, i, was.names))
+  return i < count - 1 && !was.right && (await page.locator('.ta-verdict-right:visible').count()) > 0 && !pending(slug, 'W02/先へ') && !(await wayForward(page, i, was.names))
 }
 /** 理由の文が操作欄に隠れていれば止める。測った回数は、確認の記録に出す(測れていることを見るため) */
 const voiceMeasured = new Map<string, number>()
@@ -677,7 +725,7 @@ const voiceHidden = (page: Page) => page.evaluate(() => {
 })
 /** W19/ボタン: 幅 360px で、ボタンの文字が3行以上に折れているか、最後の行が1文字だけのボタンの文字。言葉の補足、読み上げ用に隠した文字、絵の中の文字は見ない */
 const wraps = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main button, #controls button')].flatMap((b) => {
-  if (!b.getClientRects().length || b.matches('.term, .term-note-close') || b.closest('[hidden], details:not([open]), .term-note') || getComputedStyle(b).visibility === 'hidden') return []
+  if (!b.getClientRects().length || b.matches('.ta-term, .ta-term-close') || b.closest('[hidden], details:not([open]), .ta-term-note') || getComputedStyle(b).visibility === 'hidden') return []
   // ボタンの中を、わざと行に分けて並べたもの(札と金額を縦に並べたカード、改行を残したコードなど)は、ブロックごと、改行ごとに行を数える
   const blocks = new Map<string, { top: number; bottom: number; count: number }[]>()
   // ブロックごとの番号と、そのブロックで残した改行の数(行の区切り)
@@ -747,8 +795,8 @@ async function checkShortAndMoving(file: string, problems: string[]) {
     const { count = 0 } = await scene(page)
     // W30: 設定は、見出しの中の小さな「⋯」にまとめ、閉じているときは本文や絵に重ねない
     const gear = await page.evaluate(() => {
-      const open = document.querySelector('header .settings-open')
-      const menu = document.querySelector<HTMLElement>('.settings-menu')
+      const open = document.querySelector('header .ta-settings-open')
+      const menu = document.querySelector<HTMLElement>('.ta-settings-menu')
       const header = document.querySelector('header')
       if (!open || !header) return null
       const r = open.getBoundingClientRect()
@@ -791,6 +839,7 @@ async function checkShortAndMoving(file: string, problems: string[]) {
       await scene(page, i)
       await settle(page)
       await shot(page, file, `short-scene-${i + 1}`, `場面${i + 1}に入ったところ(背の低い画面、ふつうの動き)`)
+      await checkFigure(page, file.split('/')[1], where, problems)
       // W26: 操作の欄が、画面の半分以上をふさがない。ボタンが隠れない
       const panel = await page.evaluate(() => {
         let box = document.querySelector<HTMLElement>('#controls')
@@ -804,11 +853,11 @@ async function checkShortAndMoving(file: string, problems: string[]) {
       for (const l of await loops(page)) if (l.duration < 500) problems.push(`${where}: くり返しの動き(${l.name || '名前なし'})が速すぎます(1回 ${l.duration}ms)。酔いやすくなります(W28)`)
     }
     // W29: 設定の「動きを減らす」で、くり返しの動きが止まる
-    const toggle = page.locator('header .calm-toggle')
+    const toggle = page.locator('header .ta-calm-toggle')
     if (!(await toggle.count())) problems.push(`${file}: 設定に「動きを減らす」がありません(W29)`)
     else {
       await scene(page, 0)
-      await page.locator('header .settings-open').click()
+      await page.locator('header .ta-settings-open').click()
       await toggle.click()
       await page.keyboard.press('Escape')
       await settle(page)
@@ -822,10 +871,10 @@ async function checkShortAndMoving(file: string, problems: string[]) {
       if ((await page.evaluate(() => document.documentElement.dataset.motion)) !== 'calm') problems.push(`${file}: 「動きを減らす」が、開き直すと元に戻ります。この端末に覚えます(W29)`)
     }
     // W40: 設定に「動きの速さ」のスライダーがあり、背の低い画面でも全部見え、いちばん遅くでき、開き直しても覚えている
-    const slider = page.locator('header .speed-slider')
+    const slider = page.locator('header .ta-speed-slider')
     if ((await slider.count()) !== 1) problems.push(`${file}: 設定に「動きの速さ」のスライダーがありません(W40)`)
     else {
-      await page.locator('header .settings-open').click()
+      await page.locator('header .ta-settings-open').click()
       const box = await slider.boundingBox()
       if (!box || box.y < 0 || box.y + box.height > 548) problems.push(`${file}: 設定を開いても、「動きの速さ」のスライダーが画面からはみ出します(高さ 548px)(W40)`)
       await slider.focus()

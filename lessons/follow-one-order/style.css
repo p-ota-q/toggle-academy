@@ -93,11 +93,11 @@ details[open] > .row .q { background: var(--ink); color: #fff; }
 /* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
 .panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
 .controls { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-top: .2rem; }
-.controls .ask { grid-column: 1 / -1; margin: 0; }
+.controls .ta-ask { grid-column: 1 / -1; margin: 0; }
 .controls button, .controls a { min-height: 50px; padding: .3rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
 /* ボタンの文字が2行に折れるときは、行の長さをそろえ、最後の行に1文字だけ残さない(W19) */
 .controls button, .controls a { text-wrap: balance; }
-.controls > :is(button, a):last-child:nth-child(odd):not(:first-child), .controls > :is(button, a):only-child, .controls .ask + button:last-child { grid-column: 1 / -1; }
+.controls > :is(button, a):last-child:nth-child(odd):not(:first-child), .controls > :is(button, a):only-child, .controls .ta-ask + button:last-child { grid-column: 1 / -1; }
 .controls button.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .controls button:disabled { opacity: .35; cursor: default; }
 

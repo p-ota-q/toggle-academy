@@ -10,7 +10,7 @@ header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem;
 header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
 .mission { font-weight: 700; font-size: 1.02rem; line-height: 1.5; }
-.voice code, .term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: #eef0f4; }
+.voice code, .ta-term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: #eef0f4; }
 
 /* ---- 送る SQL。いつも3行分の高さを取る(W37) ---- */
 .query { margin: .45rem 0 0; padding: .3rem .35rem .35rem; border-radius: 14px; background: #fff; transition: background-color .25s; }

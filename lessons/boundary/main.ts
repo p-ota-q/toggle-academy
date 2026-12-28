@@ -320,7 +320,7 @@ function redrawLine2(prog: Prog, s: CodeView) {
 function drawVars(prog: Prog) {
   const names = prog === 'fee' ? [['total', '合計'], ['shipping', '送料']] : [['count', '個数'], ['result', '結果']]
   vars.innerHTML =
-    `<span class="vars-title term-host">${term('variable')}</span>` +
+    `<span class="vars-title ta-term-host">${term('variable')}</span>` +
     names.map(([n, label]) => `<span class="var" data-name="${n}"><small>${label}</small><code>${n}</code><b>―</b></span>`).join('')
 }
 function setVar(name: string, value: string) {

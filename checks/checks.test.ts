@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { listed, NOT_YET } from './not-yet.ts'
-import { checkBuiltHtml, checkCode, checkLesson, checkLock, checkPrivacy, checkPullRequest, checkWorkflow, CSP, hasPrivateWord, walkIds } from './rules.ts'
+import { checkBuiltHtml, checkCode, checkLesson, checkLock, checkPrivacy, checkPullRequest, checkWorkflow, CSP, hasPrivateWord, taNames, walkIds } from './rules.ts'
 
 const one = (problems: string[], pattern: RegExp) => {
   assert.equal(problems.length, 1, problems.join('\n') || '見つかりませんでした')
@@ -24,7 +24,7 @@ test('通信を呼ぶ書き方を見つける。見せるための文字は見�
   assert.deepEqual(checkCode('a.ts', 'const code = `fetch("/orders")` // fetch(1)\nshow(code)'), [])
 })
 
-const html = `<!DOCTYPE html><html lang="ja"><head><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>題名 | Toggle Academy</title><link rel="stylesheet" href="../../shared/base.css"></head><body><a class="back" href="../../index.html">トップへ</a><h1>題名</h1><button id="scene-back"></button></body></html>`
+const html = `<!DOCTYPE html><html lang="ja"><head><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>題名 | Toggle Academy</title><link rel="stylesheet" href="../../shared/base.css"></head><body><a class="ta-back" href="../../index.html">トップへ</a><h1>題名</h1><button id="scene-back"></button></body></html>`
 const main = `import { createScenes } from '../../shared/scenes.ts'\ncreateScenes([])`
 const lesson = (change: Partial<{ slug: string; html: string; main: string }> = {}) =>
   checkLesson({ slug: change.slug ?? 'good', files: { 'index.html': change.html ?? html, 'main.ts': change.main ?? main } }, new Set(['good']))
@@ -44,6 +44,31 @@ test('レッスンの作り', () => {
   one(lesson({ main: 'show()' }), /createScenes/)
   one(lesson({ main: `${main}; show('× 不正解')` }), /基準4/)
   one(lesson({ html: html.replace('<h1>', '<textarea></textarea><h1>') }), /打ち込む/)
+})
+
+test('共通の部品の class 名(ta-)を、別の意味に使わない', () => {
+  const shared = new Set(['ta-back', 'ta-ask', 'ta-term', 'ta-term-note', 'ta-term-host'])
+  const check = (files: Record<string, string>) => checkLesson({ slug: 'good', files: { 'index.html': html, 'main.ts': main, ...files } }, new Set(['good']), shared)
+  assert.deepEqual(check({}), [])
+  // 前の名前のトップへのリンクは止める
+  one(checkLesson({ slug: 'good', files: { 'index.html': html.replace('ta-back', 'back'), 'main.ts': main } }, new Set(['good']), shared), /ta-back/)
+  // back や ask は、もう共通の部品の名前ではないので、レッスンが自分の意味で使ってよい
+  assert.deepEqual(check({ 'style.css': '.card.back { border-color: red; } .dot.ask { fill: red; }', 'main.ts': `${main}\nel.className = 'card back'` }), [])
+  // 共通の部品の名前を、同じ意味で使う・見た目を足すのはよい
+  assert.deepEqual(check({ 'style.css': '.controls .ta-ask { margin: 0; } .ta-term-note code { font-weight: 700; }', 'main.ts': `${main}\np.className = 'ta-ask'\nconst host = '<p class="ta-term-host">'` }), [])
+  // 共通の部品にない ta- の名前は止める
+  one(check({ 'style.css': '.ta-card { color: red; }' }), /ta-card/)
+  one(check({ 'main.ts': `${main}\nbox.className = 'box ta-box'` }), /ta-box/)
+  // id(#ta-… や id="ta-…")、data-term などの属性の名前は数えない
+  assert.deepEqual(check({ 'main.ts': `${main}\nconst x = '<button data-term="a" id="ta-note-1">'\n$('#ta-note-1')` }), [])
+  // トップへのリンクの見た目を、ほかの要素に付けない
+  one(check({ 'main.ts': `${main}\nconst b = '<button class="ta-back">戻る</button>'` }), /トップへ戻るリンク/)
+  one(check({ 'main.ts': `${main}\nb.className = 'ta-back'` }), /トップへ戻るリンク/)
+  // 言葉の補足を前の名前で書くと、押しても開かない
+  one(check({ 'main.ts': `${main}\nconst t = '<button type="button" class="term" data-term="x">x</button>'` }), /前の class 名/)
+  // テストのファイルは画面に出ないので見ない
+  assert.deepEqual(check({ 'a.test.ts': "const x = 'ta-nothing'" }), [])
+  assert.deepEqual(taNames('.ta-term-note p, #ta-x, data-term, toggle-academy:pace, `ta-term-note-${key}`'), ['ta-term-note'])
 })
 
 test('本物らしい宛先を見つける。例のためのものは見逃す', () => {

@@ -68,7 +68,7 @@ h1 { font-size: 1rem; }
 /* 場面に入り直したときや、答え直したときは、前の色を残さずにすぐ始めの状態にする(W03、W13) */
 .plan.instant, .plan.instant * { transition: none !important; }
 /* 理由の文の中の言葉の補足は、下に貼りついた操作欄の裏に隠れないところまで送る */
-.term-note { scroll-margin-bottom: 11rem; }
+.ta-term-note { scroll-margin-bottom: 11rem; }
 
 /* ---- 答えの理由(変わった絵のすぐ下) ---- */
 .voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .93rem; line-height: 1.6; }

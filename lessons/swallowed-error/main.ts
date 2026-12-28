@@ -256,7 +256,7 @@ function markWho(who: Who) {
 
 interface Action { label: string; run: () => void; quiet?: boolean; disabled?: boolean }
 function setControls(...actions: Action[]) {
-  document.querySelectorAll('.panel .ask').forEach((a) => a.remove())
+  document.querySelectorAll('.panel .ta-ask').forEach((a) => a.remove())
   controls.classList.toggle('many', actions.length > 3)
   controls.replaceChildren(
     ...actions.map((a) => {
@@ -276,7 +276,7 @@ function setControls(...actions: Action[]) {
 function ask(text: string, ...actions: Action[]) {
   setControls(...actions)
   const p = document.createElement('p')
-  p.className = 'ask'
+  p.className = 'ta-ask'
   p.textContent = text
   controls.before(p)
 }

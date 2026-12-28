@@ -217,7 +217,7 @@ interface Action {
 /** 主な操作は、絵のすぐ下に続けて置く。ask は、ボタンだけでは何を選ぶか分からないときに、ボタンのすぐ上に置く短い問い */
 function setControls(actions: Action[], ask = '') {
   controls.replaceChildren(
-    ...(ask ? [Object.assign(document.createElement('p'), { className: 'ask', textContent: ask })] : []),
+    ...(ask ? [Object.assign(document.createElement('p'), { className: 'ta-ask', textContent: ask })] : []),
     ...actions.map(({ label, run, quiet, wide, pressed }) => {
       const b = document.createElement('button')
       b.type = 'button'
