@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e6ebf4">
+<title>送った側は減ったのに、届いていない | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>続けて送る2つの命令</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <section class="hd-app" id="app" aria-label="アプリのサーバー" hidden>
+    <p class="hd-head"><span>アプリのサーバー</span><b class="hd-badge" id="app-state" aria-live="polite"></b></p>
+    <ol class="hd-code" id="code" aria-label="DB へ送る命令"></ol>
+  </section>
+  <!-- アプリのサーバーと DB をつなぐ接続。命令はここを通って DB へ届く -->
+  <p class="hd-wire" id="wire" hidden><span class="hd-pulse" aria-hidden="true"></span><span class="hd-wire-text" id="wire-text"></span></p>
+  <section class="hd-store" id="store" aria-label="DB" hidden>
+    <p class="hd-head"><span id="store-title"></span><b class="hd-badge" id="store-state" aria-live="polite"></b></p>
+    <table class="hd-table" id="table">
+      <colgroup><col class="hd-col-name"><col></colgroup>
+      <tbody id="rows"></tbody>
+      <tfoot id="sum"></tfoot>
+    </table>
+  </section>
+  <!-- 答えの理由や結果は、変わった表のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="hd-ending" id="ending" hidden>
+    <q>「1つ目を書いたあとで止まったら、どうなりますか？」</q>
+    <p>続けて書きかえる命令は、あいだで止まると、半分だけが残ります。だれにも割り込まれなくても、止まるだけで起きます。まとめて確定したい書き込みは、1つのトランザクション(BEGIN から COMMIT まで)に入れておくと、途中で止まっても DB が全部を取り消します。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>トランザクションが守る性質は、頭文字を取って ACID と呼ばれます。全部できるか、全部なかったことになるか(原子性)。決まり(この絵では合計が変わらないこと)が守られた状態から、守られた状態へ移ること(整合性)。コミット前の変更がほかの人から見えないこと(分離性)。コミットした変更は、そのあと DB が止まっても残ること(永続性)。このレッスンは、主に原子性の話です。</li>
+        <li>PostgreSQL の文書には、BEGIN を書かないと、1つ1つの文が BEGIN と COMMIT にはさまれたものとして動く、と書かれています(自動コミット)。MySQL や SQL Server も、ふつうは同じ動きです。</li>
+        <li>PostgreSQL の文書には、接続が終わると、正常でも異常でも、開いているトランザクションはコミットされずにロールバックされる、と書かれています。DB のほうが止まったときも、再起動するときに記録(ログ)を使って、コミット済みの変更を残し、コミット前の変更を取り消します。</li>
+        <li>アプリのサーバーが電源ごと落ちると、DB が接続の切れたことに気づくまで、少し時間がかかることがあります。そのあいだも、コミット前の変更はほかの人から見えず、確定もしません。</li>
+        <li>止まるのは停電だけではありません。新しい版への入れかえ、メモリ不足、ほかの不具合、ネットワークの切断でも、アプリは途中で止まります。サーバーがたくさんあれば、どこかで毎日のように起きます。</li>
+        <li>止まるのではなく、2つ目の命令がエラーになったときは、アプリが ROLLBACK を送れば、そのトランザクションの変更を自分で取り消せます。多くのプログラムの部品(ライブラリ)には、まとめて BEGIN と COMMIT、エラーなら ROLLBACK を送ってくれる書き方があります。</li>
+        <li>トランザクションで取り消せるのは、その DB の中の変更だけです。メールの送信や、別のサービスへの依頼は、ロールバックしても取り消せません(レッスン「注文はあるのに、だれも発送を始めない」)。</li>
+        <li>レッスン「最後の1個のケーキ」は、ほかの人に割り込まれる話でした。このレッスンは、だれも割り込まなくても、途中で止まるだけで起きる話です。割り込みを防ぐには、トランザクションに加えて、ロックやどこまで見えなくするか(分離レベル)も考えます。</li>
+        <li>1つの UPDATE で何行も書きかえるときも、その1文が1つのトランザクションなので、途中で止まっても、半分の行だけが変わることはありません。</li>
+        <li>本物の銀行の送金は、もっと多くの記録や確認を通ります。このレッスンでは、表や列の名前を日本語にしました。名前、金額、会員番号は架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="hd-question" id="question"></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
