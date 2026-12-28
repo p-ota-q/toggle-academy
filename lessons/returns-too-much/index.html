@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3efe6">
+<title>画面には名前だけ。裏では、住所も届いていた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>口コミのページと、届いたレスポンス</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上がブラウザ(口コミのページ。開発者ツールで見ると、届いたレスポンスの投稿者の項目になる)。下がサーバー。
+       場面4と5では、同じ場所に、2つのサーバーや2つのコードを並べる -->
+  <figure class="stage" id="stage"></figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「画面に出していないものも、届いていませんか？」</q>
+    <p>画面に出ているものを見ても、何が届いたかは分かりません。ページを開いた人はだれでも、開発者ツールでレスポンスの中身を読めます。画面に要る項目だけをサーバーで選んで返す作りになっているかを確かめます。丸ごと返す作りでは、表に列を足した日から、その列も外へ出ていきます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>開発者ツールは、パソコンのブラウザ(Chrome、Edge、Firefox、Safari など)にあります。「ネットワーク」の欄で、ページが受け取ったレスポンスを1つずつ開いて読めます。自分のブラウザに届いたものを見るだけなので、特別な知識も許しもいりません。スマホのアプリでも、通信を見る道具を使えば同じように読めます。</li>
+        <li>この弱点は、OWASP API Security Top 10 の2019年版で「Excessive Data Exposure(過剰なデータ公開)」と呼ばれていました。2023年版では「API3:2023 Broken Object Property Level Authorization」にまとめられています。手引きは、画面の側で絞り込むことに頼らない、返す項目を選ぶ、to_json() のように丸ごと変換する書き方を避ける、返すデータを最小にする、レスポンスの形を決めて確かめる、と書いています。</li>
+        <li>SELECT * は「その時にある全部の列」を取り出します。DB から全部の列を取り出しただけでは、まだ外には出ません。出ていくのは、取り出したものをそのままレスポンスに入れたときです。このレッスンでは、分かりやすく1行にまとめました。</li>
+        <li>項目を選ぶ場所は、SELECT のほかにもあります。レスポンスを作るところで、返す項目だけを書いた形(DTO やシリアライザーと呼ばれます)に入れかえる作りがよく使われます。どちらでも、返す項目を1つずつ名前で書いているかを見ます。</li>
+        <li>丸ごと返す作りは、1行で書けて、画面に項目を足すときにサーバーを直さなくて済むので、よく使われます。試すときも画面は正しく見えるので、気づきにくいままです。</li>
+        <li>レスポンスに入れてよい項目の一覧をテストで決めておくと、だれかが列を足したときに、テストが止めて気づけます。</li>
+        <li>ログインした人だけが見られるページでも同じです。ログインした会員でも、ほかの会員の住所や電話番号を受け取ってよいわけではありません。</li>
+        <li>HTTPS は、通信の途中で盗み見られたり書きかえられたりするのを防ぎます。届いたブラウザの中では元に戻るので、受け取った人には読めます。</li>
+        <li>このレッスンのお店、会員、住所、電話番号、メールアドレスは、どれも架空のものです。コードは、仕組みが分かるように日本語で書いています。</li>
+        <li>確かめるのは、自分で作ったものか、確かめてよいと許しをもらったものだけにします。他人のサービスで見つけた情報を集めたり使ったりしてはいけません。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

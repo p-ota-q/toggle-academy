@@ -1,0 +1,129 @@
+/* 色の意味: 緑は「画面に出した項目」、赤の点線は「画面に出していないのに届いた項目」。黄色は、今動いたもの。どの場面でも同じにする */
+:root { --bg: #f3efe6; --ink: #2a2420; --used: #0d6b47; --used-bg: #e1f3ea; --leak: #b3122b; --leak-bg: #fff0f2; --lit: #ffd84d; --muted: #5e5750; --dev: #3a2f57; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
+.box-title { font-size: .68rem; font-weight: 700; color: var(--muted); line-height: 1.5; }
+
+.stage { margin: .45rem 0 0; display: grid; gap: 0; }
+
+/* ---- ブラウザ。画面(口コミのページ)と、開発者ツール(届いたレスポンス)を同じ窓で切りかえる ---- */
+.browser { overflow: hidden; border: 2px solid var(--ink); border-radius: 12px; background: #faf8f4; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: .4rem; min-height: 20px; padding: 0 .5rem; background: var(--ink); color: #fff; font-size: .7rem; font-weight: 700; line-height: 1.5; white-space: nowrap; transition: background-color .3s; }
+.browser.dev .bar { background: var(--dev); }
+.legend { display: flex; align-items: center; gap: .2rem; font-weight: 500; opacity: 0; transition: opacity .3s; }
+.browser.dev .legend { opacity: 1; }
+.sw { display: inline-block; width: .65rem; height: .65rem; margin-left: .25rem; border-radius: 3px; }
+.sw.used { background: var(--used-bg); border: 1.5px solid #7fd8ae; }
+.sw.leak { background: var(--leak-bg); border: 1.5px dashed #ff9aa8; }
+.reviews { display: grid; gap: .25rem; margin: 0; padding: .25rem; list-style: none; }
+/* まだ開いていないときも、3件分の高さを取っておき、届いたときに下のサーバーが動かないようにする */
+.reviews .empty { display: grid; place-items: center; height: calc(3 * 4.6rem + 2 * .25rem); border: 1.5px dashed #b9b0a3; border-radius: 10px; color: var(--muted); font-size: .8rem; }
+
+/* 1件の口コミ。表(画面)と裏(届いた投稿者の項目)を重ね、どちらでも同じ高さにする */
+.card { display: grid; grid-template-rows: auto 1fr; gap: .1rem; height: 4.6rem; padding: .2rem .4rem; border: 1.5px solid #e1d9cb; border-radius: 9px; background: #fff; overflow: hidden; }
+.card.fresh { animation: arrive .45s ease-out; }
+@keyframes arrive { from { translate: 0 6px; opacity: .3; } }
+.top { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.who { padding: 0 .45em; border: 1.5px solid transparent; border-radius: 6px; font-size: .85rem; font-weight: 800; line-height: 1.45; transition: border-color .3s, background-color .3s, color .3s; }
+.card.dev .who { border-color: var(--used); background: var(--used-bg); color: var(--used); }
+.slot { display: grid; min-width: 0; }
+.slot > * { grid-area: 1 / 1; margin: 0; transition: opacity .3s; }
+.slot.right { justify-items: end; }
+.slot .rear { opacity: 0; }
+.card.dev .slot .face { opacity: 0; }
+.card.dev .slot .rear { opacity: 1; }
+.stars { color: #a86a00; font-size: .78rem; letter-spacing: .04em; white-space: nowrap; }
+.text { font-size: .8rem; line-height: 1.4; }
+.chips { display: flex; flex-wrap: wrap; align-content: start; gap: .15rem .25rem; }
+.chip { display: inline-flex; align-items: baseline; gap: .25em; padding: 0 .35em; border: 1.5px dashed var(--leak); border-radius: 5px; background: var(--leak-bg); color: var(--leak); font: 700 .66rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; white-space: nowrap; transition: background-color .3s; }
+.chip .key { font: 700 .6rem/1.45 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; color: #861326; }
+.chip.new { border-style: solid; background: var(--lit); color: var(--ink); }
+.chip.new .key { color: var(--ink); }
+.none { font-size: .72rem; color: var(--muted); }
+
+/* 場面3: 画面のコード(ブラウザの中で動く) */
+.screen-code { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; margin: 0 .25rem .25rem; padding: .05rem .4rem; border-radius: 6px; background: #fff; font-size: .74rem; line-height: 1.5; transition: background-color .3s; }
+.screen-code.added { background: var(--lit); }
+
+/* ---- ブラウザとサーバーのあいだ ---- */
+.lane { display: flex; justify-content: center; align-items: center; gap: .5rem; height: 22px; margin: 0; font-size: .78rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.lane .quiet { color: var(--muted); font-weight: 500; }
+.lane .arrow { font-size: 1rem; font-weight: 900; line-height: 1; }
+.lane.up .arrow { animation: rise .6s ease-out; }
+.lane.down .arrow { animation: fall .6s ease-out; }
+.lane.locked .what { padding: 0 .45em; border-radius: 5px; background: var(--ink); color: #fff; }
+@keyframes rise { from { translate: 0 8px; opacity: 0; } }
+@keyframes fall { from { translate: 0 -8px; opacity: 0; } }
+
+/* ---- サーバー ---- */
+.server { position: relative; padding: .2rem .5rem .3rem; border: 2px solid var(--ink); border-radius: 12px; background: #fff; }
+.server-title { display: inline-block; padding: 0 .4rem; border-radius: 6px; background: var(--ink); color: #fff; font-size: .7rem; font-weight: 800; line-height: 1.6; }
+.table { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; margin-top: .15rem; padding: .1rem .2rem; border-radius: 6px; transition: box-shadow .3s, background-color .3s; }
+.table .box-title { margin-right: .15rem; }
+.table.read { background: #fff8d6; box-shadow: 0 0 0 2px var(--lit); }
+.col { padding: 0 .4em; border: 1.5px solid #9b9184; border-radius: 5px; font-size: .7rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.col.new { border-color: var(--ink); background: var(--lit); animation: grow .4s ease-out; }
+@keyframes grow { from { scale: .6; opacity: 0; } }
+
+/* サーバーのコード(場面3) */
+.code { margin-top: .15rem; }
+.line { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: 30px; padding: .05rem 1.9rem .05rem .3rem; border-radius: 6px; transition: background-color .3s; }
+.line code { font-size: .68rem; font-weight: 700; line-height: 1.45; white-space: pre-wrap; }
+.line.lit { background: var(--lit); }
+.line.added { box-shadow: inset 4px 0 0 var(--used); background: var(--used-bg); }
+.line.added.lit { background: var(--lit); }
+.explain { flex-basis: 100%; font-size: .8rem; }
+.explain summary { position: absolute; top: 1px; right: 2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain[open] summary { background: var(--ink); color: #fff; }
+.explain p { margin: .2rem 0 .15rem; padding-top: .25rem; border-top: 1.5px dashed rgb(42 36 32 / .3); line-height: 1.55; font-weight: 500; }
+
+/* ---- 場面4: 直す前と、直したあとのサーバー ---- */
+.sides { display: grid; gap: .35rem; }
+.side-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4rem; margin-bottom: .1rem; font-size: .74rem; line-height: 1.5; }
+.side-name { font-weight: 800; }
+.side-head code { padding: 0 .3em; border-radius: 5px; background: #fff; font-size: .7rem; font-weight: 700; transition: background-color .3s; }
+.side.lit .side-head code { background: var(--lit); }
+.sides + .lane + .server { margin-top: 0; }
+
+/* ---- 場面5: 2つのコード ---- */
+.codes { display: grid; gap: .3rem; margin-bottom: .4rem; }
+.codecard { padding: .2rem .5rem .3rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff; transition: background-color .3s, box-shadow .3s; }
+.codecard.picked { background: #fff8d6; box-shadow: 0 0 0 3px var(--lit); }
+.nth { font-size: .72rem; font-weight: 800; line-height: 1.5; }
+.codecard code { display: block; font-size: .74rem; line-height: 1.5; white-space: pre-wrap; }
+.codecard .key-line { font-weight: 800; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった絵のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; text-decoration: none; display: grid; place-items: center; }
+.controls button:disabled { opacity: .55; }
+/* 先へ進むボタンと「答えを見る」は、答えのボタンの下の段に置く。答えのボタンが狭くならないように */
+.controls .go { flex-basis: 100%; background: var(--used); }
+.controls .quiet { flex-basis: 100%; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、絵と操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; }
+  .controls button, .controls a { min-height: 46px; }
+  .voice { margin-top: .45rem; padding: .4rem .7rem; font-size: .92rem; }
+}
