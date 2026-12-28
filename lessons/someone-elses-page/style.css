@@ -27,10 +27,11 @@ h1 { font-size: 1rem; }
 .screen[data-for=a] { background: var(--a-bg); color: #13306e; }
 .screen[data-for=b] { background: var(--b-bg); color: #6e2d06; }
 .screen[data-for=all] { background: var(--all-bg); color: #03452f; }
-.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .2rem; }
-.page-title { font-size: .74rem; }
+/* 題名と「〇〇さんの情報」の札は1行に並べる。札が下の行に落ちると、住所が画面からはみ出して見えなくなる */
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: .15rem; min-width: 0; }
+.page-title { min-width: 0; overflow: hidden; font-size: .7rem; white-space: nowrap; }
 .whose:empty { display: none; }
-.whose { padding: 0 .35em; border-radius: 99px; background: var(--bad); color: #fff; font-size: .62rem; font-weight: 800; white-space: nowrap; }
+.whose { flex: none; padding: 0 .3em; border-radius: 99px; background: var(--bad); color: #fff; font-size: .56rem; font-weight: 800; white-space: nowrap; }
 .phone.leak .screen { box-shadow: inset 0 0 0 2.5px var(--bad); }
 .time { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3em; font-size: .66rem; font-weight: 700; color: var(--muted); }
 .time b { font-size: .85rem; color: var(--ink); }
