@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef1e6">
+<title>画面では止めたのに、マイナス3個の注文が入った | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>注文画面のチェック</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 上の左がお客さんのスマホ、右がリクエストを作って送る道具。下がお店のサーバー。
+       画面のチェックはスマホの枠の中に、サーバーのチェックはサーバーのコードの中に描く。チェックが「どこで動くか」を、置き場所で見せる。
+       だいだいは送る人が書いた値(リクエスト)、緑はお店の DB の値。どの場面でも同じ色にする -->
+  <figure class="stage" id="stage">
+    <div class="senders">
+      <section class="sender phone" id="phone">
+        <p class="who">お客さんのスマホ</p>
+        <div class="screen" id="screen"></div>
+        <p class="guard" id="guard"></p>
+        <p class="status" id="phone-status"></p>
+      </section>
+      <section class="sender tool" id="tool">
+        <p class="who" id="tool-who"></p>
+        <div class="slip" id="slip"></div>
+        <p class="status" id="tool-status"></p>
+      </section>
+    </div>
+    <div class="road" id="road">
+      <p class="lane" id="lane-phone"></p>
+      <p class="lane" id="lane-tool"></p>
+    </div>
+    <section class="server" id="server">
+      <p class="who">お店のサーバー</p>
+      <div class="server-body">
+        <ol class="code" id="code" aria-label="サーバーのコード"></ol>
+        <div class="db" id="db"></div>
+      </div>
+    </section>
+  </figure>
+  <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「そのチェックは、サーバーでもしていますか。値段は、だれが決めていますか？」</q>
+    <p>画面のチェックは、お店から届いたプログラムがお客さんのスマホの中で動かしています。リクエストはその画面を通さなくても送れるので、サーバーは届いた個数や日付を、自分のコードで確かめてから使います。画面のチェックは、送る前にその場で知らせる親切として残します。</p>
+    <p>このお店は値段を DB から取っていましたが、個数を確かめていなかったので、マイナスの個数で安く買えてしまいました。値段や割引のように金額を決める値は、リクエストから受け取らずにサーバーが決めます(<a href="../changed-price-on-screen/index.html">画面の値段を、1円に書きかえた。1円で、買えますか</a>)。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>画面のチェックは、入力欄の <code>min</code>、<code>max</code> のような HTML の指定や、JavaScript で作ります。ブラウザは送る前に確かめますが、それはお客さんの手元で行うことなので、リクエストを自分で作って送れば通りません。スマホのアプリでも同じで、アプリの中のチェックはお客さんの端末で動きます。</li>
+        <li>リクエストを作って送る道具は、開発者がふつうに使っているものです。ブラウザの開発者ツール、curl のようなコマンド、通信の中身を見たり書きかえたりする道具などがあります。</li>
+        <li>サーバーは、届いたリクエストがどの画面から来たかを確かめられません。「送り元」のような値(Origin、Referer、User-Agent などのヘッダー)も、ブラウザ以外の道具なら自由に書けます。</li>
+        <li>確かめるのは、範囲だけではありません。数か、整数か(1.5個)、選べる値か(ないサイズ)、長さ(プレートの文字数)、在庫があるか、その人が頼んでよいものか、なども確かめます。</li>
+        <li>画面とサーバーで決まりがずれると、画面では通るのにサーバーで断られる、ということが起きます。決まりは1か所に書いて、両方で同じものを使う作りもあります。</li>
+        <li>中身がおかしいリクエストには、400(Bad Request)や 422 の番号で断り、何がおかしいかを返します。画面はその返事を見て、お客さんに知らせます。</li>
+        <li>セキュリティの手引きでも、同じことが言われています。OWASP の入力検証の手引きは、画面側の確かめは回避できるので、データを使う前にサーバー側で確かめるよう書いています。弱点の一覧の CWE にも、サーバーでするべき守りを画面側に任せる(CWE-602)という項目があります。</li>
+        <li>この絵では、スマホとサーバーの間の通り道は、リクエストを運ぶだけにしています。通り道でリクエストを調べる仕組み(WAF など)もありますが、「焼き菓子は0〜5個」のようなお店の決まりは知りません。守りの中心は、サーバーのコードです。</li>
+        <li>同じ時間に注文が何件も届くと、確かめたあとに在庫が変わることがあります。確かめるコードを書いても、それだけでは防げないこともあります(D07「確かめるコードを書いたのに、同じ会員が2人いる」)。</li>
+        <li>このレッスンのサーバーのコードは、仕組みが分かるように日本語で書いています。本物のコードはプログラムの言葉で書きます。</li>
+        <li>自分の作ったものを確かめるのは大切です。ただし、本当のお店に、決まりを外したリクエストを送ってはいけません。通ってしまっても、法律にふれることがあります。確かめるのは、自分で作ったものか、確かめてよいと許しをもらったものだけにします。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
