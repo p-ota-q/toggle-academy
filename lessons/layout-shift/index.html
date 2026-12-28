@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#dfe4dc">
+<title>「戻る」を押したつもりが、「買う」を押していた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>お店のページ</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 左がスマホの画面。右は、だれのスマホか、起きた順、押されたボタンの結果。下は、そのページの HTML -->
+  <section class="stage" id="stage" aria-label="スマホの画面と、起きた順" hidden>
+    <div class="row">
+      <div class="phone" aria-hidden="true">
+        <p class="bar" id="bar"></p>
+        <div class="screen" id="screen"></div>
+      </div>
+      <div class="side">
+        <p class="who" id="who"></p>
+        <p class="side-title">起きた順</p>
+        <ol class="events" id="events" aria-live="polite"></ol>
+        <p class="outcome" id="outcome" aria-live="polite"></p>
+      </div>
+    </div>
+    <ol class="code" id="code" aria-label="ページの HTML" hidden></ol>
+  </section>
+  <!-- 答えの理由や結果は、変わった画面のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「遅い回線で開いたとき、後から動くものはありませんか？」</q>
+    <p>ブラウザは、届いたものから順に描きます。大きさの分からない画像や広告は、届いた瞬間に場所を取り、下の中身を押し下げます。指を下ろす直前にそれが起きると、押すつもりのなかったボタンを押してしまいます。作った人の速い回線では、全部がほとんど同時に届くので気づきません。</p>
+    <p>このずれを<button type="button" class="term" data-term="layoutshift" aria-expanded="false">レイアウトシフト</button>と呼び、ずれの大きさを表す数を<button type="button" class="term" data-term="cls" aria-expanded="false">CLS</button>と呼びます。CLS は、ページの使いやすさを測る<button type="button" class="term" data-term="cwv" aria-expanded="false">Core Web Vitals</button>の1つです。画面の案や、できあがったページを見たら、遅い回線で開いたときに後から動くものがないかを聞いてください。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>img に width と height を書くと、CSS で幅を画面に合わせて変え、高さを auto にしても、今の主なブラウザはその比から高さを出し、画像が届く前に場所を空けます。CSS の <code>aspect-ratio</code> で比を決めても、同じことができます。</li>
+        <li>画像のほかにも、広告、あとから差しこむお知らせ、ほかのサイトの埋めこみ(動画や地図など)、Web フォントの読み込みで、ずれが起きることがあります。あとから入るものには、先に高さを決めた枠を用意します。</li>
+        <li>画像を軽くする<button type="button" class="term" data-term="imageopt" aria-expanded="false">画像の最適化</button>は、表示を速くするのに役立ちます。ただ、それだけではずれは消えません。大きさを書くことと、軽くすることは、別々に要ります。</li>
+        <li>画像は、ブラウザが HTML の中の img の行を読んでから頼むので、ふつうは HTML より後に届きます。先読みの指定やキャッシュで早く届くこともありますが、遅い回線ではあてにできません。</li>
+        <li>CLS は、ずれた範囲の広さと、ずれた距離から計算します。0.1 以下がよいとされます。押したり文字を打ったりした直後 0.5 秒のずれは、操作の結果として数えません。このレッスンのずれは、指が届く前に起きているので数えられます。</li>
+        <li>Chrome の開発者ツールで回線を遅くして開くと、作った人の手元でもずれを見られます。開発者ツールの Performance パネルでは、どこがどれだけずれたかも分かります。</li>
+        <li>作った人は、同じパソコンで動く試しのサーバーや、速い回線で開くことが多く、画像も前に開いたときに残したもの(キャッシュ)から出ることがあります。だから、何度開いてもずれが見えません。</li>
+        <li>実際のブラウザは、HTML を少しずつ読みながら描き、CSS がそろうまで描くのを待つこともあります。このレッスンでは、HTML と CSS がまとめて届いたことにしています。</li>
+        <li>このレッスンでは、指が画面に届く少し前に画像が届くようにしています。実際に届く時間は、回線やサーバーの混み具合で変わります。押す瞬間と重なった人だけが押しまちがえるので、作った人が何度か試しても見つけにくいのです。</li>
+        <li>1回押すだけで注文が確定するボタンは、押しまちがえたときの困りごとが大きいので、確認の画面を出す、すぐ取り消せるようにする、といった守りも合わせて考えます。</li>
+        <li>このレッスンのお店、商品、記事は、どれも架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている画面のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
