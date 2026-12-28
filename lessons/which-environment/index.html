@@ -13,7 +13,7 @@
 </head>
 <body>
 <header>
-  <a class="back" href="../../index.html">トップへ</a>
+  <a class="ta-back" href="../../index.html">トップへ</a>
   <h1>クーポンを試しに配る</h1>
 </header>
 <main>
@@ -62,8 +62,8 @@
   <p class="voice" id="voice" aria-live="polite"></p>
   <section class="ending" id="ending" hidden>
     <q>「今つながっているのは、本番ですか、開発環境ですか？」</q>
-    <p><button type="button" class="term" data-term="prod" aria-expanded="false">本番環境</button>と<button type="button" class="term" data-term="dev" aria-expanded="false">開発環境</button>では、同じコードが動いています。違うのは、設定ファイルに書いたつなぎ先です。画面に出る「開発環境」の表示は設定の1行を出しているだけで、DB やメールの行き先は決めません。</p>
-    <p>本番に出す前に、本番とできるだけ同じ作りで最後に確かめる<button type="button" class="term" data-term="staging" aria-expanded="false">ステージング環境</button>を置くこともあります。どの環境でも、試しに動かすと聞いたら、つなぎ先を聞いてください。「間違えてつないだとき、何が止めてくれますか？」と続けて聞くと、気をつけることだけに頼っていないかが分かります。</p>
+    <p><button type="button" class="ta-term" data-term="prod" aria-expanded="false">本番環境</button>と<button type="button" class="ta-term" data-term="dev" aria-expanded="false">開発環境</button>では、同じコードが動いています。違うのは、設定ファイルに書いたつなぎ先です。画面に出る「開発環境」の表示は設定の1行を出しているだけで、DB やメールの行き先は決めません。</p>
+    <p>本番に出す前に、本番とできるだけ同じ作りで最後に確かめる<button type="button" class="ta-term" data-term="staging" aria-expanded="false">ステージング環境</button>を置くこともあります。どの環境でも、試しに動かすと聞いたら、つなぎ先を聞いてください。「間違えてつないだとき、何が止めてくれますか？」と続けて聞くと、気をつけることだけに頼っていないかが分かります。</p>
     <details>
       <summary>もう少し詳しく</summary>
       <ul>
@@ -81,7 +81,7 @@
   </section>
   <!-- 操作は、見ている絵のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
   <section class="panel" id="panel" aria-label="操作">
-    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <button type="button" id="scene-back" hidden>← 1つ前の場面</button>
     <div class="controls" id="controls"></div>
   </section>
 </main>
