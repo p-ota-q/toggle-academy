@@ -96,7 +96,7 @@ export function checkLesson({ slug, files }: Lesson, listed: Set<string>): strin
 
 /* ---- 勤務先や個人が分かる情報、本物の宛先 ---- */
 const FAKE_HOST = /(^|\.)(example(\.(com|net|org|jp|co\.jp))?|test|invalid|localhost)$/
-const KNOWN_HOST = new Set(['www.w3.org', 'github.com', 'p-ota-q.github.io', 'claude.com', 'claude.ai', 'claude.site', 'docs.github.com', 'code.claude.com', 'creativecommons.org', 'registry.npmjs.org'])
+const KNOWN_HOST = new Set(['www.w3.org', 'www.sitemaps.org', 'github.com', 'p-ota-q.github.io', 'claude.com', 'claude.ai', 'claude.site', 'docs.github.com', 'code.claude.com', 'creativecommons.org', 'registry.npmjs.org'])
 /** 説明のために取ってある住所か、家や会社の中だけで使う住所 */
 const FAKE_IP = /^(192\.0\.2|198\.51\.100|203\.0\.113|10\.\d+\.\d+|192\.168\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+|127\.\d+\.\d+|169\.254\.\d+|0\.0\.0|255\.255\.\d+|224\.0\.0)\./
 
@@ -206,8 +206,22 @@ export function checkBuiltHtml(file: string, html: string, exists: (path: string
   if (csp !== CSP) say(csp ? '通信を止める設定(CSP)が、決めた内容と違います' : '通信を止める設定(CSP)がありません')
   if (/<script(?![^>]*\ssrc=)[^>]*>/.test(html)) say('HTML の中に直接書いたプログラムは、CSP で動きません')
   if (/\son[a-z]+="/.test(html)) say('onclick などを HTML に直接書いても、CSP で動きません')
+  // 検索や SNS のための情報(site/meta.ts)。canonical だけは絶対アドレスで書く決まりなので、読み込みの確かめから外し、指す先があるかを見る
+  const SITE = 'https://p-ota-q.github.io/toggle-academy/'
+  const canonical = html.match(/<link rel="canonical" href="([^"]*)">/)?.[1]
+  if (file !== '404.html') {
+    if (!canonical) say('検索のための canonical がありません(site/meta.ts)')
+    else if (!canonical.startsWith(SITE)) say(`canonical が公開の場所を指していません(${canonical})`)
+    else {
+      const path = canonical.slice(SITE.length)
+      if (!exists(path === '' || path.endsWith('/') ? `${path}index.html` : path)) say(`canonical の指す先がありません(${canonical})`)
+    }
+    if (!/<meta name="description" content="[^"]+">/.test(html)) say('検索結果に出る説明(description)がありません')
+    if (!/<meta property="og:title" content="[^"]+">/.test(html)) say('SNS で共有したときの題名(og:title)がありません')
+  }
   for (const { tag, value } of [...attributes(html, 'href'), ...attributes(html, 'src'), ...attributes(html, 'poster')]) {
     if (value.startsWith('data:')) continue
+    if (tag === 'link' && value === canonical) continue
     if (/^[a-z][a-z0-9+.-]*:|^\/\//i.test(value)) {
       if (tag !== 'a') say(`<${tag}> が外部から読み込みます(${value})`)
       else if (!value.startsWith('https://')) say(`リンクは https にします(${value})`)
