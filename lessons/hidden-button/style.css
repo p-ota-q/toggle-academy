@@ -1,0 +1,133 @@
+/* 色の意味: 青は管理者、紫は会員。赤は「消した」、緑は「断った」。どの場面でも同じにする */
+:root { --bg: #eef1f6; --ink: #1c2333; --admin: #1f5fa8; --member: #74378f; --bad: #c4122f; --ok: #0f7b3e; --muted: #535a68; --lit: #ffd84d; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+code { font-family: inherit; }
+
+/* ---- 絵: スマホ ---- */
+.stage { margin: .5rem 0 0; }
+.phones { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; }
+.phone { display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: #fff; transition: opacity .25s; }
+.owner { padding: .05rem .3rem; color: #fff; font-size: .74rem; font-weight: 700; text-align: center; line-height: 1.6; }
+#phone-admin .owner { background: var(--admin); }
+#phone-member .owner { background: var(--member); }
+/* 掲示板の画面。投稿が減っても、下の JS とサーバーが動かないように、3件分の高さを取っておく */
+.board { display: grid; align-content: start; gap: .15rem; min-height: calc(3 * 1.4rem + .3rem + .5rem); margin: 0; padding: .25rem .35rem; list-style: none; transition: opacity .25s; }
+.board.fresh { animation: arrive .45s ease-out; }
+.board.unused { opacity: .45; }
+.post { display: flex; align-items: center; justify-content: space-between; gap: .25rem; min-height: 1.4rem; padding: 0 .3rem; border-radius: 6px; background: #f2f4f8; font-size: .76rem; line-height: 1.3; }
+.post .title { min-width: 0; }
+.del { flex: none; padding: 0 .4em; border-radius: 5px; background: var(--admin); color: #fff; font-size: .68rem; font-weight: 700; line-height: 1.6; white-space: nowrap; transition: box-shadow .25s, background-color .25s; }
+.del.lit { box-shadow: 0 0 0 3px var(--lit), 0 0 0 4.5px var(--ink); }
+@keyframes arrive { from { translate: 0 6px; opacity: .3; } }
+
+/* 画面の裏で動く、配られた JS */
+/* 開いても閉じても同じ高さにして、下のサーバーが動かないようにする。2台の高さがそろうように、残りを埋める */
+.js { flex: 1; min-height: 3.5rem; padding: .2rem .35rem .3rem; background: var(--ink); color: #e9ecf3; }
+.js-title { font-size: .66rem; font-weight: 700; color: #aab1c0; line-height: 1.4; }
+.js-closed { display: grid; place-items: center; min-height: 2.05rem; border: 1.5px dashed #6b7385; border-radius: 6px; color: #aab1c0; font-size: .7rem; }
+.js-line { display: block; padding: 0 .25rem; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; font-size: .68rem; line-height: 1.5; transition: background-color .25s, color .25s; }
+.js-line.lit { background: var(--lit); color: var(--ink); font-weight: 700; }
+.js-line.gone { border: 1.5px dashed #6b7385; color: #aab1c0; }
+.js.scrambled .js-line { letter-spacing: .02em; }
+
+/* サーバーから画面は見えないことを示す覆い */
+.blind { position: absolute; inset: -2px; display: grid; place-items: center; padding: .5rem; border-radius: 14px; background: rgb(28 35 51 / .82); color: #fff; font-size: .9rem; font-weight: 700; text-align: center; }
+.phones.covered .phone { opacity: .5; }
+
+/* スマホとサーバーのあいだ */
+.lane { display: flex; justify-content: center; align-items: center; gap: .5rem; height: 26px; margin: .1rem 0; font-size: .8rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.lane .quiet { color: var(--muted); font-weight: 500; }
+.lane.from-admin { justify-content: flex-start; padding-left: .5rem; }
+.lane.from-member { justify-content: flex-end; padding-right: .5rem; }
+.lane.down.from-admin .what, .lane.down.from-admin .arrow { color: var(--admin); }
+.lane.down.from-member .what, .lane.down.from-member .arrow { color: var(--member); }
+.lane .arrow { font-size: 1rem; font-weight: 900; line-height: 1; }
+.lane.up .arrow { animation: rise .6s ease-out; }
+.lane.down .arrow { animation: fall .6s ease-out; }
+@keyframes rise { from { translate: 0 10px; opacity: 0; } }
+@keyframes fall { from { translate: 0 -10px; opacity: 0; } }
+
+/* ---- 絵: サーバー ---- */
+.server { position: relative; padding: .3rem .5rem .4rem; border: 2px solid var(--ink); border-radius: 14px; background: #fbfcfe; }
+/* サーバーの名前は、「届いたリクエスト」と同じ行の右に置き、高さを取らない */
+.server-title { position: absolute; top: .3rem; right: .5rem; padding: 0 .4rem; border-radius: 6px; background: var(--ink); color: #fff; font-size: .74rem; font-weight: 800; line-height: 1.6; }
+.box-title { font-size: .7rem; font-weight: 700; color: var(--muted); line-height: 1.5; }
+.inbox { min-height: calc(1.05rem + 1.15rem + 1.1rem + .6rem); }
+.inbox .empty { font-size: .74rem; color: var(--muted); }
+.slips { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .35rem; }
+.slip { position: relative; padding: .15rem .35rem .25rem; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; }
+.slip.fresh { animation: arrive .45s ease-out; }
+.slip-title { font-size: .7rem; font-weight: 800; line-height: 1.5; }
+.cells { display: flex; flex-wrap: wrap; gap: .1rem .25rem; }
+.cell { display: inline-flex; gap: .25rem; padding: 0 .3rem; border-radius: 5px; background: #f2f4f8; font-size: .72rem; line-height: 1.55; white-space: nowrap; transition: background-color .25s, box-shadow .25s; }
+.cell.lit { background: #fff3c2; box-shadow: inset 0 0 0 2px var(--ink); }
+.slip-tag { position: absolute; top: .15rem; right: .3rem; padding: 0 .45em; border-radius: 5px; background: #fff3c2; box-shadow: inset 0 0 0 1.5px var(--ink); font-size: .7rem; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+.slip-tag.admin { background: var(--admin); color: #fff; box-shadow: none; }
+.slip-tag.member { background: var(--member); color: #fff; box-shadow: none; }
+.stamp { position: absolute; top: .15rem; right: .3rem; padding: 0 .45em; border-radius: 5px; color: #fff; font-size: .7rem; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+.stamp.deleted { background: var(--bad); }
+.stamp.refused { background: var(--ok); }
+
+.code { margin-top: .3rem; padding: .15rem .4rem .3rem; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1.5px #c9cfdb; }
+.code .line { display: block; padding: 0 .25rem; border-radius: 5px; font-size: .8rem; font-weight: 600; line-height: 1.5; transition: background-color .25s; }
+.code .line.indent { padding-left: 1.1rem; }
+.code .line.lit { background: #fff3c2; box-shadow: inset 0 0 0 2px var(--ink); }
+.code .line.added { color: var(--ok); }
+.code .line.added::before { content: "＋"; margin-left: -1rem; margin-right: .1rem; font-weight: 800; }
+
+.accounts { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .35rem; margin-top: .3rem; }
+.acct { display: inline-flex; gap: .3rem; padding: 0 .4rem; border-radius: 5px; background: #f2f4f8; font-size: .72rem; line-height: 1.6; white-space: nowrap; transition: background-color .25s, box-shadow .25s; }
+.acct b { font-weight: 800; }
+.acct.lit { background: #fff3c2; box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 最後の場面: 3つのサーバーのコード */
+.cards .card { display: flex; gap: .4rem; margin-top: .2rem; padding: .15rem .35rem; border: 2px solid #d3d8e2; border-radius: 10px; transition: border-color .25s, background-color .25s; }
+.cards .card.picked { border-color: var(--ink); background: #fbfcfe; }
+.cards .nth { flex: none; align-self: start; margin-top: .15rem; padding: 0 .4em; border-radius: 6px; background: var(--ink); color: #fff; font-size: .7rem; font-weight: 700; line-height: 1.7; white-space: nowrap; }
+.cards .card-code { min-width: 0; }
+.cards .line { font-size: .78rem; line-height: 1.5; }
+.cards .line.indent { padding-left: .8rem; }
+.stage.check .inbox { min-height: 0; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった絵のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .6rem; padding: .5rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 48px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; display: grid; place-items: center; }
+.controls button:disabled { opacity: .55; }
+/* ボタンの文字が折れるときは、行の長さをそろえて、最後の行が1文字だけにならないようにする(W19) */
+.controls button { text-wrap: balance; }
+.controls .go { flex-basis: 100%; background: var(--ok); }
+/* 答えを見る、次へは、答えのボタンの下の段に置く。答えのボタンの幅を変えないため */
+.controls .quiet { flex-basis: 100%; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 背の低い画面でも、スマホとサーバーが、下の操作欄の上になるべく収まるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; }
+  .lane { height: 24px; margin: .05rem 0; }
+  .controls button, .controls a { min-height: 44px; }
+}
+/* もっと背の低い画面(ブラウザのバーが出たスマホ)では、掲示板と JS をさらに詰め、サーバーのコードが操作欄の上に見えるようにする(W26) */
+@media (max-height: 600px) {
+  .mission { line-height: 1.4; }
+  .board { min-height: calc(3 * 1.25rem + .3rem + .4rem); padding-block: .2rem; }
+  .post { min-height: 1.25rem; }
+  .code .line { line-height: 1.4; }
+}
