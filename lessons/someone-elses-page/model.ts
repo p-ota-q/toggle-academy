@@ -3,9 +3,9 @@
 
 export type Who = 'a' | 'b'
 
-export const PERSON: Record<Who, { name: string; address: string; cart: string; order: string }> = {
-  a: { name: '青木', address: 'かもめ市 みなと町 3-1', cart: 'コーヒー豆 2袋', order: '注文 コーヒー豆 2袋' },
-  b: { name: '坂本', address: 'つばめ市 ひばり台 8-5', cart: '紅茶の葉 1缶', order: '注文 紅茶の葉 1缶' },
+export const PERSON: Record<Who, { name: string; address: string; cart: string }> = {
+  a: { name: '青木', address: 'かもめ市 みなと町 3-1', cart: 'コーヒー豆 2袋' },
+  b: { name: '坂本', address: 'つばめ市 ひばり台 8-5', cart: '紅茶の葉 1缶' },
 }
 
 /** お店のページ */
@@ -13,8 +13,8 @@ export type Page = 'mypage' | 'cart' | 'product' | 'order'
 export const URL_OF: Record<Page, string> = {
   mypage: '/mypage',
   cart: '/cart',
-  product: '/items/beans',
-  order: '/order/confirm',
+  product: '/beans',
+  order: '/order',
 }
 export const TITLE: Record<Page, string> = { mypage: 'マイページ', cart: 'カート', product: 'コーヒー豆', order: '注文の確認' }
 /** 開く人によって中身が変わるページか */
@@ -25,7 +25,7 @@ export function content(page: Page, owner: Who): string[] {
   const p = PERSON[owner]
   if (page === 'mypage') return [`${p.name} 様`, p.address]
   if (page === 'cart') return [`${p.name} 様`, p.cart]
-  if (page === 'order') return [p.order, `お届け先 ${p.address}`]
+  if (page === 'order') return [`お届け先 ${p.name} 様`, p.address]
   return ['980円', '在庫あり']
 }
 

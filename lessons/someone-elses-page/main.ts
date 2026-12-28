@@ -46,7 +46,7 @@ const MISSION = {
   alone: `マイページを速く出すため、${term('server', 'サーバー')}の手前に共用の${term('cache', 'キャッシュ')}を置きました。作った青木さんが、自分で試します。`,
   other: `坂本さんも、自分のスマホでマイページを開きます。${term('request', 'リクエスト')}の${term('cookie', 'Cookie')}には、坂本さんのしるしが入っています。`,
   key: `キャッシュは、届いたリクエストから目印を作り、同じ目印の写しがあれば返します。この目印を${term('key', 'キャッシュキー')}と呼びます。`,
-  fix: `坂本さんに青木さんのページが渡らないように、作りを直します。坂本さんは、青木さんの${nb(`${LATER}秒後`)}に開きます。`,
+  fix: `作りを直して、坂本さんに青木さんのページが渡らないようにします。坂本さんは、青木さんの${nb(`${LATER}秒後`)}に開きます。`,
   pick: '速くするため、お店のほかのページも、共用のキャッシュに置こうと考えています。',
   ending: '人によって中身が変わるページを、キャッシュで速くすると聞いたら、こう聞いてみましょう。',
 }
@@ -55,7 +55,7 @@ steadyText(mission, Object.values(MISSION))
 /** ボタンのすぐ上の短い問い(40字まで) */
 const ASK = {
   other: '坂本さんの画面には、だれの住所が出るでしょう？',
-  key: 'このキャッシュのキャッシュキーは、リクエストのどこ？',
+  key: 'キャッシュキーは、リクエストのどこでしょう？',
   fix: 'どう直せば、坂本さんに坂本さんのページが出る？',
   pick: '共用のキャッシュに置いてよいページは？',
 }
@@ -139,7 +139,11 @@ function showPage(step: Step) {
   const mark = document.createElement('span')
   mark.className = 'whose'
   mark.textContent = leak ? `${PERSON[step.shownFor].name}さんの情報` : ''
-  screen.replaceChildren(title, ...rows, mark)
+  // 別の人の情報が出たら、ページの題名の横に札を出す
+  const head = document.createElement('span')
+  head.className = 'page-head'
+  head.append(title, mark)
+  screen.replaceChildren(head, ...rows)
   screen.dataset.for = PERSONAL[step.page] ? step.shownFor : 'all'
   p.classList.toggle('leak', leak)
   screen.setAttribute('aria-label', `${TITLE[step.page]}。${lines.join('、')}${leak ? `。${PERSON[step.shownFor].name}さんの情報です` : ''}`)
@@ -426,7 +430,7 @@ function scenePick(alive: Alive) {
   const WHY: Partial<Record<Page, string>> = {
     cart: '坂本さんの画面に、青木さんのカートの中身が出ました。カートは、開く人によって中身が変わります。',
     product: `商品ページは、だれが開いても同じ中身なので、青木さんのリクエストで作った写しを渡しても困りません。坂本さんの表示は${nb('0.05秒')}でした。`,
-    order: '坂本さんの画面に、青木さんの注文と、お届け先の住所が出ました。',
+    order: '坂本さんの画面に、青木さんの注文のお届け先として、名前と住所が出ました。',
   }
   const choose = async (page: Page, reveal = false) => {
     lockControls()
