@@ -18,7 +18,7 @@ h1 { font-size: 1rem; }
 .stored-title { margin-top: .15rem; font-size: .7rem; font-weight: 700; color: var(--user); }
 .stored { padding: .2rem .4rem; border-radius: 8px; background: var(--user-bg); font: 600 .8rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Noto Sans JP", monospace; }
 .orders { font-size: .75rem; color: #4a5148; }
-.check { min-height: 1.5rem; font-size: .78rem; font-weight: 700; visibility: hidden; }
+.check { min-height: 1.3rem; line-height: 1.6; font-size: .78rem; font-weight: 700; visibility: hidden; }
 .check.show { visibility: visible; }
 .key { display: inline-block; padding: 0 .4em; border-radius: 99px; background: var(--key-bg); color: var(--key); font-size: .72rem; font-weight: 700; line-height: 1.6; white-space: nowrap; }
 
@@ -78,24 +78,26 @@ h1 { font-size: 1rem; }
 .frame .ran { justify-self: start; }
 
 .code { margin: .5rem 0 0; padding: .3rem; list-style: none; background: #fff; border-radius: 14px; counter-reset: line; }
-.line { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: 34px; padding: .05rem .2rem .05rem 1.6rem; border-radius: 8px; }
+.line { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: 26px; padding: 0 .2rem 0 1.6rem; border-radius: 8px; }
+.line:has(.pick) { padding-block: 1px; }
 /* 行の「?」は答えたあとに出る。そのときだけ右を空ける */
-.line:has(.explain) { padding-right: 2.4rem; }
-.line::before { counter-increment: line; content: counter(line); position: absolute; left: .25rem; top: .45rem; width: 1rem; color: #5d6359; font: 600 .72rem/1.5 ui-monospace, Menlo, monospace; text-align: right; }
+.line:has(.explain) { min-height: 30px; padding-right: 2.2rem; }
+.line::before { counter-increment: line; content: counter(line); position: absolute; left: .25rem; top: .2rem; width: 1rem; color: #5d6359; font: 600 .72rem/1.5 ui-monospace, Menlo, monospace; text-align: right; }
 .src { white-space: pre-wrap; font-size: clamp(.7rem, 3.2vw, .88rem); line-height: 1.5; font-weight: 600; }
 .src .hatch { padding: 0 .15em; border-radius: 4px; background: var(--bad-bg); color: var(--bad); }
-.pick { display: block; width: 100%; min-height: 32px; padding: .1rem .35rem; border: 2px dashed #b3b8ad; border-radius: 8px; background: #fff; text-align: left; }
+.pick { display: block; width: 100%; min-height: 30px; padding: .05rem .35rem; border: 2px dashed #b3b8ad; border-radius: 8px; background: #fff; text-align: left; }
 .line.picked .pick { border-style: solid; border-color: var(--ink); background: var(--now); }
 /* 答えたあとは行がボタンでなくなるので、選んだ行そのものを光らせたままにする */
 .line.picked:not(:has(.pick)) { background: var(--now); }
 .line.fixed { background: var(--ok-bg); box-shadow: inset 4px 0 0 var(--ok); }
 .explain { flex-basis: 100%; font-size: .82rem; }
-.explain summary { position: absolute; top: 0; right: 2px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
+.explain summary { position: absolute; top: 1px; right: 2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
 .explain summary::-webkit-details-marker { display: none; }
 .explain[open] summary { background: var(--ink); color: #fff; }
 .explain p { margin: .25rem 0 .2rem; padding-top: .3rem; border-top: 1.5px dashed rgb(31 42 46 / .3); line-height: 1.55; font-weight: 500; }
 
 /* ---- まとめ ---- */
+.ending p code { white-space: nowrap; }
 .ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
 .ending q { display: block; font-size: 1.2rem; line-height: 1.55; font-weight: 800; quotes: none; }
 .ending p { margin-top: .6rem; }
