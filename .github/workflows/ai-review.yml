@@ -43,7 +43,7 @@ jobs:
           NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           MODEL: ${{ vars.AI_REVIEW_MODEL || 'gemini-3.8-flash' }}
-          FALLBACK_MODEL: ${{ vars.AI_REVIEW_FALLBACK_MODEL || 'gemini-3.5-flash-lite' }}
+          FALLBACK_MODEL: ${{ vars.AI_REVIEW_FALLBACK_MODEL || 'gemini-4-hydrogen' }}
           SERVICE_TIER: ${{ vars.AI_REVIEW_SERVICE_TIER || 'standard' }}
           DAILY_LIMIT: ${{ vars.AI_REVIEW_DAILY_LIMIT || '200' }}
           MAX_CHARS: ${{ vars.AI_REVIEW_MAX_CHARS || '200000' }}

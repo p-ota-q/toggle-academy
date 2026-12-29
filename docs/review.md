@@ -126,7 +126,7 @@ npm run build && node checks/pages.ts who-and-what   # 1本だけ、ブラウザ
 | 変数 | 無いときの値 | 意味 |
 |---|---|---|
 | `AI_REVIEW_MODEL` | `gemini-3.8-flash` | 使うモデル |
-| `AI_REVIEW_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | 主なモデルが使えないときのモデル。`none` で使わない |
+| `AI_REVIEW_FALLBACK_MODEL` | `gemini-4-hydrogen` | 主なモデルが使えないときのモデル。`none` で使わない。軽いモデル(3.5 Flash-Lite など)は、ほとんど考えずに承認することがあったので、使わない |
 | `AI_REVIEW_SERVICE_TIER` | `standard` | 有料の鍵なら、`flex` で安い枠になる |
 | `AI_REVIEW_DAILY_LIMIT` | `200` | 1日に動かす回数 |
 | `AI_REVIEW_MAX_CHARS` | `200000` | 差分の文字数。超えたら読まず、承認もしない |
