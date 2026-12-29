@@ -1,0 +1,58 @@
+# 条件がそろったプルリクエストを、人の承認を待たずにマージする。条件は docs/review.md の「マージ」、判定は checks/auto-merge.ts
+# 時刻で動かすのは、いつも main にあるコードで判定するため(プルリクエストの中で、条件をゆるめられない)
+name: 自動のマージ
+
+on:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 判定だけして、マージしない
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    name: 条件がそろったものをマージ
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # マージと、画面のブランチの片付け
+      pull-requests: write # マージ
+      actions: write # 実行の結果を読む、レビューをやり直す、マージのあとに公開のワークフローを起こす
+      checks: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node checks/auto-merge.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          HAS_PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS != '' }}
+          CONFIG: |
+            {
+              "authors": ["p-ota-q"],
+              "reviewer": "github-actions[bot]",
+              "required": ["check.yml", "pr.yml", "codeql.yml", "ai-review.yml"],
+              "protectedPaths": [".github/", ".gitleaksignore", ".gitleaks.toml", "package.json",
+                "checks/auto-merge.ts", "checks/ai-review.ts", "checks/github.ts", "checks/source.ts", "checks/rules.ts", "checks/pr.ts", "checks/files.ts"],
+              "holdLabel": "hold",
+              "retry": { "workflow": "ai-review.yml", "hours": 6, "attempts": 5 },
+              "after": [{ "workflow": "pages.yml", "before": true }],
+              "cleanupPrefix": "shots/pr-"
+            }

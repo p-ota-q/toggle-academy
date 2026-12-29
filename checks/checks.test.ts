@@ -63,6 +63,7 @@ test('出してはいけない言葉', () => {
 test('GitHub Actions の危ない書き方', () => {
   const ok = 'permissions:\n  contents: read\njobs:\n  a:\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7\n      - run: echo hi\n        env:\n          A: ${{ github.ref }}\n'
   assert.deepEqual(checkWorkflow('a', ok), [])
+  assert.deepEqual(checkWorkflow('a', ok.replace('contents: read', 'contents: read\n  statuses: read')), [])
   one(checkWorkflow('a', ok.replace(/@\w{40}/, '@v7')), /コミットの番号/)
   one(checkWorkflow('a', ok.replace('echo hi', 'echo ${{ github.event.pull_request.title }}')), /env/)
   one(checkWorkflow('a', ok.replace('- run: echo hi', '- run: |\n          echo ${{ github.head_ref }}')), /env/)
