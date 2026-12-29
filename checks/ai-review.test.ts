@@ -155,7 +155,8 @@ test('問題がなければ、読んだコミットに承認を付ける', async
   const { calls } = await play({})
   assert.equal(reviewOf(calls)?.event, 'APPROVE')
   assert.equal(reviewOf(calls)?.commit_id, settings.sha)
-  assert.deepEqual(calls.map((c) => c.method), ['POST', 'POST'])
+  // まとめ → 承認 → 自動マージを起こす
+  assert.deepEqual(calls.map((c) => c.path.split('/').at(-1)), ['comments', 'reviews', 'dispatches'])
 })
 
 test('重い指摘があれば直しを求め、行に付ける。前のまとめは書き直す', async () => {
@@ -166,6 +167,7 @@ test('重い指摘があれば直しを求め、行に付ける。前のまと�
   const { calls } = await play({ answer: { summary: 's', findings: [finding()] }, notes })
   assert.equal(reviewOf(calls)?.event, 'REQUEST_CHANGES')
   assert.equal((reviewOf(calls)?.comments as unknown[]).length, 1)
+  assert.ok(!calls.some((c) => c.path.endsWith('/dispatches')))
   assert.deepEqual([calls[0].method, calls[0].path], ['PATCH', 'repos/me/repo/issues/comments/7'])
 })
 

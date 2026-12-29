@@ -1,5 +1,6 @@
 # 条件がそろったプルリクエストを、人の承認を待たずにマージする。条件は docs/review.md の「マージ」、判定は checks/auto-merge.ts
-# 時刻で動かすのは、いつも main にあるコードで判定するため(プルリクエストの中で、条件をゆるめられない)
+# ai-review.yml が承認したときに起こされ、残りの CI が終わるのを待ってマージする。時刻での実行は予備(GitHub の都合で、何時間も遅れることがある)
+# プルリクエストの出来事で直接は動かさない。いつも main にあるコードで判定するため(プルリクエストの中で、条件をゆるめられない)
 name: 自動のマージ
 
 on:
@@ -24,7 +25,7 @@ jobs:
     name: 条件がそろったものをマージ
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60 # 残りの CI を 40 分まで待つ
     permissions:
       contents: write # マージと、画面のブランチの片付け
       pull-requests: write # マージ
