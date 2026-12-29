@@ -2,6 +2,7 @@
 // 条件は docs/review.md の「マージ」。main のコードだけで動かし、PR のコードは取り出さない。
 // 分からないとき（レビューが無い・CI が終わっていない・API が失敗した）は、マージしない側に倒す。
 import { appendFileSync } from 'node:fs'
+import { api, list } from './github.ts'
 
 export type Config = {
   repo: string
@@ -17,6 +18,8 @@ export type Config = {
   holdLabel: string
   /** マージのあとに起こすワークフロー。paths があれば、その下が変わったときだけ */
   after: { workflow: string; paths?: string[]; before?: boolean }[]
+  /** 失敗したら、時間をおいてやり直すワークフロー（無料枠の上限や混雑で、レビューできなかったとき） */
+  retry?: { workflow: string; hours: number; attempts: number }
   /** PR を閉じたら消すブランチの頭（番号が続く） */
   cleanupPrefix?: string
 }
@@ -31,7 +34,7 @@ export type Pull = {
   base: { ref: string; repo: { default_branch: string } }
 }
 export type Review = { user: { login: string } | null; state: string; commit_id: string | null; submitted_at?: string }
-export type Run = { id: number; path: string; event: string; run_number: number; status: string; conclusion: string | null }
+export type Run = { id: number; path: string; event: string; run_number: number; status: string; conclusion: string | null; run_attempt?: number; updated_at?: string }
 export type Check = { name: string; status: string; conclusion: string | null; app: { slug: string } | null }
 export type Status = { context: string; state: string }
 export type Changed = { filename: string; previous_filename?: string }
@@ -45,6 +48,32 @@ export const isUnder = (file: string, paths: string[]): boolean =>
   paths.some((p) => (p.endsWith('/') ? file.startsWith(p) : file === p))
 const names = (files: Changed[]): string[] =>
   files.flatMap((f) => (f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]))
+
+const file = (run: Run): string => run.path.split('@')[0].split('/').at(-1) ?? ''
+
+/** ワークフローときっかけごとに、いちばん新しい実行だけを返す。本文を直してやり直したときに、古い失敗で止めないため */
+export function latestRuns(runs: Run[]): Run[] {
+  const latest = new Map<string, Run>()
+  for (const run of runs) {
+    const key = `${run.path} ${run.event}`
+    const known = latest.get(key)
+    if (!known || run.run_number > known.run_number) latest.set(key, run)
+  }
+  return [...latest.values()]
+}
+
+/** 時間をおいてやり直す実行を返す。回数を使い切っていたら、やり直さない */
+export function toRetry(runs: Run[], config: Config, now: Date): Run | undefined {
+  const { retry } = config
+  if (!retry) return undefined
+  return latestRuns(runs).find(
+    (r) =>
+      file(r) === retry.workflow &&
+      r.conclusion === 'failure' &&
+      (r.run_attempt ?? 1) < retry.attempts &&
+      now.getTime() - Date.parse(r.updated_at ?? '') >= retry.hours * 3600_000,
+  )
+}
 
 /** PR そのものを見て、自動でマージしない理由を返す（API を余分に呼ばずに分かるもの） */
 export function blockedByPull(pull: Pull, config: Config): string[] {
@@ -66,15 +95,7 @@ export function blockers(facts: Facts, config: Config): string[] {
   const guarded = names(files).filter((f) => isUnder(f, config.protectedPaths))
   if (guarded.length) why.push(`守りの仕組みを変えている（${guarded.slice(0, 3).join('、')}）`)
 
-  // ワークフローごとに、いちばん新しい実行だけを見る。本文を直してやり直したときに、古い失敗で止めないため
-  const latest = new Map<string, Run>()
-  for (const run of runs) {
-    const key = `${run.path} ${run.event}`
-    const known = latest.get(key)
-    if (!known || run.run_number > known.run_number) latest.set(key, run)
-  }
-  const current = [...latest.values()]
-  const file = (run: Run): string => run.path.split('@')[0].split('/').at(-1) ?? ''
+  const current = latestRuns(runs)
   for (const name of config.required) {
     const own = current.filter((r) => file(r) === name)
     if (!own.length || own.some((r) => r.conclusion !== 'success')) why.push(`${name} がまだ通っていない`)
@@ -111,32 +132,6 @@ export const toStart = (files: string[], config: Config): Config['after'] =>
 
 /* ---- ここから下は、GitHub とのやりとり ---- */
 
-type Body = Record<string, unknown>
-async function api<T>(path: string, method = 'GET', body?: Body): Promise<T> {
-  const res = await fetch(`https://api.github.com/${path}`, {
-    method,
-    headers: {
-      authorization: `Bearer ${process.env.GH_TOKEN}`,
-      accept: 'application/vnd.github+json',
-      'x-github-api-version': '2022-11-28',
-    },
-    body: body && JSON.stringify(body),
-  })
-  if (!res.ok) throw new Error(`${method} ${path.split('?')[0]} が ${res.status}`)
-  return (res.status === 204 ? undefined : await res.json()) as T
-}
-
-/** 一覧を最後のページまで読む。key は、一覧が入っている項目の名前 */
-async function list<T>(path: string, key?: string): Promise<T[]> {
-  const all: T[] = []
-  for (let page = 1; ; page += 1) {
-    const got = await api<unknown>(`${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`)
-    const items = (key ? (got as Record<string, T[]>)[key] : got) as T[]
-    all.push(...items)
-    if (items.length < 100) return all
-  }
-}
-
 async function main(): Promise<void> {
   const config = JSON.parse(process.env.CONFIG ?? '') as Config
   config.repo = process.env.REPO ?? ''
@@ -170,6 +165,11 @@ async function main(): Promise<void> {
         const why = blockers({ pull, files, reviews, runs, checks, statuses }, config)
         if (why.length) {
           say(`#${pull.number}: 待つ（${why.join('、')}）`)
+          const again = toRetry(runs, config, new Date())
+          if (again && process.env.DRY_RUN !== 'true') {
+            await api(`${base}/actions/runs/${again.id}/rerun-failed-jobs`, 'POST')
+            say(`#${pull.number}: ${file(again)} をやり直した（${(again.run_attempt ?? 1) + 1} 回目）`)
+          }
           continue
         }
         if (process.env.DRY_RUN === 'true') {

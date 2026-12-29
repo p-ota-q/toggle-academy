@@ -80,11 +80,11 @@ Claude Code でレッスンを作るセッションは、[CLAUDE.md](../CLAUDE.m
 人の承認は待たない。約15分ごとに `auto-merge.yml` が開いているプルリクエストを見て、次が全部そろったものを自動でマージする。
 
 - CI が全部通っている
-- 作った AI とは別の AI(CodeRabbit)が、いまのコミットを承認している。重大な指摘が残っていると、承認されない
+- 作った AI とは別の AI(Gemini)のレビュー(`ai-review.yml`)が、いまのコミットを承認している。重大な指摘があると、承認されない
 - 下書きではなく、ラベル `hold` が付いていない
 - 確認の機械そのもの(`.github/`、`checks/source.ts`、`checks/rules.ts` など。一覧は `auto-merge.yml`)を変えていない。変えるものは、CI とレビューを見て、手でマージする
 
-まだマージしてほしくないとき(画面を全部見終わっていない、など)は、下書きにするか、ラベル `hold` を付ける。レビューが始まらないときや、回数の上限で止まったときは、`@coderabbitai review` とコメントする。待っている理由は、`auto-merge.yml` の実行の要約に出る。
+まだマージしてほしくないとき(画面を全部見終わっていない、など)は、下書きにするか、ラベル `hold` を付ける。レビューが無料枠の上限や混雑で失敗したときは、6時間おきに、合わせて5回まで自動でやり直す。指摘に従わないときは、理由を本文に書いて、レビューの実行を Re-run する(本文も読む)。待っている理由は、`auto-merge.yml` の実行の要約に出る。
 
 ## 手元で確かめる
 
@@ -119,6 +119,18 @@ npm run build && node checks/pages.ts who-and-what   # 1本だけ、ブラウザ
 4. **Actions の権限**: Settings → Actions → General。Workflow permissions は Read repository contents。「Require actions to be pinned to a full-length commit SHA」を選ぶ
 5. **出してはいけない言葉**(登録ずみ。消すと、自動のマージも止まる): Settings → Secrets and variables → Actions に、`PRIVATE_WORDS` という名前で、勤務先や取引先の名前をカンマ区切りで入れる。言葉そのものも、どこで見つかったかも、記録には出ない。見つかったときは、手元で `PRIVATE_WORDS='言葉1,言葉2' npm run find-private` を動かすと、ファイルと行が出る。外の人の fork からのプルリクエストでは動かない
 
-6. **別の AI のレビュー**: [CodeRabbit](https://github.com/apps/coderabbitai) を、このリポジトリに入れる。公開リポジトリは無料。設定は `.coderabbit.yaml`。入れるまでは、自動のマージは動かない
+6. **別の AI のレビュー**: シークレット `GEMINI_API_KEY` に、このリポジトリ専用の、無料枠の Gemini API の鍵を入れる。Settings → Actions → General の「Allow GitHub Actions to create and approve pull requests」も有効にする。両方がそろうまで、承認は付かず、自動のマージは動かない。無料枠に送った内容は、Google の製品の改善に使われる。公開している中身だけを送るので、ここでは使ってよい
+
+レビューの設定は、Settings → Secrets and variables → Actions → Variables で替えられる。
+
+| 変数 | 無いときの値 | 意味 |
+|---|---|---|
+| `AI_REVIEW_MODEL` | `gemini-3.8-flash` | 使うモデル |
+| `AI_REVIEW_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | 主なモデルが使えないときのモデル。`none` で使わない |
+| `AI_REVIEW_SERVICE_TIER` | `standard` | 有料の鍵なら、`flex` で安い枠になる |
+| `AI_REVIEW_DAILY_LIMIT` | `200` | 1日に動かす回数 |
+| `AI_REVIEW_MAX_CHARS` | `200000` | 差分の文字数。超えたら読まず、承認もしない |
+| `AI_REVIEW_MAX_OUTPUT_TOKENS` | `30000` | 答えの長さ。考える分を含む |
+| `AI_REVIEW_MAX_COMMENTS` | `20` | 行ごとの指摘の数 |
 
 CodeQL はファイル(`codeql.yml`)で動かしているので、画面の「Default setup」は有効にしない。両方を有効にすると、ぶつかって失敗する。

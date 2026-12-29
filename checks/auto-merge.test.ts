@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { blockers, toStart, type Config, type Facts } from './auto-merge.ts'
+import { blockers, toRetry, toStart, type Config, type Facts } from './auto-merge.ts'
 
 const config: Config = {
   repo: 'me/repo',
@@ -98,4 +98,17 @@ test('Actions のほかの確認も見る', () => {
 test('マージのあとに起こすものを、変わったファイルで選ぶ', () => {
   assert.deepEqual(toStart(['a.md'], config).map((a) => a.workflow), ['pages.yml'])
   assert.deepEqual(toStart(['app/x.kt'], config).map((a) => a.workflow), ['pages.yml', 'app.yml'])
+})
+
+test('レビューの失敗は、時間をおいて、決めた回数までやり直す', () => {
+  const retrying: Config = { ...config, retry: { workflow: 'ai.yml', hours: 6, attempts: 3 } }
+  const run = { id: 9, path: '.github/workflows/ai.yml', event: 'pull_request', run_number: 1, status: 'completed' }
+  const failed = { ...run, conclusion: 'failure', run_attempt: 1, updated_at: '2026-01-01T00:00:00Z' }
+  const later = new Date('2026-01-01T06:00:00Z')
+  assert.equal(toRetry([failed], retrying, later)?.id, 9)
+  assert.equal(toRetry([failed], config, later), undefined)
+  assert.equal(toRetry([failed], retrying, new Date('2026-01-01T05:59:00Z')), undefined)
+  assert.equal(toRetry([{ ...failed, run_attempt: 3 }], retrying, later), undefined)
+  assert.equal(toRetry([{ ...failed, conclusion: 'success' }], retrying, later), undefined)
+  assert.equal(toRetry([failed, { ...failed, run_number: 2, conclusion: 'success' }], retrying, later), undefined)
 })
