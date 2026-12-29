@@ -17,7 +17,7 @@ concurrency:
 jobs:
   review:
     name: 別の AI のレビュー
-    # 下書き、fork、Dependabot のものは見ない(自動でマージしないため。fork と Dependabot にはシークレットも渡らない)
+    # ドラフト、fork、Dependabot のものは見ない(自動でマージしないため。fork と Dependabot にはシークレットも渡らない)
     if: >-
       !github.event.pull_request.draft
       && github.event.pull_request.head.repo.full_name == github.repository
@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
-      actions: read # 今日の実行の回数を数える
+      actions: write # 今日の実行の回数を数える、承認したら自動マージを起こす
       pull-requests: write # コメントと承認
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,7 +43,7 @@ jobs:
           NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           MODEL: ${{ vars.AI_REVIEW_MODEL || 'gemini-3.8-flash' }}
-          FALLBACK_MODEL: ${{ vars.AI_REVIEW_FALLBACK_MODEL || 'gemini-3.5-flash-lite' }}
+          FALLBACK_MODEL: ${{ vars.AI_REVIEW_FALLBACK_MODEL || 'gemini-4-hydrogen' }}
           SERVICE_TIER: ${{ vars.AI_REVIEW_SERVICE_TIER || 'standard' }}
           DAILY_LIMIT: ${{ vars.AI_REVIEW_DAILY_LIMIT || '200' }}
           MAX_CHARS: ${{ vars.AI_REVIEW_MAX_CHARS || '200000' }}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { blockers, toRetry, toStart, type Config, type Facts } from './auto-merge.ts'
+import { blockers, isSoon, toRetry, toStart, type Config, type Facts } from './auto-merge.ts'
 
 const config: Config = {
   repo: 'me/repo',
@@ -36,7 +36,7 @@ const why = (change: (f: Facts) => void): string => {
 test('全部そろえばマージしてよい', () => assert.equal(why(() => undefined), ''))
 
 test('PR そのもので止める', () => {
-  assert.match(why((f) => (f.pull.draft = true)), /下書き/)
+  assert.match(why((f) => (f.pull.draft = true)), /ドラフト/)
   assert.match(why((f) => (f.pull.base.ref = 'other')), /既定のブランチ/)
   assert.match(why((f) => (f.pull.head.repo = { full_name: 'you/repo' })), /このリポジトリ/)
   assert.match(why((f) => (f.pull.head.repo = null)), /このリポジトリ/)
@@ -70,10 +70,10 @@ test('レビューは、いまのコミットへの承認だけを数える', ()
 })
 
 test('CI は、ワークフローごとのいちばん新しい実行を見る', () => {
-  assert.match(why((f) => (f.runs = [])), /ci\.yml がまだ/)
-  assert.match(why((f) => (f.runs[0].conclusion = 'skipped')), /ci\.yml がまだ/)
+  assert.match(why((f) => (f.runs = [])), /ci\.yml の実行がない/)
+  assert.match(why((f) => (f.runs[0].conclusion = 'skipped')), /ci\.yml が通っていない/)
   const rerun = { id: 2, path: '.github/workflows/ci.yml', event: 'pull_request', run_number: 2, status: 'completed' }
-  assert.match(why((f) => f.runs.push({ ...rerun, conclusion: 'failure' })), /ci\.yml がまだ/)
+  assert.match(why((f) => f.runs.push({ ...rerun, conclusion: 'failure' })), /ci\.yml が通っていない/)
   assert.equal(
     why((f) => {
       f.runs[0].conclusion = 'failure'
@@ -82,7 +82,7 @@ test('CI は、ワークフローごとのいちばん新しい実行を見る',
     '',
   )
   // 同じワークフローが、別のきっかけで失敗していても止める
-  assert.match(why((f) => f.runs.push({ ...rerun, event: 'push', conclusion: 'failure' })), /ci\.yml がまだ/)
+  assert.match(why((f) => f.runs.push({ ...rerun, event: 'push', conclusion: 'failure' })), /ci\.yml が通っていない/)
   const other = { id: 3, path: '.github/workflows/b.yml', event: 'pull_request', run_number: 1 }
   assert.match(why((f) => f.runs.push({ ...other, status: 'in_progress', conclusion: null })), /b\.yml が動いている/)
   assert.match(why((f) => f.runs.push({ ...other, status: 'completed', conclusion: 'cancelled' })), /b\.yml が通っていない/)
@@ -111,4 +111,13 @@ test('レビューの失敗は、時間をおいて、決めた回数までや�
   assert.equal(toRetry([{ ...failed, run_attempt: 3 }], retrying, later), undefined)
   assert.equal(toRetry([{ ...failed, conclusion: 'success' }], retrying, later), undefined)
   assert.equal(toRetry([failed, { ...failed, run_number: 2, conclusion: 'success' }], retrying, later), undefined)
+})
+
+test('CI が動いているだけなら待つ。ほかの理由があれば待たない', () => {
+  const running = (f: Facts): void => void Object.assign(f.runs[0], { status: 'in_progress', conclusion: null })
+  const soon = (change: (f: Facts) => void): boolean => isSoon(why(change).split('\n').filter(Boolean))
+  assert.equal(soon(running), true)
+  assert.equal(soon(() => undefined), false)
+  assert.equal(soon((f) => { running(f); f.reviews = []; }), false)
+  assert.equal(soon((f) => (f.runs[0].conclusion = 'failure')), false)
 })

@@ -370,6 +370,11 @@ export async function review(settings: Settings, github: Github = { api, list },
     body: `${result}。くわしくは、まとめのコメントを見てください。`,
     comments,
   })
+  if (verdict === 'APPROVE') {
+    // GitHub の定期実行は何時間も遅れることがあるので、承認したらすぐに自動マージを起こす。残りの CI は、あちらが待つ
+    const { default_branch: ref } = await github.api<{ default_branch: string }>(base)
+    await github.api(`${base}/actions/workflows/auto-merge.yml/dispatches`, 'POST', { ref })
+  }
   return `${result}（${usage.model}・入力 ${usage.input} / 出力 ${usage.output} トークン・指摘 ${answer.findings.length} 件）`
 }
 

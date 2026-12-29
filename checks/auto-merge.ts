@@ -75,10 +75,14 @@ export function toRetry(runs: Run[], config: Config, now: Date): Run | undefined
   )
 }
 
+const RUNNING = ' が動いている'
+/** 理由が「CI が動いている」だけなら、少し待てばマージできる */
+export const isSoon = (why: string[]): boolean => why.length > 0 && why.every((w) => w.endsWith(RUNNING))
+
 /** PR そのものを見て、自動でマージしない理由を返す（API を余分に呼ばずに分かるもの） */
 export function blockedByPull(pull: Pull, config: Config): string[] {
   const why: string[] = []
-  if (pull.draft) why.push('下書き')
+  if (pull.draft) why.push('ドラフト')
   if (pull.base.ref !== pull.base.repo.default_branch) why.push('行き先が既定のブランチではない')
   if (pull.head.repo?.full_name !== config.repo) why.push('このリポジトリのブランチではない')
   if (!config.authors.includes(pull.user?.login ?? '')) why.push('自動でマージする作者ではない')
@@ -98,16 +102,18 @@ export function blockers(facts: Facts, config: Config): string[] {
   const current = latestRuns(runs)
   for (const name of config.required) {
     const own = current.filter((r) => file(r) === name)
-    if (!own.length || own.some((r) => r.conclusion !== 'success')) why.push(`${name} がまだ通っていない`)
+    if (own.some((r) => r.status === 'completed' && r.conclusion !== 'success')) why.push(`${name} が通っていない`)
+    else if (!own.length) why.push(`${name} の実行がない`)
+    else if (own.some((r) => r.status !== 'completed')) why.push(`${name}${RUNNING}`)
   }
   for (const run of current) {
     if (config.required.includes(file(run))) continue
-    if (run.status !== 'completed') why.push(`${file(run)} が動いている`)
+    if (run.status !== 'completed') why.push(`${file(run)}${RUNNING}`)
     else if (!PASSED.has(run.conclusion ?? '')) why.push(`${file(run)} が通っていない`)
   }
   // Actions のほかの確認（CodeQL の結果など）
   for (const check of checks.filter((c) => c.app?.slug !== 'github-actions')) {
-    if (check.status !== 'completed') why.push(`${check.name} が動いている`)
+    if (check.status !== 'completed') why.push(`${check.name}${RUNNING}`)
     else if (!PASSED.has(check.conclusion ?? '')) why.push(`${check.name} が通っていない`)
   }
   for (const status of statuses.filter((s) => s.state !== 'success')) why.push(`${status.context} が ${status.state}`)
@@ -132,22 +138,44 @@ export const toStart = (files: string[], config: Config): Config['after'] =>
 
 /* ---- ここから下は、GitHub とのやりとり ---- */
 
+/** 残りの CI を待つ時間と、見直す間隔 */
+const WAIT_MS = 40 * 60_000
+const EVERY_MS = 90_000
+
 async function main(): Promise<void> {
   const config = JSON.parse(process.env.CONFIG ?? '') as Config
   config.repo = process.env.REPO ?? ''
   const base = `repos/${config.repo}`
+  const said = new Set<string>()
   const say = (line: string): void => {
+    // 待っている間に、同じ行を何度も出さない
+    if (said.has(line)) return
+    said.add(line)
     console.log(line)
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- ${line}\n`)
   }
   // 会社名などの確認ができない間は、自動のマージをしない
   if (process.env.HAS_PRIVATE_WORDS !== 'true') return say('シークレット PRIVATE_WORDS が無いので、どの PR もマージしない')
 
+  const until = Date.now() + WAIT_MS
+  // 承認が先に付いて、CI がまだ動いている PR があれば、終わるまで見直す
+  let waiting = await sweep(config, base, say)
+  while (waiting.size && Date.now() < until) {
+    await new Promise((done) => setTimeout(done, EVERY_MS))
+    // API の回数の上限に当たらないよう、待っている PR だけを見直す
+    waiting = await sweep(config, base, say, waiting)
+  }
+}
+
+/** 開いている PR（only があれば、その番号だけ）を 1 回ずつ見て、CI が終わればマージできる PR の番号を返す */
+async function sweep(config: Config, base: string, say: (line: string) => void, only?: Set<number>): Promise<Set<number>> {
+  const soon = new Set<number>()
   const { default_branch: main } = await api<{ default_branch: string }>(base)
   const before = (await api<{ object: { sha: string } }>(`${base}/git/ref/heads/${main}`)).object.sha
   const merged: string[] = []
   try {
     for (const pull of (await list<Pull>(`${base}/pulls?state=open`)).reverse()) {
+      if (only && !only.has(pull.number)) continue
       try {
         const early = blockedByPull(pull, config)
         if (early.length) {
@@ -165,6 +193,7 @@ async function main(): Promise<void> {
         const why = blockers({ pull, files, reviews, runs, checks, statuses }, config)
         if (why.length) {
           say(`#${pull.number}: 待つ（${why.join('、')}）`)
+          if (isSoon(why) && process.env.DRY_RUN !== 'true') soon.add(pull.number)
           const again = toRetry(runs, config, new Date())
           if (again && process.env.DRY_RUN !== 'true') {
             await api(`${base}/actions/runs/${again.id}/rerun-failed-jobs`, 'POST')
@@ -209,6 +238,7 @@ async function main(): Promise<void> {
       }
     }
   }
+  return soon
 }
 
 if (process.argv[1] === import.meta.filename) await main()
