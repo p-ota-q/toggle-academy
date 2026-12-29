@@ -82,7 +82,7 @@ export const isSoon = (why: string[]): boolean => why.length > 0 && why.every((w
 /** PR そのものを見て、自動でマージしない理由を返す（API を余分に呼ばずに分かるもの） */
 export function blockedByPull(pull: Pull, config: Config): string[] {
   const why: string[] = []
-  if (pull.draft) why.push('下書き')
+  if (pull.draft) why.push('ドラフト')
   if (pull.base.ref !== pull.base.repo.default_branch) why.push('行き先が既定のブランチではない')
   if (pull.head.repo?.full_name !== config.repo) why.push('このリポジトリのブランチではない')
   if (!config.authors.includes(pull.user?.login ?? '')) why.push('自動でマージする作者ではない')

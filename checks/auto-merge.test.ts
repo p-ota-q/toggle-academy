@@ -36,7 +36,7 @@ const why = (change: (f: Facts) => void): string => {
 test('全部そろえばマージしてよい', () => assert.equal(why(() => undefined), ''))
 
 test('PR そのもので止める', () => {
-  assert.match(why((f) => (f.pull.draft = true)), /下書き/)
+  assert.match(why((f) => (f.pull.draft = true)), /ドラフト/)
   assert.match(why((f) => (f.pull.base.ref = 'other')), /既定のブランチ/)
   assert.match(why((f) => (f.pull.head.repo = { full_name: 'you/repo' })), /このリポジトリ/)
   assert.match(why((f) => (f.pull.head.repo = null)), /このリポジトリ/)

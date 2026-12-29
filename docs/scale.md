@@ -29,8 +29,8 @@
 
 1. issue を受け取り、[build-lesson](../.claude/skills/build-lesson/SKILL.md) の手順で作る
 2. 手元で `npm test`、`npm run build`、`node checks/source.ts`、`node checks/pages.ts <フォルダ名>` を通し、`npm run shots` の画面を全部見る(手元でブラウザが起動できなければ、3 のあとに CI の画面で見る)
-3. レビュー役(`.claude/agents/`)を走らせ、直してからプルリクエストを下書きで出す
-4. 画面で全部の場面を見て、ひな形がうまったら、あとは自動でマージされる([review.md のマージ](review.md#マージ))。人の承認は待たない。見終わるまでは下書きのままにし、見終わったら Ready for review にする。AI のレビューの鍵を登録するまでは、これまでどおり、作ったセッションが CI を見てマージする
+3. レビュー役(`.claude/agents/`)を走らせ、直してからプルリクエストをドラフトで出す
+4. 画面で全部の場面を見て、ひな形がうまったら、あとは自動でマージされる([review.md のマージ](review.md#マージ))。人の承認は待たない。見終わるまではドラフトのままにし、見終わったら Ready for review にする。AI のレビューの鍵を登録するまでは、これまでどおり、作ったセッションが CI を見てマージする
 5. 公開されたら、公開ページで最初の場面と答えの場面を押す
 6. 人の指摘や、公開後に見つけたずれは、[remark-to-criterion](../.claude/skills/remark-to-criterion/SKILL.md) で、直すのと同じプルリクエストで観点に足す
 
