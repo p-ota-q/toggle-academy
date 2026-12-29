@@ -7,6 +7,7 @@ export async function api<T>(path: string, method = 'GET', body?: Body): Promise
     headers: {
       authorization: `Bearer ${process.env.GH_TOKEN}`,
       accept: 'application/vnd.github+json',
+      ...(body && { 'content-type': 'application/json' }),
       'x-github-api-version': '2022-11-28',
     },
     body: body && JSON.stringify(body),

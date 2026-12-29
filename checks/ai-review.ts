@@ -93,6 +93,7 @@ export const systemPrompt = (guide: string): string => `あなたは、プルリ
 - 差分に見えていないだけのもの（ほかのファイルの定義など）を、無いと決めつけない
 - 好みの違い、書き方の統一、ほめ言葉は書かない。同じ問題は 1 つにまとめる
 - あなたの知識より新しい版・モデル・日付があることは、問題ではない
+- 外の API・ライブラリ・サービスの仕様は、あなたの知識が古いことがある。差分の中に根拠がなく、記憶とだけ食い違う書き方は、誤りと決めつけず、書くなら minor にする
 
 # 重さ
 - critical: 取り込むと、すぐに壊れる・漏れる・失う
@@ -271,7 +272,7 @@ export async function ask(
   if (settings.fallbackModel && settings.fallbackModel !== settings.model) plans.push({ model: settings.fallbackModel, tier: '' })
   const problems: string[] = []
   for (const { model, tier } of plans) {
-    for (const wait of [20_000, 60_000, 0]) {
+    for (const wait of [20_000, 60_000, 180_000, 0]) {
       try {
         const body = {
           systemInstruction: { parts: [{ text: systemPrompt(settings.guide) }] },

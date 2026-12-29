@@ -118,7 +118,7 @@ const run = async (answers: (unknown | Error)[], s = settings): Promise<{ sent: 
 test('混んでいたらやり直し、だめなら控えのモデルを標準の枠で使う', async () => {
   const busy = (): Error => new HttpError(503, 'busy')
   assert.deepEqual(await run([busy(), reply(GOOD)]), { sent: ['main-model/flex', 'main-model/flex'], result: 'main-model 10/5' })
-  const spare = await run([busy(), busy(), busy(), reply(GOOD)])
+  const spare = await run([busy(), busy(), busy(), busy(), reply(GOOD)])
   assert.deepEqual(spare.sent.slice(-2), ['main-model/flex', 'spare-model/-'])
   // 間違った頼み方や、途中で切れた答えは、同じモデルに繰り返さない
   assert.deepEqual((await run([new HttpError(400, 'bad'), reply(GOOD)])).sent, ['main-model/flex', 'spare-model/-'])
