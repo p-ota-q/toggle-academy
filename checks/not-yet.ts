@@ -9,7 +9,7 @@
 // - W19/ボタン: ボタンの文字が、幅 360px で3行以上に折れるか、最後の行が1文字だけになる
 // - W26/絵: 最後の場面のほかの場面に入ったとき、本文の中の主な絵(いちばん大きな figure か、本文のいちばん大きな部分)の下の端が、下に貼りついた操作欄に隠れる(幅 360×640px と 375×548px)
 // - W10/奥、W11/奥、W21/奥、W23/奥、W26/奥、W34/奥: 答えのあとに出たボタンを、続けて押していった先で見つかったもの
-// 2026-12-28 に W26/絵 を足したとき、主な絵の下の端が操作欄に隠れていた公開済みの28本(コメントは、隠れていた場面。layout-shift、returns-too-much、comment-runs、browser-to-db は、確認を足す前に入った新しい4本)
+// 2026-12-28 に W26/絵 を足したとき、主な絵の下の端が操作欄に隠れていた公開済みの29本(コメントは、隠れていた場面。layout-shift、returns-too-much、comment-runs、browser-to-db、time-ran-out-while-reading は、確認を足す前に入った新しい5本)
 export const NOT_YET: Record<string, string[]> = {
   'app-kinds': ['W26/絵'], // 548px の場面5
   'branch-order': ['W26/絵'], // 548px の場面2〜6(#code)
@@ -37,6 +37,7 @@ export const NOT_YET: Record<string, string[]> = {
   'swallowed-error': ['W26/絵'], // 548px の場面6
   'text-becomes-program': ['W26/絵'], // 548px の場面1〜4(#sheet)、場面6(#maker)
   'throw-and-catch': ['W26/絵'], // 場面1〜4(#stage)
+  'time-ran-out-while-reading': ['W26/絵'], // 548px の場面2、4(#chart、64〜69px)
   'top-is-not-truest': ['W26/絵'], // 場面1〜3(#search)
   'trust-the-screen': ['W26/絵'], // 548px の場面2〜6
 }
