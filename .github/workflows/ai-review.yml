@@ -1,0 +1,51 @@
+# 作った AI とは別の AI(Gemini)が差分を読み、まとめと行ごとの指摘を付ける。重大な指摘がなければ、そのコミットを承認する
+# 中身は checks/ai-review.ts、見てほしいことは .github/ai-review.md、設定と替えられる値は docs/review.md
+name: 別の AI のレビュー
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  # 続けて push したら、古いコミットのレビューは止める
+  group: ai-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: 別の AI のレビュー
+    # ドラフト、fork、Dependabot のものは見ない(自動でマージしないため。fork と Dependabot にはシークレットも渡らない)
+    if: >-
+      !github.event.pull_request.draft
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: write # 今日の実行の回数を数える、承認したら自動マージを起こす
+      pull-requests: write # コメントと承認
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node checks/ai-review.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MODEL: ${{ vars.AI_REVIEW_MODEL || 'gemini-3.8-flash' }}
+          FALLBACK_MODEL: ${{ vars.AI_REVIEW_FALLBACK_MODEL || 'gemini-4-hydrogen' }}
+          SERVICE_TIER: ${{ vars.AI_REVIEW_SERVICE_TIER || 'standard' }}
+          DAILY_LIMIT: ${{ vars.AI_REVIEW_DAILY_LIMIT || '200' }}
+          MAX_CHARS: ${{ vars.AI_REVIEW_MAX_CHARS || '200000' }}
+          MAX_OUTPUT_TOKENS: ${{ vars.AI_REVIEW_MAX_OUTPUT_TOKENS || '30000' }}
+          MAX_COMMENTS: ${{ vars.AI_REVIEW_MAX_COMMENTS || '20' }}

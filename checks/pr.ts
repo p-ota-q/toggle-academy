@@ -1,7 +1,7 @@
 // プルリクエストの決まり: レッスンを変えたら、スマホの幅で全部押した記録と、押して確かめる一覧のチェックつき。新しいレッスンは1本ずつ、そのフォルダだけ
 import { execFileSync } from 'node:child_process'
 import { report } from './files.ts'
-import { checkPullRequest, walkIds } from './rules.ts'
+import { checkPullRequest, hasPrivateWord, walkIds } from './rules.ts'
 
 const base = process.env.BASE_REF ?? 'main'
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' })
@@ -12,3 +12,8 @@ const existing = new Set(git('ls-tree', '-d', '--name-only', `origin/${base}`, '
 const show = (ref: string) => { try { return git('show', `${ref}:docs/walkthrough.md`) } catch { return '' } }
 const ids = [...new Set([...walkIds(show(`origin/${base}`)), ...walkIds(show('HEAD'))])]
 report('プルリクエストの決まり', checkPullRequest(pairs, existing, process.env.PR_BODY ?? '', ids))
+// 題と本文は、あとから直せる。コミットの文も公開の記録に残るので、直すたびに一緒に見る
+if (process.env.PRIVATE_WORDS)
+  report('題、本文、コミットの文、ブランチとファイルの名前に、出してはいけない言葉がない', hasPrivateWord(
+    [process.env.PR_TITLE ?? '', process.env.PR_BODY ?? '', process.env.HEAD_REF ?? '', git('log', '--format=%B', `origin/${base}..HEAD`), ...pairs.map((p) => p.path)], process.env.PRIVATE_WORDS)
+    ? ['見つかりました。公開の記録に残るので、場所と言葉はここに出しません'] : [])
