@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
@@ -12,6 +13,10 @@ export function filesIn(dir: string): string[] {
     .filter((f) => statSync(join(root, f)).isFile())
     .sort()
 }
+/** 公開される文の全部。Git に入っている、文字のファイル(部品の一覧は、長い記号の並びに当たるので除く) */
+export const publicFiles = () =>
+  execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0')
+    .filter((f) => /(^|\/)[^.]+$|\.(html|ts|css|svg|json|md|ya?ml|txt)$/.test(f) && f !== 'package-lock.json' && existsSync(join(root, f)))
 export const lessonSlugs = () =>
   readdirSync(join(root, 'lessons'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
 
