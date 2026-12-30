@@ -98,14 +98,21 @@ test('レッスンのプルリクエスト', () => {
 })
 
 test('できあがったページ', () => {
-  const page = (inside: string) => `<meta http-equiv="Content-Security-Policy" content="${CSP.replaceAll("'", '&#39;')}">${inside}`
-  const check = (text: string) => checkBuiltHtml('lessons/a/index.html', text, (p) => p === 'index.html', () => '<h2 id="top">')
+  const head = (url = 'https://p-ota-q.github.io/toggle-academy/lessons/a/') =>
+    `<link rel="canonical" href="${url}"><meta name="description" content="説明"><meta property="og:title" content="題名">`
+  const page = (inside: string, meta = head()) => `<meta http-equiv="Content-Security-Policy" content="${CSP.replaceAll("'", '&#39;')}">${meta}${inside}`
+  const check = (text: string) => checkBuiltHtml('lessons/a/index.html', text, (p) => p === 'index.html' || p === 'lessons/a/index.html', () => '<h2 id="top">')
   assert.deepEqual(check(page('<a href="../../index.html#top">x</a><a href="https://github.com/">y</a>')), [])
   one(check(page('<a href="../b/index.html">x</a>')), /リンク切れ/)
   one(check(page('<a href="../../index.html#none">x</a>')), /見出し/)
   one(check(page('<img src="https://example.com/a.png">')), /外部から/)
   one(check(page('<a href="/index.html">x</a>')).slice(0, 1), /\/ で始まる/)
-  one(check('<p>x</p>'), /CSP/)
+  one(check('<p>x</p>').slice(0, 1), /CSP/)
+  // 検索や SNS のための情報(site/meta.ts)
+  one(check(page('<p>x</p>', '')).slice(0, 1), /canonical/)
+  one(check(page('<p>x</p>', head('https://p-ota-q.github.io/toggle-academy/lessons/b/'))), /canonical の指す先/)
+  one(check(page('<p>x</p>', head('https://example.com/'))), /公開の場所/)
+  assert.deepEqual(checkBuiltHtml('404.html', page('<p>x</p>', ''), () => true, () => ''), [])
 })
 
 test('直すまでの一覧: 番号だけなら、その観点の確かめ方を全部見ない。「/」のあとまで書けば、その確かめ方だけ', () => {

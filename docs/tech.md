@@ -38,4 +38,6 @@ npm run check    # プルリクエストと同じ確認を、手元で全部
 
 プルリクエストでは、品質と安全を自動で確かめる。`main` に入ると、`.github/workflows/pages.yml` が同じ確認をもう一度してから公開する。何を確かめるか、人が何を見るかは[確認の仕組み](review.md)にある。
 
+ビルドのとき、全部のページに検索と SNS のための情報(説明、canonical、OGP)を足し、`sitemap.xml` を作る(`site/meta.ts`)。レッスンの説明文は、[教材の一覧](lesson-list.md)の題名と見出し語から作るので、レッスンを足すときに書く必要はない。ないアドレスを開いたときは `404.html` が出る。
+
 最初の1回だけ、リポジトリの Settings → Pages → Build and deployment → Source を「GitHub Actions」に変える必要がある。
