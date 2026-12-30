@@ -157,7 +157,7 @@ const cell = (v: number | string) => `<td>${v}</td>`
 function buildSheet() {
   stage.className = 'stage sheet'
   stage.innerHTML =
-    '<div class="fx" aria-label="数式"><span class="fx-mark" aria-hidden="true">fx</span><code id="formula"></code></div>' +
+    '<div class="fx" role="group" aria-label="数式"><span class="fx-mark" aria-hidden="true">fx</span><code id="formula"></code></div>' +
     '<table class="grid">' +
     '<colgroup><col class="g-who"><col span="3"></colgroup>' +
     `<thead><tr><th scope="col">選手</th>${COLUMNS.map((c) => `<th scope="col" data-col="${c.key}">${c.title}</th>`).join('')}</tr></thead>` +
