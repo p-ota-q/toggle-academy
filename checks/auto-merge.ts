@@ -3,6 +3,7 @@
 // 分からないとき（レビューが無い・CI が終わっていない・API が失敗した）は、マージしない側に倒す。
 import { appendFileSync } from 'node:fs'
 import { api, list } from './github.ts'
+import { notPatchOnly, readUpdate, type Update } from './patch-update.ts'
 
 export type Config = {
   repo: string
@@ -20,6 +21,8 @@ export type Config = {
   after: { workflow: string; paths?: string[]; before?: boolean }[]
   /** 失敗したら、時間をおいてやり直すワークフロー（無料枠の上限や混雑で、レビューできなかったとき） */
   retry?: { workflow: string; hours: number; attempts: number }
+  /** 依存の更新をする bot。パッチ版の更新だけなら、AI のレビューが無くても、required が通ればマージする */
+  patchUpdates?: { author: string; required: string[] }
   /** PR を閉じたら消すブランチの頭（番号が続く） */
   cleanupPrefix?: string
 }
@@ -38,7 +41,7 @@ export type Run = { id: number; path: string; event: string; run_number: number;
 export type Check = { name: string; status: string; conclusion: string | null; app: { slug: string } | null }
 export type Status = { context: string; state: string }
 export type Changed = { filename: string; previous_filename?: string }
-export type Facts = { pull: Pull; files: Changed[]; reviews: Review[]; runs: Run[]; checks: Check[]; statuses: Status[] }
+export type Facts = { pull: Pull; files: Changed[]; reviews: Review[]; runs: Run[]; checks: Check[]; statuses: Status[]; update?: Update }
 
 const PASSED = new Set(['success', 'neutral', 'skipped'])
 /** GitHub が一覧で返すファイルの上限。これに届いたら、全部を見たとは言えない */
@@ -79,13 +82,16 @@ const RUNNING = ' が動いている'
 /** 理由が「CI が動いている」だけなら、少し待てばマージできる */
 export const isSoon = (why: string[]): boolean => why.length > 0 && why.every((w) => w.endsWith(RUNNING))
 
+const isBot = (pull: Pull, config: Config): boolean =>
+  config.patchUpdates !== undefined && pull.user?.login === config.patchUpdates.author
+
 /** PR そのものを見て、自動でマージしない理由を返す（API を余分に呼ばずに分かるもの） */
 export function blockedByPull(pull: Pull, config: Config): string[] {
   const why: string[] = []
   if (pull.draft) why.push('ドラフト')
   if (pull.base.ref !== pull.base.repo.default_branch) why.push('行き先が既定のブランチではない')
   if (pull.head.repo?.full_name !== config.repo) why.push('このリポジトリのブランチではない')
-  if (!config.authors.includes(pull.user?.login ?? '')) why.push('自動でマージする作者ではない')
+  if (!isBot(pull, config) && !config.authors.includes(pull.user?.login ?? '')) why.push('自動でマージする作者ではない')
   if (pull.labels.some((l) => l.name === config.holdLabel)) why.push(`ラベル ${config.holdLabel} が付いている`)
   return why
 }
@@ -94,20 +100,24 @@ export function blockedByPull(pull: Pull, config: Config): string[] {
 export function blockers(facts: Facts, config: Config): string[] {
   const { pull, files, reviews, runs, checks, statuses } = facts
   const why = blockedByPull(pull, config)
+  const bot = isBot(pull, config) ? config.patchUpdates : undefined
+  const required = bot?.required ?? config.required
 
   if (!files.length || files.length >= FILE_LIMIT) why.push('変わったファイルを全部は確かめられない')
-  const guarded = names(files).filter((f) => isUnder(f, config.protectedPaths))
+  // bot の PR は、変えてよいファイルを依存の一覧だけに絞る（守りの仕組みの package.json も、版が上がるだけなら認める）
+  if (bot) why.push(...notPatchOnly(facts.update, bot.author))
+  const guarded = bot ? [] : names(files).filter((f) => isUnder(f, config.protectedPaths))
   if (guarded.length) why.push(`守りの仕組みを変えている（${guarded.slice(0, 3).join('、')}）`)
 
   const current = latestRuns(runs)
-  for (const name of config.required) {
+  for (const name of required) {
     const own = current.filter((r) => file(r) === name)
     if (own.some((r) => r.status === 'completed' && r.conclusion !== 'success')) why.push(`${name} が通っていない`)
     else if (!own.length) why.push(`${name} の実行がない`)
     else if (own.some((r) => r.status !== 'completed')) why.push(`${name}${RUNNING}`)
   }
   for (const run of current) {
-    if (config.required.includes(file(run))) continue
+    if (required.includes(file(run))) continue
     if (run.status !== 'completed') why.push(`${file(run)}${RUNNING}`)
     else if (!PASSED.has(run.conclusion ?? '')) why.push(`${file(run)} が通っていない`)
   }
@@ -125,6 +135,7 @@ export function blockers(facts: Facts, config: Config): string[] {
     if (['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'].includes(review.state)) verdicts.set(review.user?.login ?? '', review)
   }
   for (const [who, review] of verdicts) if (review.state === 'CHANGES_REQUESTED') why.push(`${who} が直しを求めている`)
+  if (bot) return why
   // 確認の表示が「成功」でも、回数の上限で飛ばしただけのことがある。いまのコミットへの承認そのものを見る
   const verdict = verdicts.get(config.reviewer)
   if (verdict?.state !== 'APPROVED' && verdict?.state !== 'CHANGES_REQUESTED') why.push(`${config.reviewer} の承認がない`)
@@ -190,7 +201,8 @@ async function sweep(config: Config, base: string, say: (line: string) => void, 
           list<Check>(`${base}/commits/${sha}/check-runs`, 'check_runs'),
           list<Status>(`${base}/commits/${sha}/status`, 'statuses'),
         ])
-        const why = blockers({ pull, files, reviews, runs, checks, statuses }, config)
+        const update = isBot(pull, config) ? await readUpdate(base, main, pull.number, sha, names(files)) : undefined
+        const why = blockers({ pull, files, reviews, runs, checks, statuses, update }, config)
         if (why.length) {
           say(`#${pull.number}: 待つ（${why.join('、')}）`)
           if (isSoon(why) && process.env.DRY_RUN !== 'true') soon.add(pull.number)

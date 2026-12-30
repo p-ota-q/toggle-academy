@@ -10,6 +10,7 @@ const config: Config = {
   protectedPaths: ['.github/', 'guard.ts'],
   holdLabel: 'hold',
   after: [{ workflow: 'pages.yml' }, { workflow: 'app.yml', paths: ['app/'] }],
+  patchUpdates: { author: 'dependabot[bot]', required: ['ci.yml'] },
 }
 const facts = (): Facts => ({
   pull: {
@@ -120,4 +121,32 @@ test('CI が動いているだけなら待つ。ほかの理由があれば待�
   assert.equal(soon(() => undefined), false)
   assert.equal(soon((f) => { running(f); f.reviews = []; }), false)
   assert.equal(soon((f) => (f.runs[0].conclusion = 'failure')), false)
+})
+
+test('Dependabot は、パッチ版の更新だけなら、レビューが無くてもマージしてよい', () => {
+  const bot = (after: string, change: (f: Facts) => void = () => undefined): string =>
+    why((f) => {
+      f.pull.user = { login: 'dependabot[bot]' }
+      f.reviews = []
+      f.files = [{ filename: 'package.json' }]
+      const text = (version: string): string => JSON.stringify({ dependencies: { a: version } })
+      f.update = {
+        commits: [{ author: { login: 'dependabot[bot]' }, commit: { verification: { verified: true } } }],
+        edits: [{ filename: 'package.json', before: text('1.2.3'), after: text(after) }],
+      }
+      change(f)
+    })
+  assert.equal(bot('1.2.4'), '')
+  assert.match(bot('1.3.0'), /パッチ版ではない/)
+  assert.match(bot('1.2.4', (f) => (f.update = undefined)), /確かめられない/)
+  // AI のレビューは飛ばされるが、必須の CI とラベルは、ほかの PR と同じ
+  const skipped = { id: 5, path: '.github/workflows/ai-review.yml', event: 'pull_request', run_number: 1, status: 'completed', conclusion: 'skipped' }
+  assert.equal(bot('1.2.4', (f) => f.runs.push(skipped)), '')
+  assert.match(bot('1.2.4', (f) => (f.runs = [])), /ci\.yml の実行がない/)
+  assert.match(bot('1.2.4', (f) => (f.runs[0].conclusion = 'failure')), /ci\.yml が通っていない/)
+  assert.match(bot('1.2.4', (f) => f.pull.labels.push({ name: 'hold' })), /hold/)
+  assert.match(bot('1.2.4', (f) => f.reviews.push({ user: { login: 'me' }, state: 'CHANGES_REQUESTED', commit_id: 'new' })), /直しを求めている/)
+  // 設定が無ければ、これまでどおり止める
+  const { patchUpdates: _, ...without } = config
+  assert.match(blockers({ ...facts(), pull: { ...facts().pull, user: { login: 'dependabot[bot]' } } }, without).join(), /作者/)
 })
