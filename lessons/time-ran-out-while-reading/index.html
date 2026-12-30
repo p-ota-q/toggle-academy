@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef0e6">
+<title>「時間切れです。最初からやり直してください」。まだ、読んでいた | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">トップへ</a>
+  <h1>ログインの時間切れ</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- 時間の帯。人ごとに、上の段が人のしていること、下の段がサーバーに届いたリクエストと、セッションが続く長さ。
+       左から右へ時間が進む。今の時刻までだけを描く -->
+  <figure class="tr-chart" id="chart" hidden>
+    <p class="tr-setting" id="setting"></p>
+    <p class="tr-key" id="key" aria-hidden="true"></p>
+    <div class="tr-ruler" id="ruler" aria-hidden="true"></div>
+    <div class="tr-lanes" id="lanes"></div>
+  </figure>
+  <!-- 答えの理由や結果は、時間の帯のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="tr-ending" id="ending" hidden>
+    <q>「いちばんゆっくり使う人は、何分かかりますか。切れる前に知らせて、延ばせますか？」</q>
+    <p>セッションを切るのは、置き忘れたログインをほかの人に使わせないためです。でも、サーバーには、読んでいる人と席を立った人の区別がつきません。守るための時間と、使うのに要る時間を分けて考えます。切れる前に知らせてひと押しで延ばせるようにし、切れても書いた分は残します。</p>
+    <p>時間で勝手に進むもの(自動で切り替わるお知らせ、流れる文字など)も、止められるようにしておきます。読むのに時間がかかる人が、置いていかれないようにするためです。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>ウェブのアクセシビリティの国際的な決まり WCAG 2.2 の達成基準 2.2.1(レベル A)は、時間の制限に次のどれかを求めています。使う前に制限をなくせる。使う前に、もとの10倍以上まで延ばせる。切れる前に知らせ、20秒以上の猶予のうちに簡単な操作で延ばせて、それを10回以上くり返せる。例外は、オークションのように実時間で進むもの、延ばすと意味がなくなるもの、20時間より長い制限です。</li>
+        <li>W3C の解説は、安全のために付けた時間の制限にも、この基準がかかるとしています。共用の端末では、長すぎる制限は危ないので、「まだ使っていますか」と聞いて答えを待つやり方を勧めています。</li>
+        <li>達成基準 2.2.5(レベル AAA)は、セッションが切れてログインし直したあと、データを失わずに続けられることを求めています。2.2.6(レベル AAA)は、何もしない時間でデータが消えるなら、その長さを知らせることを求めています(データを20時間より長く残すなら不要)。</li>
+        <li>達成基準 2.2.2(レベル A)は、自動で始まって5秒より長く続く、動く、点滅する、流れる表示に、止める、隠す方法を求めています。</li>
+        <li>このレッスンの切り方は、最後のリクエストから決まった時間で切る「何もしない時間」のタイムアウトです。ほかに、ログインしてからの長さで切るもの(たとえば8時間で必ず切る)もあり、両方を組み合わせることもよくあります。</li>
+        <li>サーバーは、リクエストに付いてくる印(クッキーなど)で、どのセッションかを見分けます。文字を打つたびにサーバーへ送る作りもありますが、ふつうは送るボタンを押すまで、打った文字はブラウザの中にしかありません。</li>
+        <li>知らせは、読み上げを使う人にも伝わるように出します。たとえば、知らせの窓を開いてそこに操作を移す、読み上げに伝わる場所(aria-live など)に文を出す、といったやり方です。画面の端に出て数秒で消える知らせでは、気づけない人がいます。</li>
+        <li>画面を開いているあいだ裏で自動で延ばし続けると、席を立ったあとも切れません。これでは、何もしない時間で切る意味がなくなります。</li>
+        <li>書いた分を残すやり方には、ページを進めるたびにサーバーへ保存する、切れたあとも画面の入力を消さずにログインし直せるようにする、などがあります。共用のパソコンでは、ブラウザの中に残したものを次の人が見られないようにします。</li>
+        <li>出てくる人と時間は、たとえです。同じ人でも、文章や体調、使う機器によってかかる時間は大きく変わります。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls tr-controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
