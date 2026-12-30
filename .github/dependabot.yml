@@ -6,6 +6,9 @@ updates:
     directory: /
     schedule: { interval: monthly }
     cooldown: { default-days: 7 }
+    # @types/node は、動かす Node(22)に合わせる。型だけ先に進むと、無い API に気づけない
+    ignore:
+      - { dependency-name: '@types/node', update-types: ['version-update:semver-major'] }
     groups:
       npm-patch: { patterns: ['*'], update-types: ['patch'] }
       npm: { patterns: ['*'], update-types: ['minor', 'major'] }
