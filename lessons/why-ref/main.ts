@@ -76,7 +76,7 @@ function setControls(actions: Action[], ask = '') {
     b.onclick = run
     return b
   })
-  controls.replaceChildren(...(ask ? [Object.assign(document.createElement('p'), { className: 'ask', textContent: ask })] : []), ...buttons)
+  controls.replaceChildren(...(ask ? [Object.assign(document.createElement('p'), { className: 'ta-ask', textContent: ask })] : []), ...buttons)
 }
 /** 動いているあいだは押せない。並びは変えない(画面が跳ばないように) */
 const lock = (locked: boolean) => buttons.forEach((b) => (b.disabled = locked))

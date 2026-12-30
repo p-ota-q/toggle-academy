@@ -135,7 +135,7 @@ const LINES: Line[] = [
 
 function drawPaper() {
   const rows = LINES.map((l, i) => {
-    const line = `<div class="line term-host" data-line="${i}">${term(l.key, escape(l.code))}<span class="mark"></span></div>`
+    const line = `<div class="line ta-term-host" data-line="${i}">${term(l.key, escape(l.code))}<span class="mark"></span></div>`
     return l.key === 'line-cake' ? `${line}<div class="line etc">⋮ cake25.jpg まで同じ形の行があと24行</div>` : line
   })
   sheet.dataset.mode = 'paper'

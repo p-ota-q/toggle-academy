@@ -20,7 +20,7 @@ test('文の中の書き方を HTML にする', () => {
   const html = inline('`a < b` と **大事** と [[変数]] と [[代入|入れること]] と [地図](../../map/index.html)', glossary, used, 'テスト')
   assert.match(html, /<code>a &lt; b<\/code>/)
   assert.match(html, /<strong>大事<\/strong>/)
-  assert.match(html, /<button type="button" class="term" data-term="変数" aria-expanded="false">変数<\/button>/)
+  assert.match(html, /<button type="button" class="ta-term" data-term="変数" aria-expanded="false">変数<\/button>/)
   assert.match(html, /data-term="代入" aria-expanded="false">入れること</)
   assert.match(html, /<a href="..\/..\/map\/index.html">地図<\/a>/)
   assert.deepEqual([...used].sort(), ['代入', '変数'].sort())

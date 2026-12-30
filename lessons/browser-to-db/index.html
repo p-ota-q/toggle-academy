@@ -13,7 +13,7 @@
 </head>
 <body>
 <header>
-  <a class="back" href="../../index.html">トップへ</a>
+  <a class="ta-back" href="../../index.html">トップへ</a>
   <h1>サーバーのない家計簿</h1>
 </header>
 <main>
@@ -21,7 +21,7 @@
   <!-- 上がスマホと、スマホの画面のコードが書くリクエスト。まん中が、サーバーを置くはずだった場所。下がクラウドの DB。
        スマホの側で書いたものは、スマホを持つ人が書きかえられる。DB の側の決まりは、DB だけが持っている -->
   <figure class="stage" id="stage">
-    <div class="top term-host">
+    <div class="top ta-term-host">
       <section class="phone" id="phone" aria-label="スマホ">
         <p class="owner" id="owner"></p>
         <p class="screen-rule" id="screen-rule" hidden>画面で、ほかの人を隠す</p>
@@ -29,7 +29,7 @@
       </section>
       <section class="slip" id="slip" aria-label="リクエスト"></section>
     </div>
-    <div class="band term-host" id="band"></div>
+    <div class="band ta-term-host" id="band"></div>
     <section class="db" id="db" aria-label="クラウドの DB"></section>
   </figure>
   <!-- 答えの理由や結果は、変わった絵のすぐ下に、要点だけを出す(W34) -->
@@ -55,7 +55,7 @@
   </section>
   <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
   <section class="panel" aria-label="操作">
-    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <button type="button" id="scene-back" hidden>← 1つ前の場面</button>
     <div class="controls" id="controls"></div>
   </section>
 </main>

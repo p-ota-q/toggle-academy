@@ -439,7 +439,7 @@ function buildLikert() {
   stage.innerHTML =
     `<p class="legend">${LEVELS.map((l, i) => `<span>${i + 1} ${l}</span>`).join('')}</p>` +
     '<p class="likert-note" id="note">平均は、1〜5の間をどれも同じ広さとして計算します。</p>' +
-    '<svg viewBox="0 18 320 196" role="img" aria-label="2つの案の満足度の答えと平均">' +
+    '<svg viewBox="0 14 320 204" role="img" aria-label="2つの案の満足度の答えと平均">' +
     row('A') +
     row('B') +
     '</svg>'

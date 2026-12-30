@@ -23,7 +23,7 @@ article strong { background: linear-gradient(transparent 62%, #ffe773 62%); }
 article a { color: inherit; }
 
 /* ことばの補足は、紙の上に白い札で開く */
-article .term-note { box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgb(0 0 0 / .08); }
+article .ta-term-note { box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgb(0 0 0 / .08); }
 
 /* 読み終わったあとの道 */
 .after { display: grid; gap: .6rem; margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }

@@ -248,7 +248,7 @@ async function play(cut: Cut, ask: Ask, alive: Alive, onLost?: (lane: 'go' | 'ba
 interface Action { label: string; run(): void; style?: string }
 function setControls(actions: Action[], ask = '') {
   controls.replaceChildren(
-    ...(ask ? [Object.assign(document.createElement('p'), { className: 'ask', textContent: ask })] : []),
+    ...(ask ? [Object.assign(document.createElement('p'), { className: 'ta-ask', textContent: ask })] : []),
     ...actions.map(({ label, run, style = '' }) => {
       const b = document.createElement('button')
       b.type = 'button'

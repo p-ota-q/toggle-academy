@@ -274,7 +274,7 @@ interface Action { label: string; run(): void; pressed?: boolean }
 /** ask は、選ぶボタンのすぐ上に置く問い */
 function setControls(actions: Action[], ask = '') {
   controls.replaceChildren(
-    ...(ask ? [Object.assign(document.createElement('p'), { className: 'ask', textContent: ask })] : []),
+    ...(ask ? [Object.assign(document.createElement('p'), { className: 'ta-ask', textContent: ask })] : []),
     ...actions.map(({ label, run, pressed }) => {
       const b = document.createElement('button')
       b.type = 'button'

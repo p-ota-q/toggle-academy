@@ -13,7 +13,7 @@
 </head>
 <body>
 <header>
-  <a class="back" href="../../index.html">トップへ</a>
+  <a class="ta-back" href="../../index.html">トップへ</a>
   <h1>お店のページ</h1>
 </header>
 <main>
@@ -39,13 +39,13 @@
   <section class="ending" id="ending" hidden>
     <q>「遅い回線で開いたとき、後から動くものはありませんか？」</q>
     <p>ブラウザは、届いたものから順に描きます。大きさの分からない画像や広告は、届いた瞬間に場所を取り、下の中身を押し下げます。指を下ろす直前にそれが起きると、押すつもりのなかったボタンを押してしまいます。作った人の速い回線では、全部がほとんど同時に届くので気づきません。</p>
-    <p>このずれを<button type="button" class="term" data-term="layoutshift" aria-expanded="false">レイアウトシフト</button>と呼び、ずれの大きさを表す数を<button type="button" class="term" data-term="cls" aria-expanded="false">CLS</button>と呼びます。CLS は、ページの使いやすさを測る<button type="button" class="term" data-term="cwv" aria-expanded="false">Core Web Vitals</button>の1つです。画面の案や、できあがったページを見たら、遅い回線で開いたときに後から動くものがないかを聞いてください。</p>
+    <p>このずれを<button type="button" class="ta-term" data-term="layoutshift" aria-expanded="false">レイアウトシフト</button>と呼び、ずれの大きさを表す数を<button type="button" class="ta-term" data-term="cls" aria-expanded="false">CLS</button>と呼びます。CLS は、ページの使いやすさを測る<button type="button" class="ta-term" data-term="cwv" aria-expanded="false">Core Web Vitals</button>の1つです。画面の案や、できあがったページを見たら、遅い回線で開いたときに後から動くものがないかを聞いてください。</p>
     <details>
       <summary>もう少し詳しく</summary>
       <ul>
         <li>img に width と height を書くと、CSS で幅を画面に合わせて変え、高さを auto にしても、今の主なブラウザはその比から高さを出し、画像が届く前に場所を空けます。CSS の <code>aspect-ratio</code> で比を決めても、同じことができます。</li>
         <li>画像のほかにも、広告、あとから差しこむお知らせ、ほかのサイトの埋めこみ(動画や地図など)、Web フォントの読み込みで、ずれが起きることがあります。あとから入るものには、先に高さを決めた枠を用意します。</li>
-        <li>画像を軽くする<button type="button" class="term" data-term="imageopt" aria-expanded="false">画像の最適化</button>は、表示を速くするのに役立ちます。ただ、それだけではずれは消えません。大きさを書くことと、軽くすることは、別々に要ります。</li>
+        <li>画像を軽くする<button type="button" class="ta-term" data-term="imageopt" aria-expanded="false">画像の最適化</button>は、表示を速くするのに役立ちます。ただ、それだけではずれは消えません。大きさを書くことと、軽くすることは、別々に要ります。</li>
         <li>画像は、ブラウザが HTML の中の img の行を読んでから頼むので、ふつうは HTML より後に届きます。先読みの指定やキャッシュで早く届くこともありますが、遅い回線ではあてにできません。</li>
         <li>CLS は、ずれた範囲の広さと、ずれた距離から計算します。0.1 以下がよいとされます。押したり文字を打ったりした直後 0.5 秒のずれは、操作の結果として数えません。このレッスンのずれは、指が届く前に起きているので数えられます。</li>
         <li>Chrome の開発者ツールで回線を遅くして開くと、作った人の手元でもずれを見られます。開発者ツールの Performance パネルでは、どこがどれだけずれたかも分かります。</li>
@@ -59,7 +59,7 @@
   </section>
   <!-- 操作は、見ている画面のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
   <section class="panel" id="panel" aria-label="操作">
-    <button type="button" class="scene-back" id="scene-back" hidden>← 1つ前の場面</button>
+    <button type="button" id="scene-back" hidden>← 1つ前の場面</button>
     <div class="controls" id="controls"></div>
   </section>
 </main>

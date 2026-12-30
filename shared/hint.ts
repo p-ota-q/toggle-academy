@@ -7,7 +7,7 @@ export type Side = 'above' | 'below' | 'left' | 'right'
 export function pointAt(target: HTMLElement, text: string, side: Side = 'below') {
   clearHints()
   const hint = document.createElement('span')
-  hint.className = `hint ${side}`
+  hint.className = `ta-hint ta-hint-${side}`
   hint.setAttribute('aria-hidden', 'true')
   hint.textContent = text
   target.append(hint)
@@ -15,4 +15,4 @@ export function pointAt(target: HTMLElement, text: string, side: Side = 'below')
   return hint
 }
 
-export const clearHints = () => document.querySelectorAll('.hint').forEach((hint) => hint.remove())
+export const clearHints = () => document.querySelectorAll('.ta-hint').forEach((hint) => hint.remove())

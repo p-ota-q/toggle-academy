@@ -477,7 +477,7 @@ function walk() {
     lensFor(s, tagHtml('今の値', s.before.name, s.before.shape))
     say(MISSION.walk)
     const ask = document.createElement('p')
-    ask.className = 'ask'
+    ask.className = 'ta-ask'
     ask.textContent = 'ここを通ると、値の形は変わりますか？'
     setControls(
       { label: '形が変わる', run: () => answer(true) },

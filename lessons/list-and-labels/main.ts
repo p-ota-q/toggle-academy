@@ -198,7 +198,7 @@ class Label {
     this.el.className = 'label'
     this.el.innerHTML =
       '<figcaption>宛名ラベル</figcaption>' +
-      FIELDS.map((f) => `<div class="field term-host f-${f.key}"><span class="fname">${f.label}</span><span class="code"></span><output class="out">—</output></div>`).join('') +
+      FIELDS.map((f) => `<div class="field ta-term-host f-${f.key}"><span class="fname">${f.label}</span><span class="code"></span><output class="out">—</output></div>`).join('') +
       '<span class="stamp" hidden></span>'
     this.outs = [...this.el.querySelectorAll('output')]
     this.codes = [...this.el.querySelectorAll<HTMLElement>('.code')]

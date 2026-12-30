@@ -109,7 +109,7 @@ h1 { font-size: .95rem; line-height: 1.35; }
 @media (max-height: 700px) {
   .mission { font-size: .95rem; }
   .voice { margin-top: .55rem; padding-block: .4rem; font-size: .9rem; line-height: 1.55; }
-  .ask { font-size: .85rem; margin-bottom: .3rem; }
+  .ta-ask { font-size: .85rem; margin-bottom: .3rem; }
   .controls button, .controls a { min-height: 46px; }
   .controls .peek { min-height: 40px; }
 }

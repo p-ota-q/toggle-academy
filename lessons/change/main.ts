@@ -62,7 +62,7 @@ const setMission = (key: keyof typeof MISSION) => {
 }
 /** quiet は、主な操作の横に置く控えめな操作(もう一度、答えを見る など) */
 function setControl(label?: string, run?: () => void, quiet?: { label: string; run: () => void }) {
-  document.querySelectorAll('.panel .ask').forEach((a) => a.remove())
+  document.querySelectorAll('.panel .ta-ask').forEach((a) => a.remove())
   controls.replaceChildren()
   if (quiet) {
     const q = document.createElement('button')

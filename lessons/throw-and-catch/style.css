@@ -5,7 +5,7 @@ header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem;
 header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
 .mission { font-weight: 700; font-size: 1rem; line-height: 1.55; }
-.mission code, .voice code, .ending code, .term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
+.mission code, .voice code, .ending code, .ta-term-note code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: rgb(255 255 255 / .7); }
 
 /* ---- 絵 ---- */
 .stage { position: relative; margin-top: .5rem; }
