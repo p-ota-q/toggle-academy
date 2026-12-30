@@ -12,5 +12,5 @@
     "erasableSyntaxOnly": true,
     "noEmit": true
   },
-  "include": ["shared", "lessons", "map", "reading", "checks", "vite.config.ts"]
+  "include": ["shared", "lessons", "map", "reading", "checks", "site", "vite.config.ts"]
 }

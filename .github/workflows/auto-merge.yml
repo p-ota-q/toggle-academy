@@ -51,8 +51,9 @@ jobs:
               "reviewer": "github-actions[bot]",
               "required": ["check.yml", "pr.yml", "codeql.yml", "ai-review.yml"],
               "protectedPaths": [".github/", ".gitleaksignore", ".gitleaks.toml", "package.json",
-                "checks/auto-merge.ts", "checks/ai-review.ts", "checks/github.ts", "checks/source.ts", "checks/rules.ts", "checks/pr.ts", "checks/files.ts"],
+                "checks/auto-merge.ts", "checks/patch-update.ts", "checks/ai-review.ts", "checks/github.ts", "checks/source.ts", "checks/rules.ts", "checks/pr.ts", "checks/files.ts"],
               "holdLabel": "hold",
+              "patchUpdates": { "author": "dependabot[bot]", "required": ["check.yml", "pr.yml", "codeql.yml"] },
               "retry": { "workflow": "ai-review.yml", "hours": 6, "attempts": 5 },
               "after": [{ "workflow": "pages.yml", "before": true }],
               "cleanupPrefix": "shots/pr-"

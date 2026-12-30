@@ -5,7 +5,7 @@ header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem;
 header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
 .mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
-.voice code, .ending code, .term-note code, .explain code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: #f3eee6; }
+.voice code, .ending code, .ta-term-note code, .explain code { font-weight: 700; padding: 0 .15em; border-radius: 4px; background: #f3eee6; }
 
 /* ---- コード。左に、その行が動いた回数 ---- */
 .stage { margin-top: .5rem; }

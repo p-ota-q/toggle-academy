@@ -291,7 +291,7 @@ const say = (html: string) => {
 
 interface Action { label: string; run(): void; style?: string }
 function setControls(...actions: Action[]) {
-  document.querySelectorAll('.panel .ask').forEach((a) => a.remove())
+  document.querySelectorAll('.panel .ta-ask').forEach((a) => a.remove())
   controls.replaceChildren(
     ...actions.map(({ label, run, style = '' }) => {
       const button = document.createElement('button')
@@ -307,7 +307,7 @@ function setControls(...actions: Action[]) {
 function act(ask: string, ...actions: Action[]) {
   setControls(...actions)
   const p = document.createElement('p')
-  p.className = 'ask'
+  p.className = 'ta-ask'
   p.textContent = ask
   controls.before(p)
 }

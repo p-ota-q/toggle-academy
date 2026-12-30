@@ -273,9 +273,9 @@ const slot = (name: string, meaning: string, extra = '', shown = `<code>${name}<
 function buildSpec(form: 'old' | 'new') {
   spec.hidden = false
   spec.innerHTML =
-    `<p class="spec-title term-host">天気の会社の${term('spec', 'API の仕様')}</p>` +
-    `<div class="spec-cols"><div class="spec-col"><p class="spec-head term-host">${term('request', 'リクエスト')}</p><dl>${slot('town', '町')}${slot('day', '日')}</dl></div>` +
-    `<div class="spec-col"><p class="spec-head term-host">${term('response', 'レスポンス')}</p><dl>${slot('weather', '天気')}` +
+    `<p class="spec-title ta-term-host">天気の会社の${term('spec', 'API の仕様')}</p>` +
+    `<div class="spec-cols"><div class="spec-col"><p class="spec-head ta-term-host">${term('request', 'リクエスト')}</p><dl>${slot('town', '町')}${slot('day', '日')}</dl></div>` +
+    `<div class="spec-col"><p class="spec-head ta-term-host">${term('response', 'レスポンス')}</p><dl>${slot('weather', '天気')}` +
     (form === 'new' ? slot('temperature', '気温', 'changed', '<code><s>temp</s> temperature</code>') : slot('temp', '気温')) +
     `${slot('rain', '降水確率')}</dl></div></div>`
 }

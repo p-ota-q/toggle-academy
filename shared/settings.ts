@@ -6,14 +6,14 @@ import { calm, calmBySystem, pace, setCalm, setSpeed, SPEED_MAX, SPEED_MIN, spee
 /** 「動きを減らす」の切り替え。押すたびに onChange を呼ぶ */
 export function calmSwitch(onChange?: () => void) {
   const row = document.createElement('div')
-  row.className = 'calm-row'
+  row.className = 'ta-calm-row'
   const button = document.createElement('button')
   button.type = 'button'
-  button.className = 'calm-toggle'
+  button.className = 'ta-calm-toggle'
   button.setAttribute('role', 'switch')
   button.innerHTML = '<span>動きを減らす</span><i aria-hidden="true"></i>'
   const note = document.createElement('p')
-  note.className = 'calm-note'
+  note.className = 'ta-calm-note'
   const show = () => {
     button.setAttribute('aria-checked', String(calm))
     button.disabled = calmBySystem()
@@ -43,16 +43,16 @@ const speedText = () => {
 /** 「動きの速さ」。左にカメ、右にウサギの絵を置いたスライダー1本(W40)。動かすたびに onChange を呼ぶ */
 export function speedChoice(onChange?: () => void) {
   const row = document.createElement('div')
-  row.className = 'speed-row'
+  row.className = 'ta-speed-row'
   const title = document.createElement('p')
-  title.className = 'speed-title'
+  title.className = 'ta-speed-title'
   title.id = `speed-title-${Math.random().toString(36).slice(2, 8)}`
   title.textContent = '動きの速さ'
   const line = document.createElement('div')
-  line.className = 'speed-line'
+  line.className = 'ta-speed-line'
   const slider = document.createElement('input')
   slider.type = 'range'
-  slider.className = 'speed-slider'
+  slider.className = 'ta-speed-slider'
   slider.min = String(SPEED_MIN)
   slider.max = String(SPEED_MAX)
   slider.step = '0.1'
@@ -75,10 +75,10 @@ export function speedChoice(onChange?: () => void) {
   })
   show()
   const slow = document.createElement('span')
-  slow.className = 'speed-end'
+  slow.className = 'ta-speed-end'
   slow.innerHTML = TURTLE
   const fast = document.createElement('span')
-  fast.className = 'speed-end'
+  fast.className = 'ta-speed-end'
   fast.innerHTML = RABBIT
   line.append(slow, slider, fast, ticks)
   row.append(title, line)
@@ -87,30 +87,30 @@ export function speedChoice(onChange?: () => void) {
 
 /** 見出しの右に「⋯」を置き、押すと設定が開く */
 export function addSettingsMenu(header: Element, onChange?: () => void) {
-  if (header.querySelector('.settings')) return
+  if (header.querySelector('.ta-settings')) return
   const box = document.createElement('div')
-  box.className = 'settings'
+  box.className = 'ta-settings'
   const open = document.createElement('button')
   open.type = 'button'
-  open.className = 'settings-open'
+  open.className = 'ta-settings-open'
   open.setAttribute('aria-label', '設定')
   open.setAttribute('aria-expanded', 'false')
-  open.setAttribute('aria-controls', 'settings-menu')
+  open.setAttribute('aria-controls', 'ta-settings-menu')
   open.textContent = '⋯'
   const menu = document.createElement('div')
-  menu.className = 'settings-menu'
-  menu.id = 'settings-menu'
+  menu.className = 'ta-settings-menu'
+  menu.id = 'ta-settings-menu'
   menu.hidden = true
   // 同じ題材の読み物があれば、文章で読む道も置く。ビルドのときに、レッスンのページへ場所が書かれる(vite.config.ts)
   const reading = document.querySelector<HTMLMetaElement>('meta[name="toggle-academy:reading"]')?.content
   if (reading) {
     const link = document.createElement('a')
-    link.className = 'reading-link'
+    link.className = 'ta-reading-link'
     link.href = reading
     link.innerHTML = '<span>文章で読む</span><small>同じ題材を、文章で読めます</small>'
     menu.append(link)
   }
-  menu.insertAdjacentHTML('beforeend', '<p class="settings-title">設定</p>')
+  menu.insertAdjacentHTML('beforeend', '<p class="ta-settings-title">設定</p>')
   menu.append(calmSwitch(onChange), speedChoice(onChange))
   const toggle = (show: boolean) => {
     menu.hidden = !show

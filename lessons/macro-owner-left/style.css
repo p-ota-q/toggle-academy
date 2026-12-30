@@ -21,7 +21,7 @@ h1 { font-size: 1rem; }
 .stage { min-height: 8.4rem; margin-top: .35rem; }
 .win { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
 .win-title { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .35rem; padding: .15rem .5rem; background: var(--sheet); color: #fff; font-size: .78rem; font-weight: 700; line-height: 1.5; }
-.win-title .term { color: #fff; }
+.win-title .ta-term { color: #fff; }
 .grid-icon { display: inline-block; width: 12px; height: 12px; border: 1.5px solid #fff; border-radius: 2px; background: linear-gradient(#fff 0 0) 50% 0 / 1.5px 100% no-repeat, linear-gradient(#fff 0 0) 0 50% / 100% 1.5px no-repeat; }
 .tag { display: inline-block; padding: 0 .4em; border-radius: 99px; background: rgb(255 255 255 / .22); font-size: .72rem; font-weight: 700; white-space: nowrap; }
 .tag.note { background: #fff; color: var(--sheet); }

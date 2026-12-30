@@ -91,7 +91,7 @@ main { padding: 0; }
 /* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
 .panel { position: sticky; bottom: 0; z-index: 5; margin-top: .4rem; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
 .controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
-.controls .ask { flex-basis: 100%; margin: 0; font-weight: 700; }
+.controls .ta-ask { flex-basis: 100%; margin: 0; font-weight: 700; }
 .controls button, .controls a { flex: 1 1 40%; min-height: 48px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: .9rem; font-weight: 700; padding: .3rem .5rem; line-height: 1.3; text-decoration: none; display: grid; place-items: center; text-align: center; }
 .controls .quiet { flex: 1 1 25%; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .controls [aria-pressed=true] { box-shadow: 0 0 0 3px var(--glow); }
@@ -108,4 +108,4 @@ details ul { margin: 0; padding-left: 1.2rem; }
 details li { margin-bottom: .5rem; }
 /* 「答えを見る」で出した答えの札。正解・不正解(shared/verdict.ts)とは別の色にする */
 .answer-tag { display: inline-block; margin-right: .4em; padding: 0 .55em; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 800; white-space: nowrap; }
-.voice code, .term-note code, .ending code, details code { padding: 0 .15em; border-radius: 4px; background: #eef3f8; font-weight: 700; }
+.voice code, .ta-term-note code, .ending code, details code { padding: 0 .15em; border-radius: 4px; background: #eef3f8; font-weight: 700; }

@@ -1,8 +1,9 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import { parse } from './map/parse.ts'
 import { writeReading } from './reading/build.ts'
+import { describe, headTags, ICON, sitemap } from './site/meta.ts'
 
 const root = import.meta.dirname
 
@@ -74,12 +75,34 @@ const lessonMap: Plugin = {
   },
 }
 
+// 検索や SNS で見つけてもらうための情報(site/meta.ts)。全部のページに、説明、canonical、OGP を足し、sitemap.xml を作る。
+// レッスンを作るセッションは何もしなくてよい。見つからないときのページ(404.html)は、検索に出さない
+let mapData: ReturnType<typeof parse>['map'] | undefined
+const siteMeta: Plugin = {
+  name: 'site-meta',
+  apply: 'build',
+  buildStart() {
+    mapData = parse(root).map // ページごとに読み直さない
+  },
+  transformIndexHtml(html, { filename }) {
+    const path = filename.replaceAll('\\', '/').slice(root.replaceAll('\\', '/').length + 1)
+    const withIcon = html.replace('<link rel="icon" href="data:,">', `<link rel="icon" href="${ICON}">`)
+    if (path === '404.html') return withIcon
+    return { html: withIcon, tags: headTags(path, html, describe(path, html, mapData ?? parse(root).map)).map((t) => ({ ...t, injectTo: 'head' as const })) }
+  },
+  // ページの HTML は、ほかの部品が書き出したあとにそろうので、書き終えてから dist/ を見て作る
+  writeBundle({ dir }, bundle) {
+    const pages = Object.keys(bundle).filter((f) => f.endsWith('.html') && f !== '404.html')
+    writeFileSync(resolve(dir ?? resolve(root, 'dist'), 'sitemap.xml'), sitemap(pages))
+  },
+}
+
 export default defineConfig({
   base: './', // どの URL の下に置いても動くようにする
-  plugins: [blockNetwork, lessonMap, readingLink],
+  plugins: [blockNetwork, lessonMap, readingLink, siteMeta],
   build: {
     modulePreload: { polyfill: false },
     assetsInlineLimit: 0,
-    rolldownOptions: { input: [resolve(root, 'index.html'), resolve(root, 'map/index.html'), resolve(root, 'list/index.html'), ...lessons, ...readings] },
+    rolldownOptions: { input: [resolve(root, 'index.html'), resolve(root, '404.html'), resolve(root, 'map/index.html'), resolve(root, 'list/index.html'), ...lessons, ...readings] },
   },
 })

@@ -113,11 +113,11 @@ function setControls(...actions: Action[]) {
 function act(ask: string, ...actions: Action[]) {
   setControls(...actions)
   const p = document.createElement('p')
-  p.className = 'ask'
+  p.className = 'ta-ask'
   p.textContent = ask
   controls.before(p)
 }
-const clearAsk = () => document.querySelectorAll('.panel .ask').forEach((a) => a.remove())
+const clearAsk = () => document.querySelectorAll('.panel .ta-ask').forEach((a) => a.remove())
 
 /** コードの道と、そこを歩く2人。計算は sim.ts にまかせて、結果を見せるだけ */
 class Stage {

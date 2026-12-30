@@ -14,7 +14,7 @@ header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem;
 header { display: flex; align-items: center; gap: .75rem; }
 h1 { font-size: 1rem; }
 .mission { font-weight: 700; font-size: 1.02rem; line-height: 1.5; }
-.mission code, .voice code, .ending code, .term-note code, .explain code { font-family: var(--mono); font-weight: 700; padding: 0 .15em; border-radius: 4px; background: #eeedf4; }
+.mission code, .voice code, .ending code, .ta-term-note code, .explain code { font-family: var(--mono); font-weight: 700; padding: 0 .15em; border-radius: 4px; background: #eeedf4; }
 
 .stage { display: grid; gap: .4rem; margin-top: .45rem; }
 .stage figure { position: relative; margin: 0; padding: .3rem .55rem .45rem; border-radius: 14px; background: #fff; }

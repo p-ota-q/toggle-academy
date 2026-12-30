@@ -51,7 +51,36 @@ export function checkCode(file: string, code: string): string[] {
 }
 
 /** docs/direction.md の「どのレッスンにも守ること」のうち、ファイルを見れば分かるもの */
-export function checkLesson({ slug, files }: Lesson, listed: Set<string>): string[] {
+/** レッスンのファイルの中で、class 名として使っている ta- で始まる名前。id(#ta-… や id="ta-…")は数えない */
+export function taNames(text: string): string[] {
+  const names = new Set<string>()
+  for (const m of text.matchAll(/(?<![\w#-])\.?(ta-[a-z0-9]+(?:-[a-z0-9]+)*)(?![\w-])/g)) {
+    const before = text.slice(Math.max(0, m.index - 4), m.index)
+    if (/id=["']$/.test(before)) continue
+    names.add(m[1])
+  }
+  return [...names]
+}
+
+/** 共通の部品の class 名(ta- で始まる)を、レッスンが別の意味に使っていないか。shared は、共通の部品が使う ta- の名前の全部(checks/source.ts が shared/ から集める) */
+export function sharedNameProblems(files: Record<string, string>, shared: Set<string>): string[] {
+  const problems: string[] = []
+  for (const [f, text] of Object.entries(files)) {
+    if (f.endsWith('.test.ts')) continue
+    // ta- は共通の部品の名前。レッスンだけの名前に使うと、あとで共通の部品が同じ名前を使ったときにぶつかる
+    for (const name of taNames(text)) if (!shared.has(name)) problems.push(`${f}: class 名「${name}」は ta- で始まりますが、共通の部品(shared/)にありません。ta- で始まる名前は共通の部品だけが使います。レッスンだけの名前にします`)
+    // トップへのリンクの見た目(ta-back)を、ほかの要素に付けない
+    if (!f.endsWith('.css')) {
+      const backs = [...text.matchAll(/<[a-z]+\b[^>]*\bclass="[^"]*\bta-back\b[^"]*"[^>]*>/g)].filter((m) => !/^<a\b[^>]*href="\.\.\/\.\.\/index\.html"/.test(m[0]))
+      if (backs.length || /className\s*[=:]\s*['"`][^'"`]*\bta-back\b|classList\.(add|toggle)\([^)]*['"`]ta-back['"`]/.test(text)) problems.push(`${f}: ta-back は、トップへ戻るリンク(<a class="ta-back" href="../../index.html">)だけに付けます`)
+    }
+    // 言葉の補足のボタンは、shared/terms.ts の term() で作る。前の名前(class="term")のままだと、押しても開かない
+    if (/class="term"[^>]*data-term=/.test(text)) problems.push(`${f}: 言葉の補足のボタンが、前の class 名(term)のままです。term() で作るか、class="ta-term" にします`)
+  }
+  return problems
+}
+
+export function checkLesson({ slug, files }: Lesson, listed: Set<string>, shared?: Set<string>): string[] {
   const problems: string[] = []
   const say = (text: string) => problems.push(`lessons/${slug}: ${text}`)
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) say('フォルダ名は、小文字の英数字とハイフンだけにします')
@@ -67,7 +96,8 @@ export function checkLesson({ slug, files }: Lesson, listed: Set<string>): strin
   if (/user-scalable\s*=\s*(no|0)|maximum-scale/.test(html)) say('指で拡大できなくする指定(user-scalable、maximum-scale)は使いません')
   if (!/name="referrer" content="no-referrer"/.test(html)) say('<meta name="referrer" content="no-referrer"> がありません')
   if (!/shared\/base\.css/.test(html)) say('shared/base.css を読み込みます')
-  if (!/<a[^>]*class="back"[^>]*href="\.\.\/\.\.\/index\.html"|<a[^>]*href="\.\.\/\.\.\/index\.html"[^>]*class="back"/.test(html)) say('トップへ戻るリンク(class="back")がありません')
+  if (!/<a[^>]*class="ta-back"[^>]*href="\.\.\/\.\.\/index\.html"|<a[^>]*href="\.\.\/\.\.\/index\.html"[^>]*class="ta-back"/.test(html)) say('トップへ戻るリンク(class="ta-back")がありません。共通の部品の class 名は ta- で始まります(shared/base.css)')
+  if (shared) for (const text of sharedNameProblems(files, shared)) say(text)
   // 基準1
   if (!/id="scene-back"/.test(html)) say('「1つ前の場面」のボタン(id="scene-back")がありません(基準1)')
   if (!/from '\.\.\/\.\.\/shared\/scenes\.ts'/.test(code) || !/\bcreateScenes\(/.test(code)) say('場面は shared/scenes.ts の createScenes で作ります(基準1)')
@@ -96,7 +126,7 @@ export function checkLesson({ slug, files }: Lesson, listed: Set<string>): strin
 
 /* ---- 勤務先や個人が分かる情報、本物の宛先 ---- */
 const FAKE_HOST = /(^|\.)(example(\.(com|net|org|jp|co\.jp))?|test|invalid|localhost)$/
-const KNOWN_HOST = new Set(['www.w3.org', 'github.com', 'p-ota-q.github.io', 'claude.com', 'claude.ai', 'claude.site', 'docs.github.com', 'code.claude.com', 'creativecommons.org', 'registry.npmjs.org'])
+const KNOWN_HOST = new Set(['www.w3.org', 'www.sitemaps.org', 'github.com', 'p-ota-q.github.io', 'claude.com', 'claude.ai', 'claude.site', 'docs.github.com', 'code.claude.com', 'creativecommons.org', 'registry.npmjs.org'])
 /** 説明のために取ってある住所か、家や会社の中だけで使う住所 */
 const FAKE_IP = /^(192\.0\.2|198\.51\.100|203\.0\.113|10\.\d+\.\d+|192\.168\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+|127\.\d+\.\d+|169\.254\.\d+|0\.0\.0|255\.255\.\d+|224\.0\.0)\./
 
@@ -206,8 +236,22 @@ export function checkBuiltHtml(file: string, html: string, exists: (path: string
   if (csp !== CSP) say(csp ? '通信を止める設定(CSP)が、決めた内容と違います' : '通信を止める設定(CSP)がありません')
   if (/<script(?![^>]*\ssrc=)[^>]*>/.test(html)) say('HTML の中に直接書いたプログラムは、CSP で動きません')
   if (/\son[a-z]+="/.test(html)) say('onclick などを HTML に直接書いても、CSP で動きません')
+  // 検索や SNS のための情報(site/meta.ts)。canonical だけは絶対アドレスで書く決まりなので、読み込みの確かめから外し、指す先があるかを見る
+  const SITE = 'https://p-ota-q.github.io/toggle-academy/'
+  const canonical = html.match(/<link rel="canonical" href="([^"]*)">/)?.[1]
+  if (file !== '404.html') {
+    if (!canonical) say('検索のための canonical がありません(site/meta.ts)')
+    else if (!canonical.startsWith(SITE)) say(`canonical が公開の場所を指していません(${canonical})`)
+    else {
+      const path = canonical.slice(SITE.length)
+      if (!exists(path === '' || path.endsWith('/') ? `${path}index.html` : path)) say(`canonical の指す先がありません(${canonical})`)
+    }
+    if (!/<meta name="description" content="[^"]+">/.test(html)) say('検索結果に出る説明(description)がありません')
+    if (!/<meta property="og:title" content="[^"]+">/.test(html)) say('SNS で共有したときの題名(og:title)がありません')
+  }
   for (const { tag, value } of [...attributes(html, 'href'), ...attributes(html, 'src'), ...attributes(html, 'poster')]) {
     if (value.startsWith('data:')) continue
+    if (tag === 'link' && value === canonical) continue
     if (/^[a-z][a-z0-9+.-]*:|^\/\//i.test(value)) {
       if (tag !== 'a') say(`<${tag}> が外部から読み込みます(${value})`)
       else if (!value.startsWith('https://')) say(`リンクは https にします(${value})`)

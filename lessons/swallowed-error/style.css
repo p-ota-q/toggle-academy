@@ -81,7 +81,7 @@ details { font-size: .88rem; }
 
 /* 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) */
 .panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .4rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
-.panel .ask { margin-top: .2rem; }
+.panel .ta-ask { margin-top: .2rem; }
 .controls { display: flex; gap: .5rem; margin-top: .2rem; }
 .controls:empty { display: none; }
 .controls.many { display: grid; grid-template-columns: 1fr 1fr; }

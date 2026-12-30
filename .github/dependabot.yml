@@ -1,12 +1,17 @@
-# 部品と Actions の新しい版を、月に1回まとめて知らせる。出たばかりの版は、乗っ取られていることがあるので7日待つ
+# 部品と Actions の新しい版を、月に1回まとめて知らせる。部品は、パッチ版とマイナー版以上の2本に分ける。パッチ版だけなら、CI が通れば自動でマージされる(docs/review.md の「マージ」)。
+# 出たばかりの版は、乗っ取られていることがあるので7日待つ
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: monthly }
     cooldown: { default-days: 7 }
+    # @types/node は、動かす Node(22)に合わせる。型だけ先に進むと、無い API に気づけない
+    ignore:
+      - { dependency-name: '@types/node', update-types: ['version-update:semver-major'] }
     groups:
-      npm: { patterns: ['*'] }
+      npm-patch: { patterns: ['*'], update-types: ['patch'] }
+      npm: { patterns: ['*'], update-types: ['minor', 'major'] }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

@@ -139,7 +139,7 @@ async function fly(from: HTMLElement | null, to: HTMLElement | null, alive: Aliv
 
 interface Action { label: string; run: () => void; style?: string }
 function setControls(...actions: Action[]) {
-  panel.querySelectorAll('.ask').forEach((a) => a.remove())
+  panel.querySelectorAll('.ta-ask').forEach((a) => a.remove())
   controls.replaceChildren(
     ...actions.map(({ label, run, style = '' }) => {
       const b = document.createElement('button')
@@ -155,7 +155,7 @@ function setControls(...actions: Action[]) {
 function act(ask: string, ...actions: Action[]) {
   setControls(...actions)
   const p = document.createElement('p')
-  p.className = 'ask'
+  p.className = 'ta-ask'
   p.textContent = ask
   controls.before(p)
 }

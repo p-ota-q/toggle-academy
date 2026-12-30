@@ -109,7 +109,7 @@ export const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = ''
 /** 上の文の行数が変わっても、その下の絵が上下に動かないように、文の場所の高さをそろえる(W37)。
  *  texts に、その場所に出る文を全部渡すと、いちばん長い文の高さを最初から取っておく。
  *  渡していない文が出たときは、その高さまで広げ、そのあとは縮めない。幅が変わったら測り直す。
- *  開いた言葉の補足(.term-note)は、学ぶ人が自分で開いたものなので、高さに数えない */
+ *  開いた言葉の補足(.ta-term-note)は、学ぶ人が自分で開いたものなので、高さに数えない */
 export function steadyText(el: HTMLElement, texts: string[] = []) {
   let width = -1
   let tallest = 0
@@ -120,7 +120,7 @@ export function steadyText(el: HTMLElement, texts: string[] = []) {
     copy.setAttribute('aria-hidden', 'true')
     copy.style.cssText = `position: absolute; visibility: hidden; left: -10000px; top: 0; min-height: 0; width: ${el.getBoundingClientRect().width}px`
     copy.innerHTML = html
-    copy.querySelectorAll('.term-note').forEach((n) => n.remove())
+    copy.querySelectorAll('.ta-term-note').forEach((n) => n.remove())
     document.body.append(copy)
     const h = copy.getBoundingClientRect().height
     copy.remove()

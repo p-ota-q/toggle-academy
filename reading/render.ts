@@ -46,7 +46,7 @@ export function inline(text: string, glossary: Glossary, used: Set<string>, wher
         return label ?? key
       }
       used.add(key.trim())
-      return `<button type="button" class="term" data-term="${escape(key.trim())}" aria-expanded="false">${label ?? entry.title}</button>`
+      return `<button type="button" class="ta-term" data-term="${escape(key.trim())}" aria-expanded="false">${label ?? entry.title}</button>`
     })
     out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label: string, href: string) => {
       if (!/^(https:\/\/|\.\.\/|\.\/|#)/.test(href)) problems.push(`リンク先は https か、相対の道にします(${href})`)
@@ -143,8 +143,8 @@ export function render(slug: string, source: string, glossary: Glossary): Articl
       const tag = ordered ? 'ol' : 'ul'
       out.push(`<${tag}>${items.map((it) => {
         for (const p of checkSentence(it.text)) problems.push(`${where(it.line)}: ${p}`)
-        // ことばの補足は、shared/terms.ts が .term-host のすぐ後ろに開く。<li> の後ろ(<ol> の直下)に開くと、並びの形が崩れるため
-        return `<li><span class="term-host">${safe(() => inline(it.text, glossary, used, where(it.line)))}</span></li>`
+        // ことばの補足は、shared/terms.ts が .ta-term-host のすぐ後ろに開く。<li> の後ろ(<ol> の直下)に開くと、並びの形が崩れるため
+        return `<li><span class="ta-term-host">${safe(() => inline(it.text, glossary, used, where(it.line)))}</span></li>`
       }).join('')}</${tag}>`)
       continue
     }
@@ -229,7 +229,7 @@ export function page(article: Article, glossary: Glossary, links: PageLinks): st
 </head>
 <body>
 <header>
-  <a class="back" href="../../index.html">トップへ</a>
+  <a class="ta-back" href="../../index.html">トップへ</a>
   <p class="kind">文章で読む</p>
 </header>
 <main>
