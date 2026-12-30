@@ -133,7 +133,7 @@ export function hasPrivateWord(texts: string[], words: string): boolean {
 /* ---- GitHub Actions と、部品 ---- */
 export function checkWorkflow(file: string, text: string): string[] {
   const problems: string[] = []
-  for (const [, action] of text.matchAll(/uses:\s*(\S+)/g))
+  for (const [, action] of text.matchAll(/\buses:\s*(\S+)/g))
     if (!action.startsWith('./') && !/@[0-9a-f]{40}$/.test(action)) problems.push(`${file}: ${action} を、版の名前ではなくコミットの番号(40文字)で指定します`)
   if (/pull_request_target|workflow_run/.test(text)) problems.push(`${file}: pull_request_target と workflow_run は、外の人のコードに権限を渡しやすいので使いません`)
   if (!/^permissions:/m.test(text)) problems.push(`${file}: permissions を、ファイルの上のほうで決めます`)
