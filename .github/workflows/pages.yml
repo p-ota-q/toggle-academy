@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      before:
+        # 自動のマージ(auto-merge.yml)は push の出来事を起こさないので、ここから呼ぶ。空なら全部を押す
+        description: 入る前のコミット(変わったレッスンだけを押すため)
+        default: ''
 
 permissions:
   contents: read
