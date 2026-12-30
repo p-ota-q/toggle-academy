@@ -36,6 +36,7 @@ jobs:
         env:
           # 出してはいけない言葉。登録していなければ、この確認だけ飛ばす
           PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
 
   # どこまで押すかを先に決める。レッスンだけの変更なら、そのレッスンだけを1つのジョブで押す。
@@ -56,8 +57,8 @@ jobs:
       - id: plan
         env:
           BASE_REF: ${{ github.base_ref }}
-          # main に入ったとき(pages.yml から呼ばれたとき)は、入る前のコミットと比べる
-          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
+          # main に入ったとき(pages.yml から呼ばれたとき)は、入る前のコミットと比べる。自動のマージ(auto-merge.yml)のあとは、inputs で渡される
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || github.event.inputs.before || '' }}
         run: |
           range=""
           if [ -n "$BASE_REF" ]; then

@@ -6,7 +6,7 @@
 
 ## 機械が確かめること
 
-プルリクエストを出すと自動で動く。1つでも × なら、直してから見てもらう。
+プルリクエストを出すと、ドラフトの間も自動で動く(別の AI のレビューだけは、Ready for review にしてから動く)。1つでも × なら、直してから見てもらう。
 
 | 確かめること | 元の決まり | 場所 |
 |---|---|---|
@@ -75,6 +75,17 @@ Claude Code でレッスンを作るセッションは、[CLAUDE.md](../CLAUDE.m
 
 レビューで指摘を受けたら、[観点の育て方](walkthrough.md#観点の育て方)のとおり、直すのと同じプルリクエストで一覧に足す。
 
+## マージ
+
+人の承認は待たない。AI のレビューが承認すると `auto-merge.yml` が動き、残りの CI を待って、次が全部そろったものを自動でマージする。すぐに動かすなら `gh workflow run auto-merge.yml`。
+
+- CI が全部通っている
+- 作った AI とは別の AI(Gemini)のレビュー(`ai-review.yml`)が、いまのコミットを承認している。重大な指摘があると、承認されない
+- ドラフトではなく、ラベル `hold` が付いていない
+- 確認の機械そのもの(`.github/`、`checks/source.ts`、`checks/rules.ts` など。一覧は `auto-merge.yml`)を変えていない。変えるものは、CI とレビューを見て、手でマージする
+
+プルリクエストは、いつもドラフトで作る。自分で見て直し、問題がなくなったら Ready for review にする。まだマージしてほしくないとき(画面を全部見終わっていない、など)は、ドラフトのままにするか、ラベル `hold` を付ける。レビューが無料枠の上限や混雑で失敗したときは、6時間おきに、合わせて5回まで自動でやり直す。指摘に従わないときは、理由を本文に書いて、レビューの実行を Re-run する(本文も読む)。待っている理由は、`auto-merge.yml` の実行の要約に出る。
+
 ## 手元で確かめる
 
 ```sh
@@ -106,6 +117,20 @@ npm run build && node checks/pages.ts who-and-what   # 1本だけ、ブラウザ
 2. **秘密の情報が入るのを、送る前に止める**: Settings → Advanced Security で、Secret Protection と Push protection を有効にする
 3. **部品の弱点の知らせ**: 同じ画面で、Dependency graph(今は無効)を有効にしてから、Dependabot alerts と Dependabot security updates を有効にする。これをしなくても、`npm audit` は毎回と週に1回動く
 4. **Actions の権限**: Settings → Actions → General。Workflow permissions は Read repository contents。「Require actions to be pinned to a full-length commit SHA」を選ぶ
-5. **出してはいけない言葉**(任意): Settings → Secrets and variables → Actions に、`PRIVATE_WORDS` という名前で、勤務先や取引先の名前をカンマ区切りで入れる。言葉そのものも、どこで見つかったかも、記録には出ない。見つかったときは、手元で `PRIVATE_WORDS='言葉1,言葉2' npm run find-private` を動かすと、ファイルと行が出る。外の人の fork からのプルリクエストでは動かない
+5. **出してはいけない言葉**(登録ずみ。消すと、自動のマージも止まる): Settings → Secrets and variables → Actions に、`PRIVATE_WORDS` という名前で、勤務先や取引先の名前をカンマ区切りで入れる。言葉そのものも、どこで見つかったかも、記録には出ない。見つかったときは、手元で `PRIVATE_WORDS='言葉1,言葉2' npm run find-private` を動かすと、ファイルと行が出る。外の人の fork からのプルリクエストでは動かない
+
+6. **別の AI のレビュー**: シークレット `GEMINI_API_KEY` に、このリポジトリ専用の、無料枠の Gemini API の鍵を入れる。Settings → Actions → General の「Allow GitHub Actions to create and approve pull requests」も有効にする。両方がそろうまで、承認は付かず、自動のマージは動かない。無料枠に送った内容は、Google の製品の改善に使われる。公開している中身だけを送るので、ここでは使ってよい
+
+レビューの設定は、Settings → Secrets and variables → Actions → Variables で替えられる。
+
+| 変数 | 無いときの値 | 意味 |
+|---|---|---|
+| `AI_REVIEW_MODEL` | `gemini-3.8-flash` | 使うモデル |
+| `AI_REVIEW_FALLBACK_MODEL` | `gemini-4-hydrogen` | 主なモデルが使えないときのモデル。`none` で使わない。軽いモデル(3.5 Flash-Lite など)は、ほとんど考えずに承認することがあったので、使わない |
+| `AI_REVIEW_SERVICE_TIER` | `standard` | 有料の鍵なら、`flex` で安い枠になる |
+| `AI_REVIEW_DAILY_LIMIT` | `200` | 1日に動かす回数 |
+| `AI_REVIEW_MAX_CHARS` | `200000` | 差分の文字数。超えたら読まず、承認もしない |
+| `AI_REVIEW_MAX_OUTPUT_TOKENS` | `30000` | 答えの長さ。考える分を含む |
+| `AI_REVIEW_MAX_COMMENTS` | `20` | 行ごとの指摘の数 |
 
 CodeQL はファイル(`codeql.yml`)で動かしているので、画面の「Default setup」は有効にしない。両方を有効にすると、ぶつかって失敗する。
