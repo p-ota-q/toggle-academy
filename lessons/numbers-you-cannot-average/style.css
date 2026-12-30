@@ -1,0 +1,182 @@
+/* 色の意味: 赤組と青組は、50m走の組。だいだいは平均。緑は「意味がある」、赤は「意味がない」。どの場面でも同じにする */
+:root { --bg: #eef1e6; --ink: #1f2419; --muted: #59604f; --card: #fff; --line: #c9cfbd; --red: #b8322a; --blue: #1f5fa8; --avg: #b5530c; --ok: #12784a; --bad: #c4122f; --pick: #6b3fa0; --stage-h: 16.5rem; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.02rem; line-height: 1.5; }
+
+/* ---- 場面の絵。どの場面でも、同じ場所に同じ高さで置く(W37) ---- */
+.stage { position: relative; height: var(--stage-h); margin: .5rem 0 0; padding: .5rem .6rem; border-radius: 16px; background: var(--card); overflow: hidden; }
+.stage svg { display: block; width: 100%; height: 100%; }
+.stage svg text { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+
+/* 1. 表計算の表 */
+.fx { display: flex; align-items: center; gap: .4rem; height: 1.7rem; padding: 0 .4rem; border: 1px solid var(--line); border-radius: 6px; font-size: .8rem; }
+.fx-mark { font-style: italic; font-weight: 700; color: var(--muted); }
+.fx code { white-space: nowrap; overflow: hidden; }
+.grid { width: 100%; margin-top: .4rem; border-collapse: collapse; table-layout: fixed; font-size: .82rem; line-height: 1.3; }
+.grid .g-who { width: 3rem; }
+.grid th, .grid td { height: 1.55rem; padding: .1rem .3rem; border: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; transition: background-color .3s; }
+.grid thead th { height: 2.2rem; text-align: center; font-size: .74rem; font-weight: 700; background: #f4f6ef; }
+.grid tbody th, .grid tfoot th { text-align: center; font-weight: 700; background: #f4f6ef; }
+.grid tfoot td, .grid tfoot th { border-top: 2px solid var(--ink); font-weight: 800; }
+.grid .is-reading { background: #fff4d6; }
+.grid td.is-done { color: var(--avg); background: #fff1e6; }
+
+/* 2. 背番号 */
+.team { display: grid; align-content: center; gap: .4rem; }
+.season { font-size: .82rem; font-weight: 700; color: var(--muted); text-align: center; }
+.players { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+.player { display: grid; justify-items: center; gap: .15rem; width: 19%; }
+.head { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #d9b48f; }
+.shirt { display: grid; place-items: center; width: 3.3rem; height: 3rem; background: #2f7d55; clip-path: polygon(30% 0, 70% 0, 100% 20%, 88% 40%, 78% 33%, 78% 100%, 22% 100%, 22% 33%, 12% 40%, 0 20%); transition: background-color .3s; }
+.no { padding-top: .5rem; color: #fff; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.player.is-changed .shirt { background: #1d5a3c; }
+.who { font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.team-avg { margin-top: .3rem; text-align: center; font-size: .9rem; font-weight: 700; }
+.team-avg b { display: inline-block; margin-left: .3rem; padding: 0 .4rem; border-radius: 6px; color: var(--avg); background: #fff1e6; box-shadow: inset 0 0 0 1.5px var(--avg); font-size: 1.05rem; white-space: nowrap; }
+.team-avg .old.is-gone { color: var(--muted); background: none; box-shadow: none; text-decoration: line-through 2px; }
+
+/* 3. 順位と時間 */
+.race .axis { stroke: var(--ink); stroke-width: 2; }
+.race .axis-name { font-size: 12px; font-weight: 700; fill: var(--ink); }
+.race .tick { font-size: 10.5px; fill: var(--muted); text-anchor: middle; }
+.race .tick-line { stroke: var(--ink); stroke-width: 1.5; }
+.race .dot circle { stroke: #fff; stroke-width: 1.5; }
+.race .dot text { font-size: 11px; font-weight: 800; fill: #fff; text-anchor: middle; }
+.race .red circle, .race .mean.red path { fill: var(--red); }
+.race .blue circle, .race .mean.blue path { fill: var(--blue); }
+.race .mean text { font-size: 11px; font-weight: 800; }
+.race .mean.red text { fill: var(--red); }
+.race .mean.blue text { fill: var(--blue); }
+.race .link { stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .6; }
+.race .link.red { stroke: var(--red); }
+.race .link.blue { stroke: var(--blue); }
+/* 時間のものさしは、答えるまで見せない(W32) */
+.race .times { visibility: hidden; opacity: 0; transition: opacity .4s, visibility 0s .4s; }
+.race .times.is-shown { visibility: visible; opacity: 1; transition: opacity .4s; }
+.race .pending:not(.is-in) { visibility: hidden; opacity: 0; }
+.race .pending.is-in { transition: opacity .3s; }
+.race .link.is-in { opacity: .6; }
+
+/* 4. 気温 */
+.thermo { display: grid; grid-template-rows: 1fr auto; padding-left: 3.4rem; }
+.plot { position: relative; --z: 0%; --h10: 33%; --h20: 67%; }
+.tube { position: absolute; bottom: 0; width: 26%; height: 100%; }
+.tube[data-day="yesterday"] { left: 8%; }
+.tube[data-day="today"] { left: 44%; }
+.fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 8px 8px 0 0; background: linear-gradient(#e2672f, #c43c1c); transition: height 1.3s ease-in-out; }
+.tube[data-day="yesterday"] .fill { height: var(--h10); }
+.tube[data-day="today"] .fill { height: var(--h20); }
+.t-val { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font-size: .9rem; font-weight: 800; white-space: nowrap; transition: bottom 1.3s ease-in-out; }
+.tube[data-day="yesterday"] .t-val { bottom: calc(var(--h10) - 1.6rem); }
+.tube[data-day="today"] .t-val { bottom: calc(var(--h20) - 1.6rem); }
+/* 0度の線。左の余白に目盛りの数を書く */
+.zero { position: absolute; z-index: 1; left: -3.4rem; right: 0; bottom: var(--z); border-top: 2px dashed var(--ink); transition: bottom 1.3s ease-in-out; }
+.zero-label { position: absolute; left: 0; bottom: .1rem; font-size: .8rem; font-weight: 800; white-space: nowrap; }
+.abs { position: absolute; left: -3.4rem; right: 0; bottom: 0; border-top: 2px solid var(--ink); visibility: hidden; opacity: 0; }
+.abs span { position: absolute; left: 0; bottom: .1rem; font-size: .8rem; font-weight: 800; white-space: nowrap; }
+.is-deep .abs { visibility: visible; opacity: 1; transition: opacity .4s 1s; }
+/* 差の10度は、目盛りの下のはしをどこにしても同じ長さ */
+.gap { position: absolute; left: 76%; width: 18%; bottom: var(--h10); height: calc(var(--h20) - var(--h10)); border-left: 2px solid var(--ink); transition: bottom 1.3s ease-in-out, height 1.3s ease-in-out; }
+.gap::before, .gap::after { content: ""; position: absolute; left: -6px; width: 10px; border-top: 2px solid var(--ink); }
+.gap::before { top: 0; }
+.gap::after { bottom: 0; }
+.gap span { position: absolute; left: .3rem; top: 50%; translate: 0 -50%; font-size: .78rem; font-weight: 800; white-space: nowrap; }
+.days { display: flex; height: 1.5rem; align-items: end; font-size: .85rem; font-weight: 700; }
+.days span { position: relative; width: 26%; text-align: center; }
+.days span:first-child { margin-left: 8%; }
+.days span + span { margin-left: 10%; }
+
+/* 5. てんびん */
+.balance .post { fill: #8a8f80; }
+.balance .base { fill: #6d725f; }
+.balance .beam { transform-origin: 160px 62px; transform: rotate(-9deg); transition: transform 1s ease-in-out; fill: #4a4f40; }
+.balance .pan { transition: transform 1s ease-in-out; }
+.balance #pan-left { transform: translateY(16px); }
+.balance #pan-right { transform: translateY(-16px); }
+.balance .beam.is-level, .balance #pan-left.is-level, .balance #pan-right.is-level { transform: none; }
+.balance .string { stroke: #6d725f; stroke-width: 1.5; fill: none; }
+.balance .plate { fill: #4a4f40; }
+.balance .bag rect { fill: #f3e6c4; stroke: #8a6d2a; stroke-width: 2; }
+.balance .bag text { font-size: 12px; font-weight: 800; fill: var(--ink); text-anchor: middle; }
+/* もう1つの10kgの袋は、答えたら上から皿に載る */
+.balance .extra { visibility: hidden; opacity: 0; transform: translate(262px, 40px); transition: transform .5s ease-in, opacity .3s; }
+.balance .extra.is-on { visibility: visible; opacity: 1; transform: translate(262px, 86px); }
+
+/* 6. 満足度 */
+.likert { display: grid; grid-template-rows: auto auto 1fr; gap: .15rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0 .7rem; font-size: .72rem; line-height: 1.45; color: var(--muted); }
+.legend span { white-space: nowrap; }
+.likert-note { min-height: calc(2 * 1.45 * .76rem); font-size: .76rem; font-weight: 700; line-height: 1.45; transition: color .3s; }
+.likert.is-stretched .likert-note { color: var(--pick); }
+.likert .row-name { font-size: 12px; font-weight: 800; fill: var(--ink); }
+.likert .axis { stroke: var(--line); stroke-width: 2; }
+.likert .mark line { stroke: var(--ink); stroke-width: 2; }
+.likert .mark text { font-size: 11px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.likert .vote circle { fill: #3c4a34; }
+.likert .avg path { fill: var(--avg); }
+.likert .avg text { font-size: 11px; font-weight: 800; fill: var(--avg); text-anchor: middle; }
+.likert .mark, .likert .vote, .likert .avg { transition: transform 1.1s ease-in-out; }
+.likert.is-stretched .mark line { stroke: var(--pick); }
+
+/* 7〜10. 尺度の段 */
+.quiz { display: grid; align-content: start; gap: .45rem; }
+.column-card { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .6rem; padding: .3rem .6rem; border: 2px solid var(--ink); border-radius: 8px; background: #f4f6ef; }
+.column-title { font-size: 1.05rem; font-weight: 800; }
+.column-ex { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+.ladder { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .82rem; line-height: 1.35; }
+.ladder .l-name { width: 4.9rem; }
+.ladder .l-mark { width: 3.2rem; }
+.ladder th, .ladder td { height: 2.35rem; padding: .15rem .35rem; border-bottom: 1px solid var(--line); text-align: left; transition: background-color .3s; }
+.ladder thead th { height: auto; padding-bottom: .2rem; font-size: .7rem; font-weight: 700; color: var(--muted); }
+.ladder thead th:last-child, .ladder .mark { text-align: center; }
+.ladder tbody th { font-size: .95rem; font-weight: 800; }
+.ladder tbody th small { display: block; font-size: .66rem; font-weight: 700; color: var(--muted); }
+.ladder .mark { font-size: 1.15rem; font-weight: 800; }
+.ladder .mark.is-ok { color: var(--ok); }
+.ladder .mark.is-no { color: var(--bad); }
+.ladder tr.is-picked { outline: 2.5px solid var(--pick); outline-offset: -2.5px; }
+.ladder tr.is-top { background: #e5f3ea; }
+
+/* ---- まとめ ---- */
+.ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: var(--card); }
+.ending q { display: block; font-size: 1.2rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.ending p { margin-top: .6rem; }
+.kinds-table { width: 100%; margin-top: .7rem; border-collapse: collapse; table-layout: fixed; font-size: .84rem; line-height: 1.45; }
+.kinds-table .c-name { width: 4.6rem; }
+.kinds-table .c-ex { width: 32%; }
+.kinds-table th, .kinds-table td { padding: .35rem .3rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.kinds-table thead th { font-size: .74rem; color: var(--muted); }
+.kinds-table tbody th small { display: block; font-size: .7rem; font-weight: 700; color: var(--muted); }
+.ending details { margin-top: .8rem; font-size: .88rem; }
+.ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.ending li { margin-top: .4rem; line-height: 1.6; }
+.ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった絵のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: var(--card); font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: var(--card); }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .5rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; text-decoration: none; display: grid; place-items: center; }
+.controls button:disabled { opacity: .55; }
+.controls .quiet { flex: 0 1 auto; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls .kind { font-size: 1.05rem; }
+
+/* 背の低い画面でも、絵と操作が同時に見えるようにする(W26) */
+@media (max-height: 700px) {
+  :root { --stage-h: 13.6rem; }
+  .mission { font-size: .97rem; }
+  .stage { padding-block: .35rem; }
+  .grid th, .grid td { height: 1.28rem; padding-block: 0; }
+  .grid thead th { height: 1.9rem; }
+  .fx { height: 1.45rem; }
+  .shirt { width: 3rem; height: 2.7rem; }
+  .ladder th, .ladder td { height: 1.95rem; padding-block: .05rem; }
+  .controls button, .controls a { min-height: 46px; }
+}

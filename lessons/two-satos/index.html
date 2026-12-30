@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e6edf4">
+<title>佐藤さんが2人。どちらの注文ですか | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="ta-back" href="../../index.html">トップへ</a>
+  <h1>注文と会員のつながり</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <figure class="shop" id="shop">
+    <ol class="timeline" id="timeline" aria-label="時の流れ"></ol>
+    <div class="tables" id="tables">
+      <section class="orders" aria-label="注文の表">
+        <p class="tbl-title">注文の表</p>
+        <table class="order-table">
+          <colgroup><col style="width: 2.6em"><col></colgroup>
+          <thead><tr><th scope="col">品物</th><th scope="col">注文者</th></tr></thead>
+          <tbody id="order-rows"></tbody>
+        </table>
+      </section>
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <section class="members" aria-label="会員の表">
+        <p class="tbl-title">会員の表</p>
+        <div class="member-list" id="member-list"></div>
+      </section>
+    </div>
+    <figcaption class="legend">
+      <span class="lg"><i class="lg-right"></i>頼んだ本人へ</span>
+      <span class="lg"><i class="lg-wrong"></i>別の人へ</span>
+      <span class="lg"><i class="lg-none">×</i>つながる人なし</span>
+      <details class="wire-help">
+        <summary aria-label="線とマイページの意味">?</summary>
+        <p>線は、注文の「注文者」の欄と同じ値を、会員の表から探して見つけた行です。DB の中に線そのものがしまってあるわけではありません。マイページを開くたびに、お店のプログラムがこうして探し直し、見つかった注文を出します。</p>
+      </details>
+    </figcaption>
+  </figure>
+  <!-- 答えの理由や結果は、変わった表のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「これを1つに決めるものは何ですか。それは重なりませんか、変わりませんか？」</q>
+    <p>名前は、ほかの人と重なることがあり、結婚などで変わることもあります。メールアドレスも変えられます。表と表をつなぐときは、会員番号のように重ならず、あとから変わらない値を使います。そうして表の1行を1つに決める列を、主キーと呼びます。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>主キーにした列には、DB が同じ値の行も、空の行も入れさせません(多くの DB で同じです。たとえば PostgreSQL の文書の「制約」の章)。2人目の会員に、間違えて1番を付けて入れようとしても、DB がエラーにします。</li>
+        <li>注文の表の「会員番号」のように、ほかの表の主キーを指す列を外部キーと呼びます。外部キーの決まりを付けておくと、会員の表にない番号を書いた注文を、DB が止めます。</li>
+        <li>一方で、主キーの値も UPDATE で書きかえられます(ほかの表から外部キーで指されているときは、決まりによって止めたり、指している側も一緒に書きかえたりします)。「あとから変えない」は、ふだんは作る人が守る決まりです。だから、名前やメールアドレスのような意味のある値ではなく、意味を持たない番号を主キーにすることが多いです(代理キーと呼びます)。</li>
+        <li>番号は、DB が入会の順に自動で付けることが多いです。ただ、順番どおりの番号を画面やアドレスにそのまま出すと、ほかの人の番号を当てやすくなります。外に見せる番号を別に作ることもあります。</li>
+        <li>請求書の宛名のように、注文したときの名前を残したいことがあります。そのときは、注文の表に名前を写して残します。それでも、だれの注文かをつなぐのは番号で、写した名前ではつなぎません。</li>
+        <li>このレッスンでは、マイページに出す注文を「注文者の欄がこの人と同じ値の行」として探しています。SQL で書くと、<code>WHERE 注文者 = '佐藤 恵'</code> のような条件です。名前で探す作りは簡単に書けて、作った日は正しく動くので、間違いに気づきにくいのです。</li>
+        <li>同じ名字と名前の人(同姓同名)は、珍しくありません。名前と誕生日の組み合わせでも、人数が増えれば重なることがあります。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" aria-label="操作">
+    <button type="button" id="scene-back" hidden>← 1つ前の場面</button>
+    <p class="ta-ask" id="ask" hidden></p>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

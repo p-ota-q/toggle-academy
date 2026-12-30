@@ -1,0 +1,103 @@
+/* 色の意味: 黄は「いま送っている命令」、緑は「送った命令」、点線は「コミット前」、赤は「合計がずれた」。どの場面でも同じにする */
+:root { --bg: #e6ebf4; --ink: #1c2340; --now: #fff1a8; --sent: #127a4a; --sent-bg: #e3f4ea; --pend: #6a3fb5; --pend-bg: #f1ebfb; --bad: #c4122f; --bad-bg: #fde8eb; --muted: #4d5670; }
+body { background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header, main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 .75rem; }
+header { display: flex; align-items: center; gap: .75rem; }
+h1 { font-size: 1rem; }
+.mission { font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+
+/* ---- 箱の見出しと、状態の札 ---- */
+.hd-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 28px; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.hd-badge { flex: none; padding: 0 .5em; border-radius: 99px; font-size: .74rem; line-height: 1.7; white-space: nowrap; color: #fff; background: var(--ink); transition: background-color .25s; }
+.hd-badge:empty { display: none; }
+
+/* ---- アプリのサーバーと、送る命令 ---- */
+.hd-app { margin-top: .5rem; padding: .25rem .5rem .45rem; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; transition: background-color .3s, border-color .3s; }
+.hd-app .hd-badge { background: var(--sent); }
+.hd-code { margin: .1rem 0 0; padding: 0; list-style: none; counter-reset: hd-line; }
+.hd-line { position: relative; min-height: 34px; padding: .2rem 2.4rem .2rem 1.6rem; border-radius: 8px; transition: background-color .25s, box-shadow .25s; }
+.hd-line::before { counter-increment: hd-line; content: counter(hd-line); position: absolute; left: .25rem; top: .3rem; width: 1rem; color: var(--muted); font: 600 .72rem/1.5 ui-monospace, Menlo, monospace; text-align: right; }
+.hd-src { display: block; font-size: clamp(.76rem, 3.6vw, .9rem); line-height: 1.55; font-weight: 600; }
+.hd-part { display: block; white-space: pre-wrap; }
+.hd-part + .hd-part { padding-left: 1.2em; }
+.hd-kw { color: #6b2fa8; }
+.hd-str { color: #b4400a; }
+.hd-line.hd-next { background: #fff7cc; box-shadow: inset 4px 0 0 var(--ink); }
+.hd-line.hd-now { background: var(--now); box-shadow: inset 4px 0 0 var(--ink); }
+.hd-line.hd-sent { background: var(--sent-bg); box-shadow: inset 4px 0 0 var(--sent); }
+/* 行の意味。送った行の右の「?」で開く */
+.hd-explain { font-size: .82rem; }
+.hd-explain summary { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); font-weight: 800; list-style: none; cursor: pointer; }
+.hd-explain summary::-webkit-details-marker { display: none; }
+.hd-explain[open] summary { background: var(--ink); color: #fff; }
+.hd-explain p { margin: .25rem 0 .15rem; padding-top: .3rem; border-top: 1.5px dashed rgb(28 35 64 / .3); line-height: 1.55; font-weight: 500; }
+/* アプリが止まる場所の印 */
+.hd-stop { display: flex; align-items: center; gap: .4rem; margin: .15rem 0; color: var(--bad); font-size: .78rem; font-weight: 800; }
+.hd-stop::before, .hd-stop::after { content: ""; flex: 1; border-top: 2.5px dashed var(--bad); }
+/* 止まったアプリ。メモリの中の「どこまで送ったか」は消える */
+.hd-app.hd-down { border-color: #6b7184; background: #c9ccd6; }
+.hd-app.hd-down .hd-badge { background: var(--bad); }
+.hd-app.hd-down .hd-line { background: none; box-shadow: none; opacity: .45; }
+
+/* ---- 接続 ---- */
+.hd-wire { position: relative; display: flex; align-items: center; gap: .5rem; height: 24px; margin: 0 0 0 1.6rem; padding-left: 1.2rem; font-size: .78rem; font-weight: 800; color: var(--bad); }
+.hd-wire::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 3px solid var(--ink); }
+.hd-wire.hd-cut::before { border-left-style: dashed; border-left-color: var(--bad); }
+.hd-pulse { position: absolute; left: -4.5px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); opacity: 0; }
+.hd-wire.hd-going .hd-pulse { opacity: 1; background: #e0a800; animation: hd-down .6s ease-in forwards; }
+@keyframes hd-down { from { translate: 0 0; } to { translate: 0 12px; } }
+
+/* ---- DB の表 ---- */
+.hd-store { padding: .25rem .5rem .4rem; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; }
+.hd-store .hd-badge { background: var(--pend); }
+.hd-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.hd-col-name { width: 6.2rem; }
+.hd-table th { padding: .25rem .4rem; font-size: .85rem; text-align: left; font-weight: 700; }
+.hd-table td { padding: .25rem .4rem; white-space: nowrap; }
+.hd-table tr { transition: background-color .3s; }
+.hd-table tbody tr + tr { border-top: 1px solid #e1e4ee; }
+.hd-table tfoot tr { border-top: 2px solid var(--ink); }
+.hd-table tr.hd-hit { background: #fff4c2; }
+.hd-value { display: inline-block; min-width: 5.2rem; font: 800 1.05rem/1.6 ui-monospace, Menlo, monospace; white-space: nowrap; }
+.hd-value.hd-moved { color: var(--sent); }
+/* コミット前の変更。ほかの人からは見えず、止まると取り消される */
+.hd-pending { display: inline-block; margin-left: .3rem; padding: 0 .4em; border: 2px dashed var(--pend); border-radius: 7px; background: var(--pend-bg); color: var(--pend); font-size: .74rem; font-weight: 800; line-height: 1.6; white-space: nowrap; animation: hd-in .35s ease-out; }
+.hd-pending.hd-dropping { opacity: .35; text-decoration: line-through 2px; animation: none; transition: opacity .4s; }
+@keyframes hd-in { from { translate: -.6rem 0; opacity: 0; } }
+.hd-table tr.hd-off { background: var(--bad-bg); }
+.hd-table tr.hd-off .hd-value { color: var(--bad); }
+.hd-diff { display: inline-block; margin-left: .3rem; padding: 0 .4em; border-radius: 7px; background: var(--bad); color: #fff; font-size: .78rem; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+
+/* ---- まとめ ---- */
+.hd-ending { margin-top: .75rem; padding: 1.1rem; border-radius: 16px; background: #fff; }
+.hd-ending q { display: block; font-size: 1.25rem; line-height: 1.5; font-weight: 800; quotes: none; }
+.hd-ending p { margin-top: .6rem; }
+.hd-ending details { margin-top: .8rem; font-size: .88rem; }
+.hd-ending summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.hd-ending li { margin-top: .4rem; line-height: 1.6; }
+.hd-ending ul { padding-left: 1.2rem; }
+
+/* ---- 答えの理由(変わった表のすぐ下に、要点だけ。W34) ---- */
+.voice { position: relative; margin-top: .7rem; padding: .55rem .75rem; border-radius: 12px; background: #fff; font-size: .95rem; line-height: 1.6; }
+.voice::before { content: ""; position: absolute; bottom: 100%; left: 1.5rem; border: 8px solid transparent; border-bottom-color: #fff; }
+.voice:empty { display: none; }
+
+/* ---- 操作。内容のすぐ下に続け、内容が画面より長いときだけ下に貼りつく(W35) ---- */
+.panel { position: sticky; bottom: 0; z-index: 5; margin: .4rem -.75rem 0; padding: .3rem .75rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--bg); }
+#question:empty { display: none; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.controls button, .controls a { flex: 1 1 0; min-width: 0; min-height: 50px; padding: .35rem .45rem; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; text-decoration: none; display: grid; place-items: center; }
+.controls .hd-opt { flex: 1 1 28%; font-size: .92rem; }
+.controls .hd-quiet { flex: 1 1 100%; min-height: 44px; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls button:disabled { opacity: .55; }
+
+/* 背の低い画面でも、命令と表が、下の操作欄の上に収まるようにする(W26) */
+@media (max-height: 700px) {
+  .mission { font-size: 1rem; line-height: 1.45; }
+  .hd-line { min-height: 30px; padding-top: .1rem; padding-bottom: .1rem; }
+  .hd-line::before { top: .15rem; }
+  .hd-src { line-height: 1.45; }
+  .hd-table th, .hd-table td { padding-top: .1rem; padding-bottom: .1rem; }
+  .controls button, .controls a { min-height: 46px; }
+  .controls .hd-quiet { min-height: 40px; }
+}
