@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f1ede4">
+<title>さっき書いた住所を、もう一度書いてください | Toggle Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="ta-back" href="../../index.html">トップへ</a>
+  <h1>申し込みの3画面</h1>
+</header>
+<main>
+  <p class="mission" id="mission" aria-live="polite"></p>
+  <!-- お客さんのスマホ。上が画面の順番、まん中が今の画面、下がお客さんが打った文字の数 -->
+  <figure class="device" id="device">
+    <div class="phone">
+      <ol class="steps" id="steps" aria-label="申し込みの画面">
+        <li>会員登録</li>
+        <li>お届け先</li>
+        <li>お支払い</li>
+      </ol>
+      <div class="form-screen" id="form-screen"></div>
+    </div>
+    <p class="record" id="record" hidden></p>
+    <div class="typed" id="typed">
+      <span class="typed-title">お客さんが打った文字</span>
+      <span class="typed-bar" id="typed-bar" aria-hidden="true"></span>
+      <b class="typed-count" id="typed-count">0字</b>
+    </div>
+  </figure>
+  <!-- 担当ごとの画面。お客さんの順に通すと、同じことを聞く欄が光る -->
+  <figure class="teams" id="teams" hidden>
+    <div class="team-row" id="team-row"></div>
+  </figure>
+  <!-- 答えの理由や結果は、変わった画面のすぐ下に、要点だけを出す(W34) -->
+  <p class="voice" id="voice" aria-live="polite"></p>
+  <section class="ending" id="ending" hidden>
+    <q>「この画面、もう聞いたことを、また聞いていませんか？」</q>
+    <p>画面ごとに担当がちがうと、どの画面も自分に要るものを聞き、お客さんは同じことを何度も書くことになります。書くたびに手間がかかり、覚えちがいや打ちまちがいも入ります。前に書いたものを入れておくか、「同じ」と選べるようにします。確かめたいときも、2回書かせるより、書いたものを見せて確かめてもらうほうがよいことがあります。</p>
+    <details>
+      <summary>もう少し詳しく</summary>
+      <ul>
+        <li>アクセシビリティの国際的な基準 WCAG 2.2 には、「同じ手続きの中で、前に書いたものや前に示したものをもう一度求めるときは、自動で入れておくか、選べるようにする」という達成基準があります(3.3.7 Redundant Entry、レベル A)。</li>
+        <li>W3C の解説は、とくに学習や認知の障害がある人は疲れやすく、前の画面のことを覚えておくのが重い、と書いています。手の動きに障害があって、スイッチや声で入力する人にとっても、打つ文字が減ることは大きな助けになります。</li>
+        <li>例外もあります。覚えていること自体を確かめる遊び、守りのために要るもの(たとえば新しいパスワードを2回打つ)、前の情報がもう使えないとき(期限が切れたなど)です。</li>
+        <li>「同じ手続き」は、1つの用事を終えるまでの一続きの操作です。別の日にもう一度来たときは含みません。途中で別の会社の支払いの画面に移るときも、同じ手続きに含まれます。</li>
+        <li>ブラウザの自動入力は便利ですが、使っていない人や、保存していない人もいます。W3C の解説も、ブラウザの自動入力に任せるだけでは、この基準を満たさないとしています。自動入力が正しく働くように、欄に <code>autocomplete</code> という属性で「これは住所の欄」と書いておくことは、別の基準(1.3.5)で求められています。</li>
+        <li>入れておいた住所は、書き直せるようにしておきます。お届け先がちがう人もいるからです。</li>
+        <li>英国の政府サービスの手引き(GOV.UK Design System)は、メールアドレスを2回打たせるのは、利用する人の調べで効くと分かったときだけにし、書いたアドレスを見せて確かめ、直せるようにすることを勧めています。貼り付けを止めることもしません。</li>
+        <li>パスワードは、画面に出さない(●で隠す)ので、2回打たせることがあります。そのときも「表示する」で打ったものを見て確かめられると、まちがいに気づきやすくなります。</li>
+        <li>このレッスンでは、文字の数を数えました。かな入力の変換や、打ち直しの分を数えると、実際に押す回数はもっと多くなります。</li>
+        <li>覚えちがいや打ちまちがいは、毎回起きるわけではありません。ただ、書く回数が増えるほど、起きる機会も増えます。</li>
+        <li>前の画面に戻ると、書いたものが消えてしまう申し込みもあります(F62)。</li>
+        <li>このレッスンの住所、名前、メールアドレスは、どれも架空のものです。</li>
+      </ul>
+    </details>
+  </section>
+  <!-- 操作は、見ている内容のすぐ下に続けて置く。内容が画面より長いときだけ、画面の下に貼りつく(W35) -->
+  <section class="panel" id="panel" aria-label="操作">
+    <button type="button" id="scene-back" hidden>← 1つ前の場面</button>
+    <div class="controls" id="controls"></div>
+  </section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
