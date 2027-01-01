@@ -1,0 +1,99 @@
+# data2-and-tmp の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「変数」の補足を開いたところ
+- [scene-1-details.jpg](scene-1-details.jpg) 360×640px: 場面1で、行の「?」(details)を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「税抜の合計」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「税抜の合計」のあとの「もう一度選ぶ」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「税抜の合計」のあとの「もう一度選ぶ」のあとの「税抜の合計」を押したあと
+- [scene-1-press-1-then-2.jpg](scene-1-press-1-then-2.jpg) 360×640px: 場面1で「税抜の合計」のあとの「上へたどって確かめる」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「税込の合計」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「税込の合計」のあとの「もう一度選ぶ」を押したあと
+- [scene-1-press-2-then-1-2.jpg](scene-1-press-2-then-1-2.jpg) 360×640px: 場面1で「税込の合計」のあとの「もう一度選ぶ」のあとの「税抜の合計」を押したあと
+- [scene-1-press-2-then-1-3.jpg](scene-1-press-2-then-1-3.jpg) 360×640px: 場面1で「税込の合計」のあとの「もう一度選ぶ」のあとの「税抜の合計」のあとの「もう一度選ぶ」を押したあと
+- [scene-1-press-2-then-2.jpg](scene-1-press-2-then-2.jpg) 360×640px: 場面1で「税込の合計」のあとの「上へたどって確かめる」を押したあと
+- [scene-1-press-3.jpg](scene-1-press-3.jpg) 360×640px: 場面1で「名前からは分からない」を押したあと
+- [scene-1-press-3-then-1.jpg](scene-1-press-3-then-1.jpg) 360×640px: 場面1で「名前からは分からない」のあとの「上へたどって確かめる」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「data2」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「data2」のあとの「tmp」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「data2」のあとの「tmp」のあとの「実行してメールを見る」を押したあと
+- [scene-2-press-1-then-2.jpg](scene-2-press-1-then-2.jpg) 360×640px: 場面2で「data2」のあとの「tmp を入れた行を探す」を押したあと
+- [scene-2-press-1-then-2-2.jpg](scene-2-press-1-then-2-2.jpg) 360×640px: 場面2で「data2」のあとの「tmp を入れた行を探す」のあとの「実行してメールを見る」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「data2 を入れた行を探す」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「data2 を入れた行を探す」のあとの「tmp」を押したあと
+- [scene-2-press-2-then-1-2.jpg](scene-2-press-2-then-1-2.jpg) 360×640px: 場面2で「data2 を入れた行を探す」のあとの「tmp」のあとの「実行してメールを見る」を押したあと
+- [scene-2-press-2-then-2.jpg](scene-2-press-2-then-2.jpg) 360×640px: 場面2で「data2 を入れた行を探す」のあとの「tmp を入れた行を探す」を押したあと
+- [scene-2-press-2-then-2-2.jpg](scene-2-press-2-then-2-2.jpg) 360×640px: 場面2で「data2 を入れた行を探す」のあとの「tmp を入れた行を探す」のあとの「実行してメールを見る」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「2,000円」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「2,000円」のあとの「名前を変えてみる」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「2,000円」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-1-then-2-2.jpg](scene-3-press-1-then-2-2.jpg) 360×640px: 場面3で「2,000円」のあとの「もう一度選ぶ」のあとの「2,200円」を押したあと
+- [scene-3-press-1-then-2-3.jpg](scene-3-press-1-then-2-3.jpg) 360×640px: 場面3で「2,000円」のあとの「もう一度選ぶ」のあとの「2,200円」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「2,200円」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「2,200円」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「2,200円」のあとの「もう一度選ぶ」のあとの「2,200円」を押したあと
+- [scene-3-press-2-then-2.jpg](scene-3-press-2-then-2.jpg) 360×640px: 場面3で「2,200円」のあとの「名前を変えてみる」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「2,420円」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「2,420円」のあとの「名前を変えてみる」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「2,200円に直る」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「2,200円に直る」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「2,200円に直る」のあとの「もう一度選ぶ」のあとの「2,200円に直る」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「2,200円に直る」のあとの「45行目を直す」を押したあと
+- [scene-4-press-1-then-2-2.jpg](scene-4-press-1-then-2-2.jpg) 360×640px: 場面4で「2,200円に直る」のあとの「45行目を直す」のあとの「別の1行を読む」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「2,420円のまま」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「2,420円のまま」のあとの「45行目を直す」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「2,420円のまま」のあとの「45行目を直す」のあとの「別の1行を読む」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「エラーで止まる」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「エラーで止まる」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-3-then-1-2.jpg](scene-4-press-3-then-1-2.jpg) 360×640px: 場面4で「エラーで止まる」のあとの「もう一度選ぶ」のあとの「2,200円に直る」を押したあと
+- [scene-4-press-3-then-1-3.jpg](scene-4-press-3-then-1-3.jpg) 360×640px: 場面4で「エラーで止まる」のあとの「もう一度選ぶ」のあとの「2,200円に直る」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-3-then-2.jpg](scene-4-press-3-then-2.jpg) 360×640px: 場面4で「エラーで止まる」のあとの「45行目を直す」を押したあと
+- [scene-4-press-3-then-2-2.jpg](scene-4-press-3-then-2-2.jpg) 360×640px: 場面4で「エラーで止まる」のあとの「45行目を直す」のあとの「別の1行を読む」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「決まりどおり」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「決まりどおり」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「決まりどおり」のあとの「もう一度選ぶ」のあとの「決まりどおり」を押したあと
+- [scene-5-press-1-then-2.jpg](scene-5-press-1-then-2.jpg) 360×640px: 場面5で「決まりどおり」のあとの「税抜合計 に直す」を押したあと
+- [scene-5-press-1-then-2-2.jpg](scene-5-press-1-then-2-2.jpg) 360×640px: 場面5で「決まりどおり」のあとの「税抜合計 に直す」のあとの「ほかの名前も読む」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「決まりと違う」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「決まりと違う」のあとの「税抜合計 に直す」を押したあと
+- [scene-5-press-2-then-1-2.jpg](scene-5-press-2-then-1-2.jpg) 360×640px: 場面5で「決まりと違う」のあとの「税抜合計 に直す」のあとの「ほかの名前も読む」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「たどらないと分からない」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「たどらないと分からない」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「たどらないと分からない」のあとの「もう一度選ぶ」のあとの「決まりどおり」を押したあと
+- [scene-5-press-3-then-1-3.jpg](scene-5-press-3-then-1-3.jpg) 360×640px: 場面5で「たどらないと分からない」のあとの「もう一度選ぶ」のあとの「決まりどおり」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-3-then-2.jpg](scene-5-press-3-then-2.jpg) 360×640px: 場面5で「たどらないと分からない」のあとの「税抜合計 に直す」を押したあと
+- [scene-5-press-3-then-2-2.jpg](scene-5-press-3-then-2-2.jpg) 360×640px: 場面5で「たどらないと分からない」のあとの「税抜合計 に直す」のあとの「ほかの名前も読む」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「個数」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「個数」のあとの「答えを見る」を押したあと
+- [scene-6-press-1-then-1-2.jpg](scene-6-press-1-then-1-2.jpg) 360×640px: 場面6で「個数」のあとの「答えを見る」のあとの「名前を 待ち秒数 に直す」を押したあと
+- [scene-6-press-1-then-1-3.jpg](scene-6-press-1-then-1-3.jpg) 360×640px: 場面6で「個数」のあとの「答えを見る」のあとの「名前を 待ち秒数 に直す」のあとの「まとめ」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「税抜価格」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「税抜価格」のあとの「答えを見る」を押したあと
+- [scene-6-press-2-then-1-2.jpg](scene-6-press-2-then-1-2.jpg) 360×640px: 場面6で「税抜価格」のあとの「答えを見る」のあとの「名前を 待ち秒数 に直す」を押したあと
+- [scene-6-press-2-then-1-3.jpg](scene-6-press-2-then-1-3.jpg) 360×640px: 場面6で「税抜価格」のあとの「答えを見る」のあとの「名前を 待ち秒数 に直す」のあとの「まとめ」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「送り直す回数」を押したあと
+- [scene-6-press-3-then-1.jpg](scene-6-press-3-then-1.jpg) 360×640px: 場面6で「送り直す回数」のあとの「答えを見る」を押したあと
+- [scene-6-press-3-then-1-2.jpg](scene-6-press-3-then-1-2.jpg) 360×640px: 場面6で「送り直す回数」のあとの「答えを見る」のあとの「名前を 待ち秒数 に直す」を押したあと
+- [scene-6-press-3-then-1-3.jpg](scene-6-press-3-then-1-3.jpg) 360×640px: 場面6で「送り直す回数」のあとの「答えを見る」のあとの「名前を 待ち秒数 に直す」のあとの「まとめ」を押したあと
+- [scene-6-press-4.jpg](scene-6-press-4.jpg) 360×640px: 場面6で「待ち時間」を押したあと
+- [scene-6-press-4-then-1.jpg](scene-6-press-4-then-1.jpg) 360×640px: 場面6で「待ち時間」のあとの「名前を 待ち秒数 に直す」を押したあと
+- [scene-6-press-4-then-1-2.jpg](scene-6-press-4-then-1-2.jpg) 360×640px: 場面6で「待ち時間」のあとの「名前を 待ち秒数 に直す」のあとの「まとめ」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「税抜の合計」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「data2」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「2,000円」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「2,200円に直る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「決まりどおり」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「個数」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)

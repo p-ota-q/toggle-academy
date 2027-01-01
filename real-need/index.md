@@ -1,0 +1,51 @@
+# real-need の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「CSV」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「頼まれたとおりに作る」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「頼まれたとおりに作る」のあとの「その後の月曜の朝を見る」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「月曜の朝を見る」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「月曜の朝を見る」のあとの「頼まれた日に戻る」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「CSV には、どの列を入れますか？」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「CSV には、どの列を入れますか？」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「CSV には、どの列を入れますか？」のあとの「答えを見る」のあとの「何を作るか決める」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「それができたら、次に何をしますか？」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「いつまでに、あると助かりますか？」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「いつまでに、あると助かりますか？」のあとの「答えを見る」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「いつまでに、あると助かりますか？」のあとの「答えを見る」のあとの「何を作るか決める」を押したあと
+- [scene-3-press-4.jpg](scene-3-press-4.jpg) 360×640px: 場面3で「今は、どうしていますか？」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「頼まれたとおり、CSV のボタン」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「頼まれたとおり、CSV のボタン」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「頼まれたとおり、CSV のボタン」のあとの「答えを見る」のあとの「別の頼みごとで聞く」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「合計を毎週メールで上司に届ける」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「合計を毎週メールで上司に届ける」のあとの「別の頼みごとで聞く」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「担当者ごとの合計を画面に出す」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「担当者ごとの合計を画面に出す」のあとの「答えを見る」を押したあと
+- [scene-4-press-3-then-1-2.jpg](scene-4-press-3-then-1-2.jpg) 360×640px: 場面4で「担当者ごとの合計を画面に出す」のあとの「答えを見る」のあとの「別の頼みごとで聞く」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「1日に何枚くらい印刷しますか？」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「1日に何枚くらい印刷しますか？」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「1日に何枚くらい印刷しますか？」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「今は、どうしていますか？」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「今は、どうしていますか？」のあとの「まとめ」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「紙は縦と横、どちらの向きにしますか？」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「紙は縦と横、どちらの向きにしますか？」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「紙は縦と横、どちらの向きにしますか？」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-5-press-4.jpg](scene-5-press-4.jpg) 360×640px: 場面5で「印刷したら、次に何をしますか？」を押したあと
+- [scene-5-press-4-then-1.jpg](scene-5-press-4-then-1.jpg) 360×640px: 場面5で「印刷したら、次に何をしますか？」のあとの「まとめ」を押したあと
+- [scene-6-details.jpg](scene-6-details.jpg) 360×640px: 場面6で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「頼まれたとおりに作る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「月曜の朝を見る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「CSV には、どの列を入れますか？」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「頼まれたとおり、CSV のボタン」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「1日に何枚くらい印刷しますか？」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)

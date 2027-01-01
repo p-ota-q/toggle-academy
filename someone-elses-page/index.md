@@ -1,0 +1,54 @@
+# someone-elses-page の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「サーバー」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「青木さんがマイページを開く」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「青木さんがマイページを開く」のあとの「青木さんがもう一度開く」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「青木さんがマイページを開く」のあとの「青木さんがもう一度開く」のあとの「坂本さんも開く」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「坂本さんの住所」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「坂本さんの住所」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「坂本さんの住所」のあとの「もう一度選ぶ」のあとの「坂本さんの住所」を押したあと
+- [scene-2-press-1-then-2.jpg](scene-2-press-1-then-2.jpg) 360×640px: 場面2で「坂本さんの住所」のあとの「なぜ渡したのか調べる」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「青木さんの住所」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「青木さんの住所」のあとの「なぜ渡したのか調べる」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「URL だけ」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「URL だけ」のあとの「直し方を考える」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「Cookie だけ」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「Cookie だけ」のあとの「答えを見る」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「Cookie だけ」のあとの「答えを見る」のあとの「直し方を考える」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「URL と Cookie」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「URL と Cookie」のあとの「答えを見る」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「URL と Cookie」のあとの「答えを見る」のあとの「直し方を考える」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「期限を短くする」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「期限を短くする」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「期限を短くする」のあとの「答えを見る」のあとの「ほかのページも考える」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「サーバーの中に移す」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「サーバーの中に移す」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「サーバーの中に移す」のあとの「答えを見る」のあとの「ほかのページも考える」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「マイページは置かない」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「マイページは置かない」のあとの「ほかのページも考える」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「カート」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「カート」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「カート」のあとの「答えを見る」のあとの「まとめへ」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「商品ページ」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「商品ページ」のあとの「まとめへ」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「注文の確認」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「注文の確認」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「注文の確認」のあとの「答えを見る」のあとの「まとめへ」を押したあと
+- [scene-6-details.jpg](scene-6-details.jpg) 360×640px: 場面6で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「青木さんがマイページを開く」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「坂本さんの住所」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「URL だけ」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「期限を短くする」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「カート」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)

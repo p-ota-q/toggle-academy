@@ -1,0 +1,66 @@
+# throw-and-catch の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「呼ばれる関数」の補足を開いたところ
+- [scene-1-details.jpg](scene-1-details.jpg) 360×640px: 場面1で、行の「?」(details)を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「注文ボタンを押す」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「注文ボタンを押す」のあとの「残高が足りないときは？」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「「注文を受け付けました」と出る」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「「注文を受け付けました」と出る」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「「注文を受け付けました」と出る」のあとの「もう一度選ぶ」のあとの「「注文を受け付けました」と出る」を押したあと
+- [scene-2-press-1-then-2.jpg](scene-2-press-1-then-2.jpg) 360×640px: 場面2で「「注文を受け付けました」と出る」のあとの「try / catch を足す」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「「注文しています…」のまま」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「「注文しています…」のまま」のあとの「try / catch を足す」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「「お支払いできませんでした」と出る」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「「お支払いできませんでした」と出る」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-3-then-1-2.jpg](scene-2-press-3-then-1-2.jpg) 360×640px: 場面2で「「お支払いできませんでした」と出る」のあとの「もう一度選ぶ」のあとの「「注文を受け付けました」と出る」を押したあと
+- [scene-2-press-3-then-1-3.jpg](scene-2-press-3-then-1-3.jpg) 360×640px: 場面2で「「お支払いできませんでした」と出る」のあとの「もう一度選ぶ」のあとの「「注文を受け付けました」と出る」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-3-then-2.jpg](scene-2-press-3-then-2.jpg) 360×640px: 場面2で「「お支払いできませんでした」と出る」のあとの「try / catch を足す」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「残高 = 残高 - 金額」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「残高 = 残高 - 金額」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「残高 = 残高 - 金額」のあとの「もう一度選ぶ」のあとの「残高 = 残高 - 金額」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「残高 = 残高 - 金額」のあとの「どこで受け止める？」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「在庫を減らす()」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「在庫を減らす()」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「在庫を減らす()」のあとの「もう一度選ぶ」のあとの「残高 = 残高 - 金額」を押したあと
+- [scene-3-press-2-then-1-3.jpg](scene-3-press-2-then-1-3.jpg) 360×640px: 場面3で「在庫を減らす()」のあとの「もう一度選ぶ」のあとの「残高 = 残高 - 金額」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-2.jpg](scene-3-press-2-then-2.jpg) 360×640px: 場面3で「在庫を減らす()」のあとの「どこで受け止める？」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「メールを送る()」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「メールを送る()」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「メールを送る()」のあとの「もう一度選ぶ」のあとの「残高 = 残高 - 金額」を押したあと
+- [scene-3-press-3-then-1-3.jpg](scene-3-press-3-then-1-3.jpg) 360×640px: 場面3で「メールを送る()」のあとの「もう一度選ぶ」のあとの「残高 = 残高 - 金額」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-2.jpg](scene-3-press-3-then-2.jpg) 360×640px: 場面3で「メールを送る()」のあとの「どこで受け止める？」を押したあと
+- [scene-3-press-4.jpg](scene-3-press-4.jpg) 360×640px: 場面3で「表示("注文を受け付けました")」を押したあと
+- [scene-3-press-4-then-1.jpg](scene-3-press-4-then-1.jpg) 360×640px: 場面3で「表示("注文を受け付けました")」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-4-then-1-2.jpg](scene-3-press-4-then-1-2.jpg) 360×640px: 場面3で「表示("注文を受け付けました")」のあとの「もう一度選ぶ」のあとの「残高 = 残高 - 金額」を押したあと
+- [scene-3-press-4-then-1-3.jpg](scene-3-press-4-then-1-3.jpg) 360×640px: 場面3で「表示("注文を受け付けました")」のあとの「もう一度選ぶ」のあとの「残高 = 残高 - 金額」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-4-then-2.jpg](scene-3-press-4-then-2.jpg) 360×640px: 場面3で「表示("注文を受け付けました")」のあとの「どこで受け止める？」を押したあと
+- [scene-3-press-5.jpg](scene-3-press-5.jpg) 360×640px: 場面3で「表示("お支払いできませんでした")」を押したあと
+- [scene-3-press-5-then-1.jpg](scene-3-press-5-then-1.jpg) 360×640px: 場面3で「表示("お支払いできませんでした")」のあとの「どこで受け止める？」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「「払う(3000)」の1行だけを囲む」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「「払う(3000)」の1行だけを囲む」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「「払う(3000)」の1行だけを囲む」のあとの「もう一度選ぶ」のあとの「「払う(3000)」の1行だけを囲む」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「「払う(3000)」の1行だけを囲む」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-2-2.jpg](scene-4-press-1-then-2-2.jpg) 360×640px: 場面4で「「払う(3000)」の1行だけを囲む」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「「注文する」の中を全部囲む」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「「注文する」の中を全部囲む」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「「注文する」の中を全部囲む」のあとの「もう一度選ぶ」のあとの「「払う(3000)」の1行だけを囲む」を押したあと
+- [scene-4-press-2-then-1-3.jpg](scene-4-press-2-then-1-3.jpg) 360×640px: 場面4で「「注文する」の中を全部囲む」のあとの「もう一度選ぶ」のあとの「「払う(3000)」の1行だけを囲む」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-2-then-1-4.jpg](scene-4-press-2-then-1-4.jpg) 360×640px: 場面4で「「注文する」の中を全部囲む」のあとの「もう一度選ぶ」のあとの「「払う(3000)」の1行だけを囲む」のあとの「もう一度選ぶ」のあとの「「払う(3000)」の1行だけを囲む」を押したあと
+- [scene-4-press-2-then-2.jpg](scene-4-press-2-then-2.jpg) 360×640px: 場面4で「「注文する」の中を全部囲む」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-2-2.jpg](scene-4-press-2-then-2-2.jpg) 360×640px: 場面4で「「注文する」の中を全部囲む」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「「注文ボタンを押したとき」の中を囲む」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「「注文ボタンを押したとき」の中を囲む」のあとの「まとめ」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「注文ボタンを押す」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「「注文を受け付けました」と出る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「残高 = 残高 - 金額」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「「払う(3000)」の1行だけを囲む」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)

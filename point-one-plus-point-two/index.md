@@ -1,0 +1,78 @@
+# point-one-plus-point-two の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-8.jpg](scene-8.jpg) 360×640px: 場面8に入ったところ(動きを減らす)
+- [scene-9.jpg](scene-9.jpg) 360×640px: 場面9に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「違う」の補足を開いたところ
+- [scene-1-details.jpg](scene-1-details.jpg) 360×640px: 場面1で、行の「?」(details)を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「止まる」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「止まる」のあとの「もう一度選ぶ」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「止まる」のあとの「もう一度選ぶ」のあとの「止まる」を押したあと
+- [scene-1-press-1-then-2.jpg](scene-1-press-1-then-2.jpg) 360×640px: 場面1で「止まる」のあとの「中身を見る」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「止まらない」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「止まらない」のあとの「中身を見る」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「もっと先の桁を見る」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「もっと先の桁を見る」のあとの「もっと先の桁を見る」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「もっと先の桁を見る」のあとの「もっと先の桁を見る」のあとの「もっと先の桁を見る」を押したあと
+- [scene-2-press-1-then-1-3.jpg](scene-2-press-1-then-1-3.jpg) 360×640px: 場面2で「もっと先の桁を見る」のあとの「もっと先の桁を見る」のあとの「もっと先の桁を見る」のあとの「もっと先の桁を見る」を押したあと
+- [scene-2-press-1-then-1-4.jpg](scene-2-press-1-then-1-4.jpg) 360×640px: 場面2で「もっと先の桁を見る」のあとの「もっと先の桁を見る」のあとの「もっと先の桁を見る」のあとの「もっと先の桁を見る」のあとの「なぜずれるのか」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「10等分する」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「10等分する」のあとの「10等分する」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「10等分する」のあとの「10等分する」のあとの「10等分する」を押したあと
+- [scene-3-press-1-then-1-3.jpg](scene-3-press-1-then-1-3.jpg) 360×640px: 場面3で「10等分する」のあとの「10等分する」のあとの「10等分する」のあとの「8桁で切る」を押したあと
+- [scene-3-press-1-then-1-4.jpg](scene-3-press-1-then-1-4.jpg) 360×640px: 場面3で「10等分する」のあとの「10等分する」のあとの「10等分する」のあとの「8桁で切る」のあとの「コンピューターでは？」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「半分に分ける」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「半分に分ける」のあとの「半分に分ける」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「半分に分ける」のあとの「半分に分ける」のあとの「半分に分ける」を押したあと
+- [scene-4-press-1-then-1-3.jpg](scene-4-press-1-then-1-3.jpg) 360×640px: 場面4で「半分に分ける」のあとの「半分に分ける」のあとの「半分に分ける」のあとの「半分に分ける」を押したあと
+- [scene-4-press-1-then-1-4.jpg](scene-4-press-1-then-1-4.jpg) 360×640px: 場面4で「半分に分ける」のあとの「半分に分ける」のあとの「半分に分ける」のあとの「半分に分ける」のあとの「決まった桁で切る」を押したあと
+- [scene-4-press-1-then-1-5.jpg](scene-4-press-1-then-1-5.jpg) 360×640px: 場面4で「半分に分ける」のあとの「半分に分ける」のあとの「半分に分ける」のあとの「半分に分ける」のあとの「決まった桁で切る」のあとの「0.1 + 0.2 では？」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「0.1 と 0.2 を足す」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「0.1 と 0.2 を足す」のあとの「機械を直す」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「表示の桁をふやす」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「表示の桁をふやす」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-1-then-1-2.jpg](scene-6-press-1-then-1-2.jpg) 360×640px: 場面6で「表示の桁をふやす」のあとの「もう一度選ぶ」のあとの「表示の桁をふやす」を押したあと
+- [scene-6-press-1-then-2.jpg](scene-6-press-1-then-2.jpg) 360×640px: 場面6で「表示の桁をふやす」のあとの「答えを見る」を押したあと
+- [scene-6-press-1-then-2-2.jpg](scene-6-press-1-then-2-2.jpg) 360×640px: 場面6で「表示の桁をふやす」のあとの「答えを見る」のあとの「お金を足していくと？」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「0.10 と書く」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「0.10 と書く」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-2-then-1-2.jpg](scene-6-press-2-then-1-2.jpg) 360×640px: 場面6で「0.10 と書く」のあとの「もう一度選ぶ」のあとの「表示の桁をふやす」を押したあと
+- [scene-6-press-2-then-1-3.jpg](scene-6-press-2-then-1-3.jpg) 360×640px: 場面6で「0.10 と書く」のあとの「もう一度選ぶ」のあとの「表示の桁をふやす」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-2-then-2.jpg](scene-6-press-2-then-2.jpg) 360×640px: 場面6で「0.10 と書く」のあとの「答えを見る」を押したあと
+- [scene-6-press-2-then-2-2.jpg](scene-6-press-2-then-2-2.jpg) 360×640px: 場面6で「0.10 と書く」のあとの「答えを見る」のあとの「お金を足していくと？」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「mL の整数で数える」を押したあと
+- [scene-6-press-3-then-1.jpg](scene-6-press-3-then-1.jpg) 360×640px: 場面6で「mL の整数で数える」のあとの「お金を足していくと？」を押したあと
+- [scene-7-press-1.jpg](scene-7-press-1.jpg) 360×640px: 場面7で「1億回まで早送りする」を押したあと
+- [scene-7-press-1-then-1.jpg](scene-7-press-1-then-1.jpg) 360×640px: 場面7で「1億回まで早送りする」のあとの「困る」を押したあと
+- [scene-7-press-1-then-1-2.jpg](scene-7-press-1-then-1-2.jpg) 360×640px: 場面7で「1億回まで早送りする」のあとの「困る」のあとの「体温なら？」を押したあと
+- [scene-7-press-1-then-2.jpg](scene-7-press-1-then-2.jpg) 360×640px: 場面7で「1億回まで早送りする」のあとの「困らない」を押したあと
+- [scene-7-press-1-then-2-2.jpg](scene-7-press-1-then-2-2.jpg) 360×640px: 場面7で「1億回まで早送りする」のあとの「困らない」のあとの「選び直す」を押したあと
+- [scene-8-press-1.jpg](scene-8-press-1.jpg) 360×640px: 場面8で「困る」を押したあと
+- [scene-8-press-1-then-1.jpg](scene-8-press-1-then-1.jpg) 360×640px: 場面8で「困る」のあとの「選び直す」を押したあと
+- [scene-8-press-1-then-1-2.jpg](scene-8-press-1-then-1-2.jpg) 360×640px: 場面8で「困る」のあとの「選び直す」のあとの「困る」を押したあと
+- [scene-8-press-1-then-2.jpg](scene-8-press-1-then-2.jpg) 360×640px: 場面8で「困る」のあとの「まとめ」を押したあと
+- [scene-8-press-2.jpg](scene-8-press-2.jpg) 360×640px: 場面8で「困らない」を押したあと
+- [scene-8-press-2-then-1.jpg](scene-8-press-2-then-1.jpg) 360×640px: 場面8で「困らない」のあとの「まとめ」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「止まる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「もっと先の桁を見る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「10等分する」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「半分に分ける」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「0.1 と 0.2 を足す」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「表示の桁をふやす」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-7.jpg](moving-scene-7.jpg) 375×548px: 場面7で「1億回まで早送りする」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-8.jpg](moving-scene-8.jpg) 375×548px: 場面8で「困る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-8.jpg](short-scene-8.jpg) 375×548px: 場面8に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-9.jpg](short-scene-9.jpg) 375×548px: 場面9に入ったところ(背の低い画面、ふつうの動き)

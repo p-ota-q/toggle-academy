@@ -1,0 +1,47 @@
+# top-is-not-truest の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「検索」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「書いてあることが正しい順」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「手がかりの点が高い順」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「手がかりの点が高い順」のあとの「次へ」を押したあと
+- [scene-1-press-3.jpg](scene-1-press-3.jpg) 360×640px: 場面1で「答えを見る」を押したあと
+- [scene-1-press-3-then-1.jpg](scene-1-press-3-then-1.jpg) 360×640px: 場面1で「答えを見る」のあとの「次へ」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「下がる」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「変わらない」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「変わらない」のあとの「次へ」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「上がる」を押したあと
+- [scene-2-press-4.jpg](scene-2-press-4.jpg) 360×640px: 場面2で「答えを見る」を押したあと
+- [scene-2-press-4-then-1.jpg](scene-2-press-4-then-1.jpg) 360×640px: 場面2で「答えを見る」のあとの「次へ」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「題名に検索の言葉を入れる」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「スマホで読みやすくする」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「ほかから紹介してもらう」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「ひざの痛みが治る！飲むだけ1週間」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「ひざの痛みは、年を重ねると多くの人が感じ」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「お客様の声「階段が楽になりました」(60」を押したあと
+- [scene-4-press-4.jpg](scene-4-press-4.jpg) 360×640px: 場面4で「今だけ半額 ご購入はこちら」を押したあと
+- [scene-4-press-5.jpg](scene-4-press-5.jpg) 360×640px: 場面4で「運営: ひざニコ研究所株式会社(健康食品」を押したあと
+- [scene-4-press-6.jpg](scene-4-press-6.jpg) 360×640px: 場面4で「答えを見る」を押したあと
+- [scene-4-press-6-then-1.jpg](scene-4-press-6-then-1.jpg) 360×640px: 場面4で「答えを見る」のあとの「次へ」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「カレー」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「カレー」のあとの「まとめへ」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「ひざの痛み」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「答えを見る」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「答えを見る」のあとの「まとめへ」を押したあと
+- [scene-6-details.jpg](scene-6-details.jpg) 360×640px: 場面6で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「書いてあることが正しい順」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「下がる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「題名に検索の言葉を入れる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「ひざの痛みが治る！飲むだけ1週間」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「カレー」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)

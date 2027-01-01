@@ -1,0 +1,98 @@
+# bug-report の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-8.jpg](scene-8.jpg) 360×640px: 場面8に入ったところ(動きを減らす)
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「クーポン 100円引き 使う」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「クーポン 100円引き 使う」のあとの「個数−1＋」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「クーポン 100円引き 使う」のあとの「個数−1＋」のあとの「注文する」を押したあと
+- [scene-1-press-1-then-1-3.jpg](scene-1-press-1-then-1-3.jpg) 360×640px: 場面1で「クーポン 100円引き 使う」のあとの「個数−1＋」のあとの「注文する」のあとの「問い合わせを送る」を押したあと
+- [scene-1-press-1-then-2.jpg](scene-1-press-1-then-2.jpg) 360×640px: 場面1で「クーポン 100円引き 使う」のあとの「2個にする」を押したあと
+- [scene-1-press-1-then-2-2.jpg](scene-1-press-1-then-2-2.jpg) 360×640px: 場面1で「クーポン 100円引き 使う」のあとの「2個にする」のあとの「注文する」を押したあと
+- [scene-1-press-1-then-2-3.jpg](scene-1-press-1-then-2-3.jpg) 360×640px: 場面1で「クーポン 100円引き 使う」のあとの「2個にする」のあとの「注文する」のあとの「問い合わせを送る」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「クーポンを使う」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「クーポンを使う」のあとの「個数−1＋」を押したあと
+- [scene-1-press-2-then-1-2.jpg](scene-1-press-2-then-1-2.jpg) 360×640px: 場面1で「クーポンを使う」のあとの「個数−1＋」のあとの「注文する」を押したあと
+- [scene-1-press-2-then-1-3.jpg](scene-1-press-2-then-1-3.jpg) 360×640px: 場面1で「クーポンを使う」のあとの「個数−1＋」のあとの「注文する」のあとの「問い合わせを送る」を押したあと
+- [scene-1-press-2-then-2.jpg](scene-1-press-2-then-2.jpg) 360×640px: 場面1で「クーポンを使う」のあとの「2個にする」を押したあと
+- [scene-1-press-2-then-2-2.jpg](scene-1-press-2-then-2-2.jpg) 360×640px: 場面1で「クーポンを使う」のあとの「2個にする」のあとの「注文する」を押したあと
+- [scene-1-press-2-then-2-3.jpg](scene-1-press-2-then-2-3.jpg) 360×640px: 場面1で「クーポンを使う」のあとの「2個にする」のあとの「注文する」のあとの「問い合わせを送る」を押したあと
+- [scene-2-term.jpg](scene-2-term.jpg) 360×640px: 場面2で、言葉「不具合」の補足を開いたところ
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「開発者が試す」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「開発者が試す」のあとの「理由を考える」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「確かめ方が足りない」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「確かめ方が足りない」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「確かめ方が足りない」のあとの「もう一度選ぶ」のあとの「確かめ方が足りない」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「確かめ方が足りない」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-2-2.jpg](scene-3-press-1-then-2-2.jpg) 360×640px: 場面3で「確かめ方が足りない」のあとの「答えを見る」のあとの「書き直す」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「何をしたかが届いていない」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「何をしたかが届いていない」のあとの「書き直す」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「その間に直った」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「その間に直った」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「その間に直った」のあとの「もう一度選ぶ」のあとの「確かめ方が足りない」を押したあと
+- [scene-3-press-3-then-1-3.jpg](scene-3-press-3-then-1-3.jpg) 360×640px: 場面3で「その間に直った」のあとの「もう一度選ぶ」のあとの「確かめ方が足りない」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-2.jpg](scene-3-press-3-then-2.jpg) 360×640px: 場面3で「その間に直った」のあとの「答えを見る」を押したあと
+- [scene-3-press-3-then-2-2.jpg](scene-3-press-3-then-2-2.jpg) 360×640px: 場面3で「その間に直った」のあとの「答えを見る」のあとの「書き直す」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「注文する」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「注文する」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「注文する」のあとの「もう一度選ぶ」のあとの「注文する」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「注文する」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-2-2.jpg](scene-4-press-1-then-2-2.jpg) 360×640px: 場面4で「注文する」のあとの「答えを見る」のあとの「ほかにも書き足す」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「2個にする→クーポンを使う→注文する」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「2個にする→クーポンを使う→注文する」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「2個にする→クーポンを使う→注文する」のあとの「もう一度選ぶ」のあとの「注文する」を押したあと
+- [scene-4-press-2-then-1-3.jpg](scene-4-press-2-then-1-3.jpg) 360×640px: 場面4で「2個にする→クーポンを使う→注文する」のあとの「もう一度選ぶ」のあとの「注文する」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-2-then-2.jpg](scene-4-press-2-then-2.jpg) 360×640px: 場面4で「2個にする→クーポンを使う→注文する」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-2-2.jpg](scene-4-press-2-then-2-2.jpg) 360×640px: 場面4で「2個にする→クーポンを使う→注文する」のあとの「答えを見る」のあとの「ほかにも書き足す」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「クーポンを使う→2個にする→注文する」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「クーポンを使う→2個にする→注文する」のあとの「ほかにも書き足す」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「いつ・どの端末でかを書き足す」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「どうなるはずだったかを書き足す」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「報告の手順で試し、目標と比べる」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「報告の手順で試し、目標と比べる」のあとの「受ける側になる」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「いつもの手順で試す」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「いつもの手順で試す」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-2-then-1-2.jpg](scene-6-press-2-then-1-2.jpg) 360×640px: 場面6で「いつもの手順で試す」のあとの「もう一度選ぶ」のあとの「報告の手順で試し、目標と比べる」を押したあと
+- [scene-6-press-2-then-1-3.jpg](scene-6-press-2-then-1-3.jpg) 360×640px: 場面6で「いつもの手順で試す」のあとの「もう一度選ぶ」のあとの「報告の手順で試し、目標と比べる」のあとの「受ける側になる」を押したあと
+- [scene-6-press-2-then-2.jpg](scene-6-press-2-then-2.jpg) 360×640px: 場面6で「いつもの手順で試す」のあとの「答えを見る」を押したあと
+- [scene-6-press-2-then-2-2.jpg](scene-6-press-2-then-2-2.jpg) 360×640px: 場面6で「いつもの手順で試す」のあとの「答えを見る」のあとの「受ける側になる」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「断ったログが出なくなるのを待つ」を押したあと
+- [scene-6-press-3-then-1.jpg](scene-6-press-3-then-1.jpg) 360×640px: 場面6で「断ったログが出なくなるのを待つ」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-3-then-1-2.jpg](scene-6-press-3-then-1-2.jpg) 360×640px: 場面6で「断ったログが出なくなるのを待つ」のあとの「もう一度選ぶ」のあとの「報告の手順で試し、目標と比べる」を押したあと
+- [scene-6-press-3-then-1-3.jpg](scene-6-press-3-then-1-3.jpg) 360×640px: 場面6で「断ったログが出なくなるのを待つ」のあとの「もう一度選ぶ」のあとの「報告の手順で試し、目標と比べる」のあとの「受ける側になる」を押したあと
+- [scene-6-press-3-then-2.jpg](scene-6-press-3-then-2.jpg) 360×640px: 場面6で「断ったログが出なくなるのを待つ」のあとの「答えを見る」を押したあと
+- [scene-6-press-3-then-2-2.jpg](scene-6-press-3-then-2-2.jpg) 360×640px: 場面6で「断ったログが出なくなるのを待つ」のあとの「答えを見る」のあとの「受ける側になる」を押したあと
+- [scene-7-press-1.jpg](scene-7-press-1.jpg) 360×640px: 場面7で「「こちらでは使えます」」を押したあと
+- [scene-7-press-1-then-1.jpg](scene-7-press-1-then-1.jpg) 360×640px: 場面7で「「こちらでは使えます」」のあとの「もう一度選ぶ」を押したあと
+- [scene-7-press-1-then-1-2.jpg](scene-7-press-1-then-1-2.jpg) 360×640px: 場面7で「「こちらでは使えます」」のあとの「もう一度選ぶ」のあとの「「こちらでは使えます」」を押したあと
+- [scene-7-press-1-then-2.jpg](scene-7-press-1-then-2.jpg) 360×640px: 場面7で「「こちらでは使えます」」のあとの「答えを見る」を押したあと
+- [scene-7-press-1-then-2-2.jpg](scene-7-press-1-then-2-2.jpg) 360×640px: 場面7で「「こちらでは使えます」」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-7-press-2.jpg](scene-7-press-2.jpg) 360×640px: 場面7で「「どうすれば、同じことが起きますか？」」を押したあと
+- [scene-7-press-2-then-1.jpg](scene-7-press-2-then-1.jpg) 360×640px: 場面7で「「どうすれば、同じことが起きますか？」」のあとの「まとめ」を押したあと
+- [scene-7-press-3.jpg](scene-7-press-3.jpg) 360×640px: 場面7で「「もう一度試してください」」を押したあと
+- [scene-7-press-3-then-1.jpg](scene-7-press-3-then-1.jpg) 360×640px: 場面7で「「もう一度試してください」」のあとの「もう一度選ぶ」を押したあと
+- [scene-7-press-3-then-1-2.jpg](scene-7-press-3-then-1-2.jpg) 360×640px: 場面7で「「もう一度試してください」」のあとの「もう一度選ぶ」のあとの「「こちらでは使えます」」を押したあと
+- [scene-7-press-3-then-1-3.jpg](scene-7-press-3-then-1-3.jpg) 360×640px: 場面7で「「もう一度試してください」」のあとの「もう一度選ぶ」のあとの「「こちらでは使えます」」のあとの「もう一度選ぶ」を押したあと
+- [scene-7-press-3-then-2.jpg](scene-7-press-3-then-2.jpg) 360×640px: 場面7で「「もう一度試してください」」のあとの「答えを見る」を押したあと
+- [scene-7-press-3-then-2-2.jpg](scene-7-press-3-then-2-2.jpg) 360×640px: 場面7で「「もう一度試してください」」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-8-details.jpg](scene-8-details.jpg) 360×640px: 場面8で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「クーポン 100円引き 使う」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「開発者が試す」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「確かめ方が足りない」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「注文する」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「いつ・どの端末でかを書き足す」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「報告の手順で試し、目標と比べる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-7.jpg](moving-scene-7.jpg) 375×548px: 場面7で「「こちらでは使えます」」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-8.jpg](short-scene-8.jpg) 375×548px: 場面8に入ったところ(背の低い画面、ふつうの動き)

@@ -1,0 +1,64 @@
+# half-done の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「サーバー」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「1行目を送る」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「1行目を送る」のあとの「2行目を送る」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「1行目を送る」のあとの「2行目を送る」のあとの「途中で止まったら？」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「B にも届いている」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「B にも届いている」のあとの「答えを見る」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「B にも届いている」のあとの「答えを見る」のあとの「順番を変えたら？」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「両方とも元に戻っている」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「両方とも元に戻っている」のあとの「答えを見る」を押したあと
+- [scene-2-press-2-then-1-2.jpg](scene-2-press-2-then-1-2.jpg) 360×640px: 場面2で「両方とも元に戻っている」のあとの「答えを見る」のあとの「順番を変えたら？」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「A だけ減っている」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「A だけ減っている」のあとの「順番を変えたら？」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「B だけ増えている」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「B だけ増えている」のあとの「まとめて頼む」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「A からも引かれている」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「A からも引かれている」のあとの「答えを見る」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「A からも引かれている」のあとの「答えを見る」のあとの「まとめて頼む」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「両方とも元に戻っている」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「両方とも元に戻っている」のあとの「答えを見る」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「両方とも元に戻っている」のあとの「答えを見る」のあとの「まとめて頼む」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「BEGIN を送る」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「BEGIN を送る」のあとの「1つ目の UPDATE を送る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「BEGIN を送る」のあとの「1つ目の UPDATE を送る」のあとの「2つ目の UPDATE を送る」を押したあと
+- [scene-4-press-1-then-1-3.jpg](scene-4-press-1-then-1-3.jpg) 360×640px: 場面4で「BEGIN を送る」のあとの「1つ目の UPDATE を送る」のあとの「2つ目の UPDATE を送る」のあとの「COMMIT を送る」を押したあと
+- [scene-4-press-1-then-1-4.jpg](scene-4-press-1-then-1-4.jpg) 360×640px: 場面4で「BEGIN を送る」のあとの「1つ目の UPDATE を送る」のあとの「2つ目の UPDATE を送る」のあとの「COMMIT を送る」のあとの「途中で止まったら？」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「A だけ減っている」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「A だけ減っている」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「A だけ減っている」のあとの「答えを見る」のあとの「ほかのコードで聞く」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「B にも届いている」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「B にも届いている」のあとの「答えを見る」を押したあと
+- [scene-5-press-2-then-1-2.jpg](scene-5-press-2-then-1-2.jpg) 360×640px: 場面5で「B にも届いている」のあとの「答えを見る」のあとの「ほかのコードで聞く」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「両方とも元に戻っている」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「両方とも元に戻っている」のあとの「ほかのコードで聞く」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「引換券も届いている」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「引換券も届いている」のあとの「答えを見る」を押したあと
+- [scene-6-press-1-then-1-2.jpg](scene-6-press-1-then-1-2.jpg) 360×640px: 場面6で「引換券も届いている」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「ポイントだけ減っている」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「ポイントだけ減っている」のあとの「まとめ」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「ポイントは元のまま」を押したあと
+- [scene-6-press-3-then-1.jpg](scene-6-press-3-then-1.jpg) 360×640px: 場面6で「ポイントは元のまま」のあとの「答えを見る」を押したあと
+- [scene-6-press-3-then-1-2.jpg](scene-6-press-3-then-1-2.jpg) 360×640px: 場面6で「ポイントは元のまま」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-7-details.jpg](scene-7-details.jpg) 360×640px: 場面7で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「1行目を送る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「B にも届いている」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「B だけ増えている」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「BEGIN を送る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「A だけ減っている」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「引換券も届いている」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)

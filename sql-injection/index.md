@@ -1,0 +1,87 @@
+# sql-injection の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「SQL」の補足を開いたところ
+- [scene-1-details.jpg](scene-1-details.jpg) 360×640px: 場面1で、行の「?」(details)を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「ken をさがす」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「ken をさがす」のあとの「次の名前へ」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「ken's の人が見つかる」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「ken's の人が見つかる」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「ken's の人が見つかる」のあとの「もう一度選ぶ」のあとの「ken's の人が見つかる」を押したあと
+- [scene-2-press-1-then-2.jpg](scene-2-press-1-then-2.jpg) 360×640px: 場面2で「ken's の人が見つかる」のあとの「答えを見る」を押したあと
+- [scene-2-press-1-then-2-2.jpg](scene-2-press-1-then-2-2.jpg) 360×640px: 場面2で「ken's の人が見つかる」のあとの「答えを見る」のあとの「次へ」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「ken の人が見つかる」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「ken の人が見つかる」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-2-then-1-2.jpg](scene-2-press-2-then-1-2.jpg) 360×640px: 場面2で「ken の人が見つかる」のあとの「もう一度選ぶ」のあとの「ken's の人が見つかる」を押したあと
+- [scene-2-press-2-then-1-3.jpg](scene-2-press-2-then-1-3.jpg) 360×640px: 場面2で「ken の人が見つかる」のあとの「もう一度選ぶ」のあとの「ken's の人が見つかる」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-2-then-2.jpg](scene-2-press-2-then-2.jpg) 360×640px: 場面2で「ken の人が見つかる」のあとの「答えを見る」を押したあと
+- [scene-2-press-2-then-2-2.jpg](scene-2-press-2-then-2-2.jpg) 360×640px: 場面2で「ken の人が見つかる」のあとの「答えを見る」のあとの「次へ」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「エラーになる」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「エラーになる」のあとの「次へ」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「だれも返さない」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「だれも返さない」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「だれも返さない」のあとの「もう一度選ぶ」のあとの「だれも返さない」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「だれも返さない」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-2-2.jpg](scene-3-press-1-then-2-2.jpg) 360×640px: 場面3で「だれも返さない」のあとの「答えを見る」のあとの「直し方を見る」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「ken だけ」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「ken だけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「ken だけ」のあとの「もう一度選ぶ」のあとの「だれも返さない」を押したあと
+- [scene-3-press-2-then-1-3.jpg](scene-3-press-2-then-1-3.jpg) 360×640px: 場面3で「ken だけ」のあとの「もう一度選ぶ」のあとの「だれも返さない」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-2.jpg](scene-3-press-2-then-2.jpg) 360×640px: 場面3で「ken だけ」のあとの「答えを見る」を押したあと
+- [scene-3-press-2-then-2-2.jpg](scene-3-press-2-then-2-2.jpg) 360×640px: 場面3で「ken だけ」のあとの「答えを見る」のあとの「直し方を見る」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「公開している人だけ」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「公開している人だけ」のあとの「答えを見る」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「公開している人だけ」のあとの「答えを見る」のあとの「直し方を見る」を押したあと
+- [scene-3-press-3-then-2.jpg](scene-3-press-3-then-2.jpg) 360×640px: 場面3で「公開している人だけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-2-2.jpg](scene-3-press-3-then-2-2.jpg) 360×640px: 場面3で「公開している人だけ」のあとの「もう一度選ぶ」のあとの「だれも返さない」を押したあと
+- [scene-3-press-3-then-2-3.jpg](scene-3-press-3-then-2-3.jpg) 360×640px: 場面3で「公開している人だけ」のあとの「もう一度選ぶ」のあとの「だれも返さない」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-4.jpg](scene-3-press-4.jpg) 360×640px: 場面3で「非公開の人も全員」を押したあと
+- [scene-3-press-4-then-1.jpg](scene-3-press-4-then-1.jpg) 360×640px: 場面3で「非公開の人も全員」のあとの「直し方を見る」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「だれも返さない」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「だれも返さない」のあとの「ken's でさがす」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「だれも返さない」のあとの「コードで見分ける」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「ken だけ」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「ken だけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「ken だけ」のあとの「もう一度選ぶ」のあとの「だれも返さない」を押したあと
+- [scene-4-press-2-then-1-3.jpg](scene-4-press-2-then-1-3.jpg) 360×640px: 場面4で「ken だけ」のあとの「もう一度選ぶ」のあとの「だれも返さない」のあとの「ken's でさがす」を押したあと
+- [scene-4-press-2-then-2.jpg](scene-4-press-2-then-2.jpg) 360×640px: 場面4で「ken だけ」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-2-2.jpg](scene-4-press-2-then-2-2.jpg) 360×640px: 場面4で「ken だけ」のあとの「答えを見る」のあとの「ken's でさがす」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「公開している人だけ」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「公開している人だけ」のあとの「答えを見る」を押したあと
+- [scene-4-press-3-then-1-2.jpg](scene-4-press-3-then-1-2.jpg) 360×640px: 場面4で「公開している人だけ」のあとの「答えを見る」のあとの「ken's でさがす」を押したあと
+- [scene-4-press-3-then-2.jpg](scene-4-press-3-then-2.jpg) 360×640px: 場面4で「公開している人だけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-3-then-2-2.jpg](scene-4-press-3-then-2-2.jpg) 360×640px: 場面4で「公開している人だけ」のあとの「もう一度選ぶ」のあとの「だれも返さない」を押したあと
+- [scene-4-press-3-then-2-3.jpg](scene-4-press-3-then-2-3.jpg) 360×640px: 場面4で「公開している人だけ」のあとの「もう一度選ぶ」のあとの「だれも返さない」のあとの「ken's でさがす」を押したあと
+- [scene-4-press-4.jpg](scene-4-press-4.jpg) 360×640px: 場面4で「非公開の人も全員」を押したあと
+- [scene-4-press-4-then-1.jpg](scene-4-press-4-then-1.jpg) 360×640px: 場面4で「非公開の人も全員」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-4-then-1-2.jpg](scene-4-press-4-then-1-2.jpg) 360×640px: 場面4で「非公開の人も全員」のあとの「もう一度選ぶ」のあとの「だれも返さない」を押したあと
+- [scene-4-press-4-then-1-3.jpg](scene-4-press-4-then-1-3.jpg) 360×640px: 場面4で「非公開の人も全員」のあとの「もう一度選ぶ」のあとの「だれも返さない」のあとの「ken's でさがす」を押したあと
+- [scene-4-press-4-then-2.jpg](scene-4-press-4-then-2.jpg) 360×640px: 場面4で「非公開の人も全員」のあとの「答えを見る」を押したあと
+- [scene-4-press-4-then-2-2.jpg](scene-4-press-4-then-2-2.jpg) 360×640px: 場面4で「非公開の人も全員」のあとの「答えを見る」のあとの「ken's でさがす」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「1 db.query("SELECT 名」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「1 db.query("SELECT 名」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「1 db.query("SELECT 名」のあとの「答えを見る」のあとの「? で渡す形に直す」を押したあと
+- [scene-5-press-1-then-1-3.jpg](scene-5-press-1-then-1-3.jpg) 360×640px: 場面5で「1 db.query("SELECT 名」のあとの「答えを見る」のあとの「? で渡す形に直す」のあとの「まとめ」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「2 db.query(`SELECT 名」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「2 db.query(`SELECT 名」のあとの「? で渡す形に直す」を押したあと
+- [scene-5-press-2-then-1-2.jpg](scene-5-press-2-then-1-2.jpg) 360×640px: 場面5で「2 db.query(`SELECT 名」のあとの「? で渡す形に直す」のあとの「まとめ」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「3 db.query("SELECT 名」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「3 db.query("SELECT 名」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「3 db.query("SELECT 名」のあとの「答えを見る」のあとの「? で渡す形に直す」を押したあと
+- [scene-5-press-3-then-1-3.jpg](scene-5-press-3-then-1-3.jpg) 360×640px: 場面5で「3 db.query("SELECT 名」のあとの「答えを見る」のあとの「? で渡す形に直す」のあとの「まとめ」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「ken をさがす」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「ken's の人が見つかる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「だれも返さない」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「だれも返さない」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「1 db.query("SELECT 名」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)

@@ -1,0 +1,98 @@
+# assignment-not-equal の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-8.jpg](scene-8.jpg) 360×640px: 場面8に入ったところ(動きを減らす)
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「0」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「0」のあとの「答えを見る」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「0」のあとの「答えを見る」のあとの「コードとして読む」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「100」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「100」のあとの「答えを見る」を押したあと
+- [scene-1-press-2-then-1-2.jpg](scene-1-press-2-then-1-2.jpg) 360×640px: 場面1で「100」のあとの「答えを見る」のあとの「コードとして読む」を押したあと
+- [scene-1-press-3.jpg](scene-1-press-3.jpg) 360×640px: 場面1で「1000」を押したあと
+- [scene-1-press-3-then-1.jpg](scene-1-press-3-then-1.jpg) 360×640px: 場面1で「1000」のあとの「答えを見る」を押したあと
+- [scene-1-press-3-then-1-2.jpg](scene-1-press-3-then-1-2.jpg) 360×640px: 場面1で「1000」のあとの「答えを見る」のあとの「コードとして読む」を押したあと
+- [scene-1-press-4.jpg](scene-1-press-4.jpg) 360×640px: 場面1で「どの数でも等しくならない」を押したあと
+- [scene-1-press-4-then-1.jpg](scene-1-press-4-then-1.jpg) 360×640px: 場面1で「どの数でも等しくならない」のあとの「コードとして読む」を押したあと
+- [scene-2-term.jpg](scene-2-term.jpg) 360×640px: 場面2で、言葉「実行」の補足を開いたところ
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「1行目を実行する」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「2行目へ」を押したあと
+- [scene-3-details.jpg](scene-3-details.jpg) 360×640px: 場面3で、行の「?」(details)を開いたところ
+- [scene-3-details-term.jpg](scene-3-details-term.jpg) 360×640px: 場面3で、行の「?」の中の言葉「let」の補足を開いたところ
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「100 になる」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「100 になる」のあとの「3行目へ」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「0 のまま」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「0 のまま」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「0 のまま」のあとの「もう一度選ぶ」のあとの「100 になる」を押したあと
+- [scene-3-press-2-then-1-3.jpg](scene-3-press-2-then-1-3.jpg) 360×640px: 場面3で「0 のまま」のあとの「もう一度選ぶ」のあとの「100 になる」のあとの「3行目へ」を押したあと
+- [scene-3-press-2-then-2.jpg](scene-3-press-2-then-2.jpg) 360×640px: 場面3で「0 のまま」のあとの「3行目へ」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「エラーで止まる」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「エラーで止まる」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「エラーで止まる」のあとの「もう一度選ぶ」のあとの「100 になる」を押したあと
+- [scene-3-press-3-then-1-3.jpg](scene-3-press-3-then-1-3.jpg) 360×640px: 場面3で「エラーで止まる」のあとの「もう一度選ぶ」のあとの「100 になる」のあとの「3行目へ」を押したあと
+- [scene-3-press-3-then-2.jpg](scene-3-press-3-then-2.jpg) 360×640px: 場面3で「エラーで止まる」のあとの「3行目へ」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「250」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「250」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「250」のあとの「もう一度選ぶ」のあとの「250」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「250」のあとの「比べるときは？」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「350」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「350」のあとの「比べるときは？」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「100 のまま」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「100 のまま」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-3-then-1-2.jpg](scene-4-press-3-then-1-2.jpg) 360×640px: 場面4で「100 のまま」のあとの「もう一度選ぶ」のあとの「250」を押したあと
+- [scene-4-press-3-then-1-3.jpg](scene-4-press-3-then-1-3.jpg) 360×640px: 場面4で「100 のまま」のあとの「もう一度選ぶ」のあとの「250」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-3-then-2.jpg](scene-4-press-3-then-2.jpg) 360×640px: 場面4で「100 のまま」のあとの「比べるときは？」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「3個の人で実行」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「3個の人で実行」のあとの「= が1つだと？」を押したあと
+- [scene-5-press-1-then-2.jpg](scene-5-press-1-then-2.jpg) 360×640px: 場面5で「3個の人で実行」のあとの「3個の人で実行」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「10個の人で実行」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「10個の人で実行」のあとの「= が1つだと？」を押したあと
+- [scene-5-press-2-then-2.jpg](scene-5-press-2-then-2.jpg) 360×640px: 場面5で「10個の人で実行」のあとの「10個の人で実行」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「プレゼントなし」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「プレゼントなし」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-1-then-1-2.jpg](scene-6-press-1-then-1-2.jpg) 360×640px: 場面6で「プレゼントなし」のあとの「もう一度選ぶ」のあとの「プレゼントなし」を押したあと
+- [scene-6-press-1-then-2.jpg](scene-6-press-1-then-2.jpg) 360×640px: 場面6で「プレゼントなし」のあとの「ほかのコードで探す」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「プレゼントを渡す」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「プレゼントを渡す」のあとの「ほかのコードで探す」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「エラーで止まる」を押したあと
+- [scene-6-press-3-then-1.jpg](scene-6-press-3-then-1.jpg) 360×640px: 場面6で「エラーで止まる」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-3-then-1-2.jpg](scene-6-press-3-then-1-2.jpg) 360×640px: 場面6で「エラーで止まる」のあとの「もう一度選ぶ」のあとの「プレゼントなし」を押したあと
+- [scene-6-press-3-then-1-3.jpg](scene-6-press-3-then-1-3.jpg) 360×640px: 場面6で「エラーで止まる」のあとの「もう一度選ぶ」のあとの「プレゼントなし」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-3-then-2.jpg](scene-6-press-3-then-2.jpg) 360×640px: 場面6で「エラーで止まる」のあとの「ほかのコードで探す」を押したあと
+- [scene-7-press-1.jpg](scene-7-press-1.jpg) 360×640px: 場面7で「=」を押したあと
+- [scene-7-press-1-then-1.jpg](scene-7-press-1-then-1.jpg) 360×640px: 場面7で「=」のあとの「答えを見る」を押したあと
+- [scene-7-press-1-then-1-2.jpg](scene-7-press-1-then-1-2.jpg) 360×640px: 場面7で「=」のあとの「答えを見る」のあとの「=== に直して実行する」を押したあと
+- [scene-7-press-1-then-1-3.jpg](scene-7-press-1-then-1-3.jpg) 360×640px: 場面7で「=」のあとの「答えを見る」のあとの「=== に直して実行する」のあとの「まとめ」を押したあと
+- [scene-7-press-2.jpg](scene-7-press-2.jpg) 360×640px: 場面7で「=」を押したあと
+- [scene-7-press-2-then-1.jpg](scene-7-press-2-then-1.jpg) 360×640px: 場面7で「=」のあとの「答えを見る」を押したあと
+- [scene-7-press-2-then-1-2.jpg](scene-7-press-2-then-1-2.jpg) 360×640px: 場面7で「=」のあとの「答えを見る」のあとの「=== に直して実行する」を押したあと
+- [scene-7-press-2-then-1-3.jpg](scene-7-press-2-then-1-3.jpg) 360×640px: 場面7で「=」のあとの「答えを見る」のあとの「=== に直して実行する」のあとの「まとめ」を押したあと
+- [scene-7-press-3.jpg](scene-7-press-3.jpg) 360×640px: 場面7で「=」を押したあと
+- [scene-7-press-3-then-1.jpg](scene-7-press-3-then-1.jpg) 360×640px: 場面7で「=」のあとの「=== に直して実行する」を押したあと
+- [scene-7-press-3-then-1-2.jpg](scene-7-press-3-then-1-2.jpg) 360×640px: 場面7で「=」のあとの「=== に直して実行する」のあとの「まとめ」を押したあと
+- [scene-7-press-4.jpg](scene-7-press-4.jpg) 360×640px: 場面7で「=」を押したあと
+- [scene-7-press-4-then-1.jpg](scene-7-press-4-then-1.jpg) 360×640px: 場面7で「=」のあとの「答えを見る」を押したあと
+- [scene-7-press-4-then-1-2.jpg](scene-7-press-4-then-1-2.jpg) 360×640px: 場面7で「=」のあとの「答えを見る」のあとの「=== に直して実行する」を押したあと
+- [scene-7-press-4-then-1-3.jpg](scene-7-press-4-then-1-3.jpg) 360×640px: 場面7で「=」のあとの「答えを見る」のあとの「=== に直して実行する」のあとの「まとめ」を押したあと
+- [scene-7-press-5.jpg](scene-7-press-5.jpg) 360×640px: 場面7で「実行して確かめる」を押したあと
+- [scene-7-press-5-then-1.jpg](scene-7-press-5-then-1.jpg) 360×640px: 場面7で「実行して確かめる」のあとの「実行して確かめる」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「0」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「1行目を実行する」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「100 になる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「250」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「3個の人で実行」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「プレゼントなし」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-7.jpg](moving-scene-7.jpg) 375×548px: 場面7で「=」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-8.jpg](short-scene-8.jpg) 375×548px: 場面8に入ったところ(背の低い画面、ふつうの動き)

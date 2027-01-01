@@ -1,0 +1,55 @@
+# html-is-meaning の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「読み上げソフト」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「見出しから見出しへ飛ぶ」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「見出しから見出しへ飛ぶ」のあとの「見出しの見つけ方を見る」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「HTML のタグを見る」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「HTML のタグを見る」のあとの「デザインを変えてみる」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「「30分でできます」」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「「30分でできます」」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「「30分でできます」」のあとの「もう一度選ぶ」のあとの「「30分でできます」」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「「30分でできます」」のあとの「別の人のページ」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「前と同じ場所」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「前と同じ場所」のあとの「別の人のページ」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「どこにも止まらない」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「どこにも止まらない」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「どこにも止まらない」のあとの「もう一度選ぶ」のあとの「「30分でできます」」を押したあと
+- [scene-3-press-3-then-1-3.jpg](scene-3-press-3-then-1-3.jpg) 360×640px: 場面3で「どこにも止まらない」のあとの「もう一度選ぶ」のあとの「「30分でできます」」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-2.jpg](scene-3-press-3-then-2.jpg) 360×640px: 場面3で「どこにも止まらない」のあとの「別の人のページ」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「かんたんカレー」のタグを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「かんたんカレー」のタグを見る」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-3.jpg](scene-4-press-1-then-1-3.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「かんたんカレー」のタグを見る」のあとの「答えを見る」のあとの「h2 に直して飛ぶ」を押したあと
+- [scene-4-press-1-then-1-4.jpg](scene-4-press-1-then-1-4.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「かんたんカレー」のタグを見る」のあとの「答えを見る」のあとの「h2 に直して飛ぶ」のあとの「目立たせたいときは」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「30分でできます」のタグを見る」を押したあと
+- [scene-4-press-1-then-2-2.jpg](scene-4-press-1-then-2-2.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「30分でできます」のタグを見る」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-2-3.jpg](scene-4-press-1-then-2-3.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「30分でできます」のタグを見る」のあとの「答えを見る」のあとの「h2 に直して飛ぶ」を押したあと
+- [scene-4-press-1-then-2-4.jpg](scene-4-press-1-then-2-4.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「30分でできます」のタグを見る」のあとの「答えを見る」のあとの「h2 に直して飛ぶ」のあとの「目立たせたいときは」を押したあと
+- [scene-4-press-1-then-3.jpg](scene-4-press-1-then-3.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「材料」のタグを見る」を押したあと
+- [scene-4-press-1-then-3-2.jpg](scene-4-press-1-then-3-2.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「材料」のタグを見る」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-3-3.jpg](scene-4-press-1-then-3-3.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「材料」のタグを見る」のあとの「答えを見る」のあとの「h2 に直して飛ぶ」を押したあと
+- [scene-4-press-1-then-3-4.jpg](scene-4-press-1-then-3-4.jpg) 360×640px: 場面4で「見出しから見出しへ飛ぶ」のあとの「?「材料」のタグを見る」のあとの「答えを見る」のあとの「h2 に直して飛ぶ」のあとの「目立たせたいときは」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「h2 のタグにする」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「h2 のタグにする」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「h2 のタグにする」のあとの「もう一度選ぶ」のあとの「h2 のタグにする」を押したあと
+- [scene-5-press-1-then-2.jpg](scene-5-press-1-then-2.jpg) 360×640px: 場面5で「h2 のタグにする」のあとの「まとめ」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「CSS で文字を大きくする」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「CSS で文字を大きくする」のあとの「まとめ」を押したあと
+- [scene-6-details.jpg](scene-6-details.jpg) 360×640px: 場面6で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「見出しから見出しへ飛ぶ」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「HTML のタグを見る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「「30分でできます」」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「見出しから見出しへ飛ぶ」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「h2 のタグにする」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)

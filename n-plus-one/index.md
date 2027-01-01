@@ -1,0 +1,45 @@
+# n-plus-one の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「DB」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「ページを開く(注文10件)」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「ページを開く(注文10件)」のあとの「注文が100件になると」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「11回」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「11回」のあとの「まとめて聞くと？」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「100回」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「100回」のあとの「まとめて聞くと？」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「101回」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「101回」のあとの「まとめて聞くと？」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「1回」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「1回」のあとの「ほかのコードで探す」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「2回」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「2回」のあとの「ほかのコードで探す」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「1001回」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「1001回」のあとの「ほかのコードで探す」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「const 一覧 = await db.」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「const 一覧 = await db.」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「const 一覧 = await db.」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「for (const 商品 of 一覧)」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「for (const 商品 of 一覧)」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「for (const 商品 of 一覧)」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「商品.送料無料 = 商品.値段 >= 3」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「商品.送料無料 = 商品.値段 >= 3」のあとの「答えを見る」を押したあと
+- [scene-4-press-3-then-1-2.jpg](scene-4-press-3-then-1-2.jpg) 360×640px: 場面4で「商品.送料無料 = 商品.値段 >= 3」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-4-press-4.jpg](scene-4-press-4.jpg) 360×640px: 場面4で「商品.在庫 = await 在庫を調べる」を押したあと
+- [scene-4-press-4-then-1.jpg](scene-4-press-4-then-1.jpg) 360×640px: 場面4で「商品.在庫 = await 在庫を調べる」のあとの「まとめ」を押したあと
+- [scene-4-press-5.jpg](scene-4-press-5.jpg) 360×640px: 場面4で「ページを開く(商品50件)」を押したあと
+- [scene-4-press-5-then-1.jpg](scene-4-press-5-then-1.jpg) 360×640px: 場面4で「ページを開く(商品50件)」のあとの「ページを開く(商品50件)」を押したあと
+- [scene-5-details.jpg](scene-5-details.jpg) 360×640px: 場面5で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「ページを開く(注文10件)」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「11回」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「1回」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「const 一覧 = await db.」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)

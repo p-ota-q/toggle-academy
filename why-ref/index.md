@@ -1,0 +1,71 @@
+# why-ref の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「Vue」の補足を開いたところ
+- [scene-1-details.jpg](scene-1-details.jpg) 360×640px: 場面1で、行の「let count = 0」(details)を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「アプリを開く」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「アプリを開く」のあとの「画面の「＋1」」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「アプリを開く」のあとの「画面の「＋1」」のあとの「画面の「＋1」」を押したあと
+- [scene-1-press-1-then-1-3.jpg](scene-1-press-1-then-1-3.jpg) 360×640px: 場面1で「アプリを開く」のあとの「画面の「＋1」」のあとの「画面の「＋1」」のあとの「画面の「＋1」」を押したあと
+- [scene-1-press-1-then-1-4.jpg](scene-1-press-1-then-1-4.jpg) 360×640px: 場面1で「アプリを開く」のあとの「画面の「＋1」」のあとの「画面の「＋1」」のあとの「画面の「＋1」」のあとの「なぜ変わらないの？」を押したあと
+- [scene-1-press-1-then-2.jpg](scene-1-press-1-then-2.jpg) 360×640px: 場面1で「アプリを開く」のあとの「＋1 を押す」を押したあと
+- [scene-1-press-1-then-2-2.jpg](scene-1-press-1-then-2-2.jpg) 360×640px: 場面1で「アプリを開く」のあとの「＋1 を押す」のあとの「＋1 を押す」を押したあと
+- [scene-1-press-1-then-2-3.jpg](scene-1-press-1-then-2-3.jpg) 360×640px: 場面1で「アプリを開く」のあとの「＋1 を押す」のあとの「＋1 を押す」のあとの「＋1 を押す」を押したあと
+- [scene-1-press-1-then-2-4.jpg](scene-1-press-1-then-2-4.jpg) 360×640px: 場面1で「アプリを開く」のあとの「＋1 を押す」のあとの「＋1 を押す」のあとの「＋1 を押す」のあとの「なぜ変わらないの？」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「count を増やす」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「count を増やす」のあとの「答えを見る」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「count を増やす」のあとの「答えを見る」のあとの「だれが知らせるの？」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「しばらく待つ」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「しばらく待つ」のあとの「答えを見る」を押したあと
+- [scene-2-press-2-then-1-2.jpg](scene-2-press-2-then-1-2.jpg) 360×640px: 場面2で「しばらく待つ」のあとの「答えを見る」のあとの「だれが知らせるの？」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「画面をもう一度描く」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「画面をもう一度描く」のあとの「だれが知らせるの？」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「アプリを開く」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「アプリを開く」のあとの「＋1 を押す」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「アプリを開く」のあとの「＋1 を押す」のあとの「React では？」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「アプリを開く」のあとの「画面の「＋1」」を押したあと
+- [scene-3-press-1-then-2-2.jpg](scene-3-press-1-then-2-2.jpg) 360×640px: 場面3で「アプリを開く」のあとの「画面の「＋1」」のあとの「React では？」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「アプリを開く」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「アプリを開く」のあとの「＋1 を押す」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「アプリを開く」のあとの「＋1 を押す」のあとの「問題へ」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「アプリを開く」のあとの「画面の「＋1」」を押したあと
+- [scene-4-press-1-then-2-2.jpg](scene-4-press-1-then-2-2.jpg) 360×640px: 場面4で「アプリを開く」のあとの「画面の「＋1」」のあとの「問題へ」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「ref が知らせる」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「ref が知らせる」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「ref が知らせる」のあとの「答えを見る」のあとの「次の問い」を押したあと
+- [scene-5-press-1-then-1-3.jpg](scene-5-press-1-then-1-3.jpg) 360×640px: 場面5で「ref が知らせる」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」を押したあと
+- [scene-5-press-1-then-1-4.jpg](scene-5-press-1-then-1-4.jpg) 360×640px: 場面5で「ref が知らせる」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」を押したあと
+- [scene-5-press-1-then-1-5.jpg](scene-5-press-1-then-1-5.jpg) 360×640px: 場面5で「ref が知らせる」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」のあとの「ref が知らせる」を押したあと
+- [scene-5-press-1-then-1-6.jpg](scene-5-press-1-then-1-6.jpg) 360×640px: 場面5で「ref が知らせる」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」のあとの「ref が知らせる」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-7.jpg](scene-5-press-1-then-1-7.jpg) 360×640px: 場面5で「ref が知らせる」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」のあとの「ref が知らせる」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「set で頼む」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「set で頼む」のあとの「答えを見る」を押したあと
+- [scene-5-press-2-then-1-2.jpg](scene-5-press-2-then-1-2.jpg) 360×640px: 場面5で「set で頼む」のあとの「答えを見る」のあとの「次の問い」を押したあと
+- [scene-5-press-2-then-1-3.jpg](scene-5-press-2-then-1-3.jpg) 360×640px: 場面5で「set で頼む」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」を押したあと
+- [scene-5-press-2-then-1-4.jpg](scene-5-press-2-then-1-4.jpg) 360×640px: 場面5で「set で頼む」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」を押したあと
+- [scene-5-press-2-then-1-5.jpg](scene-5-press-2-then-1-5.jpg) 360×640px: 場面5で「set で頼む」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」のあとの「ref が知らせる」を押したあと
+- [scene-5-press-2-then-1-6.jpg](scene-5-press-2-then-1-6.jpg) 360×640px: 場面5で「set で頼む」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」のあとの「ref が知らせる」のあとの「答えを見る」を押したあと
+- [scene-5-press-2-then-1-7.jpg](scene-5-press-2-then-1-7.jpg) 360×640px: 場面5で「set で頼む」のあとの「答えを見る」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」のあとの「ref が知らせる」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「だれも知らせない」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「だれも知らせない」のあとの「次の問い」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「だれも知らせない」のあとの「次の問い」のあとの「ref が知らせる」を押したあと
+- [scene-5-press-3-then-1-3.jpg](scene-5-press-3-then-1-3.jpg) 360×640px: 場面5で「だれも知らせない」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」を押したあと
+- [scene-5-press-3-then-1-4.jpg](scene-5-press-3-then-1-4.jpg) 360×640px: 場面5で「だれも知らせない」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」のあとの「ref が知らせる」を押したあと
+- [scene-5-press-3-then-1-5.jpg](scene-5-press-3-then-1-5.jpg) 360×640px: 場面5で「だれも知らせない」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」のあとの「ref が知らせる」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-6.jpg](scene-5-press-3-then-1-6.jpg) 360×640px: 場面5で「だれも知らせない」のあとの「次の問い」のあとの「ref が知らせる」のあとの「次の問い」のあとの「ref が知らせる」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「アプリを開く」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「count を増やす」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「アプリを開く」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「アプリを開く」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「ref が知らせる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)

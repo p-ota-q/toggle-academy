@@ -1,0 +1,49 @@
+# what-is-a-server の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「頼みます」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「スマホから頼む」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「スマホから頼む」のあとの「PC で、待つプログラムを動かす」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「スマホから頼む」のあとの「PC で、待つプログラムを動かす」のあとの「もう一度、スマホから頼む」を押したあと
+- [scene-1-press-1-then-1-3.jpg](scene-1-press-1-then-1-3.jpg) 360×640px: 場面1で「スマホから頼む」のあとの「PC で、待つプログラムを動かす」のあとの「もう一度、スマホから頼む」のあとの「次へ」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「import { createServe」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「const server = creat」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「server.listen(3000)」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「server.listen(3000)」のあとの「次へ」を押したあと
+- [scene-2-press-4.jpg](scene-2-press-4.jpg) 360×640px: 場面2で「答えを見る」を押したあと
+- [scene-2-press-4-then-1.jpg](scene-2-press-4-then-1.jpg) 360×640px: 場面2で「答えを見る」のあとの「次へ」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「プログラムだけ止める」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「プログラムだけ止める」のあとの「プログラムだけ止める」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「PC の電源を切る」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「PC の電源を切る」のあとの「PC の電源を切る」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「機械の力が足りない」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「電源が入っていない」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「待つプログラムが動いていない」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「待つプログラムが動いていない」のあとの「次へ」を押したあと
+- [scene-4-press-4.jpg](scene-4-press-4.jpg) 360×640px: 場面4で「答えを見る」を押したあと
+- [scene-4-press-4-then-1.jpg](scene-4-press-4-then-1.jpg) 360×640px: 場面4で「答えを見る」のあとの「次へ」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「機械を買い替えますか？」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「しばらく待ちますか？」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「機械とプログラムのどちらが止まりましたか」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「機械とプログラムのどちらが止まりましたか」のあとの「プログラムを動かし直す」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「機械とプログラムのどちらが止まりましたか」のあとの「プログラムを動かし直す」のあとの「次へ」を押したあと
+- [scene-5-press-4.jpg](scene-5-press-4.jpg) 360×640px: 場面5で「答えを見る」を押したあと
+- [scene-5-press-4-then-1.jpg](scene-5-press-4-then-1.jpg) 360×640px: 場面5で「答えを見る」のあとの「プログラムを動かし直す」を押したあと
+- [scene-5-press-4-then-1-2.jpg](scene-5-press-4-then-1-2.jpg) 360×640px: 場面5で「答えを見る」のあとの「プログラムを動かし直す」のあとの「次へ」を押したあと
+- [scene-6-details.jpg](scene-6-details.jpg) 360×640px: 場面6で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「スマホから頼む」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「import { createServe」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「プログラムだけ止める」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「機械の力が足りない」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「機械を買い替えますか？」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)

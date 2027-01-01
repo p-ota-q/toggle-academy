@@ -1,0 +1,81 @@
+# average-salary-nobody-has の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-8.jpg](scene-8.jpg) 360×640px: 場面8に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「平均」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「半分くらい」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「半分くらい」のあとの「もう一度選ぶ」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「半分くらい」のあとの「もう一度選ぶ」のあとの「半分くらい」を押したあと
+- [scene-1-press-1-then-2.jpg](scene-1-press-1-then-2.jpg) 360×640px: 場面1で「半分くらい」のあとの「平均の計算を見る」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「1人だけ」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「1人だけ」のあとの「平均の計算を見る」を押したあと
+- [scene-1-press-3.jpg](scene-1-press-3.jpg) 360×640px: 場面1で「0人」を押したあと
+- [scene-1-press-3-then-1.jpg](scene-1-press-3-then-1.jpg) 360×640px: 場面1で「0人」のあとの「もう一度選ぶ」を押したあと
+- [scene-1-press-3-then-1-2.jpg](scene-1-press-3-then-1-2.jpg) 360×640px: 場面1で「0人」のあとの「もう一度選ぶ」のあとの「半分くらい」を押したあと
+- [scene-1-press-3-then-1-3.jpg](scene-1-press-3-then-1-3.jpg) 360×640px: 場面1で「0人」のあとの「もう一度選ぶ」のあとの「半分くらい」のあとの「もう一度選ぶ」を押したあと
+- [scene-1-press-3-then-2.jpg](scene-1-press-3-then-2.jpg) 360×640px: 場面1で「0人」のあとの「平均の計算を見る」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「600万円を超える分を配る」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「600万円を超える分を配る」のあとの「本当の年収に戻す」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「600万円を超える分を配る」のあとの「本当の年収に戻す」のあとの「社長を数えないと？」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「550万円」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「550万円」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「550万円」のあとの「もう一度選ぶ」のあとの「550万円」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「550万円」のあとの「真ん中の人を見る」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「300万円」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「300万円」のあとの「真ん中の人を見る」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「600万円」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「600万円」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「600万円」のあとの「もう一度選ぶ」のあとの「550万円」を押したあと
+- [scene-3-press-3-then-1-3.jpg](scene-3-press-3-then-1-3.jpg) 360×640px: 場面3で「600万円」のあとの「もう一度選ぶ」のあとの「550万円」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-2.jpg](scene-3-press-3-then-2.jpg) 360×640px: 場面3で「600万円」のあとの「真ん中の人を見る」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「低い順に並べる」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「低い順に並べる」のあとの「両はしから1人ずつ外す」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「低い順に並べる」のあとの「両はしから1人ずつ外す」のあとの「社長の年収が増えたら？」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「上がる」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「上がる」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「上がる」のあとの「もう一度選ぶ」のあとの「上がる」を押したあと
+- [scene-5-press-1-then-2.jpg](scene-5-press-1-then-2.jpg) 360×640px: 場面5で「上がる」のあとの「平均と中央値の使い分け」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「変わらない」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「変わらない」のあとの「平均と中央値の使い分け」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「下がる」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「下がる」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「下がる」のあとの「もう一度選ぶ」のあとの「上がる」を押したあと
+- [scene-5-press-3-then-1-3.jpg](scene-5-press-3-then-1-3.jpg) 360×640px: 場面5で「下がる」のあとの「もう一度選ぶ」のあとの「上がる」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-3-then-2.jpg](scene-5-press-3-then-2.jpg) 360×640px: 場面5で「下がる」のあとの「平均と中央値の使い分け」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「平均 × 10人」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「平均 × 10人」のあとの「入社したら、いくら？」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「中央値 × 10人」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「中央値 × 10人」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-2-then-1-2.jpg](scene-6-press-2-then-1-2.jpg) 360×640px: 場面6で「中央値 × 10人」のあとの「もう一度選ぶ」のあとの「平均 × 10人」を押したあと
+- [scene-6-press-2-then-1-3.jpg](scene-6-press-2-then-1-3.jpg) 360×640px: 場面6で「中央値 × 10人」のあとの「もう一度選ぶ」のあとの「平均 × 10人」のあとの「入社したら、いくら？」を押したあと
+- [scene-6-press-2-then-2.jpg](scene-6-press-2-then-2.jpg) 360×640px: 場面6で「中央値 × 10人」のあとの「答えを見る」を押したあと
+- [scene-6-press-2-then-2-2.jpg](scene-6-press-2-then-2-2.jpg) 360×640px: 場面6で「中央値 × 10人」のあとの「答えを見る」のあとの「入社したら、いくら？」を押したあと
+- [scene-7-press-1.jpg](scene-7-press-1.jpg) 360×640px: 場面7で「平均の600万円」を押したあと
+- [scene-7-press-1-then-1.jpg](scene-7-press-1-then-1.jpg) 360×640px: 場面7で「平均の600万円」のあとの「もう一度選ぶ」を押したあと
+- [scene-7-press-1-then-1-2.jpg](scene-7-press-1-then-1-2.jpg) 360×640px: 場面7で「平均の600万円」のあとの「もう一度選ぶ」のあとの「平均の600万円」を押したあと
+- [scene-7-press-1-then-2.jpg](scene-7-press-1-then-2.jpg) 360×640px: 場面7で「平均の600万円」のあとの「答えを見る」を押したあと
+- [scene-7-press-1-then-2-2.jpg](scene-7-press-1-then-2-2.jpg) 360×640px: 場面7で「平均の600万円」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-7-press-2.jpg](scene-7-press-2.jpg) 360×640px: 場面7で「中央値の300万円」を押したあと
+- [scene-7-press-2-then-1.jpg](scene-7-press-2-then-1.jpg) 360×640px: 場面7で「中央値の300万円」のあとの「まとめ」を押したあと
+- [scene-8-details.jpg](scene-8-details.jpg) 360×640px: 場面8で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「半分くらい」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「600万円を超える分を配る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「550万円」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「低い順に並べる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「上がる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「平均 × 10人」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-7.jpg](moving-scene-7.jpg) 375×548px: 場面7で「平均の600万円」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-8.jpg](short-scene-8.jpg) 375×548px: 場面8に入ったところ(背の低い画面、ふつうの動き)

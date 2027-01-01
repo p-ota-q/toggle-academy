@@ -1,0 +1,72 @@
+# ask-in-sql の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「DB」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「この SQL を DB に送る」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「この SQL を DB に送る」のあとの「日本語なしで読む」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「大阪府の人の行まるごと」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「大阪府の人の行まるごと」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「大阪府の人の行まるごと」のあとの「もう一度選ぶ」のあとの「大阪府の人の行まるごと」を押したあと
+- [scene-2-press-1-then-2.jpg](scene-2-press-1-then-2.jpg) 360×640px: 場面2で「大阪府の人の行まるごと」のあとの「変える SQL へ」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「大阪府の人の名前とポイント」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「大阪府の人の名前とポイント」のあとの「変える SQL へ」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「全員の名前とポイント」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「全員の名前とポイント」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-3-then-1-2.jpg](scene-2-press-3-then-1-2.jpg) 360×640px: 場面2で「全員の名前とポイント」のあとの「もう一度選ぶ」のあとの「大阪府の人の行まるごと」を押したあと
+- [scene-2-press-3-then-1-3.jpg](scene-2-press-3-then-1-3.jpg) 360×640px: 場面2で「全員の名前とポイント」のあとの「もう一度選ぶ」のあとの「大阪府の人の行まるごと」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-3-then-2.jpg](scene-2-press-3-then-2.jpg) 360×640px: 場面2で「全員の名前とポイント」のあとの「変える SQL へ」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「大阪府の人のポイントを見るだけ」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「大阪府の人のポイントを見るだけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「大阪府の人のポイントを見るだけ」のあとの「もう一度選ぶ」のあとの「大阪府の人のポイントを見るだけ」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「大阪府の人のポイントを見るだけ」のあとの「足す SQL へ」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「全員のポイントが 0 になる」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「全員のポイントが 0 になる」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「全員のポイントが 0 になる」のあとの「もう一度選ぶ」のあとの「大阪府の人のポイントを見るだけ」を押したあと
+- [scene-3-press-2-then-1-3.jpg](scene-3-press-2-then-1-3.jpg) 360×640px: 場面3で「全員のポイントが 0 になる」のあとの「もう一度選ぶ」のあとの「大阪府の人のポイントを見るだけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-2.jpg](scene-3-press-2-then-2.jpg) 360×640px: 場面3で「全員のポイントが 0 になる」のあとの「足す SQL へ」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「大阪府の人のポイントが 0 になる」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「大阪府の人のポイントが 0 になる」のあとの「足す SQL へ」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「この INSERT を送る」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「この INSERT を送る」のあとの「消す SQL へ」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「2番の人の名前だけが消える」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「2番の人の名前だけが消える」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「2番の人の名前だけが消える」のあとの「もう一度選ぶ」のあとの「2番の人の名前だけが消える」を押したあと
+- [scene-5-press-1-then-2.jpg](scene-5-press-1-then-2.jpg) 360×640px: 場面5で「2番の人の名前だけが消える」のあとの「最後の1文を読む」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「2番の人の行が消える」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「2番の人の行が消える」のあとの「最後の1文を読む」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「2番の人を見るだけ」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「2番の人を見るだけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「2番の人を見るだけ」のあとの「もう一度選ぶ」のあとの「2番の人の名前だけが消える」を押したあと
+- [scene-5-press-3-then-1-3.jpg](scene-5-press-3-then-1-3.jpg) 360×640px: 場面5で「2番の人を見るだけ」のあとの「もう一度選ぶ」のあとの「2番の人の名前だけが消える」のあとの「もう一度選ぶ」を押したあと
+- [scene-5-press-3-then-2.jpg](scene-5-press-3-then-2.jpg) 360×640px: 場面5で「2番の人を見るだけ」のあとの「最後の1文を読む」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「会員の表から3番の人を消す」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「会員の表から3番の人を消す」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-1-then-1-2.jpg](scene-6-press-1-then-1-2.jpg) 360×640px: 場面6で「会員の表から3番の人を消す」のあとの「もう一度選ぶ」のあとの「会員の表から3番の人を消す」を押したあと
+- [scene-6-press-1-then-2.jpg](scene-6-press-1-then-2.jpg) 360×640px: 場面6で「会員の表から3番の人を消す」のあとの「まとめ」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「会員3の注文を見るだけ」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「会員3の注文を見るだけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-2-then-1-2.jpg](scene-6-press-2-then-1-2.jpg) 360×640px: 場面6で「会員3の注文を見るだけ」のあとの「もう一度選ぶ」のあとの「会員の表から3番の人を消す」を押したあと
+- [scene-6-press-2-then-1-3.jpg](scene-6-press-2-then-1-3.jpg) 360×640px: 場面6で「会員3の注文を見るだけ」のあとの「もう一度選ぶ」のあとの「会員の表から3番の人を消す」のあとの「もう一度選ぶ」を押したあと
+- [scene-6-press-2-then-2.jpg](scene-6-press-2-then-2.jpg) 360×640px: 場面6で「会員3の注文を見るだけ」のあとの「まとめ」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「注文の表から、会員3の注文を消す」を押したあと
+- [scene-6-press-3-then-1.jpg](scene-6-press-3-then-1.jpg) 360×640px: 場面6で「注文の表から、会員3の注文を消す」のあとの「まとめ」を押したあと
+- [scene-7-details.jpg](scene-7-details.jpg) 360×640px: 場面7で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「この SQL を DB に送る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「大阪府の人の行まるごと」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「大阪府の人のポイントを見るだけ」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「この INSERT を送る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「2番の人の名前だけが消える」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「会員の表から3番の人を消す」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)

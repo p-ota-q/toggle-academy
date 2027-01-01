@@ -1,0 +1,68 @@
+# list-and-labels の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「配列」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「0番 あおい」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「0番 あおい」のあとの「答えを見る」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「0番 あおい」のあとの「答えを見る」のあとの「1人分のデータを配列で持つと？」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「1番 けん」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「1番 けん」のあとの「1人分のデータを配列で持つと？」を押したあと
+- [scene-1-press-3.jpg](scene-1-press-3.jpg) 360×640px: 場面1で「2番 みお」を押したあと
+- [scene-1-press-3-then-1.jpg](scene-1-press-3-then-1.jpg) 360×640px: 場面1で「2番 みお」のあとの「答えを見る」を押したあと
+- [scene-1-press-3-then-1-2.jpg](scene-1-press-3-then-1-2.jpg) 360×640px: 場面1で「2番 みお」のあとの「答えを見る」のあとの「1人分のデータを配列で持つと？」を押したあと
+- [scene-1-press-4.jpg](scene-1-press-4.jpg) 360×640px: 場面1で「あおい」を押したあと
+- [scene-1-press-4-then-1.jpg](scene-1-press-4-then-1.jpg) 360×640px: 場面1で「あおい」のあとの「答えを見る」を押したあと
+- [scene-1-press-4-then-1-2.jpg](scene-1-press-4-then-1-2.jpg) 360×640px: 場面1で「あおい」のあとの「答えを見る」のあとの「1人分のデータを配列で持つと？」を押したあと
+- [scene-1-press-5.jpg](scene-1-press-5.jpg) 360×640px: 場面1で「けん」を押したあと
+- [scene-1-press-5-then-1.jpg](scene-1-press-5-then-1.jpg) 360×640px: 場面1で「けん」のあとの「1人分のデータを配列で持つと？」を押したあと
+- [scene-1-press-6.jpg](scene-1-press-6.jpg) 360×640px: 場面1で「みお」を押したあと
+- [scene-1-press-6-then-1.jpg](scene-1-press-6-then-1.jpg) 360×640px: 場面1で「みお」のあとの「答えを見る」を押したあと
+- [scene-1-press-6-then-1-2.jpg](scene-1-press-6-then-1-2.jpg) 360×640px: 場面1で「みお」のあとの「答えを見る」のあとの「1人分のデータを配列で持つと？」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「user[3]」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「user[3]」のあとの「答えを見る」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「user[3]」のあとの「答えを見る」のあとの「3か月後へ」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「user[2]」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「user[2]」のあとの「3か月後へ」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「電話の次にメールを入れる」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「電話の次にメールを入れる」のあとの「今までどおり届く」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「電話の次にメールを入れる」のあとの「今までどおり届く」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-1-3.jpg](scene-3-press-1-then-1-3.jpg) 360×640px: 場面3で「電話の次にメールを入れる」のあとの「今までどおり届く」のあとの「答えを見る」のあとの「キーを付けて持っていたら？」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「電話の次にメールを入れる」のあとの「住所にメールが入る」を押したあと
+- [scene-3-press-1-then-2-2.jpg](scene-3-press-1-then-2-2.jpg) 360×640px: 場面3で「電話の次にメールを入れる」のあとの「住所にメールが入る」のあとの「キーを付けて持っていたら？」を押したあと
+- [scene-3-press-1-then-3.jpg](scene-3-press-1-then-3.jpg) 360×640px: 場面3で「電話の次にメールを入れる」のあとの「エラーで止まる」を押したあと
+- [scene-3-press-1-then-3-2.jpg](scene-3-press-1-then-3-2.jpg) 360×640px: 場面3で「電話の次にメールを入れる」のあとの「エラーで止まる」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-3-3.jpg](scene-3-press-1-then-3-3.jpg) 360×640px: 場面3で「電話の次にメールを入れる」のあとの「エラーで止まる」のあとの「答えを見る」のあとの「キーを付けて持っていたら？」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「電話の次にメールを入れる」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「電話の次にメールを入れる」のあとの「今までどおり届く」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「電話の次にメールを入れる」のあとの「今までどおり届く」のあとの「初めて見るコードで試す」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「電話の次にメールを入れる」のあとの「住所にメールが入る」を押したあと
+- [scene-4-press-1-then-2-2.jpg](scene-4-press-1-then-2-2.jpg) 360×640px: 場面4で「電話の次にメールを入れる」のあとの「住所にメールが入る」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-2-3.jpg](scene-4-press-1-then-2-3.jpg) 360×640px: 場面4で「電話の次にメールを入れる」のあとの「住所にメールが入る」のあとの「答えを見る」のあとの「初めて見るコードで試す」を押したあと
+- [scene-4-press-1-then-3.jpg](scene-4-press-1-then-3.jpg) 360×640px: 場面4で「電話の次にメールを入れる」のあとの「エラーで止まる」を押したあと
+- [scene-4-press-1-then-3-2.jpg](scene-4-press-1-then-3-2.jpg) 360×640px: 場面4で「電話の次にメールを入れる」のあとの「エラーで止まる」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-3-3.jpg](scene-4-press-1-then-3-3.jpg) 360×640px: 場面4で「電話の次にメールを入れる」のあとの「エラーで止まる」のあとの「答えを見る」のあとの「初めて見るコードで試す」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「予約の確認 reserve = { na」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「予約の確認 reserve = { na」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「予約の確認 reserve = { na」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「部活の名簿 member = [ 0"陸」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「部活の名簿 member = [ 0"陸」のあとの「まとめ」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「アルバムの表紙 photos = [ 0」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「アルバムの表紙 photos = [ 0」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「アルバムの表紙 photos = [ 0」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-details.jpg](scene-6-details.jpg) 360×640px: 場面6で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「0番 あおい」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「user[3]」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「電話の次にメールを入れる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「電話の次にメールを入れる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「予約の確認 reserve = { na」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)

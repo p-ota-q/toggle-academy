@@ -1,0 +1,87 @@
+# branch-order の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「if」の補足を開いたところ
+- [scene-1-details.jpg](scene-1-details.jpg) 360×640px: 場面1で、行の「?」(details)を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「Aさんで実行」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「Aさんで実行」のあとの「Aさんで実行」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「Bさんで実行」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「Bさんで実行」のあとの「Bさんで実行」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「20%引き」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「20%引き」のあとの「答えを見る」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「20%引き」のあとの「答えを見る」のあとの「ほかの人なら？」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「5%引き」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「5%引き」のあとの「ほかの人なら？」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「25%引き」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「25%引き」のあとの「答えを見る」を押したあと
+- [scene-2-press-3-then-1-2.jpg](scene-2-press-3-then-1-2.jpg) 360×640px: 場面2で「25%引き」のあとの「答えを見る」のあとの「ほかの人なら？」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「Aさんで実行」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「Aさんで実行」のあとの「Aさんで実行」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」を押したあと
+- [scene-3-press-1-then-1-3.jpg](scene-3-press-1-then-1-3.jpg) 360×640px: 場面3で「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」を押したあと
+- [scene-3-press-1-then-1-4.jpg](scene-3-press-1-then-1-4.jpg) 360×640px: 場面3で「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」を押したあと
+- [scene-3-press-1-then-1-5.jpg](scene-3-press-1-then-1-5.jpg) 360×640px: 場面3で「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」のあとの「Aさんで実行」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「Bさんで実行」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「Bさんで実行」のあとの「Bさんで実行」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」を押したあと
+- [scene-3-press-2-then-1-3.jpg](scene-3-press-2-then-1-3.jpg) 360×640px: 場面3で「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」を押したあと
+- [scene-3-press-2-then-1-4.jpg](scene-3-press-2-then-1-4.jpg) 360×640px: 場面3で「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」を押したあと
+- [scene-3-press-2-then-1-5.jpg](scene-3-press-2-then-1-5.jpg) 360×640px: 場面3で「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」のあとの「Bさんで実行」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「Cさんで実行」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「Cさんで実行」のあとの「Cさんで実行」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」を押したあと
+- [scene-3-press-3-then-1-3.jpg](scene-3-press-3-then-1-3.jpg) 360×640px: 場面3で「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」を押したあと
+- [scene-3-press-3-then-1-4.jpg](scene-3-press-3-then-1-4.jpg) 360×640px: 場面3で「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」を押したあと
+- [scene-3-press-3-then-1-5.jpg](scene-3-press-3-then-1-5.jpg) 360×640px: 場面3で「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」のあとの「Cさんで実行」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「2つの順番を入れかえる」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「2つの順番を入れかえる」のあとの「初めて見るコードで探す」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「else if をただの if にする」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「else if をただの if にする」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「else if をただの if にする」のあとの「答えを見る」のあとの「初めて見るコードで探す」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「2つ目に「&& 会員」を足す」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「2つ目に「&& 会員」を足す」のあとの「答えを見る」を押したあと
+- [scene-4-press-3-then-1-2.jpg](scene-4-press-3-then-1-2.jpg) 360×640px: 場面4で「2つ目に「&& 会員」を足す」のあとの「答えを見る」のあとの「初めて見るコードで探す」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「送料 = 300」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「送料 = 300」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「送料 = 300」のあとの「答えを見る」のあとの「もう1つ」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「送料 = 0」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「送料 = 0」のあとの「もう1つ」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「送料 = 600」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「送料 = 600」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「送料 = 600」のあとの「答えを見る」のあとの「もう1つ」を押したあと
+- [scene-5-press-4.jpg](scene-5-press-4.jpg) 360×640px: 場面5で「どの行にもだれか来る」を押したあと
+- [scene-5-press-4-then-1.jpg](scene-5-press-4-then-1.jpg) 360×640px: 場面5で「どの行にもだれか来る」のあとの「答えを見る」を押したあと
+- [scene-5-press-4-then-1-2.jpg](scene-5-press-4-then-1-2.jpg) 360×640px: 場面5で「どの行にもだれか来る」のあとの「答えを見る」のあとの「もう1つ」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「料金 = 0」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「料金 = 0」のあとの「答えを見る」を押したあと
+- [scene-6-press-1-then-1-2.jpg](scene-6-press-1-then-1-2.jpg) 360×640px: 場面6で「料金 = 0」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「料金 = 500」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「料金 = 500」のあとの「答えを見る」を押したあと
+- [scene-6-press-2-then-1-2.jpg](scene-6-press-2-then-1-2.jpg) 360×640px: 場面6で「料金 = 500」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「料金 = 700」を押したあと
+- [scene-6-press-3-then-1.jpg](scene-6-press-3-then-1.jpg) 360×640px: 場面6で「料金 = 700」のあとの「答えを見る」を押したあと
+- [scene-6-press-3-then-1-2.jpg](scene-6-press-3-then-1-2.jpg) 360×640px: 場面6で「料金 = 700」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-press-4.jpg](scene-6-press-4.jpg) 360×640px: 場面6で「料金 = 1000」を押したあと
+- [scene-6-press-4-then-1.jpg](scene-6-press-4-then-1.jpg) 360×640px: 場面6で「料金 = 1000」のあとの「答えを見る」を押したあと
+- [scene-6-press-4-then-1-2.jpg](scene-6-press-4-then-1-2.jpg) 360×640px: 場面6で「料金 = 1000」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-press-5.jpg](scene-6-press-5.jpg) 360×640px: 場面6で「どの行にもだれか来る」を押したあと
+- [scene-6-press-5-then-1.jpg](scene-6-press-5-then-1.jpg) 360×640px: 場面6で「どの行にもだれか来る」のあとの「まとめ」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「Aさんで実行」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「20%引き」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「Aさんで実行」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「2つの順番を入れかえる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「送料 = 300」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「料金 = 0」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)

@@ -1,0 +1,59 @@
+# name-hides-work の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「カートを見る」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「カートを見る」のあとの「注文の確認へ」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「カートを見る」のあとの「注文の確認へ」のあとの「カートにもどる」を押したあと
+- [scene-2-term.jpg](scene-2-term.jpg) 360×640px: 場面2で、言葉「関数」の補足を開いたところ
+- [scene-2-details.jpg](scene-2-details.jpg) 360×640px: 場面2で、行の「?」(details)を開いたところ
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「1行目を動かす」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「1行目を動かす」のあとの「次の1行を動かす」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「1行目を動かす」のあとの「次の1行を動かす」のあとの「次の1行を動かす」を押したあと
+- [scene-2-press-1-then-1-3.jpg](scene-2-press-1-then-1-3.jpg) 360×640px: 場面2で「1行目を動かす」のあとの「次の1行を動かす」のあとの「次の1行を動かす」のあとの「次の1行を動かす」を押したあと
+- [scene-2-press-1-then-1-4.jpg](scene-2-press-1-then-1-4.jpg) 360×640px: 場面2で「1行目を動かす」のあとの「次の1行を動かす」のあとの「次の1行を動かす」のあとの「次の1行を動かす」のあとの「getTotal の中を開ける」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「let 合計 = カート.商品の合計」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「let 合計 = カート.商品の合計」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「let 合計 = カート.商品の合計」のあとの「答えを見る」のあとの「この行の置き場所を考える」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「if (クーポン.未使用) {」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「if (クーポン.未使用) {」のあとの「答えを見る」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「if (クーポン.未使用) {」のあとの「答えを見る」のあとの「この行の置き場所を考える」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「合計 = 合計 - 500」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「合計 = 合計 - 500」のあとの「答えを見る」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「合計 = 合計 - 500」のあとの「答えを見る」のあとの「この行の置き場所を考える」を押したあと
+- [scene-3-press-4.jpg](scene-3-press-4.jpg) 360×640px: 場面3で「クーポン.使用済みにする()」を押したあと
+- [scene-3-press-4-then-1.jpg](scene-3-press-4-then-1.jpg) 360×640px: 場面3で「クーポン.使用済みにする()」のあとの「この行の置き場所を考える」を押したあと
+- [scene-3-press-5.jpg](scene-3-press-5.jpg) 360×640px: 場面3で「return 合計」を押したあと
+- [scene-3-press-5-then-1.jpg](scene-3-press-5-then-1.jpg) 360×640px: 場面3で「return 合計」のあとの「答えを見る」を押したあと
+- [scene-3-press-5-then-1-2.jpg](scene-3-press-5-then-1-2.jpg) 360×640px: 場面3で「return 合計」のあとの「答えを見る」のあとの「この行の置き場所を考える」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「カートに置く」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「カートに置く」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「カートに置く」のあとの「答えを見る」のあとの「初めて見るコードで試す」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「確認に置く」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「確認に置く」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「確認に置く」のあとの「答えを見る」のあとの「初めて見るコードで試す」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「注文に置く」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「注文に置く」のあとの「初めて見るコードで試す」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「「check」なので、確かめるだけですね」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「「check」なので、確かめるだけですね」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「「check」なので、確かめるだけですね」のあとの「答えを見る」のあとの「まとめを見る」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「答えを返すだけですか。何かを書きかえます」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「答えを返すだけですか。何かを書きかえます」のあとの「まとめを見る」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「「表示」を show という名前にしませ」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「「表示」を show という名前にしませ」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「「表示」を show という名前にしませ」のあとの「答えを見る」のあとの「まとめを見る」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「カートを見る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「1行目を動かす」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「let 合計 = カート.商品の合計」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「カートに置く」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「「check」なので、確かめるだけですね」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)

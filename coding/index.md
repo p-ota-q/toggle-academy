@@ -1,0 +1,103 @@
+# coding の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「DB」の補足を開いたところ
+- [scene-1-details.jpg](scene-1-details.jpg) 360×640px: 場面1で、行の「?」(details)を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「A さんを1行進める」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「A さんを1行進める」のあとの「A さんを1行進める」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「A さんを1行進める」のあとの「A さんを1行進める」のあとの「A さんを1行進める」を押したあと
+- [scene-1-press-1-then-1-3.jpg](scene-1-press-1-then-1-3.jpg) 360×640px: 場面1で「A さんを1行進める」のあとの「A さんを1行進める」のあとの「A さんを1行進める」のあとの「A さんを1行進める」を押したあと
+- [scene-1-press-1-then-1-4.jpg](scene-1-press-1-then-1-4.jpg) 360×640px: 場面1で「A さんを1行進める」のあとの「A さんを1行進める」のあとの「A さんを1行進める」のあとの「A さんを1行進める」のあとの「B さんを1行進める」を押したあと
+- [scene-1-press-1-then-1-5.jpg](scene-1-press-1-then-1-5.jpg) 360×640px: 場面1で「A さんを1行進める」のあとの「A さんを1行進める」のあとの「A さんを1行進める」のあとの「A さんを1行進める」のあとの「B さんを1行進める」のあとの「B さんを1行進める」を押したあと
+- [scene-1-press-1-then-1-6.jpg](scene-1-press-1-then-1-6.jpg) 360×640px: 場面1で「A さんを1行進める」のあとの「A さんを1行進める」のあとの「A さんを1行進める」のあとの「A さんを1行進める」のあとの「B さんを1行進める」のあとの「B さんを1行進める」のあとの「発売日へ」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「A さんを1行」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「A さんを1行」のあとの「A さんを1行」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「A さんを1行」のあとの「A さんを1行」のあとの「A さんを1行」を押したあと
+- [scene-2-press-1-then-1-3.jpg](scene-2-press-1-then-1-3.jpg) 360×640px: 場面2で「A さんを1行」のあとの「A さんを1行」のあとの「A さんを1行」のあとの「A さんを1行」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「B さんを1行」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「B さんを1行」のあとの「B さんを1行」を押したあと
+- [scene-2-press-2-then-1-2.jpg](scene-2-press-2-then-1-2.jpg) 360×640px: 場面2で「B さんを1行」のあとの「B さんを1行」のあとの「B さんを1行」を押したあと
+- [scene-2-press-2-then-1-3.jpg](scene-2-press-2-then-1-3.jpg) 360×640px: 場面2で「B さんを1行」のあとの「B さんを1行」のあとの「B さんを1行」のあとの「B さんを1行」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「A さんを1行」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「A さんを1行」のあとの「A さんを1行」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「A さんを1行」のあとの「A さんを1行」のあとの「A さんを1行」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「B さんを1行」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「B さんを1行」のあとの「B さんを1行」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「B さんを1行」のあとの「B さんを1行」のあとの「B さんを1行」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「ここに2人目」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「ここに2人目」のあとの「答えを見る」のあとの「次のコード」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「ここに2人目」のあとの「無事」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「ここに2人目」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「ここに2人目」のあとの「次のコード」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「ここに2人目」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「ここに2人目」のあとの「次のコード」を押したあと
+- [scene-4-press-4.jpg](scene-4-press-4.jpg) 360×640px: 場面4で「ここに2人目」を押したあと
+- [scene-4-press-4-then-1.jpg](scene-4-press-4-then-1.jpg) 360×640px: 場面4で「ここに2人目」のあとの「次のコード」を押したあと
+- [scene-4-press-5.jpg](scene-4-press-5.jpg) 360×640px: 場面4で「ここに2人目」を押したあと
+- [scene-4-press-5-then-1.jpg](scene-4-press-5-then-1.jpg) 360×640px: 場面4で「ここに2人目」のあとの「無事」を押したあと
+- [scene-4-press-5-then-2.jpg](scene-4-press-5-then-2.jpg) 360×640px: 場面4で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-4-press-5-then-2-2.jpg](scene-4-press-5-then-2-2.jpg) 360×640px: 場面4で「ここに2人目」のあとの「答えを見る」のあとの「次のコード」を押したあと
+- [scene-4-press-6.jpg](scene-4-press-6.jpg) 360×640px: 場面4で「どこに割り込まれても大丈夫」を押したあと
+- [scene-4-press-6-then-1.jpg](scene-4-press-6-then-1.jpg) 360×640px: 場面4で「どこに割り込まれても大丈夫」のあとの「答えを見る」を押したあと
+- [scene-4-press-6-then-1-2.jpg](scene-4-press-6-then-1-2.jpg) 360×640px: 場面4で「どこに割り込まれても大丈夫」のあとの「答えを見る」のあとの「次のコード」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「ここに2人目」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「ここに2人目」のあとの「答えを見る」のあとの「次のコード」を押したあと
+- [scene-5-press-1-then-2.jpg](scene-5-press-1-then-2.jpg) 360×640px: 場面5で「ここに2人目」のあとの「無事」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「ここに2人目」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-5-press-2-then-1-2.jpg](scene-5-press-2-then-1-2.jpg) 360×640px: 場面5で「ここに2人目」のあとの「答えを見る」のあとの「次のコード」を押したあと
+- [scene-5-press-2-then-2.jpg](scene-5-press-2-then-2.jpg) 360×640px: 場面5で「ここに2人目」のあとの「無事」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「ここに2人目」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「ここに2人目」のあとの「答えを見る」のあとの「次のコード」を押したあと
+- [scene-5-press-3-then-2.jpg](scene-5-press-3-then-2.jpg) 360×640px: 場面5で「ここに2人目」のあとの「無事」を押したあと
+- [scene-5-press-4.jpg](scene-5-press-4.jpg) 360×640px: 場面5で「ここに2人目」を押したあと
+- [scene-5-press-4-then-1.jpg](scene-5-press-4-then-1.jpg) 360×640px: 場面5で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-5-press-4-then-1-2.jpg](scene-5-press-4-then-1-2.jpg) 360×640px: 場面5で「ここに2人目」のあとの「答えを見る」のあとの「次のコード」を押したあと
+- [scene-5-press-4-then-2.jpg](scene-5-press-4-then-2.jpg) 360×640px: 場面5で「ここに2人目」のあとの「無事」を押したあと
+- [scene-5-press-5.jpg](scene-5-press-5.jpg) 360×640px: 場面5で「どこに割り込まれても大丈夫」を押したあと
+- [scene-5-press-5-then-1.jpg](scene-5-press-5-then-1.jpg) 360×640px: 場面5で「どこに割り込まれても大丈夫」のあとの「次のコード」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「ここに2人目」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-6-press-1-then-1-2.jpg](scene-6-press-1-then-1-2.jpg) 360×640px: 場面6で「ここに2人目」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-press-1-then-2.jpg](scene-6-press-1-then-2.jpg) 360×640px: 場面6で「ここに2人目」のあとの「無事」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「ここに2人目」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-6-press-2-then-1-2.jpg](scene-6-press-2-then-1-2.jpg) 360×640px: 場面6で「ここに2人目」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-press-2-then-2.jpg](scene-6-press-2-then-2.jpg) 360×640px: 場面6で「ここに2人目」のあとの「無事」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「ここに2人目」を押したあと
+- [scene-6-press-3-then-1.jpg](scene-6-press-3-then-1.jpg) 360×640px: 場面6で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-6-press-3-then-1-2.jpg](scene-6-press-3-then-1-2.jpg) 360×640px: 場面6で「ここに2人目」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-press-3-then-2.jpg](scene-6-press-3-then-2.jpg) 360×640px: 場面6で「ここに2人目」のあとの「無事」を押したあと
+- [scene-6-press-4.jpg](scene-6-press-4.jpg) 360×640px: 場面6で「ここに2人目」を押したあと
+- [scene-6-press-4-then-1.jpg](scene-6-press-4-then-1.jpg) 360×640px: 場面6で「ここに2人目」のあとの「まとめ」を押したあと
+- [scene-6-press-5.jpg](scene-6-press-5.jpg) 360×640px: 場面6で「ここに2人目」を押したあと
+- [scene-6-press-5-then-1.jpg](scene-6-press-5-then-1.jpg) 360×640px: 場面6で「ここに2人目」のあとの「まとめ」を押したあと
+- [scene-6-press-6.jpg](scene-6-press-6.jpg) 360×640px: 場面6で「ここに2人目」を押したあと
+- [scene-6-press-6-then-1.jpg](scene-6-press-6-then-1.jpg) 360×640px: 場面6で「ここに2人目」のあとの「答えを見る」を押したあと
+- [scene-6-press-6-then-1-2.jpg](scene-6-press-6-then-1-2.jpg) 360×640px: 場面6で「ここに2人目」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-6-press-6-then-2.jpg](scene-6-press-6-then-2.jpg) 360×640px: 場面6で「ここに2人目」のあとの「無事」を押したあと
+- [scene-6-press-7.jpg](scene-6-press-7.jpg) 360×640px: 場面6で「どこに割り込まれても大丈夫」を押したあと
+- [scene-6-press-7-then-1.jpg](scene-6-press-7-then-1.jpg) 360×640px: 場面6で「どこに割り込まれても大丈夫」のあとの「答えを見る」を押したあと
+- [scene-6-press-7-then-1-2.jpg](scene-6-press-7-then-1-2.jpg) 360×640px: 場面6で「どこに割り込まれても大丈夫」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「A さんを1行進める」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「A さんを1行」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「A さんを1行」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「ここに2人目」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「ここに2人目」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「ここに2人目」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)

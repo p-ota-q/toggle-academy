@@ -1,0 +1,64 @@
+# forgot-where の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「SQL」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「この SQL を送る」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「この SQL を送る」のあとの「WHERE を書き忘れたら？」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「直したい1人だけ」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「直したい1人だけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「直したい1人だけ」のあとの「もう一度選ぶ」のあとの「直したい1人だけ」を押したあと
+- [scene-2-press-1-then-2.jpg](scene-2-press-1-then-2.jpg) 360×640px: 場面2で「直したい1人だけ」のあとの「元に戻せる？」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「エラーで止まる」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「エラーで止まる」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-2-then-1-2.jpg](scene-2-press-2-then-1-2.jpg) 360×640px: 場面2で「エラーで止まる」のあとの「もう一度選ぶ」のあとの「直したい1人だけ」を押したあと
+- [scene-2-press-2-then-1-3.jpg](scene-2-press-2-then-1-3.jpg) 360×640px: 場面2で「エラーで止まる」のあとの「もう一度選ぶ」のあとの「直したい1人だけ」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-2-then-2.jpg](scene-2-press-2-then-2.jpg) 360×640px: 場面2で「エラーで止まる」のあとの「元に戻せる？」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「会員の全員」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「会員の全員」のあとの「元に戻せる？」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「命令で取り消す」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「命令で取り消す」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「命令で取り消す」のあとの「もう一度選ぶ」のあとの「命令で取り消す」を押したあと
+- [scene-3-press-1-then-2.jpg](scene-3-press-1-then-2.jpg) 360×640px: 場面3で「命令で取り消す」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-2-2.jpg](scene-3-press-1-then-2-2.jpg) 360×640px: 場面3で「命令で取り消す」のあとの「答えを見る」のあとの「防ぐには？」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「表の中から元の名前を探す」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「表の中から元の名前を探す」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「表の中から元の名前を探す」のあとの「もう一度選ぶ」のあとの「命令で取り消す」を押したあと
+- [scene-3-press-2-then-1-3.jpg](scene-3-press-2-then-1-3.jpg) 360×640px: 場面3で「表の中から元の名前を探す」のあとの「もう一度選ぶ」のあとの「命令で取り消す」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-2.jpg](scene-3-press-2-then-2.jpg) 360×640px: 場面3で「表の中から元の名前を探す」のあとの「答えを見る」を押したあと
+- [scene-3-press-2-then-2-2.jpg](scene-3-press-2-then-2-2.jpg) 360×640px: 場面3で「表の中から元の名前を探す」のあとの「答えを見る」のあとの「防ぐには？」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「この表だけでは戻せない」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「この表だけでは戻せない」のあとの「防ぐには？」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「答えを見る」のあとの「このまま UPDATE を送る」を押したあと
+- [scene-4-press-1-then-1-3.jpg](scene-4-press-1-then-1-3.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「答えを見る」のあとの「このまま UPDATE を送る」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-4.jpg](scene-4-press-1-then-1-4.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「答えを見る」のあとの「このまま UPDATE を送る」のあとの「答えを見る」のあとの「この WHERE で UPDATE を送」を押したあと
+- [scene-4-press-1-then-1-5.jpg](scene-4-press-1-then-1-5.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「答えを見る」のあとの「このまま UPDATE を送る」のあとの「答えを見る」のあとの「この WHERE で UPDATE を送」のあとの「まとめ」を押したあと
+- [scene-4-press-1-then-2.jpg](scene-4-press-1-then-2.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「もう一度選ぶ」を押したあと
+- [scene-4-press-1-then-2-2.jpg](scene-4-press-1-then-2-2.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「もう一度選ぶ」のあとの「同じ WHERE で数える」を押したあと
+- [scene-4-press-1-then-2-3.jpg](scene-4-press-1-then-2-3.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「もう一度選ぶ」のあとの「同じ WHERE で数える」のあとの「このまま UPDATE を送る」を押したあと
+- [scene-4-press-1-then-2-4.jpg](scene-4-press-1-then-2-4.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「もう一度選ぶ」のあとの「同じ WHERE で数える」のあとの「このまま UPDATE を送る」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-2-5.jpg](scene-4-press-1-then-2-5.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「もう一度選ぶ」のあとの「同じ WHERE で数える」のあとの「このまま UPDATE を送る」のあとの「答えを見る」のあとの「この WHERE で UPDATE を送」を押したあと
+- [scene-4-press-1-then-2-6.jpg](scene-4-press-1-then-2-6.jpg) 360×640px: 場面4で「WHERE があるので、このまま送る」のあとの「もう一度選ぶ」のあとの「同じ WHERE で数える」のあとの「このまま UPDATE を送る」のあとの「答えを見る」のあとの「この WHERE で UPDATE を送」のあとの「まとめ」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「同じ WHERE で数える」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「同じ WHERE で数える」のあとの「このまま UPDATE を送る」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「同じ WHERE で数える」のあとの「このまま UPDATE を送る」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-1-3.jpg](scene-4-press-2-then-1-3.jpg) 360×640px: 場面4で「同じ WHERE で数える」のあとの「このまま UPDATE を送る」のあとの「答えを見る」のあとの「この WHERE で UPDATE を送」を押したあと
+- [scene-4-press-2-then-1-4.jpg](scene-4-press-2-then-1-4.jpg) 360×640px: 場面4で「同じ WHERE で数える」のあとの「このまま UPDATE を送る」のあとの「答えを見る」のあとの「この WHERE で UPDATE を送」のあとの「まとめ」を押したあと
+- [scene-4-press-2-then-2.jpg](scene-4-press-2-then-2.jpg) 360×640px: 場面4で「同じ WHERE で数える」のあとの「WHERE を番号に書き直す」を押したあと
+- [scene-4-press-2-then-2-2.jpg](scene-4-press-2-then-2-2.jpg) 360×640px: 場面4で「同じ WHERE で数える」のあとの「WHERE を番号に書き直す」のあとの「この WHERE で UPDATE を送」を押したあと
+- [scene-4-press-2-then-2-3.jpg](scene-4-press-2-then-2-3.jpg) 360×640px: 場面4で「同じ WHERE で数える」のあとの「WHERE を番号に書き直す」のあとの「この WHERE で UPDATE を送」のあとの「まとめ」を押したあと
+- [scene-5-details.jpg](scene-5-details.jpg) 360×640px: 場面5で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「この SQL を送る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「直したい1人だけ」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「命令で取り消す」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「WHERE があるので、このまま送る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)

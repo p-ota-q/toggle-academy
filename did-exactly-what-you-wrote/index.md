@@ -1,0 +1,53 @@
+# did-exactly-what-you-wrote の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「実行」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「今度は無料になる」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「今度は無料になる」のあとの「書いてあるとおりに読む」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「また送料がかかる」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「また送料がかかる」のあとの「書いてあるとおりに読む」を押したあと
+- [scene-1-press-3.jpg](scene-1-press-3.jpg) 360×640px: 場面1で「回ごとに変わる」を押したあと
+- [scene-1-press-3-then-1.jpg](scene-1-press-3-then-1.jpg) 360×640px: 場面1で「回ごとに変わる」のあとの「書いてあるとおりに読む」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「送料の箱に 500 を入れる」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「送料の箱に 500 を入れる」のあとの「答えを見る」を押したあと
+- [scene-2-press-1-then-1-3.jpg](scene-2-press-1-then-1-3.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「送料の箱に 500 を入れる」のあとの「答えを見る」のあとの「「以上」と書き直して動かす」を押したあと
+- [scene-2-press-1-then-1-4.jpg](scene-2-press-1-then-1-4.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「送料の箱に 500 を入れる」のあとの「答えを見る」のあとの「「以上」と書き直して動かす」のあとの「次の苦情へ」を押したあと
+- [scene-2-press-1-then-2.jpg](scene-2-press-1-then-2.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「もし」を押したあと
+- [scene-2-press-1-then-2-2.jpg](scene-2-press-1-then-2-2.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「もし」のあとの「答えを見る」を押したあと
+- [scene-2-press-1-then-2-3.jpg](scene-2-press-1-then-2-3.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「もし」のあとの「答えを見る」のあとの「「以上」と書き直して動かす」を押したあと
+- [scene-2-press-1-then-2-4.jpg](scene-2-press-1-then-2-4.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「もし」のあとの「答えを見る」のあとの「「以上」と書き直して動かす」のあとの「次の苦情へ」を押したあと
+- [scene-2-press-1-then-3.jpg](scene-2-press-1-then-3.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「合計が 5000 より大きい いいえ」を押したあと
+- [scene-2-press-1-then-3-2.jpg](scene-2-press-1-then-3-2.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「合計が 5000 より大きい いいえ」のあとの「「以上」と書き直して動かす」を押したあと
+- [scene-2-press-1-then-3-3.jpg](scene-2-press-1-then-3-3.jpg) 360×640px: 場面2で「5,000円のときで読み上げる」のあとの「合計が 5000 より大きい いいえ」のあとの「「以上」と書き直して動かす」のあとの「次の苦情へ」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「1週間動かす」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「1週間動かす」のあとの「土曜の日で読み上げる」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「1週間動かす」のあとの「土曜の日で読み上げる」のあとの「もし」を押したあと
+- [scene-3-press-1-then-1-3.jpg](scene-3-press-1-then-1-3.jpg) 360×640px: 場面3で「1週間動かす」のあとの「土曜の日で読み上げる」のあとの「もし」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-1-4.jpg](scene-3-press-1-then-1-4.jpg) 360×640px: 場面3で「1週間動かす」のあとの「土曜の日で読み上げる」のあとの「もし」のあとの「答えを見る」のあとの「「かつ」と書き直して1週間動かす」を押したあと
+- [scene-3-press-1-then-1-5.jpg](scene-3-press-1-then-1-5.jpg) 360×640px: 場面3で「1週間動かす」のあとの「土曜の日で読み上げる」のあとの「もし」のあとの「答えを見る」のあとの「「かつ」と書き直して1週間動かす」のあとの「次の苦情へ」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「名前の箱の中身をつなぐ」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「名前の箱の中身をつなぐ」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「名前の箱の中身をつなぐ」のあとの「答えを見る」のあとの「" " を外して動かす」を押したあと
+- [scene-4-press-1-then-1-3.jpg](scene-4-press-1-then-1-3.jpg) 360×640px: 場面4で「名前の箱の中身をつなぐ」のあとの「答えを見る」のあとの「" " を外して動かす」のあとの「まとめ」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「「名前」という文字をつなぐ」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「「名前」という文字をつなぐ」のあとの「" " を外して動かす」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「「名前」という文字をつなぐ」のあとの「" " を外して動かす」のあとの「まとめ」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「名前の箱に足して入れる」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「名前の箱に足して入れる」のあとの「答えを見る」を押したあと
+- [scene-4-press-3-then-1-2.jpg](scene-4-press-3-then-1-2.jpg) 360×640px: 場面4で「名前の箱に足して入れる」のあとの「答えを見る」のあとの「" " を外して動かす」を押したあと
+- [scene-4-press-3-then-1-3.jpg](scene-4-press-3-then-1-3.jpg) 360×640px: 場面4で「名前の箱に足して入れる」のあとの「答えを見る」のあとの「" " を外して動かす」のあとの「まとめ」を押したあと
+- [scene-5-details.jpg](scene-5-details.jpg) 360×640px: 場面5で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「今度は無料になる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「5,000円のときで読み上げる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「1週間動かす」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「名前の箱の中身をつなぐ」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)

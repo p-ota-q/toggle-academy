@@ -1,0 +1,70 @@
+# excel-as-db の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-8.jpg](scene-8.jpg) 360×640px: 場面8に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「みんなの置き場所」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「ファイルを開く」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「ファイルを開く」のあとの「青木さんの予約を書く」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「ファイルを開く」のあとの「青木さんの予約を書く」のあとの「上書き保存する」を押したあと
+- [scene-1-press-1-then-1-3.jpg](scene-1-press-1-then-1-3.jpg) 360×640px: 場面1で「ファイルを開く」のあとの「青木さんの予約を書く」のあとの「上書き保存する」のあとの「2人で使う日へ」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「Aさんが保存」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「Bさんが保存」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「5件とも残る」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「5件とも残る」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「5件とも残る」のあとの「答えを見る」のあとの「DB にすると？」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「Aさんの2件が消える」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「Aさんの2件が消える」のあとの「DB にすると？」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「Bさんの1件が入らない」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「Bさんの1件が入らない」のあとの「答えを見る」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「Bさんの1件が入らない」のあとの「答えを見る」のあとの「DB にすると？」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「Aさんが送る」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「Bさんが送る」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「9 になる」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「9 になる」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「9 になる」のあとの「答えを見る」のあとの「DB に送ったら？」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「6 のまま」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「6 のまま」のあとの「DB に送ったら？」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「エラーが出る」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「エラーが出る」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「エラーが出る」のあとの「答えを見る」のあとの「DB に送ったら？」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「そのまま入れる」を押したあと
+- [scene-6-press-1-then-1.jpg](scene-6-press-1-then-1.jpg) 360×640px: 場面6で「そのまま入れる」のあとの「答えを見る」を押したあと
+- [scene-6-press-1-then-1-2.jpg](scene-6-press-1-then-1-2.jpg) 360×640px: 場面6で「そのまま入れる」のあとの「答えを見る」のあとの「3 に直して送る」を押したあと
+- [scene-6-press-1-then-1-3.jpg](scene-6-press-1-then-1-3.jpg) 360×640px: 場面6で「そのまま入れる」のあとの「答えを見る」のあとの「3 に直して送る」のあとの「表計算か DB か、見分ける」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「断る」を押したあと
+- [scene-6-press-2-then-1.jpg](scene-6-press-2-then-1.jpg) 360×640px: 場面6で「断る」のあとの「3 に直して送る」を押したあと
+- [scene-6-press-2-then-1-2.jpg](scene-6-press-2-then-1-2.jpg) 360×640px: 場面6で「断る」のあとの「3 に直して送る」のあとの「表計算か DB か、見分ける」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「3 に直して入れる」を押したあと
+- [scene-6-press-3-then-1.jpg](scene-6-press-3-then-1.jpg) 360×640px: 場面6で「3 に直して入れる」のあとの「答えを見る」を押したあと
+- [scene-6-press-3-then-1-2.jpg](scene-6-press-3-then-1-2.jpg) 360×640px: 場面6で「3 に直して入れる」のあとの「答えを見る」のあとの「3 に直して送る」を押したあと
+- [scene-6-press-3-then-1-3.jpg](scene-6-press-3-then-1-3.jpg) 360×640px: 場面6で「3 に直して入れる」のあとの「答えを見る」のあとの「3 に直して送る」のあとの「表計算か DB か、見分ける」を押したあと
+- [scene-7-press-1.jpg](scene-7-press-1.jpg) 360×640px: 場面7で「ア 先生1人」を押したあと
+- [scene-7-press-1-then-1.jpg](scene-7-press-1-then-1.jpg) 360×640px: 場面7で「ア 先生1人」のあとの「まとめ」を押したあと
+- [scene-7-press-2.jpg](scene-7-press-2.jpg) 360×640px: 場面7で「イ 受付2人」を押したあと
+- [scene-7-press-2-then-1.jpg](scene-7-press-2-then-1.jpg) 360×640px: 場面7で「イ 受付2人」のあとの「答えを見る」を押したあと
+- [scene-7-press-2-then-1-2.jpg](scene-7-press-2-then-1-2.jpg) 360×640px: 場面7で「イ 受付2人」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-7-press-3.jpg](scene-7-press-3.jpg) 360×640px: 場面7で「ウ 材料の注文」を押したあと
+- [scene-7-press-3-then-1.jpg](scene-7-press-3-then-1.jpg) 360×640px: 場面7で「ウ 材料の注文」のあとの「答えを見る」を押したあと
+- [scene-7-press-3-then-1-2.jpg](scene-7-press-3-then-1-2.jpg) 360×640px: 場面7で「ウ 材料の注文」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-8-details.jpg](scene-8-details.jpg) 360×640px: 場面8で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「ファイルを開く」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「Aさんが保存」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「5件とも残る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「Aさんが送る」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「9 になる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「そのまま入れる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-7.jpg](moving-scene-7.jpg) 375×548px: 場面7で「ア 先生1人」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-8.jpg](short-scene-8.jpg) 375×548px: 場面8に入ったところ(背の低い画面、ふつうの動き)

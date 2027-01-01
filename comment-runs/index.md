@@ -1,0 +1,62 @@
+# comment-runs の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「HTML」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「Aさんがページを開く」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「Aさんがページを開く」のあとの「断る」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「Aさんがページを開く」のあとの「断る」のあとの「店長が開くと」を押したあと
+- [scene-1-press-1-then-2.jpg](scene-1-press-1-then-2.jpg) 360×640px: 場面1で「Aさんがページを開く」のあとの「Aさんの分を返す」を押したあと
+- [scene-1-press-1-then-2-2.jpg](scene-1-press-1-then-2-2.jpg) 360×640px: 場面1で「Aさんがページを開く」のあとの「Aさんの分を返す」のあとの「店長が開くと」を押したあと
+- [scene-1-press-1-then-3.jpg](scene-1-press-1-then-3.jpg) 360×640px: 場面1で「Aさんがページを開く」のあとの「全員分を返す」を押したあと
+- [scene-1-press-1-then-3-2.jpg](scene-1-press-1-then-3-2.jpg) 360×640px: 場面1で「Aさんがページを開く」のあとの「全員分を返す」のあとの「店長が開くと」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「店長がページを開く」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「店長がページを開く」のあとの「何も届かない」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「店長がページを開く」のあとの「何も届かない」のあとの「コードを見る」を押したあと
+- [scene-2-press-1-then-2.jpg](scene-2-press-1-then-2.jpg) 360×640px: 場面2で「店長がページを開く」のあとの「Aさんと同じ1件」を押したあと
+- [scene-2-press-1-then-2-2.jpg](scene-2-press-1-then-2-2.jpg) 360×640px: 場面2で「店長がページを開く」のあとの「Aさんと同じ1件」のあとの「コードを見る」を押したあと
+- [scene-2-press-1-then-3.jpg](scene-2-press-1-then-3.jpg) 360×640px: 場面2で「店長がページを開く」のあとの「全員の注文」を押したあと
+- [scene-2-press-1-then-3-2.jpg](scene-2-press-1-then-3-2.jpg) 360×640px: 場面2で「店長がページを開く」のあとの「全員の注文」のあとの「コードを見る」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「<b>{review.name}</b>」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「<b>{review.name}</b>」のあとの「答えを見る」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「<b>{review.name}</b>」のあとの「答えを見る」のあとの「{ } で文字として入れる」を押したあと
+- [scene-3-press-1-then-1-3.jpg](scene-3-press-1-then-1-3.jpg) 360×640px: 場面3で「<b>{review.name}</b>」のあとの「答えを見る」のあとの「{ } で文字として入れる」のあとの「Vue で書くと？」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「<p>{review.title}</p」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「<p>{review.title}</p」のあとの「答えを見る」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「<p>{review.title}</p」のあとの「答えを見る」のあとの「{ } で文字として入れる」を押したあと
+- [scene-3-press-2-then-1-3.jpg](scene-3-press-2-then-1-3.jpg) 360×640px: 場面3で「<p>{review.title}</p」のあとの「答えを見る」のあとの「{ } で文字として入れる」のあとの「Vue で書くと？」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「<div dangerouslySetI」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「<div dangerouslySetI」のあとの「{ } で文字として入れる」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「<div dangerouslySetI」のあとの「{ } で文字として入れる」のあとの「Vue で書くと？」を押したあと
+- [scene-3-press-4.jpg](scene-3-press-4.jpg) 360×640px: 場面3で「<p dangerouslySetInn」を押したあと
+- [scene-3-press-4-then-1.jpg](scene-3-press-4-then-1.jpg) 360×640px: 場面3で「<p dangerouslySetInn」のあとの「答えを見る」を押したあと
+- [scene-3-press-4-then-1-2.jpg](scene-3-press-4-then-1-2.jpg) 360×640px: 場面3で「<p dangerouslySetInn」のあとの「答えを見る」のあとの「{ } で文字として入れる」を押したあと
+- [scene-3-press-4-then-1-3.jpg](scene-3-press-4-then-1-3.jpg) 360×640px: 場面3で「<p dangerouslySetInn」のあとの「答えを見る」のあとの「{ } で文字として入れる」のあとの「Vue で書くと？」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「<b>{{ review.name }}」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「<b>{{ review.name }}」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「<b>{{ review.name }}」のあとの「答えを見る」のあとの「{{ }} で文字として入れる」を押したあと
+- [scene-4-press-1-then-1-3.jpg](scene-4-press-1-then-1-3.jpg) 360×640px: 場面4で「<b>{{ review.name }}」のあとの「答えを見る」のあとの「{{ }} で文字として入れる」のあとの「まとめ」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「<div v-html="review.」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「<div v-html="review.」のあとの「{{ }} で文字として入れる」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「<div v-html="review.」のあとの「{{ }} で文字として入れる」のあとの「まとめ」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「<p>{{ review.title }」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「<p>{{ review.title }」のあとの「答えを見る」を押したあと
+- [scene-4-press-3-then-1-2.jpg](scene-4-press-3-then-1-2.jpg) 360×640px: 場面4で「<p>{{ review.title }」のあとの「答えを見る」のあとの「{{ }} で文字として入れる」を押したあと
+- [scene-4-press-3-then-1-3.jpg](scene-4-press-3-then-1-3.jpg) 360×640px: 場面4で「<p>{{ review.title }」のあとの「答えを見る」のあとの「{{ }} で文字として入れる」のあとの「まとめ」を押したあと
+- [scene-4-press-4.jpg](scene-4-press-4.jpg) 360×640px: 場面4で「<p v-html="'<b>焼きたて<」を押したあと
+- [scene-4-press-4-then-1.jpg](scene-4-press-4-then-1.jpg) 360×640px: 場面4で「<p v-html="'<b>焼きたて<」のあとの「答えを見る」を押したあと
+- [scene-4-press-4-then-1-2.jpg](scene-4-press-4-then-1-2.jpg) 360×640px: 場面4で「<p v-html="'<b>焼きたて<」のあとの「答えを見る」のあとの「{{ }} で文字として入れる」を押したあと
+- [scene-4-press-4-then-1-3.jpg](scene-4-press-4-then-1-3.jpg) 360×640px: 場面4で「<p v-html="'<b>焼きたて<」のあとの「答えを見る」のあとの「{{ }} で文字として入れる」のあとの「まとめ」を押したあと
+- [scene-5-details.jpg](scene-5-details.jpg) 360×640px: 場面5で、行の「もう少し詳しく」(details)を開いたところ
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「Aさんがページを開く」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「店長がページを開く」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「<b>{review.name}</b>」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「<b>{{ review.name }}」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)

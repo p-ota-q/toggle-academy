@@ -1,0 +1,58 @@
+# change の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-7.jpg](scene-7.jpg) 360×640px: 場面7に入ったところ(動きを減らす)
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「カート 合計 ¥4,200 送料 500」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「コードを見る」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「カート 合計 ¥4,200 送料 500」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「商品ページ あと ¥800 で送料無料」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「注文の確認 送料 500円 支払い ¥4」を押したあと
+- [scene-2-press-4.jpg](scene-2-press-4.jpg) 360×640px: 場面2で「もう1か月進める」を押したあと
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「カート 合計 ¥4,200 送料 500」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「商品ページ あと ¥800 で送料無料」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「注文の確認 送料 500円 支払い ¥4」を押したあと
+- [scene-3-press-4.jpg](scene-3-press-4.jpg) 360×640px: 場面3で「注文メール ご注文ありがとう 送料 50」を押したあと
+- [scene-3-press-5.jpg](scene-3-press-5.jpg) 360×640px: 場面3で「マイページ 4,200ポイント ふつう会」を押したあと
+- [scene-3-press-6.jpg](scene-3-press-6.jpg) 360×640px: 場面3で「もう1か月進める」を押したあと
+- [scene-4-term.jpg](scene-4-term.jpg) 360×640px: 場面4で、言葉「仕様変更」の補足を開いたところ
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「カート 合計 ¥4,200 送料 500」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「商品ページ あと ¥800 で送料無料」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「注文の確認 送料 500円 支払い ¥4」を押したあと
+- [scene-4-press-4.jpg](scene-4-press-4.jpg) 360×640px: 場面4で「注文メール ご注文ありがとう 送料 50」を押したあと
+- [scene-4-press-5.jpg](scene-4-press-5.jpg) 360×640px: 場面4で「マイページ 4,200ポイント ふつう会」を押したあと
+- [scene-4-press-6.jpg](scene-4-press-6.jpg) 360×640px: 場面4で「店員用の画面 4,200円の注文 送料 」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「カート 合計 ¥4,200 送料 500」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「決まりを1か所にまとめる」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「決まりを1か所にまとめる」のあとの「送料の決まり5000 円以上で無料」を押したあと
+- [scene-5-press-2-then-1-2.jpg](scene-5-press-2-then-1-2.jpg) 360×640px: 場面5で「決まりを1か所にまとめる」のあとの「送料の決まり5000 円以上で無料」のあとの「送料の決まり5000 円以上で無料」を押したあと
+- [scene-5-press-2-then-2.jpg](scene-5-press-2-then-2.jpg) 360×640px: 場面5で「決まりを1か所にまとめる」のあとの「3か月進める」を押したあと
+- [scene-6-press-1.jpg](scene-6-press-1.jpg) 360×640px: 場面6で「送料の決まり 5000 円以上で無料」を押したあと
+- [scene-6-press-2.jpg](scene-6-press-2.jpg) 360×640px: 場面6で「カート 合計 ¥4,200 送料 500」を押したあと
+- [scene-6-press-3.jpg](scene-6-press-3.jpg) 360×640px: 場面6で「商品ページ あと ¥800 で送料無料」を押したあと
+- [scene-6-press-4.jpg](scene-6-press-4.jpg) 360×640px: 場面6で「注文の確認 送料 500円 支払い ¥4」を押したあと
+- [scene-7-press-1.jpg](scene-7-press-1.jpg) 360×640px: 場面7で「送料の決まり 5000 円以上で無料」を押したあと
+- [scene-7-press-2.jpg](scene-7-press-2.jpg) 360×640px: 場面7で「カート 合計 ¥4,200 送料 500」を押したあと
+- [scene-7-press-3.jpg](scene-7-press-3.jpg) 360×640px: 場面7で「商品ページ あと ¥800 で送料無料」を押したあと
+- [scene-7-press-4.jpg](scene-7-press-4.jpg) 360×640px: 場面7で「注文の確認 送料 500円 支払い ¥4」を押したあと
+- [scene-7-press-5.jpg](scene-7-press-5.jpg) 360×640px: 場面7で「注文メール ご注文ありがとう 送料 50」を押したあと
+- [scene-7-press-6.jpg](scene-7-press-6.jpg) 360×640px: 場面7で「マイページ 4,200ポイント ふつう会」を押したあと
+- [scene-7-press-7.jpg](scene-7-press-7.jpg) 360×640px: 場面7で「店員用の画面 4,200円の注文 送料 」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「カート 合計 ¥4,200 送料 500」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「カート 合計 ¥4,200 送料 500」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「カート 合計 ¥4,200 送料 500」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「カート 合計 ¥4,200 送料 500」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「カート 合計 ¥4,200 送料 500」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-6.jpg](moving-scene-6.jpg) 375×548px: 場面6で「送料の決まり 5000 円以上で無料」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-7.jpg](moving-scene-7.jpg) 375×548px: 場面7で「送料の決まり 5000 円以上で無料」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-7.jpg](short-scene-7.jpg) 375×548px: 場面7に入ったところ(背の低い画面、ふつうの動き)

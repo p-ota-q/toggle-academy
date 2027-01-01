@@ -1,0 +1,56 @@
+# text-plus-number の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「「−」を押す」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「「−」を押す」のあとの「「−」を押す」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「「＋」を押す」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「「＋」を押す」のあとの「「＋」を押す」を押したあと
+- [scene-1-press-2-then-1-2.jpg](scene-1-press-2-then-1-2.jpg) 360×640px: 場面1で「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」を押したあと
+- [scene-1-press-2-then-1-3.jpg](scene-1-press-2-then-1-3.jpg) 360×640px: 場面1で「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」を押したあと
+- [scene-1-press-2-then-1-4.jpg](scene-1-press-2-then-1-4.jpg) 360×640px: 場面1で「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」を押したあと
+- [scene-1-press-2-then-1-5.jpg](scene-1-press-2-then-1-5.jpg) 360×640px: 場面1で「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」のあとの「「＋」を押す」を押したあと
+- [scene-2-term.jpg](scene-2-term.jpg) 360×640px: 場面2で、言葉「型」の補足を開いたところ
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「1行目を実行する」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「数値の 2」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「数値の 2」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-1-then-1-3.jpg](scene-2-press-1-then-1-3.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「数値の 2」のあとの「もう一度選ぶ」のあとの「数値の 2」を押したあと
+- [scene-2-press-1-then-2.jpg](scene-2-press-1-then-2.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「文字列の "11"」を押したあと
+- [scene-2-press-1-then-2-2.jpg](scene-2-press-1-then-2-2.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「文字列の "11"」のあとの「「−」も見る」を押したあと
+- [scene-2-press-1-then-3.jpg](scene-2-press-1-then-3.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「エラーになる」を押したあと
+- [scene-2-press-1-then-3-2.jpg](scene-2-press-1-then-3-2.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「エラーになる」のあとの「もう一度選ぶ」を押したあと
+- [scene-2-press-1-then-3-3.jpg](scene-2-press-1-then-3-3.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「エラーになる」のあとの「もう一度選ぶ」のあとの「数値の 2」を押したあと
+- [scene-2-press-1-then-3-4.jpg](scene-2-press-1-then-3-4.jpg) 360×640px: 場面2で「1行目を実行する」のあとの「エラーになる」のあとの「もう一度選ぶ」のあとの「数値の 2」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-details.jpg](scene-3-details.jpg) 360×640px: 場面3で、行の「?」(details)を開いたところ
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「数値の 1」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「数値の 1」のあとの「直す場所を探す」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「文字列の "2"」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「文字列の "2"」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「文字列の "2"」のあとの「もう一度選ぶ」のあとの「数値の 1」を押したあと
+- [scene-3-press-2-then-1-3.jpg](scene-3-press-2-then-1-3.jpg) 360×640px: 場面3で「文字列の "2"」のあとの「もう一度選ぶ」のあとの「数値の 1」のあとの「直す場所を探す」を押したあと
+- [scene-3-press-2-then-2.jpg](scene-3-press-2-then-2.jpg) 360×640px: 場面3で「文字列の "2"」のあとの「直す場所を探す」を押したあと
+- [scene-3-press-3.jpg](scene-3-press-3.jpg) 360×640px: 場面3で「エラーになる」を押したあと
+- [scene-3-press-3-then-1.jpg](scene-3-press-3-then-1.jpg) 360×640px: 場面3で「エラーになる」のあとの「もう一度選ぶ」を押したあと
+- [scene-3-press-3-then-1-2.jpg](scene-3-press-3-then-1-2.jpg) 360×640px: 場面3で「エラーになる」のあとの「もう一度選ぶ」のあとの「数値の 1」を押したあと
+- [scene-3-press-3-then-1-3.jpg](scene-3-press-3-then-1-3.jpg) 360×640px: 場面3で「エラーになる」のあとの「もう一度選ぶ」のあとの「数値の 1」のあとの「直す場所を探す」を押したあと
+- [scene-3-press-3-then-2.jpg](scene-3-press-3-then-2.jpg) 360×640px: 場面3で「エラーになる」のあとの「直す場所を探す」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「input.value」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「input.value」のあとの「まとめ」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「1」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「1」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「1」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「count」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「count」のあとの「答えを見る」を押したあと
+- [scene-4-press-3-then-1-2.jpg](scene-4-press-3-then-1-2.jpg) 360×640px: 場面4で「count」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「「−」を押す」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「1行目を実行する」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「数値の 1」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「input.value」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)

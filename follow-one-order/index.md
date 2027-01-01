@@ -1,0 +1,71 @@
+# follow-one-order の画面(撮った順)
+
+- [scene-1.jpg](scene-1.jpg) 360×640px: 場面1に入ったところ(動きを減らす)
+- [scene-2.jpg](scene-2.jpg) 360×640px: 場面2に入ったところ(動きを減らす)
+- [scene-3.jpg](scene-3.jpg) 360×640px: 場面3に入ったところ(動きを減らす)
+- [scene-4.jpg](scene-4.jpg) 360×640px: 場面4に入ったところ(動きを減らす)
+- [scene-5.jpg](scene-5.jpg) 360×640px: 場面5に入ったところ(動きを減らす)
+- [scene-6.jpg](scene-6.jpg) 360×640px: 場面6に入ったところ(動きを減らす)
+- [scene-1-term.jpg](scene-1-term.jpg) 360×640px: 場面1で、言葉「DB」の補足を開いたところ
+- [scene-1-press-1.jpg](scene-1-press-1.jpg) 360×640px: 場面1で「一覧のいちばん上から」を押したあと
+- [scene-1-press-1-then-1.jpg](scene-1-press-1-then-1.jpg) 360×640px: 場面1で「一覧のいちばん上から」のあとの「答えを見る」を押したあと
+- [scene-1-press-1-then-1-2.jpg](scene-1-press-1-then-1-2.jpg) 360×640px: 場面1で「一覧のいちばん上から」のあとの「答えを見る」のあとの「どの注文をたどるか決める」を押したあと
+- [scene-1-press-2.jpg](scene-1-press-2.jpg) 360×640px: 場面1で「いちばん長いファイルから」を押したあと
+- [scene-1-press-2-then-1.jpg](scene-1-press-2-then-1.jpg) 360×640px: 場面1で「いちばん長いファイルから」のあとの「答えを見る」を押したあと
+- [scene-1-press-2-then-1-2.jpg](scene-1-press-2-then-1-2.jpg) 360×640px: 場面1で「いちばん長いファイルから」のあとの「答えを見る」のあとの「どの注文をたどるか決める」を押したあと
+- [scene-1-press-3.jpg](scene-1-press-3.jpg) 360×640px: 場面1で「注文ボタンを押した所から」を押したあと
+- [scene-1-press-3-then-1.jpg](scene-1-press-3-then-1.jpg) 360×640px: 場面1で「注文ボタンを押した所から」のあとの「どの注文をたどるか決める」を押したあと
+- [scene-2-press-1.jpg](scene-2-press-1.jpg) 360×640px: 場面2で「どんな注文でも」を押したあと
+- [scene-2-press-1-then-1.jpg](scene-2-press-1-then-1.jpg) 360×640px: 場面2で「どんな注文でも」のあとの「答えを見る」を押したあと
+- [scene-2-press-1-then-1-2.jpg](scene-2-press-1-then-1-2.jpg) 360×640px: 場面2で「どんな注文でも」のあとの「答えを見る」のあとの「この1件に付いていく」を押したあと
+- [scene-2-press-2.jpg](scene-2-press-2.jpg) 360×640px: 場面2で「からあげ弁当を2個」を押したあと
+- [scene-2-press-2-then-1.jpg](scene-2-press-2-then-1.jpg) 360×640px: 場面2で「からあげ弁当を2個」のあとの「答えを見る」を押したあと
+- [scene-2-press-2-then-1-2.jpg](scene-2-press-2-then-1-2.jpg) 360×640px: 場面2で「からあげ弁当を2個」のあとの「答えを見る」のあとの「この1件に付いていく」を押したあと
+- [scene-2-press-3.jpg](scene-2-press-3.jpg) 360×640px: 場面2で「2個・店で受け取り・クーポンなし」を押したあと
+- [scene-2-press-3-then-1.jpg](scene-2-press-3-then-1.jpg) 360×640px: 場面2で「2個・店で受け取り・クーポンなし」のあとの「この1件に付いていく」を押したあと
+- [scene-3-details.jpg](scene-3-details.jpg) 360×640px: 場面3で、行の「1 function 注文を送る(入力)」(details)を開いたところ
+- [scene-3-press-1.jpg](scene-3-press-1.jpg) 360×640px: 場面3で「形が変わる」を押したあと
+- [scene-3-press-1-then-1.jpg](scene-3-press-1-then-1.jpg) 360×640px: 場面3で「形が変わる」のあとの「次の所へ」を押したあと
+- [scene-3-press-1-then-1-2.jpg](scene-3-press-1-then-1-2.jpg) 360×640px: 場面3で「形が変わる」のあとの「次の所へ」のあとの「形が変わる」を押したあと
+- [scene-3-press-1-then-1-3.jpg](scene-3-press-1-then-1-3.jpg) 360×640px: 場面3で「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」を押したあと
+- [scene-3-press-1-then-1-4.jpg](scene-3-press-1-then-1-4.jpg) 360×640px: 場面3で「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」を押したあと
+- [scene-3-press-1-then-1-5.jpg](scene-3-press-1-then-1-5.jpg) 360×640px: 場面3で「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」を押したあと
+- [scene-3-press-1-then-1-6.jpg](scene-3-press-1-then-1-6.jpg) 360×640px: 場面3で「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」を押したあと
+- [scene-3-press-1-then-1-7.jpg](scene-3-press-1-then-1-7.jpg) 360×640px: 場面3で「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」を押したあと
+- [scene-3-press-1-then-1-8.jpg](scene-3-press-1-then-1-8.jpg) 360×640px: 場面3で「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」を押したあと
+- [scene-3-press-2.jpg](scene-3-press-2.jpg) 360×640px: 場面3で「変わらない」を押したあと
+- [scene-3-press-2-then-1.jpg](scene-3-press-2-then-1.jpg) 360×640px: 場面3で「変わらない」のあとの「次の所へ」を押したあと
+- [scene-3-press-2-then-1-2.jpg](scene-3-press-2-then-1-2.jpg) 360×640px: 場面3で「変わらない」のあとの「次の所へ」のあとの「形が変わる」を押したあと
+- [scene-3-press-2-then-1-3.jpg](scene-3-press-2-then-1-3.jpg) 360×640px: 場面3で「変わらない」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」を押したあと
+- [scene-3-press-2-then-1-4.jpg](scene-3-press-2-then-1-4.jpg) 360×640px: 場面3で「変わらない」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」を押したあと
+- [scene-3-press-2-then-1-5.jpg](scene-3-press-2-then-1-5.jpg) 360×640px: 場面3で「変わらない」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」を押したあと
+- [scene-3-press-2-then-1-6.jpg](scene-3-press-2-then-1-6.jpg) 360×640px: 場面3で「変わらない」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」を押したあと
+- [scene-3-press-2-then-1-7.jpg](scene-3-press-2-then-1-7.jpg) 360×640px: 場面3で「変わらない」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」を押したあと
+- [scene-3-press-2-then-1-8.jpg](scene-3-press-2-then-1-8.jpg) 360×640px: 場面3で「変わらない」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」のあとの「次の所へ」のあとの「形が変わる」を押したあと
+- [scene-4-press-1.jpg](scene-4-press-1.jpg) 360×640px: 場面4で「個数 '2'・合計なし」を押したあと
+- [scene-4-press-1-then-1.jpg](scene-4-press-1-then-1.jpg) 360×640px: 場面4で「個数 '2'・合計なし」のあとの「答えを見る」を押したあと
+- [scene-4-press-1-then-1-2.jpg](scene-4-press-1-then-1-2.jpg) 360×640px: 場面4で「個数 '2'・合計なし」のあとの「答えを見る」のあとの「2件目の注文をたどる」を押したあと
+- [scene-4-press-2.jpg](scene-4-press-2.jpg) 360×640px: 場面4で「個数 2・合計なし」を押したあと
+- [scene-4-press-2-then-1.jpg](scene-4-press-2-then-1.jpg) 360×640px: 場面4で「個数 2・合計なし」のあとの「答えを見る」を押したあと
+- [scene-4-press-2-then-1-2.jpg](scene-4-press-2-then-1-2.jpg) 360×640px: 場面4で「個数 2・合計なし」のあとの「答えを見る」のあとの「2件目の注文をたどる」を押したあと
+- [scene-4-press-3.jpg](scene-4-press-3.jpg) 360×640px: 場面4で「個数 2・合計 960」を押したあと
+- [scene-4-press-3-then-1.jpg](scene-4-press-3-then-1.jpg) 360×640px: 場面4で「個数 2・合計 960」のあとの「2件目の注文をたどる」を押したあと
+- [scene-5-press-1.jpg](scene-5-press-1.jpg) 360×640px: 場面5で「① 個数を数にする所」を押したあと
+- [scene-5-press-1-then-1.jpg](scene-5-press-1-then-1.jpg) 360×640px: 場面5で「① 個数を数にする所」のあとの「答えを見る」を押したあと
+- [scene-5-press-1-then-1-2.jpg](scene-5-press-1-then-1-2.jpg) 360×640px: 場面5で「① 個数を数にする所」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [scene-5-press-2.jpg](scene-5-press-2.jpg) 360×640px: 場面5で「② 5個以上かを見る所」を押したあと
+- [scene-5-press-2-then-1.jpg](scene-5-press-2-then-1.jpg) 360×640px: 場面5で「② 5個以上かを見る所」のあとの「まとめ」を押したあと
+- [scene-5-press-3.jpg](scene-5-press-3.jpg) 360×640px: 場面5で「③ 5000円以上かを見る所」を押したあと
+- [scene-5-press-3-then-1.jpg](scene-5-press-3-then-1.jpg) 360×640px: 場面5で「③ 5000円以上かを見る所」のあとの「答えを見る」を押したあと
+- [scene-5-press-3-then-1-2.jpg](scene-5-press-3-then-1-2.jpg) 360×640px: 場面5で「③ 5000円以上かを見る所」のあとの「答えを見る」のあとの「まとめ」を押したあと
+- [moving-scene-1.jpg](moving-scene-1.jpg) 375×548px: 場面1で「一覧のいちばん上から」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-1.jpg](short-scene-1.jpg) 375×548px: 場面1に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-2.jpg](moving-scene-2.jpg) 375×548px: 場面2で「どんな注文でも」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-2.jpg](short-scene-2.jpg) 375×548px: 場面2に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-3.jpg](moving-scene-3.jpg) 375×548px: 場面3で「形が変わる」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-3.jpg](short-scene-3.jpg) 375×548px: 場面3に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-4.jpg](moving-scene-4.jpg) 375×548px: 場面4で「個数 '2'・合計なし」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-4.jpg](short-scene-4.jpg) 375×548px: 場面4に入ったところ(背の低い画面、ふつうの動き)
+- [moving-scene-5.jpg](moving-scene-5.jpg) 375×548px: 場面5で「① 個数を数にする所」を押して約0.5秒後(背の低い画面、ふつうの動き)
+- [short-scene-5.jpg](short-scene-5.jpg) 375×548px: 場面5に入ったところ(背の低い画面、ふつうの動き)
+- [short-scene-6.jpg](short-scene-6.jpg) 375×548px: 場面6に入ったところ(背の低い画面、ふつうの動き)
